@@ -1,0 +1,6 @@
+# Optional development tool dependencies for tools/collect_routing.py only.
+# Install into a git-ignored venv, e.g. .tools/routing-venv. For CUDA builds of
+# torch, follow https://pytorch.org/get-started/locally/ for the right index URL.
+torch
+transformers
+accelerate
