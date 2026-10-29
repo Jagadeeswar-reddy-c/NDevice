@@ -284,3 +284,41 @@ First measurable milestones, all on existing hardware:
   cache policies to measure hit rates;
 - (b) measure SSD random-read throughput at expert-sized chunks;
 - (c) measure speculative-decoding acceptance on MoE models.
+
+## First measurement: expert hit rates (2026-10-29)
+
+[The OLMoE-1B-7B routing measurement](../reports/olmoe-expert-cache.md)
+(20,000 tokens of prose, code and docs) gives LRU hit rates of 0.58 / 0.82 /
+0.95 / 0.99 with 25 / 50 / 75 / 90% of experts cached per layer. Prose is the
+hardest case: 0.75 at 50%. Shuffling token order drops 25% cached to 0.30,
+matching the literature. The earlier literature-based 0.5 assumption was
+therefore too pessimistic for ordered text.
+
+Re-estimate for the 120B shape with two SSDs (12 GB/s). The 32 GB device
+caches about 45% of experts, so hit rate ≈ 0.75 (prose-level). The 64 GB
+device caches about 88%, so ≈ 0.99. Decode tok/s at 256 / 64K tokens of
+context:
+
+| Device | Tiiny-level software | + kernels, KV8, speculative (no prefetch) | + prefetch overlap |
+|---|---|---|---|
+| CIX P1, 32 GB | 8.2 / 3.4 | 19.0 / 14.5 | 30.3 / 20.4 |
+| CIX P1, 64 GB | 10.8 / 3.8 | 36.4 / 23.0 | 38.2 / 23.7 |
+| AMD 385, 32 GB | 12.5 / 6.8 | 24.6 / 21.3 | 30.3 / 25.5 |
+
+Reported Tiiny figures (2P): 16.85 / 4.47.
+
+Without speculative decoding, CIX P1 32 GB gives 11.7 / 8.0.
+
+Readings:
+
+- With the software stack, **even the cheapest configuration (CIX P1,
+  32 GB) is estimated to beat Tiiny's reported figures**. The short-context
+  win depends on speculative decoding delivering about 1.6× on MoE.
+- **Prefetch overlap is optimistic.** It assumes misses are known early; a
+  real router decides at each layer, so it needs expert prediction (for
+  example pre-gating).
+- **Still unmeasured:**
+  - GPT-OSS-class routing locality;
+  - SSD random-read rate for expert-sized chunks;
+  - MoE speculative-decoding acceptance;
+  - real memory efficiency on the chip.

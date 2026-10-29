@@ -1,0 +1,14 @@
+{
+  "model": "allenai/OLMoE-1B-7B-0924",
+  "experts_per_layer": 64,
+  "top_k": 8,
+  "layers": 16,
+  "tokens": 20000,
+  "rows": 320000,
+  "text_files": [
+    ".tools\\corpus\\prose.txt",
+    ".tools\\corpus\\code.txt",
+    ".tools\\corpus\\docs.txt"
+  ],
+  "note": "teacher-forced routing; each chunk restarts context"
+}

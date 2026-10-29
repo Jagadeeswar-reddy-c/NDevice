@@ -1,0 +1,135 @@
+{
+  "trace": ".tools\\traces\\olmoe-mixed.csv",
+  "experts_per_layer": 64,
+  "warmup_fraction": 0.2,
+  "results": [
+    {
+      "cache_fraction": 0.25,
+      "capacity_per_layer": 16,
+      "policy": "lru",
+      "hits": 1196558,
+      "accesses": 2048000,
+      "hit_rate": 0.5842568359375
+    },
+    {
+      "cache_fraction": 0.25,
+      "capacity_per_layer": 16,
+      "policy": "lfu",
+      "hits": 910849,
+      "accesses": 2048000,
+      "hit_rate": 0.44475048828125
+    },
+    {
+      "cache_fraction": 0.25,
+      "capacity_per_layer": 16,
+      "policy": "static",
+      "hits": 434514,
+      "accesses": 2048000,
+      "hit_rate": 0.2121650390625
+    },
+    {
+      "cache_fraction": 0.25,
+      "capacity_per_layer": 16,
+      "policy": "optimal",
+      "hits": 1587193,
+      "accesses": 2048000,
+      "hit_rate": 0.77499658203125
+    },
+    {
+      "cache_fraction": 0.5,
+      "capacity_per_layer": 32,
+      "policy": "lru",
+      "hits": 1678524,
+      "accesses": 2048000,
+      "hit_rate": 0.819591796875
+    },
+    {
+      "cache_fraction": 0.5,
+      "capacity_per_layer": 32,
+      "policy": "lfu",
+      "hits": 1381730,
+      "accesses": 2048000,
+      "hit_rate": 0.6746728515625
+    },
+    {
+      "cache_fraction": 0.5,
+      "capacity_per_layer": 32,
+      "policy": "static",
+      "hits": 878176,
+      "accesses": 2048000,
+      "hit_rate": 0.428796875
+    },
+    {
+      "cache_fraction": 0.5,
+      "capacity_per_layer": 32,
+      "policy": "optimal",
+      "hits": 1896704,
+      "accesses": 2048000,
+      "hit_rate": 0.926125
+    },
+    {
+      "cache_fraction": 0.75,
+      "capacity_per_layer": 48,
+      "policy": "lru",
+      "hits": 1950851,
+      "accesses": 2048000,
+      "hit_rate": 0.95256396484375
+    },
+    {
+      "cache_fraction": 0.75,
+      "capacity_per_layer": 48,
+      "policy": "lfu",
+      "hits": 1793646,
+      "accesses": 2048000,
+      "hit_rate": 0.8758037109375
+    },
+    {
+      "cache_fraction": 0.75,
+      "capacity_per_layer": 48,
+      "policy": "static",
+      "hits": 1345203,
+      "accesses": 2048000,
+      "hit_rate": 0.65683740234375
+    },
+    {
+      "cache_fraction": 0.75,
+      "capacity_per_layer": 48,
+      "policy": "optimal",
+      "hits": 2014585,
+      "accesses": 2048000,
+      "hit_rate": 0.98368408203125
+    },
+    {
+      "cache_fraction": 0.9,
+      "capacity_per_layer": 58,
+      "policy": "lru",
+      "hits": 2031241,
+      "accesses": 2048000,
+      "hit_rate": 0.99181689453125
+    },
+    {
+      "cache_fraction": 0.9,
+      "capacity_per_layer": 58,
+      "policy": "lfu",
+      "hits": 1994525,
+      "accesses": 2048000,
+      "hit_rate": 0.97388916015625
+    },
+    {
+      "cache_fraction": 0.9,
+      "capacity_per_layer": 58,
+      "policy": "static",
+      "hits": 1663712,
+      "accesses": 2048000,
+      "hit_rate": 0.812359375
+    },
+    {
+      "cache_fraction": 0.9,
+      "capacity_per_layer": 58,
+      "policy": "optimal",
+      "hits": 2042676,
+      "accesses": 2048000,
+      "hit_rate": 0.997400390625
+    }
+  ]
+}
