@@ -54,16 +54,26 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-tokens", type=int, default=20000)
     parser.add_argument("--chunk-tokens", type=int, default=1024)
     parser.add_argument("--device", default="cpu", help="cpu, cuda, or auto (needs accelerate)")
+    parser.add_argument("--max-cpu-gb", type=float,
+                        help="with --device auto: RAM budget; the rest of the model goes to --offload-folder")
+    parser.add_argument("--offload-folder", type=Path, help="disk folder for weights beyond --max-cpu-gb")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
+    if (args.max_cpu_gb is not None or args.offload_folder) and args.device != "auto":
+        parser.error("--max-cpu-gb and --offload-folder need --device auto")
 
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(args.model)
-    kwargs = dict(torch_dtype=torch.bfloat16)
+    kwargs = dict(dtype=torch.bfloat16)
     if args.device == "auto":
         kwargs["device_map"] = "auto"
+        if args.max_cpu_gb is not None:
+            kwargs["max_memory"] = {"cpu": f"{args.max_cpu_gb}GiB"}
+        if args.offload_folder:
+            args.offload_folder.mkdir(parents=True, exist_ok=True)
+            kwargs["offload_folder"] = str(args.offload_folder)
     model = AutoModelForCausalLM.from_pretrained(args.model, **kwargs)
     if args.device != "auto":
         model.to(args.device)
