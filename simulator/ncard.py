@@ -54,6 +54,16 @@ class Card:
     kv_gbs: float
     efficiency: float  # achievable fraction of peak tier bandwidth
     overlap_tiers: bool  # True: weight and KV reads proceed concurrently
+    # Flash expert offload (ADR 0014): the share of active-weight bytes found in
+    # DRAM, and the effective flash read rate for the rest. The hit rate is an
+    # input to be measured from real routing traces, not derived here.
+    dram_hit_rate: float = 1.0
+    flash_gbs: float = 0.0
+    overlap_flash: bool = False  # True: misses are prefetched while DRAM reads run
+    # Speculative decoding: tokens accepted per verification pass, and the weight
+    # bytes one pass reads relative to a single token (MoE passes touch more experts).
+    tokens_per_pass: float = 1.0
+    pass_read_factor: float = 1.0
 
 
 @dataclass(frozen=True)
@@ -81,6 +91,11 @@ def validate(model: Model, card: Card, link: Link, cards: int, parallelism: str,
     _require(card.weight_gbs > 0 and card.kv_gbs > 0, "tier bandwidths must be positive")
     _require(card.weight_capacity_gb >= 0 and card.kv_capacity_gb >= 0, "capacities must be >= 0")
     _require(0 < card.efficiency <= 1, "efficiency must be in (0, 1]")
+    _require(0 <= card.dram_hit_rate <= 1, "DRAM hit rate must be in [0, 1]")
+    _require(card.dram_hit_rate == 1 or card.flash_gbs > 0,
+             "flash bandwidth must be positive when the DRAM hit rate is below 1")
+    _require(card.tokens_per_pass >= 1, "tokens per pass must be >= 1")
+    _require(card.pass_read_factor >= 1, "pass read factor must be >= 1")
     _require(cards == 1 or link.gbs > 0, "link bandwidth must be positive for multiple cards")
     _require(link.latency_us >= 0, "link latency must be >= 0")
 
@@ -91,9 +106,14 @@ def estimate(model: Model, card: Card, link: Link, cards: int,
     validate(model, card, link, cards, parallelism, topology)
     _require(context_tokens >= 0, "context tokens must be >= 0")
 
-    weight_read = model.active_params * model.bytes_per_param / cards
+    # Per verification pass; with tokens_per_pass = 1 this is one ordinary token.
+    weight_read = model.active_params * model.bytes_per_param * card.pass_read_factor / cards
     kv_read = context_tokens * model.kv_bytes_per_token / cards
-    weight_s = weight_read / (card.weight_gbs * GB * card.efficiency)
+    dram_s = weight_read * card.dram_hit_rate / (card.weight_gbs * GB * card.efficiency)
+    flash_s = (weight_read * (1 - card.dram_hit_rate) / (card.flash_gbs * GB)
+               if card.dram_hit_rate < 1 else 0.0)
+    # Without prefetch, misses are read after the DRAM part (conservative).
+    weight_s = max(dram_s, flash_s) if card.overlap_flash else dram_s + flash_s
     kv_s = kv_read / (card.kv_gbs * GB * card.efficiency)
     per_card_memory_s = max(weight_s, kv_s) if card.overlap_tiers else weight_s + kv_s
 
@@ -121,14 +141,20 @@ def estimate(model: Model, card: Card, link: Link, cards: int,
 
     weights_per_card_gb = model.total_params * model.bytes_per_param / cards / GB
     kv_per_card_gb = context_tokens * model.kv_bytes_per_token / cards / GB
-    token_s = memory_s + comm_s
+    offloading = card.dram_hit_rate < 1
+    # With offload, weights beyond the DRAM budget live on flash.
+    weights_on_flash_gb = max(0.0, weights_per_card_gb - card.weight_capacity_gb) if offloading else 0.0
+    weights_fit = offloading or weights_per_card_gb <= card.weight_capacity_gb
+    # One pass yields tokens_per_pass tokens; communication is per pass as well.
+    token_s = (memory_s + comm_s) / card.tokens_per_pass
     return dict(
         cards=cards, parallelism=parallelism, topology=topology, context_tokens=context_tokens,
         weight_bytes_per_token_per_card=weight_read, kv_bytes_per_token_per_card=kv_read,
         memory_s=memory_s, comm_s=comm_s, token_s=token_s,
-        tokens_per_s=1 / token_s, comm_fraction=comm_s / token_s,
+        tokens_per_s=1 / token_s, comm_fraction=comm_s / (memory_s + comm_s),
         weights_per_card_gb=weights_per_card_gb, kv_per_card_gb=kv_per_card_gb,
-        fits=weights_per_card_gb <= card.weight_capacity_gb and kv_per_card_gb <= card.kv_capacity_gb,
+        weights_on_flash_gb=weights_on_flash_gb,
+        fits=weights_fit and kv_per_card_gb <= card.kv_capacity_gb,
     )
 
 
@@ -197,6 +223,14 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--kv-gbs", type=float, default=200, help="KV-tier peak GB/s")
     c.add_argument("--efficiency", type=float, default=0.6, help="achievable fraction of peak")
     c.add_argument("--overlap-tiers", action="store_true", help="weight and KV tiers read concurrently")
+    c.add_argument("--dram-hit-rate", type=float, default=1.0,
+                   help="share of active-weight bytes found in DRAM; below 1 enables flash offload")
+    c.add_argument("--flash-gbs", type=float, default=0.0, help="effective flash read GB/s for misses")
+    c.add_argument("--overlap-flash", action="store_true", help="prefetch misses while DRAM reads run")
+    c.add_argument("--tokens-per-pass", type=float, default=1.0,
+                   help="speculative decoding: accepted tokens per verification pass")
+    c.add_argument("--pass-read-factor", type=float, default=1.0,
+                   help="weight bytes per pass relative to one token (MoE expert union)")
     n = parser.add_argument_group("link (assumed)")
     n.add_argument("--link-gbs", type=float, default=10, help="payload GB/s per direction")
     n.add_argument("--link-latency-us", type=float, default=5, help="one-way latency")
@@ -216,7 +250,8 @@ def run(args: argparse.Namespace) -> dict:
     model = Model(args.total_params, args.active_params, args.bytes_per_param, args.layers,
                   args.hidden, args.activation_bytes, args.kv_bytes_per_token)
     card = Card(args.weight_capacity_gb, args.weight_gbs, args.kv_capacity_gb, args.kv_gbs,
-                args.efficiency, args.overlap_tiers)
+                args.efficiency, args.overlap_tiers, args.dram_hit_rate, args.flash_gbs,
+                args.overlap_flash, args.tokens_per_pass, args.pass_read_factor)
     link = Link(args.link_gbs, args.link_latency_us)
     results = [estimate(model, card, link, n, args.parallelism, ctx, args.topology)
                for n in args.card_counts for ctx in args.context_tokens]

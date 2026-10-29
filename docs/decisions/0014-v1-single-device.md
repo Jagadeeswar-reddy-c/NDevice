@@ -122,3 +122,165 @@ decode falls under Tiiny's reported speed in the estimate above. Next steps:
 2. Add flash offload (DRAM budget, SSD bandwidth, hit rate) to
    `simulator.ncard`, with tests.
 3. Re-estimate v1 speed and memory cost, then choose the configuration.
+
+## Decision: low-cost Arm chip instead of AMD/NVIDIA (user, 2026-10-29)
+
+The user decided that v1 should follow Tiiny's approach and use a low-cost
+Arm SoC (CIX P1 class), because AMD and NVIDIA platforms cost far more. This
+replaces the Strix Halo working candidate above.
+
+Estimates from `simulator.ncard` with flash offload: a CIX P1-class pool at
+100 GB/s and 60% efficiency (1P "over 100 GB/s"), 32 GB DRAM, the 120B MoE
+shape, and 1, 2 or 4 NVMe SSDs striped at 6, 12 and 24 GB/s effective
+(assumed).
+
+Decode speed at **256 tokens** of context (tok/s):
+
+| DRAM hit rate | 6 GB/s | 12 GB/s | 24 GB/s |
+|---:|---:|---:|---:|
+| 0.80 | 8.4 | 13.0 | 18.0 |
+| 0.90 | 12.3 | 16.7 | 20.3 |
+| 0.95 | 16.1 | 19.5 | 21.7 |
+| 0.99 | 21.4 | 22.5 | 23.0 |
+| 1.00 | 23.4 | 23.4 | 23.4 |
+
+Decode speed at **64K tokens** of context (tok/s):
+
+| DRAM hit rate | 6 GB/s | 12 GB/s | 24 GB/s |
+|---:|---:|---:|---:|
+| 0.80 | 5.0 | 6.4 | 7.4 |
+| 0.90 | 6.2 | 7.1 | 7.7 |
+| 0.95 | 7.0 | 7.6 | 7.9 |
+| 0.99 | 7.9 | 8.0 | 8.1 |
+| 1.00 | 8.1 | 8.1 | 8.1 |
+
+Reported Tiiny figures (bay41, 2P): 16.85 tok/s at 256 tokens and 4.47 tok/s
+at 64K.
+
+Readings:
+
+- **Ceiling:** about 23 tok/s (short context) on a ~100 GB/s chip, so the
+  margin over Tiiny is modest.
+- **Short context:** beating 16.85 tok/s needs a hit rate of at least about
+  0.9 with two SSDs, or about 0.95 with one.
+- **Long context:** speed is limited by reading the KV cache from DRAM, not by
+  offload. The estimate beats Tiiny's 4.47 at every point. The KV size
+  assumed here ignores GPT-OSS sliding-window layers and is conservative.
+- **Striping several SSDs** across the SoC's PCIe lanes is the main cheap
+  lever when hit rates are low. CIX P1 has 16 PCIe Gen4 lanes (2P). SSD
+  random-read rates for expert-sized chunks are assumptions to measure.
+
+Still open for the CIX P1 route:
+
+1. Laptop link: the controller is device-capable, but Linux support was only
+   posted in Sept 2026.
+2. 64 GB boards are out of stock.
+3. Prefill compute: the NPU is 30 TOPS, versus about 160 for Tiiny's extra
+   NPU.
+
+## Reality check (2026-10-29): we are not yet beating Tiiny
+
+The CIX P1 table above compares our *estimates* with Tiiny's *reported
+results*. Those are not comparable, and the estimates are optimistic.
+
+**Efficiency assumption.** The table assumes 60% memory efficiency. The bay41
+analysis computes that Tiiny reaches only about 28% of its bandwidth ceiling.
+Applying the same 28% to the CIX P1 design (32 GB, two SSDs at 12 GB/s):
+
+| Hit rate | 256 tokens | 64K tokens |
+|---:|---:|---:|
+| 0.90 | 9.6 tok/s | 3.6 tok/s |
+| 0.95 | 10.2 tok/s | 3.7 tok/s |
+| 1.00 | 10.9 tok/s | 3.8 tok/s |
+
+That is **slower than Tiiny** (16.85 and 4.47) at both context lengths.
+
+**Where Tiiny's speed comes from.** Tiiny's speed reportedly comes mostly from
+its separate NPU with 48 GB at about 154 GB/s (2P). A CIX P1-only design
+drops that part. One community measurement of a CIX P1 board reports only
+16.2 GB/s memcpy (sbc.compare, 2P). That is single-stream copy, not peak,
+but it is a red flag.
+
+**A cheap AMD board changes the comparison.** The cheapest AMD board is not
+expensive: the Framework Ryzen AI Max 385 / 32 GB mainboard is $969 retail,
+in stock, at 256 GB/s computed (1P price). With two SSDs (12 GB/s):
+
+| Hit rate | 60% eff., 256 tok | 60% eff., 64K | 28% eff., 256 tok | 28% eff., 64K |
+|---:|---:|---:|---:|---:|
+| 0.90 | 27.5 | 14.8 | 18.7 | 8.3 |
+| 0.95 | 37.7 | 17.3 | 22.4 | 8.9 |
+| 0.99 | 53.5 | 20.0 | 26.6 | 9.6 |
+
+(tok/s.) Even at Tiiny's poor 28% efficiency, this beats both reported Tiiny
+figures when the hit rate is at least about 0.9. Its cost is a laptop link
+that needs a bridge chip or a USB4 laptop.
+
+None of this is measured. Any claim to beat Tiiny needs a prototype measured
+against the same model, context lengths and prompts.
+
+## Speed-up levers (estimates, 2026-10-29)
+
+**Literature correction.** Published MoE offload systems report expert-cache
+hit rates of only 33–44% when caching 20 of 60 experts per layer. FlashMoE
+reports up to 51% relative improvement over LRU/LFU (arXiv 2601.17063, 2P).
+Hit rates near 0.8–0.99 with a 32 GB device are therefore unlikely. This
+section assumes hit rate ≈ the share of weights cached:
+
+- 32 GB: about 45% of the 120B weights cached, so 0.5;
+- 64 GB: about 88% cached, so 0.9.
+
+**Speculative decoding** gives 2–3× on dense models (EAGLE/Medusa, 2P), but
+MoE-aware methods report up to about 1.62× (EcoSpec, arXiv 2607.12696, 2P),
+because verifying several tokens loads more experts. The estimator models
+this as 2.5 tokens per pass with a 1.55× weight-read factor. The KV cache is
+read once per pass, which increases the long-context gain (an assumption).
+
+Cumulative levers, two SSDs (12 GB/s effective), decode tok/s at 256 / 64K
+tokens of context:
+
+| Lever (cumulative) | AMD 385, 32 GB, hit 0.5 | AMD 395, 64 GB, hit 0.9 | CIX P1, 64 GB, hit 0.9 |
+|---|---|---|---|
+| 0. Tiiny-level software (28% efficiency) | 8.1 / 5.2 | 18.7 / 8.3 | 9.6 / 3.6 |
+| 1. Tuned kernels (60%) | 8.7 / 6.9 | 27.5 / 14.8 | 16.7 / 7.1 |
+| 2. SSD prefetch overlapped with DRAM reads | 9.4 / 7.3 | 46.8 / 19.0 | 25.9 / 8.4 |
+| 3. 8-bit KV cache | 9.4 / 8.2 | 46.9 / 27.0 | 26.0 / 12.7 |
+| 4. MoE speculative decoding (~1.6×) | 15.2 / 13.9 | 75.8 / 51.4 | 42.1 / 25.1 |
+| 5. 3-bit experts (quality risk) | 20.2 / 18.0 | 101.0 / 61.8 | 56.0 / 29.5 |
+
+Reported Tiiny figures (2P): 16.85 / 4.47.
+
+Readings:
+
+- **64 GB is the real threshold for the 120B class.** With 32 GB, about half
+  the experts miss, and even every software lever except 3-bit leaves it
+  below Tiiny at short context.
+- **With 64 GB, software matters more than the chip.** CIX P1 goes from 9.6 to
+  42 tok/s through levers 1–4 and beats Tiiny's reported figures from lever 1
+  (short context) or lever 2 (long context) onward. All of these are
+  estimates.
+- **Cost:** 64 GB at about $20/GB contract (2P) is about $1,280 of memory
+  alone (computed). A 64 GB device that undercuts Tiiny's $1,299 while
+  beating it on the 120B class is unlikely at current memory prices.
+
+## Decision: option 3, software first (user, 2026-10-29)
+
+1. **Build the software stack first.** It works on either memory size and
+   needs no purchase:
+   - flash expert offload with prefetch;
+   - an 8-bit KV cache;
+   - MoE-aware speculative decoding;
+   - tuned bandwidth-bound kernels;
+   - an OpenAI-compatible API reached over the laptop link.
+2. **Choose the memory size near production.** Either 64 GB for the 120B
+   class at about Tiiny's price but faster, or 32 GB for 20–30B models at a
+   lower price, depending on memory prices at that time.
+3. **The chip stays low-cost Arm (CIX P1 class)** unless measurements show
+   the software cannot reach the targets. AMD Ryzen AI Max boards remain the
+   fallback.
+
+First measurable milestones, all on existing hardware:
+
+- (a) log expert routing from a real open MoE model and replay it through
+  cache policies to measure hit rates;
+- (b) measure SSD random-read throughput at expert-sized chunks;
+- (c) measure speculative-decoding acceptance on MoE models.

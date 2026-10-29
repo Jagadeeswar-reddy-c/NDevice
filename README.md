@@ -7,7 +7,13 @@ split-memory edge devices such as the Tiiny AI Pocket Lab. The design uses one
 unified high-bandwidth memory pool per card, a weight tier that targets
 nonvolatile memory, and low-latency links between cards.
 
-**Current design** ([ADR 0012](docs/decisions/0012-usb-c-port-architecture.md),
+**v1 plan** ([ADR 0014](docs/decisions/0014-v1-single-device.md)): a single
+low-price device on a low-cost Arm SoC, built software-first. The software
+includes flash expert offload with prefetch, an 8-bit KV cache and MoE-aware
+speculative decoding. The memory size (32 or 64 GB) will be chosen near
+production, when memory prices are known.
+
+**Later, multi-card design** ([ADR 0012](docs/decisions/0012-usb-c-port-architecture.md),
 [ADR 0013](docs/decisions/0013-ncard-link-pcie-peer-connector.md)): each card has
 USB-C power, a USB-C port to the laptop (used on card 1 only), and two NCARD Link
 ports carrying PCIe 4.0 x8. Cards are stacked and daisy-chained through rigid

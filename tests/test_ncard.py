@@ -97,6 +97,57 @@ class EstimateTests(unittest.TestCase):
             estimate(MODEL, CARD, LINK, 2, "tensor", 0, "star")
 
 
+class FlashOffloadTests(unittest.TestCase):
+    def offload(self, hit, flash_gbs=5, capacity=4):
+        return Card(weight_capacity_gb=capacity, weight_gbs=100, kv_capacity_gb=1, kv_gbs=50,
+                    efficiency=0.5, overlap_tiers=False, dram_hit_rate=hit, flash_gbs=flash_gbs)
+
+    def test_misses_are_read_from_flash(self):
+        # 2 GB active: 90% from DRAM at 50 GB/s, 10% from flash at 5 GB/s.
+        result = estimate(MODEL, self.offload(0.9), LINK, 1, "tensor", 0)
+        self.assertAlmostEqual(result["memory_s"], 1.8e9 / 50e9 + 0.2e9 / 5e9)
+
+    def test_full_hit_rate_matches_no_offload(self):
+        plain = estimate(MODEL, CARD, LINK, 1, "tensor", 1000)
+        full = estimate(MODEL, Card(**{**CARD.__dict__, "dram_hit_rate": 1.0, "flash_gbs": 5}),
+                        LINK, 1, "tensor", 1000)
+        self.assertEqual(plain["token_s"], full["token_s"])
+        self.assertEqual(full["weights_on_flash_gb"], 0)
+
+    def test_offload_lets_weights_exceed_dram_and_reports_the_flash_share(self):
+        result = estimate(MODEL, self.offload(0.9), LINK, 1, "tensor", 0)
+        self.assertTrue(result["fits"])  # 8 GB of weights, 4 GB DRAM budget
+        self.assertAlmostEqual(result["weights_on_flash_gb"], 4)
+        self.assertFalse(estimate(MODEL, self.offload(1.0, capacity=4), LINK, 1, "tensor", 0)["fits"])
+
+    def test_lower_hit_rate_or_slower_flash_is_slower(self):
+        def speed(hit, flash):
+            return estimate(MODEL, self.offload(hit, flash), LINK, 1, "tensor", 0)["tokens_per_s"]
+        self.assertGreater(speed(0.95, 5), speed(0.8, 5))
+        self.assertGreater(speed(0.8, 20), speed(0.8, 5))
+
+    def test_prefetch_overlaps_flash_with_dram(self):
+        card = Card(**{**self.offload(0.9).__dict__, "overlap_flash": True})
+        result = estimate(MODEL, card, LINK, 1, "tensor", 0)
+        self.assertAlmostEqual(result["memory_s"], max(1.8e9 / 50e9, 0.2e9 / 5e9))
+
+    def test_speculative_pass_yields_several_tokens_but_reads_more_experts(self):
+        # 3 tokens per pass, each pass reads 1.5x the single-token weights: 2x speed-up.
+        card = Card(**{**CARD.__dict__, "tokens_per_pass": 3, "pass_read_factor": 1.5})
+        base = estimate(MODEL, CARD, LINK, 1, "tensor", 0)
+        spec = estimate(MODEL, card, LINK, 1, "tensor", 0)
+        self.assertAlmostEqual(spec["memory_s"], 1.5 * base["memory_s"])
+        self.assertAlmostEqual(spec["tokens_per_s"], 2 * base["tokens_per_s"])
+
+    def test_invalid_offload_inputs_are_rejected(self):
+        for hit, flash in ((1.5, 5), (-0.1, 5), (0.9, 0)):
+            with self.subTest(hit=hit, flash=flash), self.assertRaises(ValueError):
+                estimate(MODEL, self.offload(hit, flash), LINK, 1, "tensor", 0)
+        for field, value in (("tokens_per_pass", 0.5), ("pass_read_factor", 0.9)):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                estimate(MODEL, Card(**{**CARD.__dict__, field: value}), LINK, 1, "tensor", 0)
+
+
 class PrefillTests(unittest.TestCase):
     # 10 peak TFLOPS at 50% = 5e12 FLOP/s; 1000-token prompt = 2 x 2e9 x 1000 = 4e12 FLOPs.
     def run_prefill(self, cards, mode="tensor", topology="ring"):
