@@ -116,7 +116,9 @@ def _ints(text: str) -> list[int]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--dir", type=Path, required=True, help="directory on the drive to test")
+    parser.add_argument("--dir", type=Path, nargs="+", required=True,
+                        help="directory on each drive to test; several directories = reads striped across "
+                             "drives, threads spread round-robin (thread i reads drive i mod N)")
     parser.add_argument("--file-gb", type=float, default=8)
     parser.add_argument("--block-mb", type=_ints, default=[1, 4, 16])
     parser.add_argument("--threads", type=_ints, default=[1, 4, 8])
@@ -128,10 +130,13 @@ def main(argv: list[str] | None = None) -> int:
     if sys.platform != "win32":
         parser.error("this tool currently supports Windows unbuffered I/O only")
     read_all = _windows_reader()
-    path = args.dir / "ncard-ssd-test.bin"
+    paths = [directory / "ncard-ssd-test.bin" for directory in args.dir]
+    if len({p.resolve().drive.upper() for p in paths}) != len(paths):
+        parser.error("give one directory per distinct drive")
     size = int(args.file_gb * 1e9) // ALIGN * ALIGN
-    print(f"creating {size / 1e9:.1f} GB test file at {path} ...", flush=True)
-    create_file(path, size)
+    for path in paths:
+        print(f"creating {size / 1e9:.1f} GB test file at {path} ...", flush=True)
+        create_file(path, size)
     results = []
     try:
         for block_mb in args.block_mb:
@@ -143,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
 
                 def work(i: int) -> None:
                     try:
-                        latencies[i] = read_all(path, block, per_thread[i])
+                        latencies[i] = read_all(paths[i % len(paths)], block, per_thread[i])
                     except BaseException as exc:  # surfaced after join
                         errors.append(exc)
 
@@ -157,14 +162,17 @@ def main(argv: list[str] | None = None) -> int:
                 if errors:
                     raise errors[0]
                 r = summarize(block, threads, [t for ts in latencies for t in ts], wall)
+                r["drives"] = len(paths)
                 results.append(r)
                 print(f"block {block_mb:>3} MB  threads {threads:>2}: {r['gb_per_s']:6.2f} GB/s  "
                       f"p50 {r['latency_ms_p50']:7.2f} ms  p99 {r['latency_ms_p99']:7.2f} ms", flush=True)
     finally:
         if not args.keep_file:
-            path.unlink(missing_ok=True)
+            for path in paths:
+                path.unlink(missing_ok=True)
     if args.json:
-        args.json.write_text(json.dumps(dict(classification="measured on the tested drive only",
+        args.json.write_text(json.dumps(dict(classification="measured on the tested drive(s) only",
+                                             drives=[str(d) for d in args.dir],
                                              file_gb=size / 1e9, reads_per_thread=args.reads,
                                              seed=args.seed, results=results), indent=2) + "\n",
                              encoding="utf-8")

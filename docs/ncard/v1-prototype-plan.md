@@ -11,10 +11,40 @@ and two striped PCIe 4.0 SSDs.
 
 | Item | Why | Price |
 |---|---|---|
-| 2 × PCIe 4.0 NVMe, 1 TB (for example Crucial P310) | Measure two-drive striping in the Gigabyte Z690 UD PC, then reuse both drives in the prototype | $199.99 each (Micro Center/Newegg, 2P), about $400 total |
+| 2 × PCIe 4.0 NVMe, **500 GB** rated at least about 6,800 MB/s read (for example WD SN7100 500 GB, rated 6,800 MB/s) | Measure two-drive striping in the Gigabyte Z690 UD PC, then reuse both drives in the prototype. The striped pair gives 1 TB, the same as Tiiny | SN7100 500 GB seen at $60 (2P; low for 2026, confirm); Crucial P310 500 GB $141.63. The 1 TB alternative is $199.99–237 each |
 
-Before buying, check the Z690 UD manual for two free PCIe 4.0 M.2 slots. The
-installed Samsung NVMe drive is PCIe 3.0 and stays as the boot drive.
+Drive notes, revised 2026-10-30: the flash tier is written once and then
+read in large (4–16 MB) chunks.
+
+- QLC flash's weaknesses, sustained writes and endurance, matter little here.
+- DRAM-less (HMB) drives are weakest at small random reads.
+- Cheap DRAM-less QLC drives are what a low-price product would ship, so they
+  are a realistic test.
+- Rated speeds are for sequential reads; measure the actual drives.
+
+Candidate the user found: **Crucial P310 500 GB (CT500P310SSD801), €99.99 on
+Amazon**, rated up to 6,600 MB/s read. Reviews (2P) report a Phison E27T
+DRAM-less controller with HMB and Micron 232-layer QLC NAND. It is acceptable
+for this test.
+
+**User decision (2026-10-30): buy two PCIe 4.0 500 GB SSDs for this test.**
+The user places the order; Claude does not order hardware.
+
+The Z690 UD has three M.2 slots, all PCIe 4.0 x4: M2A_CPU, M2P_SB and M2Q_SB
+(Gigabyte spec page). The PCIe 3.0 Samsung boot drive uses one, leaving two
+free. The two SB slots go through the chipset's shared DMI link, which may
+cap the combined rate slightly. Check the manual's lane-sharing table so the
+SATA drive L: (this project) stays on an active port.
+
+Test procedure after installation:
+
+1. Format each new drive (for example as F: and G:).
+2. Measure each drive alone:
+   `py -3.11 -m tools.ssd_read_bench --dir F:\ --block-mb 4,16 --threads 1,4,8`
+3. Measure both striped, with threads spread across the drives:
+   `py -3.11 -m tools.ssd_read_bench --dir F:\ G:\ --block-mb 4,16 --threads 2,4,8,16 --json docs/reports/ssd-read-gen4-striped.json`
+4. Compare with the 12 GB/s assumed in ADR 0014. Below about 10 GB/s, revisit
+   option A versus B.
 
 ## Stage 2: prototype board bring-up
 
@@ -27,7 +57,7 @@ installed Samsung NVMe drive is PCIe 3.0 and stays as the boot drive.
 | USB-C data cable (USB 3.x) | Laptop link (device mode) tests | not checked |
 | Optional USB-C / DC power meter | Energy per token | not checked |
 
-**Rough total, stages 1 and 2:** about $600–700 plus the unchecked items.
+**Rough total, stages 1 and 2:** about $320–500 with 500 GB drives, or about $600–700 with 1 TB drives, plus the unchecked items.
 
 **Checks before buying the board:**
 
