@@ -1,0 +1,725 @@
+{
+  "description": "NCARD compute candidates surveyed 2026-10-29. Values are vendor (1P) or secondary (2P) reports, or labeled 'computed'. null = unknown; never estimated. Vendor tok/s claims are recorded in notes only and are not measurements. power_w is the stated maximum or TDP. link_gbs is the payload GB/s of one sourced native card-to-card port (null = none sourced, evaluator assumes an add-in NIC). price_usd is the latest sourced price and may change.",
+  "candidates": [
+    {
+      "name": "NVIDIA Jetson AGX Thor T5000",
+      "category": "arm-edge-module",
+      "memory": "LPDDR5X 256-bit",
+      "bandwidth_gbs": 273,
+      "capacity_gb": 128,
+      "compute": "2070 TFLOPS FP4 sparse",
+      "power_w": 130,
+      "price_usd": 4999,
+      "link_gbs": 3.125,
+      "rdma": "4x25GbE built in; no documented RoCE path (NVIDIA forum), users report ~10 Gb/s cap; ConnectX on Gen5 x8 unconfirmed",
+      "status": "shipping; prices raised July 2026",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/"
+        },
+        {
+          "party": "2P",
+          "url": "https://www.cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jetson-modules-and-devkits-by-up-to-101/"
+        },
+        {
+          "party": "2P",
+          "url": "https://forums.developer.nvidia.com/t/architecture-inquiry-holoscan-latency-data-path-external-connectx-rdma-vs-native-mgbe-coe-sipl-on-custom-agx-thor-design/357598"
+        }
+      ]
+    },
+    {
+      "name": "NVIDIA Jetson AGX Thor T4000",
+      "category": "arm-edge-module",
+      "memory": "LPDDR5X 256-bit",
+      "bandwidth_gbs": 273,
+      "capacity_gb": 64,
+      "compute": "1200 TFLOPS FP4 sparse",
+      "power_w": 70,
+      "price_usd": 2999,
+      "link_gbs": 3.125,
+      "rdma": "3x25GbE built in; RoCE path undocumented (as T5000)",
+      "status": "available",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/"
+        },
+        {
+          "party": "2P",
+          "url": "https://www.cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jetson-modules-and-devkits-by-up-to-101/"
+        }
+      ]
+    },
+    {
+      "name": "NVIDIA Jetson AGX Orin 64GB",
+      "category": "arm-edge-module",
+      "memory": "LPDDR5 256-bit",
+      "bandwidth_gbs": 204.8,
+      "capacity_gb": 64,
+      "compute": "275 TOPS INT8 sparse",
+      "power_w": 60,
+      "price_usd": 2999,
+      "link_gbs": null,
+      "rdma": "GPUDirect RDMA via PCIe ConnectX documented for IGX Orin; 10GbE native",
+      "status": "available",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+        },
+        {
+          "party": "1P",
+          "url": "https://docs.nvidia.com/holoscan/sdk-user-guide/setup/additional-setup/enabling-gpu-direct-rdma"
+        },
+        {
+          "party": "2P",
+          "url": "https://www.cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jetson-modules-and-devkits-by-up-to-101/"
+        }
+      ]
+    },
+    {
+      "name": "NVIDIA Jetson Orin NX 16GB",
+      "category": "arm-edge-module",
+      "memory": "LPDDR5 128-bit",
+      "bandwidth_gbs": 102.4,
+      "capacity_gb": 16,
+      "compute": "157 TOPS INT8 sparse",
+      "power_w": 40,
+      "price_usd": 999,
+      "link_gbs": null,
+      "rdma": "PCIe Gen4 x4 only; NIC support unconfirmed",
+      "status": "available",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+        },
+        {
+          "party": "2P",
+          "url": "https://www.cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jetson-modules-and-devkits-by-up-to-101/"
+        }
+      ]
+    },
+    {
+      "name": "NVIDIA GB10 (DGX Spark)",
+      "category": "unified-memory-system",
+      "memory": "LPDDR5x 256-bit",
+      "bandwidth_gbs": 273,
+      "capacity_gb": 128,
+      "compute": "1 PFLOP FP4",
+      "power_w": 140,
+      "price_usd": 6950,
+      "link_gbs": 25,
+      "rdma": "ConnectX-7 200 Gb/s built in (native RoCE)",
+      "status": "desktop system, not a module; launched at $3,999, $6,950 list Oct 2026 (2P)",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/"
+        },
+        {
+          "party": "2P",
+          "url": "https://www.spheron.network/gpu-price/gb10/"
+        }
+      ]
+    },
+    {
+      "name": "AMD Ryzen AI Max+ 395 (Strix Halo)",
+      "category": "unified-memory-soc",
+      "memory": "LPDDR5X 256-bit 8000 MT/s",
+      "bandwidth_gbs": 256,
+      "capacity_gb": 128,
+      "compute": "NPU 50 TOPS; 126 TOPS total INT8",
+      "power_w": 120,
+      "price_usd": 3999.99,
+      "link_gbs": null,
+      "rdma": "not native; PCIe 4.0 x16 usable for a NIC; 10GbE on dev kit",
+      "status": "shipping",
+      "notes": "Price is the AMD Ryzen AI Halo dev kit (2P); a $2,699/$3,399 tier is also reported (conflict). power_w is the dev kit's 120 W; chip default is 55 W.",
+      "sources": [
+        {
+          "party": "2P",
+          "url": "https://www.cnx-software.com/2026/06/16/4000-amd-ryzen-ai-halo-developer-platform-features-126-tops-ryzen-ai-max-395-processor/"
+        },
+        {
+          "party": "2P",
+          "url": "https://www.laptopmedia.com/processor/amd-ryzen-ai-max-395/"
+        },
+        {
+          "party": "2P",
+          "url": "https://www.digitalcitizen.life/amds-ryzen-ai-halo-developer-platform-starts-at-3999-with-local-ai-model-support-up-to-200b-parameters/"
+        }
+      ]
+    },
+    {
+      "name": "AMD Ryzen AI Max+ PRO 495 (Gorgon Halo)",
+      "category": "unified-memory-soc",
+      "memory": "LPDDR5X 256-bit 8533 MT/s",
+      "bandwidth_gbs": 273,
+      "capacity_gb": 192,
+      "compute": "NPU 55 TOPS; 133 TOPS total",
+      "power_w": 120,
+      "price_usd": null,
+      "link_gbs": null,
+      "rdma": "not native; Framework board has an open x4 slot for a NIC",
+      "status": "Q3 2026 via OEMs; Framework Desktop mainboard listed, price unknown",
+      "notes": "Up to 160 GB allocatable to the GPU (2P); power_w is the top of the 45-120 W range.",
+      "sources": [
+        {
+          "party": "2P",
+          "url": "https://www.servethehome.com/amd-reveals-ryzen-ai-max-pro-400-series-192gb-ram-for-ai-systems/"
+        },
+        {
+          "party": "1P",
+          "url": "https://frame.work/desktop"
+        }
+      ]
+    },
+    {
+      "name": "NVIDIA RTX Spark / N1X (desktop)",
+      "category": "unified-memory-soc",
+      "memory": "LPDDR5X 256-bit 9000 MT/s (2P)",
+      "bandwidth_gbs": 288,
+      "capacity_gb": 128,
+      "compute": "1 PF (precision not stated)",
+      "power_w": 140,
+      "price_usd": null,
+      "link_gbs": null,
+      "rdma": "not native as far as found",
+      "status": "announced Computex 2026; laptops before 2026 holidays; no module",
+      "notes": "Bandwidth computed 256 x 9000 / 8 = 288; a 2P source claims 300 (conflict).",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://www.nvidia.com/en-me/products/rtx-spark/specifications/"
+        },
+        {
+          "party": "2P",
+          "url": "https://www.tomsguide.com/computing/cpus/nvidia-rtx-spark-is-here"
+        }
+      ]
+    },
+    {
+      "name": "ASUS Ascent GX10 (GB10 OEM)",
+      "category": "unified-memory-system",
+      "memory": "LPDDR5X 256-bit",
+      "bandwidth_gbs": 273,
+      "capacity_gb": 128,
+      "compute": "1 PFLOP FP4",
+      "power_w": 140,
+      "price_usd": null,
+      "link_gbs": 25,
+      "rdma": "ConnectX-7 200GbE built in (native RoCE)",
+      "status": "shipping",
+      "notes": "Listed at $3,999 and at $5,999 by different sellers (conflict), so price is left unknown. power_w is the GB10 TDP from NVIDIA's DGX Spark page.",
+      "sources": [
+        {
+          "party": "2P",
+          "url": "https://www.servethehome.com/this-is-the-asus-ascent-gx10-a-nvidia-gb10-mini-pc-with-128gb-of-memory-and-200gbe/"
+        },
+        {
+          "party": "2P",
+          "url": "https://starryhope.com/minipcs/models/asus-ascent-gx10/"
+        },
+        {
+          "party": "1P",
+          "url": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/"
+        }
+      ]
+    },
+    {
+      "name": "Qualcomm Snapdragon X2 Elite Extreme",
+      "category": "unified-memory-soc",
+      "memory": "LPDDR5X SiP 192-bit 9523 MT/s",
+      "bandwidth_gbs": 228,
+      "capacity_gb": 48,
+      "compute": "NPU 80 TOPS",
+      "power_w": null,
+      "price_usd": null,
+      "link_gbs": null,
+      "rdma": "not native",
+      "status": "laptops only; no module or dev kit found",
+      "notes": "Capacity conflict: 128 GB vs 48 GB SiP; the lower value is used.",
+      "sources": [
+        {
+          "party": "2P",
+          "url": "https://www.notebookcheck.net/Snapdragon-X2-Elite-Extreme-X2E-96-100-Processor-Benchmarks-and-Specs.1123248.0.html"
+        }
+      ]
+    },
+    {
+      "name": "Intel Core Ultra X9 388H (Panther Lake)",
+      "category": "unified-memory-soc",
+      "memory": "LPDDR5X-9600, 2 channels",
+      "bandwidth_gbs": 153.6,
+      "capacity_gb": 96,
+      "compute": "NPU 50 + GPU 122 INT8 TOPS",
+      "power_w": 80,
+      "price_usd": null,
+      "link_gbs": null,
+      "rdma": "not native; Thunderbolt 4",
+      "status": "laptops and mini PCs only",
+      "notes": "Bandwidth computed assuming a 128-bit bus: 128 x 9600 / 8.",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://www.intel.com/content/www/us/en/products/sku/245526/specifications.html"
+        },
+        {
+          "party": "2P",
+          "url": "https://www.notebookcheck.net/Intel-Core-Ultra-X9-388H-Processor-Benchmarks-and-Specs.1148259.0.html"
+        }
+      ]
+    },
+    {
+      "name": "Apple M3 Ultra (reference)",
+      "category": "reference-system",
+      "memory": "LPDDR5-6400 1024-bit",
+      "bandwidth_gbs": 819.2,
+      "capacity_gb": 512,
+      "compute": "not stated",
+      "power_w": null,
+      "price_usd": null,
+      "link_gbs": null,
+      "rdma": "RDMA over Thunderbolt 5 (macOS 26.2+, Apple-only)",
+      "status": "Mac Studio only; not a buyable chip",
+      "notes": "Apple states 'over 800 GB/s'; 819.2 is 2P. Reference for the bandwidth ceiling only.",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://www.apple.com/newsroom/2025/03/apple-unveils-new-mac-studio-the-most-powerful-mac-ever/"
+        },
+        {
+          "party": "2P",
+          "url": "https://lowendmac.com/2025/apple-silicon-m3-ultra-chip-specs/"
+        }
+      ]
+    },
+    {
+      "name": "Apple M5 Ultra (reference)",
+      "category": "reference-system",
+      "memory": "not stated",
+      "bandwidth_gbs": 1200,
+      "capacity_gb": 512,
+      "compute": "not stated",
+      "power_w": null,
+      "price_usd": null,
+      "link_gbs": null,
+      "rdma": "RDMA over Thunderbolt 5 (Apple-only)",
+      "status": "Mac Studio only; shipping since Sept 2026 (2P)",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://www.apple.com/mac-studio/specs/"
+        },
+        {
+          "party": "2P",
+          "url": "https://www.macrumors.com/2026/08/25/apple-debuts-m5-ultra/"
+        }
+      ]
+    },
+    {
+      "name": "CIX P1 (Radxa Orion O6, 64 GB)",
+      "category": "arm-edge-board",
+      "memory": "LPDDR5 128-bit, over 5500 MT/s",
+      "bandwidth_gbs": 100,
+      "capacity_gb": 64,
+      "compute": "30 TOPS NPU, 45 TOPS combined",
+      "power_w": 28,
+      "price_usd": 449,
+      "link_gbs": null,
+      "rdma": "none native; PCIe Gen4 x8 slot for a NIC, driver support unknown",
+      "status": "shipping",
+      "notes": "Bandwidth is the first-party 'over 100 GB/s'; 128-bit x 5500 MT/s computes to 88 GB/s (conflict). power_w is the SoC TDP (2P); the board requires a 65 W supply. Same SoC as the Tiiny AI Pocket Lab.",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://dl.radxa.com/orion/o6/docs/radxa_orion_o6_product_brief.pdf"
+        },
+        {
+          "party": "2P",
+          "url": "https://www.electronics-lab.com/orange-pi-6-sbc-packs-cix-p1-soc-45-tops-ai-dual-2-5gbe-and-lpddr5/"
+        },
+        {
+          "party": "2P",
+          "url": "https://cnx-software.com/2024/12/18/radxa-orion-o6-mini-itx-motherboard-is-powered-by-cix-p1-12-core-armv9-soc-with-a-30-tops-ai-accelerator"
+        }
+      ]
+    },
+    {
+      "name": "Rockchip RK3588",
+      "category": "arm-edge-soc",
+      "memory": "LPDDR4/4x/5 64-bit",
+      "bandwidth_gbs": null,
+      "capacity_gb": 32,
+      "compute": "6 TOPS NPU",
+      "power_w": null,
+      "price_usd": null,
+      "link_gbs": null,
+      "rdma": "none",
+      "status": "widely sold boards (e.g. Firefly $469-829)",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://www.rock-chips.com/a/en/products/RK35_Series/2022/0926/1660.html"
+        },
+        {
+          "party": "2P",
+          "url": "https://www.cnx-software.com/2020/11/26/rockchip-rk3588-specifications-revealed-8k-video-6-tops-npu-pcie-3-0-up-to-32gb-ram/"
+        }
+      ]
+    },
+    {
+      "name": "MediaTek Genio Pro 5100",
+      "category": "arm-edge-soc",
+      "memory": "LPDDR5X 64-bit, 8533 Mbps",
+      "bandwidth_gbs": 68.3,
+      "capacity_gb": 30,
+      "compute": "53 TOPS NPU",
+      "power_w": null,
+      "price_usd": null,
+      "link_gbs": null,
+      "rdma": "none; 2x2.5GbE",
+      "status": "mass production Q3 2026 (2P)",
+      "notes": "Bandwidth computed: 64 bit x 8533 MT/s / 8.",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://www.mediatek.com/products/iot/genio-iot/genio-pro-5100"
+        },
+        {
+          "party": "2P",
+          "url": "https://pausehardware.com/mediatek-genio-pro-50tops-3nm/"
+        }
+      ]
+    },
+    {
+      "name": "Qualcomm Dragonwing IQ-9075",
+      "category": "arm-edge-soc",
+      "memory": "LPDDR5 6x16 @ 3200 MHz, inline ECC",
+      "bandwidth_gbs": null,
+      "capacity_gb": 36,
+      "compute": "100 TOPS dense",
+      "power_w": 20,
+      "price_usd": null,
+      "link_gbs": null,
+      "rdma": "none; 2x2.5GbE TSN",
+      "status": "EVK exists; price unknown",
+      "notes": "Bandwidth unresolved: 76.8 GB/s if '3200 MHz' means 6400 MT/s, 38.4 GB/s if 3200 MT/s.",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://docs.qualcomm.com/doc/87-83840-1/87-83840-1_REV_A_Qualcomm_IQ9_Series_Product_Brief.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Tiiny AI Pocket Lab (reference)",
+      "category": "reference-device",
+      "memory": "LPDDR5X, split: 32 GB SoC + 48 GB dNPU over PCIe Gen4 x4",
+      "bandwidth_gbs": null,
+      "capacity_gb": 80,
+      "compute": "~160-190 TOPS reported",
+      "power_w": 65,
+      "price_usd": 1399,
+      "link_gbs": null,
+      "rdma": "none",
+      "status": "Kickstarter",
+      "notes": "Deliberately not evaluated as a unified pool: ~100-154 GB/s per pool, ~6-8 GB/s between pools (2P reverse engineering). Vendor claims ~20 tok/s on a 120B MoE.",
+      "sources": [
+        {
+          "party": "2P",
+          "url": "https://bay41.com/posts/tiiny-ai-pocket-lab-review/"
+        },
+        {
+          "party": "2P",
+          "url": "https://habr.com/ru/articles/1013706/"
+        }
+      ]
+    },
+    {
+      "name": "Tenstorrent Wormhole n150",
+      "category": "discrete-accelerator",
+      "memory": "GDDR6",
+      "bandwidth_gbs": 288,
+      "capacity_gb": 12,
+      "compute": "262 TFLOPS FP8",
+      "power_w": 160,
+      "price_usd": 999,
+      "link_gbs": 25,
+      "rdma": "2x QSFP-DD 200G on card (Tenstorrent fabric, not RoCE verbs)",
+      "status": "in store",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt"
+        },
+        {
+          "party": "1P",
+          "url": "https://tenstorrent.com/hardware/wormhole"
+        }
+      ]
+    },
+    {
+      "name": "Tenstorrent Wormhole n300 (2 chips)",
+      "category": "discrete-accelerator",
+      "memory": "GDDR6",
+      "bandwidth_gbs": 576,
+      "capacity_gb": 24,
+      "compute": "466 TFLOPS FP8",
+      "power_w": 300,
+      "price_usd": 1399,
+      "link_gbs": 25,
+      "rdma": "2x QSFP-DD 200G on card (Tenstorrent fabric)",
+      "status": "in store",
+      "notes": "Vendor: Qwen2.5-7B TP=2 22.1 tok/s/user at batch 32 (not a measurement here). Two chips on one card share an internal link this model does not represent.",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt"
+        },
+        {
+          "party": "1P",
+          "url": "https://tenstorrent.com/hardware/wormhole"
+        },
+        {
+          "party": "1P",
+          "url": "https://github.com/tenstorrent/tt-metal"
+        }
+      ]
+    },
+    {
+      "name": "Tenstorrent Blackhole p100a",
+      "category": "discrete-accelerator",
+      "memory": "GDDR6 16 GT/s",
+      "bandwidth_gbs": 448,
+      "capacity_gb": 28,
+      "compute": "664 TFLOPS BLOCKFP8",
+      "power_w": 300,
+      "price_usd": 999,
+      "link_gbs": null,
+      "rdma": "no card-to-card ports",
+      "status": "ships in 2 weeks (vendor store)",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt"
+        },
+        {
+          "party": "1P",
+          "url": "https://tenstorrent.com/hardware/blackhole"
+        }
+      ]
+    },
+    {
+      "name": "Tenstorrent Blackhole p150a",
+      "category": "discrete-accelerator",
+      "memory": "GDDR6",
+      "bandwidth_gbs": 512,
+      "capacity_gb": 32,
+      "compute": "664 TFLOPS BLOCKFP8",
+      "power_w": 300,
+      "price_usd": 1399,
+      "link_gbs": 100,
+      "rdma": "4x QSFP-DD 800G passive on card (Tenstorrent fabric, not RoCE verbs)",
+      "status": "ships in 2 weeks (vendor store)",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt"
+        },
+        {
+          "party": "1P",
+          "url": "https://tenstorrent.com/hardware/blackhole"
+        }
+      ]
+    },
+    {
+      "name": "Qualcomm Cloud AI 100 Ultra",
+      "category": "discrete-accelerator",
+      "memory": "LPDDR4x",
+      "bandwidth_gbs": 548,
+      "capacity_gb": 128,
+      "compute": "870 TOPS INT8",
+      "power_w": 150,
+      "price_usd": null,
+      "link_gbs": null,
+      "rdma": "no on-card peer links; needs a RoCE NIC",
+      "status": "shipping since 2023 (2P)",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Prod-Brief-QCOM-Cloud-AI-100-Ultra.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Axelera Europa (1-chip card)",
+      "category": "discrete-accelerator",
+      "memory": "LPDDR5 256-bit",
+      "bandwidth_gbs": 200,
+      "capacity_gb": 16,
+      "compute": "629 TOPS (INT8 per press release; precision conflicts)",
+      "power_w": 45,
+      "price_usd": null,
+      "link_gbs": null,
+      "rdma": "unknown",
+      "status": "shipping in Dell/Supermicro systems (2P)",
+      "notes": "Capacity is the smallest sourced card configuration (16 GB per chip up to 256 GB on 4 chips); per-chip maximum not stated. Vendor: Llama 3.1 8B batch 1 42.5 tok/s.",
+      "sources": [
+        {
+          "party": "2P",
+          "url": "https://www.hpcwire.com/off-the-wire/axelera-ai-introduces-europa-processor-for-scalable-edge-to-enterprise-ai-inference/"
+        },
+        {
+          "party": "2P",
+          "url": "https://www.storagereview.com/news/axelera-europa-ships-629-tops-at-45w-per-aipu-in-validated-dell-xe5-and-supermicro-servers"
+        }
+      ]
+    },
+    {
+      "name": "Axelera Metis (PCIe)",
+      "category": "discrete-accelerator",
+      "memory": "LPDDR4x",
+      "bandwidth_gbs": null,
+      "capacity_gb": 16,
+      "compute": "214 TOPS INT8",
+      "power_w": 15,
+      "price_usd": null,
+      "link_gbs": null,
+      "rdma": "none",
+      "status": "ships in 72 h; EUR 706.95 (1P store)",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://store.axelera.ai/collections/ai-acceleration-cards/products/metis-pcie-card-unmatched-performance-for-edge-ai-applications"
+        }
+      ]
+    },
+    {
+      "name": "DEEPX DX-M2",
+      "category": "discrete-accelerator",
+      "memory": "LPDDR5X",
+      "bandwidth_gbs": 153.6,
+      "capacity_gb": null,
+      "compute": "80 TOPS",
+      "power_w": 5,
+      "price_usd": null,
+      "link_gbs": null,
+      "rdma": "unknown",
+      "status": "mass production targeted end of 2026 (2P)",
+      "notes": "Vendor claims 20-30 tok/s, up to 100B MoE.",
+      "sources": [
+        {
+          "party": "2P",
+          "url": "https://eetimes.itmedia.co.jp/ee/articles/2601/23/news067.html"
+        }
+      ]
+    },
+    {
+      "name": "Hailo-10H (M.2)",
+      "category": "discrete-accelerator",
+      "memory": "LPDDR4/4X",
+      "bandwidth_gbs": null,
+      "capacity_gb": 8,
+      "compute": "40 TOPS INT4",
+      "power_w": 2.5,
+      "price_usd": 200,
+      "link_gbs": null,
+      "rdma": "none",
+      "status": "shipping (Raspberry Pi AI HAT+ 2 at $200)",
+      "sources": [
+        {
+          "party": "1P",
+          "url": "https://hailo.ai/products/ai-accelerators/hailo-10h-ai-accelerator/"
+        },
+        {
+          "party": "1P",
+          "url": "https://www.raspberrypi.com/products/ai-hat-plus-2/"
+        }
+      ]
+    },
+    {
+      "name": "Intel Crescent Island",
+      "category": "discrete-accelerator",
+      "memory": "LPDDR5X",
+      "bandwidth_gbs": null,
+      "capacity_gb": 160,
+      "compute": "FP4/MXFP4/FP8; TOPS unknown",
+      "power_w": 350,
+      "price_usd": null,
+      "link_gbs": null,
+      "rdma": "unknown ('open switch fabric')",
+      "status": "customer sampling 2H 2026 (2P)",
+      "sources": [
+        {
+          "party": "2P",
+          "url": "https://www.servethehome.com/intel-crescent-island-160gb-to-480gb-lpddr5x-ai-gpu-at-hot-chips-2026/"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "name": "NVIDIA ConnectX-6 Dx",
+      "bandwidth": "2x100GbE or 1x200GbE, PCIe Gen4 x16",
+      "latency": "not stated",
+      "notes": "RoCE v1/v2",
+      "source": {
+        "party": "1P",
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/networking/ethernet-adapters/connectX-6-dx-datasheet.pdf"
+      }
+    },
+    {
+      "name": "NVIDIA ConnectX-7",
+      "bandwidth": "400 Gb/s, PCIe Gen5 x16",
+      "latency": "not stated",
+      "notes": "RoCEv2, GPUDirect; ~$1.8k street (2P)",
+      "source": {
+        "party": "2P",
+        "url": "https://gpusmith.com/datasheets/nvidia-connectx-7-datasheet.pdf"
+      }
+    },
+    {
+      "name": "Dolphin MXH930 PCIe NTB",
+      "bandwidth": "256 Gbit/s (PCIe 4.0)",
+      "latency": "<500 ns application-to-application",
+      "notes": "small clusters only",
+      "source": {
+        "party": "1P",
+        "url": "https://dolphinics.com/products/MXH930.html"
+      }
+    },
+    {
+      "name": "Thunderbolt 5 RDMA (macOS 26.2+)",
+      "bandwidth": "not stated",
+      "latency": "<50 us reported (2P)",
+      "notes": "Apple-only, send/receive only; not usable for a custom card",
+      "source": {
+        "party": "1P",
+        "url": "https://developer.apple.com/documentation/technotes/tn3205-low-latency-communication-with-rdma-over-thunderbolt"
+      }
+    },
+    {
+      "name": "Intel JHL9580 (Thunderbolt 5 controller)",
+      "bandwidth": "TB5 port; host interface PCIe 4.0 x4, data limited to ~64 Gbps",
+      "latency": "not stated",
+      "notes": "$19 recommended price; candidate peer/host USB-C controller (ADR 0012)",
+      "source": {
+        "party": "1P",
+        "url": "https://www.intel.com/content/www/us/en/products/sku/225921/intel-jhl9580-thunderbolt-5-controller/ordering.html"
+      }
+    },
+    {
+      "name": "ASMedia ASM4242 (USB4 host controller)",
+      "bandwidth": "2 USB4 ports; host interface PCIe 4.0 x4",
+      "latency": "not stated",
+      "notes": "USB4 and Thunderbolt 4 certified (2P)",
+      "source": {
+        "party": "2P",
+        "url": "https://www.eetasia.com/?p=62625"
+      }
+    }
+  ]
+}

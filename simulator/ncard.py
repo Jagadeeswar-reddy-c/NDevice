@@ -9,9 +9,18 @@ and its share of the KV cache from the KV tier. Cards connect through a link
 with a one-way latency and a payload bandwidth (e.g. an RDMA-class fabric).
 
 * pipeline: layers are split across cards; one stream visits cards in turn,
-  so memory time adds up and each hop carries one activation vector.
+  so memory time adds up and each hop carries one activation vector. The
+  sampled token then returns to the first card for the next step.
 * tensor: every layer is split across cards; memory time divides by the card
-  count, but each layer needs two ring all-reduces of the activation vector.
+  count, but each layer needs two all-reduces of the activation vector.
+
+Topologies:
+
+* ring: the last card links back to the first (a closed loop).
+* chain: a daisy chain with open ends (laptop - card 1 - ... - card N); the
+  pipeline return path crosses every link back, and all-reduce is a reduce
+  along the line followed by a broadcast back, each step carrying the whole
+  vector.
 """
 from __future__ import annotations
 
@@ -23,6 +32,7 @@ from pathlib import Path
 
 CLASSIFICATION = "illustrative first-principles estimate; not hardware measurements"
 GB = 1e9
+TOKEN_ID_BYTES = 4  # sampled token sent back to the first card
 
 
 @dataclass(frozen=True)
@@ -57,9 +67,11 @@ def _require(condition: bool, message: str) -> None:
         raise ValueError(message)
 
 
-def validate(model: Model, card: Card, link: Link, cards: int, parallelism: str) -> None:
+def validate(model: Model, card: Card, link: Link, cards: int, parallelism: str,
+             topology: str = "ring") -> None:
     _require(cards >= 1, "cards must be >= 1")
     _require(parallelism in ("pipeline", "tensor"), "parallelism must be pipeline or tensor")
+    _require(topology in ("ring", "chain"), "topology must be ring or chain")
     _require(model.total_params > 0 and model.active_params > 0, "parameter counts must be positive")
     _require(model.active_params <= model.total_params, "active params cannot exceed total params")
     _require(model.bytes_per_param > 0 and model.activation_bytes > 0, "byte sizes must be positive")
@@ -74,9 +86,9 @@ def validate(model: Model, card: Card, link: Link, cards: int, parallelism: str)
 
 
 def estimate(model: Model, card: Card, link: Link, cards: int,
-             parallelism: str, context_tokens: int) -> dict:
+             parallelism: str, context_tokens: int, topology: str = "ring") -> dict:
     """Return per-token time components (seconds) and capacity checks."""
-    validate(model, card, link, cards, parallelism)
+    validate(model, card, link, cards, parallelism, topology)
     _require(context_tokens >= 0, "context tokens must be >= 0")
 
     weight_read = model.active_params * model.bytes_per_param / cards
@@ -87,16 +99,23 @@ def estimate(model: Model, card: Card, link: Link, cards: int,
 
     message = model.hidden * model.activation_bytes
     latency_s = link.latency_us * 1e-6
+
+    def hop(size: float) -> float:
+        return latency_s + size / (link.gbs * GB)
+
     if cards == 1:
         memory_s, comm_s = per_card_memory_s, 0.0
     elif parallelism == "pipeline":
-        # One stream crosses every card in turn; N cards means N-1 hops forward.
+        # N-1 forward hops; the token returns over 1 link (ring) or N-1 links (chain).
         memory_s = per_card_memory_s * cards
-        comm_s = (cards - 1) * (latency_s + message / (link.gbs * GB))
+        return_hops = 1 if topology == "ring" else cards - 1
+        comm_s = (cards - 1) * hop(message) + return_hops * hop(TOKEN_ID_BYTES)
     else:
-        # Ring all-reduce: 2(N-1) steps of message/N; two per layer (attention, MLP).
-        steps = 2 * (cards - 1)
-        allreduce_s = steps * (latency_s + message / cards / (link.gbs * GB))
+        # 2(N-1) sequential steps per all-reduce; two all-reduces per layer.
+        # Ring steps carry message/N; chain steps carry the whole message. Two
+        # cards on one full-duplex link form a ring either way.
+        step_bytes = message / cards if topology == "ring" or cards == 2 else message
+        allreduce_s = 2 * (cards - 1) * hop(step_bytes)
         memory_s = per_card_memory_s
         comm_s = 2 * model.layers * allreduce_s
 
@@ -104,13 +123,50 @@ def estimate(model: Model, card: Card, link: Link, cards: int,
     kv_per_card_gb = context_tokens * model.kv_bytes_per_token / cards / GB
     token_s = memory_s + comm_s
     return dict(
-        cards=cards, parallelism=parallelism, context_tokens=context_tokens,
+        cards=cards, parallelism=parallelism, topology=topology, context_tokens=context_tokens,
         weight_bytes_per_token_per_card=weight_read, kv_bytes_per_token_per_card=kv_read,
         memory_s=memory_s, comm_s=comm_s, token_s=token_s,
         tokens_per_s=1 / token_s, comm_fraction=comm_s / token_s,
         weights_per_card_gb=weights_per_card_gb, kv_per_card_gb=kv_per_card_gb,
         fits=weights_per_card_gb <= card.weight_capacity_gb and kv_per_card_gb <= card.kv_capacity_gb,
     )
+
+
+def prefill(model: Model, card: Card, link: Link, cards: int, parallelism: str,
+            prompt_tokens: int, tflops: float, compute_efficiency: float,
+            topology: str = "ring") -> dict:
+    """Time to process a prompt before the first output token (seconds).
+
+    Each card is limited by the slower of compute (2 x active params FLOPs per
+    token) and one read of its weight share (with many prompt tokens most MoE
+    experts are touched). Communication is added without overlap, which is
+    conservative. Pipeline stages run one after another for a single prompt.
+    """
+    validate(model, card, link, cards, parallelism, topology)
+    _require(prompt_tokens >= 1, "prompt tokens must be >= 1")
+    _require(tflops > 0 and 0 < compute_efficiency <= 1, "tflops must be > 0, efficiency in (0, 1]")
+    flops = 2 * model.active_params * prompt_tokens
+    rate = tflops * 1e12 * compute_efficiency
+    weights = model.total_params * model.bytes_per_param
+    share = 1 if parallelism == "pipeline" else cards  # pipeline: stages are sequential
+    compute_s = flops / share / rate
+    memory_s = weights / share / (card.weight_gbs * GB * card.efficiency)
+    message = prompt_tokens * model.hidden * model.activation_bytes
+
+    def hop(size: float) -> float:
+        return link.latency_us * 1e-6 + size / (link.gbs * GB)
+
+    if cards == 1:
+        comm_s = 0.0
+    elif parallelism == "pipeline":
+        return_hops = 1 if topology == "ring" else cards - 1
+        comm_s = (cards - 1) * hop(message) + return_hops * hop(TOKEN_ID_BYTES)
+    else:
+        step_bytes = message / cards if topology == "ring" or cards == 2 else message
+        comm_s = 2 * model.layers * 2 * (cards - 1) * hop(step_bytes)
+    work_s = max(compute_s, memory_s)
+    return dict(prefill_s=work_s + comm_s, compute_s=compute_s, memory_s=memory_s,
+                comm_s=comm_s, prefill_comm_fraction=comm_s / (work_s + comm_s))
 
 
 def _ints(text: str) -> list[int]:
@@ -144,9 +200,14 @@ def build_parser() -> argparse.ArgumentParser:
     n = parser.add_argument_group("link (assumed)")
     n.add_argument("--link-gbs", type=float, default=10, help="payload GB/s per direction")
     n.add_argument("--link-latency-us", type=float, default=5, help="one-way latency")
+    c.add_argument("--tflops", type=float, default=50, help="peak dense TFLOPS for prefill math")
+    c.add_argument("--compute-efficiency", type=float, default=0.5, help="achievable fraction of TFLOPS")
+    parser.add_argument("--prompt-tokens", type=int, help="also estimate prefill (time to first token)")
     parser.add_argument("--card-counts", type=_ints, default=[1, 2, 4, 8])
     parser.add_argument("--context-tokens", type=_ints, default=[256, 8192, 65536])
     parser.add_argument("--parallelism", choices=("pipeline", "tensor"), default="tensor")
+    parser.add_argument("--topology", choices=("ring", "chain"), default="ring",
+                        help="chain = daisy chain laptop-card1-...-cardN (ADR 0012)")
     parser.add_argument("--json", type=Path, help="save assumptions and results as JSON")
     return parser
 
@@ -157,11 +218,17 @@ def run(args: argparse.Namespace) -> dict:
     card = Card(args.weight_capacity_gb, args.weight_gbs, args.kv_capacity_gb, args.kv_gbs,
                 args.efficiency, args.overlap_tiers)
     link = Link(args.link_gbs, args.link_latency_us)
-    results = [estimate(model, card, link, n, args.parallelism, ctx)
+    results = [estimate(model, card, link, n, args.parallelism, ctx, args.topology)
                for n in args.card_counts for ctx in args.context_tokens]
-    return dict(classification=CLASSIFICATION,
-                assumptions=dict(model=asdict(model), card=asdict(card), link=asdict(link)),
-                results=results)
+    assumptions = dict(model=asdict(model), card=asdict(card), link=asdict(link),
+                       parallelism=args.parallelism, topology=args.topology)
+    if args.prompt_tokens is not None:
+        assumptions.update(prompt_tokens=args.prompt_tokens, tflops=args.tflops,
+                           compute_efficiency=args.compute_efficiency)
+        for r in results:
+            r["prefill"] = prefill(model, card, link, r["cards"], args.parallelism, args.prompt_tokens,
+                                   args.tflops, args.compute_efficiency, args.topology)
+    return dict(classification=CLASSIFICATION, assumptions=assumptions, results=results)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -171,12 +238,17 @@ def main(argv: list[str] | None = None) -> int:
         document = run(args)
     except ValueError as exc:
         parser.error(str(exc))
-    print(f"{CLASSIFICATION} ({args.parallelism})")
-    print(f"{'cards':>5} {'context':>8} {'tok/s':>8} {'comm %':>7} {'GB/card':>8} fits")
+    print(f"{CLASSIFICATION} ({args.parallelism}, {args.topology})")
+    extra = f" {'prefill s':>9} {'pf comm%':>8}" if args.prompt_tokens is not None else ""
+    print(f"{'cards':>5} {'context':>8} {'tok/s':>8} {'comm %':>7} {'GB/card':>8} fits{extra}")
     for r in document["results"]:
-        print(f"{r['cards']:>5} {r['context_tokens']:>8} {r['tokens_per_s']:>8.2f} "
-              f"{100 * r['comm_fraction']:>6.1f}% {r['weights_per_card_gb'] + r['kv_per_card_gb']:>8.1f} "
-              f"{'yes' if r['fits'] else 'NO'}")
+        line = (f"{r['cards']:>5} {r['context_tokens']:>8} {r['tokens_per_s']:>8.2f} "
+                f"{100 * r['comm_fraction']:>6.1f}% {r['weights_per_card_gb'] + r['kv_per_card_gb']:>8.1f} "
+                f"{'yes' if r['fits'] else ' NO'}")
+        if "prefill" in r:
+            pf = r["prefill"]
+            line += f" {pf['prefill_s']:>9.2f} {100 * pf['prefill_comm_fraction']:>7.1f}%"
+        print(line)
     if args.json:
         args.json.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
     return 0

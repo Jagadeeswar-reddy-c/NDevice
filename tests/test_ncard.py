@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from simulator.ncard import Card, Link, Model, estimate
+from simulator.ncard import Card, Link, Model, estimate, prefill
 
 
 WORKSPACE = Path(__file__).resolve().parents[1]
@@ -41,7 +41,30 @@ class EstimateTests(unittest.TestCase):
     def test_pipeline_keeps_single_stream_memory_time_and_adds_hops(self):
         result = estimate(MODEL, CARD, LINK, 2, "pipeline", 1000)
         self.assertAlmostEqual(result["memory_s"], 0.04004)
-        self.assertAlmostEqual(result["comm_s"], 5e-6 + 2e-7)
+        # One 2000 B activation hop forward plus one 4 B token hop back.
+        self.assertAlmostEqual(result["comm_s"], (5e-6 + 2e-7) + (5e-6 + 4e-10))
+
+    def test_chain_pipeline_returns_the_token_over_every_link(self):
+        ring = estimate(MODEL, CARD, LINK, 4, "pipeline", 0, "ring")
+        chain = estimate(MODEL, CARD, LINK, 4, "pipeline", 0, "chain")
+        self.assertAlmostEqual(ring["comm_s"], 3 * (5e-6 + 2e-7) + 1 * (5e-6 + 4e-10))
+        self.assertAlmostEqual(chain["comm_s"], 3 * (5e-6 + 2e-7) + 3 * (5e-6 + 4e-10))
+        self.assertEqual(chain["topology"], "chain")
+
+    def test_chain_allreduce_moves_the_whole_vector_each_step(self):
+        ring = estimate(MODEL, CARD, LINK, 4, "tensor", 0, "ring")
+        chain = estimate(MODEL, CARD, LINK, 4, "tensor", 0, "chain")
+        # 4 layers x 2 all-reduces x 2(4-1) steps; ring step 500 B, chain step 2000 B.
+        self.assertAlmostEqual(ring["comm_s"], 48 * (5e-6 + 5e-8))
+        self.assertAlmostEqual(chain["comm_s"], 48 * (5e-6 + 2e-7))
+        self.assertEqual(ring["memory_s"], chain["memory_s"])
+
+    def test_two_card_ring_and_chain_are_identical(self):
+        for mode in ("pipeline", "tensor"):
+            with self.subTest(mode=mode):
+                ring = estimate(MODEL, CARD, LINK, 2, mode, 1000, "ring")
+                chain = estimate(MODEL, CARD, LINK, 2, mode, 1000, "chain")
+                self.assertAlmostEqual(ring["token_s"], chain["token_s"])
 
     def test_capacity_check_splits_weights_and_kv_across_cards(self):
         self.assertFalse(estimate(MODEL, CARD, LINK, 1, "tensor", 2_000_000)["fits"])  # 2 GB KV
@@ -70,6 +93,45 @@ class EstimateTests(unittest.TestCase):
         for model, card, link, cards, mode in bad:
             with self.subTest(cards=cards, mode=mode), self.assertRaises(ValueError):
                 estimate(model, card, link, cards, mode, 0)
+        with self.assertRaises(ValueError):
+            estimate(MODEL, CARD, LINK, 2, "tensor", 0, "star")
+
+
+class PrefillTests(unittest.TestCase):
+    # 10 peak TFLOPS at 50% = 5e12 FLOP/s; 1000-token prompt = 2 x 2e9 x 1000 = 4e12 FLOPs.
+    def run_prefill(self, cards, mode="tensor", topology="ring"):
+        return prefill(MODEL, CARD, LINK, cards, mode, 1000, 10, 0.5, topology)
+
+    def test_single_card_is_compute_or_weight_read_bound(self):
+        result = self.run_prefill(1)
+        self.assertAlmostEqual(result["compute_s"], 0.8)
+        self.assertAlmostEqual(result["memory_s"], 0.16)  # 8 GB / 50 GB/s
+        self.assertAlmostEqual(result["prefill_s"], 0.8)
+        self.assertEqual(result["comm_s"], 0)
+
+    def test_tensor_prefill_moves_the_whole_prompt_activation(self):
+        # Activation = 1000 tokens x 1000 x 2 B = 2 MB per all-reduce.
+        ring = self.run_prefill(2)
+        self.assertAlmostEqual(ring["compute_s"], 0.4)
+        self.assertAlmostEqual(ring["comm_s"], 16 * (5e-6 + 1e6 / 10e9))
+        chain = self.run_prefill(4, topology="chain")
+        self.assertAlmostEqual(chain["comm_s"], 48 * (5e-6 + 2e6 / 10e9))
+        self.assertAlmostEqual(chain["prefill_s"], 0.2 + 48 * (5e-6 + 2e-4))
+
+    def test_pipeline_prefill_is_not_split_but_sends_one_activation_per_hop(self):
+        result = self.run_prefill(2, mode="pipeline")
+        self.assertAlmostEqual(result["compute_s"], 0.8)
+        self.assertAlmostEqual(result["comm_s"], (5e-6 + 2e-4) + (5e-6 + 4e-10))
+
+    def test_faster_link_shortens_tensor_prefill(self):
+        slow = prefill(MODEL, CARD, Link(gbs=1, latency_us=5), 4, "tensor", 1000, 10, 0.5, "chain")
+        fast = prefill(MODEL, CARD, Link(gbs=30, latency_us=5), 4, "tensor", 1000, 10, 0.5, "chain")
+        self.assertLess(fast["prefill_s"], slow["prefill_s"])
+
+    def test_invalid_prefill_inputs_are_rejected(self):
+        for args in ((0, 10, 0.5), (1000, 0, 0.5), (1000, 10, 1.5)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                prefill(MODEL, CARD, LINK, 2, "tensor", *args)
 
 
 class CliTests(unittest.TestCase):

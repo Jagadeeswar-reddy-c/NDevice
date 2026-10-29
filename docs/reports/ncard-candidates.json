@@ -1,0 +1,1071 @@
+{
+  "classification": "illustrative first-principles estimate; not hardware measurements",
+  "reproduce": "py -3.11 -m experiments.ncard_candidates --report docs/reports/ncard-candidates.md --json docs/reports/ncard-candidates.json",
+  "assumptions": {
+    "context_tokens": 8192,
+    "usable_fraction": 0.85,
+    "efficiency": 0.6,
+    "link_latency_us": 5,
+    "assumed_link_gbs": 12.5,
+    "parallelism": "tensor",
+    "models": {
+      "moe-120b": {
+        "total_params": 120000000000.0,
+        "active_params": 5100000000.0,
+        "bytes_per_param": 0.5,
+        "layers": 36,
+        "hidden": 2880,
+        "activation_bytes": 2,
+        "kv_bytes_per_token": 73728
+      },
+      "dense-8b": {
+        "total_params": 8000000000.0,
+        "active_params": 8000000000.0,
+        "bytes_per_param": 0.5,
+        "layers": 32,
+        "hidden": 4096,
+        "activation_bytes": 2,
+        "kv_bytes_per_token": 131072
+      },
+      "dense-70b": {
+        "total_params": 70000000000.0,
+        "active_params": 70000000000.0,
+        "bytes_per_param": 0.5,
+        "layers": 80,
+        "hidden": 8192,
+        "activation_bytes": 2,
+        "kv_bytes_per_token": 327680
+      }
+    }
+  },
+  "results": {
+    "moe-120b": [
+      {
+        "name": "NVIDIA Jetson AGX Thor T5000",
+        "category": "arm-edge-module",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 128,
+        "tokens_per_s": 51.93438500982956,
+        "comm_fraction": 0.0,
+        "total_price_usd": 4999,
+        "total_power_w": 130,
+        "usd_per_token_s": 96.2560738719414
+      },
+      {
+        "name": "NVIDIA Jetson AGX Thor T4000",
+        "category": "arm-edge-module",
+        "flags": [],
+        "cards": 2,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 64,
+        "tokens_per_s": 95.41763220269665,
+        "comm_fraction": 0.08136360732261433,
+        "total_price_usd": 5998,
+        "total_power_w": 140,
+        "usd_per_token_s": 62.86049927604981
+      },
+      {
+        "name": "NVIDIA Jetson AGX Orin 64GB",
+        "category": "arm-edge-module",
+        "flags": [
+          "assumed add-in NIC"
+        ],
+        "cards": 2,
+        "bandwidth_gbs": 204.8,
+        "capacity_gb": 64,
+        "tokens_per_s": 73.60109618823023,
+        "comm_fraction": 0.0554346969844204,
+        "total_price_usd": 5998,
+        "total_power_w": 120,
+        "usd_per_token_s": 81.49335146667501
+      },
+      {
+        "name": "NVIDIA Jetson Orin NX 16GB",
+        "category": "arm-edge-module",
+        "flags": [
+          "assumed add-in NIC"
+        ],
+        "cards": 5,
+        "bandwidth_gbs": 102.4,
+        "capacity_gb": 16,
+        "tokens_per_s": 75.7578890623609,
+        "comm_fraction": 0.22220426440384802,
+        "total_price_usd": 4995,
+        "total_power_w": 200,
+        "usd_per_token_s": 65.93372732295
+      },
+      {
+        "name": "NVIDIA GB10 (DGX Spark)",
+        "category": "unified-memory-system",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 128,
+        "tokens_per_s": 51.93438500982956,
+        "comm_fraction": 0.0,
+        "total_price_usd": 6950,
+        "total_power_w": 140,
+        "usd_per_token_s": 133.82270722344322
+      },
+      {
+        "name": "AMD Ryzen AI Max+ 395 (Strix Halo)",
+        "category": "unified-memory-soc",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 256,
+        "capacity_gb": 128,
+        "tokens_per_s": 48.700375686873144,
+        "comm_fraction": 0.0,
+        "total_price_usd": 3999.99,
+        "total_power_w": 120,
+        "usd_per_token_s": 82.13468466277499
+      },
+      {
+        "name": "AMD Ryzen AI Max+ PRO 495 (Gorgon Halo)",
+        "category": "unified-memory-soc",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 192,
+        "tokens_per_s": 51.93438500982956,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 120,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "NVIDIA RTX Spark / N1X (desktop)",
+        "category": "unified-memory-soc",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 288,
+        "capacity_gb": 128,
+        "tokens_per_s": 54.78792264773229,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 140,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "ASUS Ascent GX10 (GB10 OEM)",
+        "category": "unified-memory-system",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 128,
+        "tokens_per_s": 51.93438500982956,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 140,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Qualcomm Snapdragon X2 Elite Extreme",
+        "category": "unified-memory-soc",
+        "flags": [
+          "assumed add-in NIC",
+          "price unknown"
+        ],
+        "cards": 2,
+        "bandwidth_gbs": 228,
+        "capacity_gb": 48,
+        "tokens_per_s": 81.42737989008901,
+        "comm_fraction": 0.06132927855990551,
+        "total_price_usd": null,
+        "total_power_w": null,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Intel Core Ultra X9 388H (Panther Lake)",
+        "category": "unified-memory-soc",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 153.6,
+        "capacity_gb": 96,
+        "tokens_per_s": 29.220225412123884,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 80,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Apple M3 Ultra (reference)",
+        "category": "reference-system",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 819.2,
+        "capacity_gb": 512,
+        "tokens_per_s": 155.84120219799405,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": null,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Apple M5 Ultra (reference)",
+        "category": "reference-system",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 1200,
+        "capacity_gb": 512,
+        "tokens_per_s": 228.28301103221787,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": null,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "CIX P1 (Radxa Orion O6, 64 GB)",
+        "category": "arm-edge-board",
+        "flags": [
+          "assumed add-in NIC"
+        ],
+        "cards": 2,
+        "bandwidth_gbs": 100,
+        "capacity_gb": 64,
+        "tokens_per_s": 36.987251648359056,
+        "comm_fraction": 0.02785796942710712,
+        "total_price_usd": 898,
+        "total_power_w": 56,
+        "usd_per_token_s": 24.278635475200005
+      },
+      {
+        "name": "Rockchip RK3588",
+        "category": "arm-edge-soc",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "MediaTek Genio Pro 5100",
+        "category": "arm-edge-soc",
+        "flags": [
+          "assumed add-in NIC",
+          "price unknown"
+        ],
+        "cards": 3,
+        "bandwidth_gbs": 68.3,
+        "capacity_gb": 30,
+        "tokens_per_s": 36.847527131740364,
+        "comm_fraction": 0.054690455757927484,
+        "total_price_usd": null,
+        "total_power_w": null,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Qualcomm Dragonwing IQ-9075",
+        "category": "arm-edge-soc",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "Tiiny AI Pocket Lab (reference)",
+        "category": "reference-device",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "Tenstorrent Wormhole n150",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "cards": 6,
+        "bandwidth_gbs": 288,
+        "capacity_gb": 12,
+        "tokens_per_s": 149.9322089846643,
+        "comm_fraction": 0.5439012780587995,
+        "total_price_usd": 5994,
+        "total_power_w": 960,
+        "usd_per_token_s": 39.978067692
+      },
+      {
+        "name": "Tenstorrent Wormhole n300 (2 chips)",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "cards": 3,
+        "bandwidth_gbs": 576,
+        "capacity_gb": 24,
+        "tokens_per_s": 222.0174055922869,
+        "comm_fraction": 0.3246157338367455,
+        "total_price_usd": 4197,
+        "total_power_w": 900,
+        "usd_per_token_s": 18.903923270355556
+      },
+      {
+        "name": "Tenstorrent Blackhole p100a",
+        "category": "discrete-accelerator",
+        "flags": [
+          "assumed add-in NIC"
+        ],
+        "cards": 3,
+        "bandwidth_gbs": 448,
+        "capacity_gb": 28,
+        "tokens_per_s": 185.34231297187515,
+        "comm_fraction": 0.27509188150997443,
+        "total_price_usd": 2997,
+        "total_power_w": 900,
+        "usd_per_token_s": 16.170079848171426
+      },
+      {
+        "name": "Tenstorrent Blackhole p150a",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "cards": 3,
+        "bandwidth_gbs": 512,
+        "capacity_gb": 32,
+        "tokens_per_s": 205.43090774635135,
+        "comm_fraction": 0.29695645790222014,
+        "total_price_usd": 4197,
+        "total_power_w": 900,
+        "usd_per_token_s": 20.430226619949998
+      },
+      {
+        "name": "Qualcomm Cloud AI 100 Ultra",
+        "category": "discrete-accelerator",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 548,
+        "capacity_gb": 128,
+        "tokens_per_s": 104.24924170471282,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 150,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Axelera Europa (1-chip card)",
+        "category": "discrete-accelerator",
+        "flags": [
+          "assumed add-in NIC",
+          "price unknown"
+        ],
+        "cards": 5,
+        "bandwidth_gbs": 200,
+        "capacity_gb": 16,
+        "tokens_per_s": 122.1043395452467,
+        "comm_fraction": 0.3581423041874247,
+        "total_price_usd": null,
+        "total_power_w": 225,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Axelera Metis (PCIe)",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "DEEPX DX-M2",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "Hailo-10H (M.2)",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "Intel Crescent Island",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      }
+    ],
+    "dense-8b": [
+      {
+        "name": "NVIDIA Jetson AGX Thor T5000",
+        "category": "arm-edge-module",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 128,
+        "tokens_per_s": 32.28386577046298,
+        "comm_fraction": 0.0,
+        "total_price_usd": 4999,
+        "total_power_w": 130,
+        "usd_per_token_s": 154.8451488289133
+      },
+      {
+        "name": "NVIDIA Jetson AGX Thor T4000",
+        "category": "arm-edge-module",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 64,
+        "tokens_per_s": 32.28386577046298,
+        "comm_fraction": 0.0,
+        "total_price_usd": 2999,
+        "total_power_w": 70,
+        "usd_per_token_s": 92.89469920742368
+      },
+      {
+        "name": "NVIDIA Jetson AGX Orin 64GB",
+        "category": "arm-edge-module",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 204.8,
+        "capacity_gb": 64,
+        "tokens_per_s": 24.218812123775887,
+        "comm_fraction": 0.0,
+        "total_price_usd": 2999,
+        "total_power_w": 60,
+        "usd_per_token_s": 123.82935978333335
+      },
+      {
+        "name": "NVIDIA Jetson Orin NX 16GB",
+        "category": "arm-edge-module",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 102.4,
+        "capacity_gb": 16,
+        "tokens_per_s": 12.109406061887944,
+        "comm_fraction": 0.0,
+        "total_price_usd": 999,
+        "total_power_w": 40,
+        "usd_per_token_s": 82.49785290000001
+      },
+      {
+        "name": "NVIDIA GB10 (DGX Spark)",
+        "category": "unified-memory-system",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 128,
+        "tokens_per_s": 32.28386577046298,
+        "comm_fraction": 0.0,
+        "total_price_usd": 6950,
+        "total_power_w": 140,
+        "usd_per_token_s": 215.27781243467643
+      },
+      {
+        "name": "AMD Ryzen AI Max+ 395 (Strix Halo)",
+        "category": "unified-memory-soc",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 256,
+        "capacity_gb": 128,
+        "tokens_per_s": 30.273515154719863,
+        "comm_fraction": 0.0,
+        "total_price_usd": 3999.99,
+        "total_power_w": 120,
+        "usd_per_token_s": 132.1283630116
+      },
+      {
+        "name": "AMD Ryzen AI Max+ PRO 495 (Gorgon Halo)",
+        "category": "unified-memory-soc",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 192,
+        "tokens_per_s": 32.28386577046298,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 120,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "NVIDIA RTX Spark / N1X (desktop)",
+        "category": "unified-memory-soc",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 288,
+        "capacity_gb": 128,
+        "tokens_per_s": 34.05770454905985,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 140,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "ASUS Ascent GX10 (GB10 OEM)",
+        "category": "unified-memory-system",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 128,
+        "tokens_per_s": 32.28386577046298,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 140,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Qualcomm Snapdragon X2 Elite Extreme",
+        "category": "unified-memory-soc",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 228,
+        "capacity_gb": 48,
+        "tokens_per_s": 26.96234943467238,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": null,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Intel Core Ultra X9 388H (Panther Lake)",
+        "category": "unified-memory-soc",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 153.6,
+        "capacity_gb": 96,
+        "tokens_per_s": 18.164109092831918,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 80,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Apple M3 Ultra (reference)",
+        "category": "reference-system",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 819.2,
+        "capacity_gb": 512,
+        "tokens_per_s": 96.87524849510355,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": null,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Apple M5 Ultra (reference)",
+        "category": "reference-system",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 1200,
+        "capacity_gb": 512,
+        "tokens_per_s": 141.90710228774935,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": null,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "CIX P1 (Radxa Orion O6, 64 GB)",
+        "category": "arm-edge-board",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 100,
+        "capacity_gb": 64,
+        "tokens_per_s": 11.825591857312446,
+        "comm_fraction": 0.0,
+        "total_price_usd": 449,
+        "total_power_w": 28,
+        "usd_per_token_s": 37.96850131626667
+      },
+      {
+        "name": "Rockchip RK3588",
+        "category": "arm-edge-soc",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "MediaTek Genio Pro 5100",
+        "category": "arm-edge-soc",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 68.3,
+        "capacity_gb": 30,
+        "tokens_per_s": 8.076879238544402,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": null,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Qualcomm Dragonwing IQ-9075",
+        "category": "arm-edge-soc",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "Tiiny AI Pocket Lab (reference)",
+        "category": "reference-device",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "Tenstorrent Wormhole n150",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 288,
+        "capacity_gb": 12,
+        "tokens_per_s": 34.05770454905985,
+        "comm_fraction": 0.0,
+        "total_price_usd": 999,
+        "total_power_w": 160,
+        "usd_per_token_s": 29.332569919999997
+      },
+      {
+        "name": "Tenstorrent Wormhole n300 (2 chips)",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 576,
+        "capacity_gb": 24,
+        "tokens_per_s": 68.1154090981197,
+        "comm_fraction": 0.0,
+        "total_price_usd": 1399,
+        "total_power_w": 300,
+        "usd_per_token_s": 20.538671330370367
+      },
+      {
+        "name": "Tenstorrent Blackhole p100a",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 448,
+        "capacity_gb": 28,
+        "tokens_per_s": 52.97865152075976,
+        "comm_fraction": 0.0,
+        "total_price_usd": 999,
+        "total_power_w": 300,
+        "usd_per_token_s": 18.856652091428572
+      },
+      {
+        "name": "Tenstorrent Blackhole p150a",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 512,
+        "capacity_gb": 32,
+        "tokens_per_s": 60.54703030943973,
+        "comm_fraction": 0.0,
+        "total_price_usd": 1399,
+        "total_power_w": 300,
+        "usd_per_token_s": 23.106005246666665
+      },
+      {
+        "name": "Qualcomm Cloud AI 100 Ultra",
+        "category": "discrete-accelerator",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 548,
+        "capacity_gb": 128,
+        "tokens_per_s": 64.8042433780722,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 150,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Axelera Europa (1-chip card)",
+        "category": "discrete-accelerator",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 200,
+        "capacity_gb": 16,
+        "tokens_per_s": 23.651183714624892,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 45,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Axelera Metis (PCIe)",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "DEEPX DX-M2",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "Hailo-10H (M.2)",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "Intel Crescent Island",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      }
+    ],
+    "dense-70b": [
+      {
+        "name": "NVIDIA Jetson AGX Thor T5000",
+        "category": "arm-edge-module",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 128,
+        "tokens_per_s": 4.346631431333184,
+        "comm_fraction": 0.0,
+        "total_price_usd": 4999,
+        "total_power_w": 130,
+        "usd_per_token_s": 1150.0860100454213
+      },
+      {
+        "name": "NVIDIA Jetson AGX Thor T4000",
+        "category": "arm-edge-module",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 64,
+        "tokens_per_s": 4.346631431333184,
+        "comm_fraction": 0.0,
+        "total_price_usd": 2999,
+        "total_power_w": 70,
+        "usd_per_token_s": 689.959580741392
+      },
+      {
+        "name": "NVIDIA Jetson AGX Orin 64GB",
+        "category": "arm-edge-module",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 204.8,
+        "capacity_gb": 64,
+        "tokens_per_s": 3.260769659842623,
+        "comm_fraction": 0.0,
+        "total_price_usd": 2999,
+        "total_power_w": 60,
+        "usd_per_token_s": 919.7215114375
+      },
+      {
+        "name": "NVIDIA Jetson Orin NX 16GB",
+        "category": "arm-edge-module",
+        "flags": [
+          "assumed add-in NIC"
+        ],
+        "cards": 3,
+        "bandwidth_gbs": 102.4,
+        "capacity_gb": 16,
+        "tokens_per_s": 4.809303225426635,
+        "comm_fraction": 0.016734548971739885,
+        "total_price_usd": 2997,
+        "total_power_w": 120,
+        "usd_per_token_s": 623.1671948142
+      },
+      {
+        "name": "NVIDIA GB10 (DGX Spark)",
+        "category": "unified-memory-system",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 128,
+        "tokens_per_s": 4.346631431333184,
+        "comm_fraction": 0.0,
+        "total_price_usd": 6950,
+        "total_power_w": 140,
+        "usd_per_token_s": 1598.939341831502
+      },
+      {
+        "name": "AMD Ryzen AI Max+ 395 (Strix Halo)",
+        "category": "unified-memory-soc",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 256,
+        "capacity_gb": 128,
+        "tokens_per_s": 4.075962074803279,
+        "comm_fraction": 0.0,
+        "total_price_usd": 3999.99,
+        "total_power_w": 120,
+        "usd_per_token_s": 981.3609465914999
+      },
+      {
+        "name": "AMD Ryzen AI Max+ PRO 495 (Gorgon Halo)",
+        "category": "unified-memory-soc",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 192,
+        "tokens_per_s": 4.346631431333184,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 120,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "NVIDIA RTX Spark / N1X (desktop)",
+        "category": "unified-memory-soc",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 288,
+        "capacity_gb": 128,
+        "tokens_per_s": 4.585457334153689,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 140,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "ASUS Ascent GX10 (GB10 OEM)",
+        "category": "unified-memory-system",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 273,
+        "capacity_gb": 128,
+        "tokens_per_s": 4.346631431333184,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 140,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Qualcomm Snapdragon X2 Elite Extreme",
+        "category": "unified-memory-soc",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 228,
+        "capacity_gb": 48,
+        "tokens_per_s": 3.6301537228716705,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": null,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Intel Core Ultra X9 388H (Panther Lake)",
+        "category": "unified-memory-soc",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 153.6,
+        "capacity_gb": 96,
+        "tokens_per_s": 2.4455772448819673,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 80,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Apple M3 Ultra (reference)",
+        "category": "reference-system",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 819.2,
+        "capacity_gb": 512,
+        "tokens_per_s": 13.043078639370492,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": null,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Apple M5 Ultra (reference)",
+        "category": "reference-system",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 1200,
+        "capacity_gb": 512,
+        "tokens_per_s": 19.106072225640368,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": null,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "CIX P1 (Radxa Orion O6, 64 GB)",
+        "category": "arm-edge-board",
+        "flags": [],
+        "cards": 1,
+        "bandwidth_gbs": 100,
+        "capacity_gb": 64,
+        "tokens_per_s": 1.5921726854700309,
+        "comm_fraction": 0.0,
+        "total_price_usd": 449,
+        "total_power_w": 28,
+        "usd_per_token_s": 282.00458662399996
+      },
+      {
+        "name": "Rockchip RK3588",
+        "category": "arm-edge-soc",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "MediaTek Genio Pro 5100",
+        "category": "arm-edge-soc",
+        "flags": [
+          "assumed add-in NIC",
+          "price unknown"
+        ],
+        "cards": 2,
+        "bandwidth_gbs": 68.3,
+        "capacity_gb": 30,
+        "tokens_per_s": 2.1663810906632324,
+        "comm_fraction": 0.00392053278876583,
+        "total_price_usd": null,
+        "total_power_w": null,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Qualcomm Dragonwing IQ-9075",
+        "category": "arm-edge-soc",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "Tiiny AI Pocket Lab (reference)",
+        "category": "reference-device",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "Tenstorrent Wormhole n150",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "cards": 4,
+        "bandwidth_gbs": 288,
+        "capacity_gb": 12,
+        "tokens_per_s": 16.81308756202051,
+        "comm_fraction": 0.08334729031321343,
+        "total_price_usd": 3996,
+        "total_power_w": 640,
+        "usd_per_token_s": 237.6719912544
+      },
+      {
+        "name": "Tenstorrent Wormhole n300 (2 chips)",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "cards": 2,
+        "bandwidth_gbs": 576,
+        "capacity_gb": 24,
+        "tokens_per_s": 17.785667819725475,
+        "comm_fraction": 0.030322030953534404,
+        "total_price_usd": 2798,
+        "total_power_w": 600,
+        "usd_per_token_s": 157.3176800759111
+      },
+      {
+        "name": "Tenstorrent Blackhole p100a",
+        "category": "discrete-accelerator",
+        "flags": [
+          "assumed add-in NIC"
+        ],
+        "cards": 2,
+        "bandwidth_gbs": 448,
+        "capacity_gb": 28,
+        "tokens_per_s": 13.906832389085105,
+        "comm_fraction": 0.02516740595837963,
+        "total_price_usd": 1998,
+        "total_power_w": 600,
+        "usd_per_token_s": 143.6703876267429
+      },
+      {
+        "name": "Tenstorrent Blackhole p150a",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "cards": 2,
+        "bandwidth_gbs": 512,
+        "capacity_gb": 32,
+        "tokens_per_s": 15.882740421183179,
+        "comm_fraction": 0.025828741184390144,
+        "total_price_usd": 2798,
+        "total_power_w": 600,
+        "usd_per_token_s": 176.1660724662
+      },
+      {
+        "name": "Qualcomm Cloud AI 100 Ultra",
+        "category": "discrete-accelerator",
+        "flags": [
+          "price unknown"
+        ],
+        "cards": 1,
+        "bandwidth_gbs": 548,
+        "capacity_gb": 128,
+        "tokens_per_s": 8.725106316375769,
+        "comm_fraction": 0.0,
+        "total_price_usd": null,
+        "total_power_w": 150,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Axelera Europa (1-chip card)",
+        "category": "discrete-accelerator",
+        "flags": [
+          "assumed add-in NIC",
+          "price unknown"
+        ],
+        "cards": 3,
+        "bandwidth_gbs": 200,
+        "capacity_gb": 16,
+        "tokens_per_s": 9.245700359780527,
+        "comm_fraction": 0.03217152635141961,
+        "total_price_usd": null,
+        "total_power_w": 135,
+        "usd_per_token_s": null
+      },
+      {
+        "name": "Axelera Metis (PCIe)",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "DEEPX DX-M2",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "Hailo-10H (M.2)",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      },
+      {
+        "name": "Intel Crescent Island",
+        "category": "discrete-accelerator",
+        "flags": [],
+        "skipped": "bandwidth or capacity unknown"
+      }
+    ]
+  }
+}

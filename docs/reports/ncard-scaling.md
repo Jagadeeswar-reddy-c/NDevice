@@ -34,7 +34,7 @@ scaling stalls between 4 and 8 cards at short context. At 1 µs, it continues.
 
 ## Other runs
 
-- **Pipeline (5 µs):** about 46.7 tok/s at any card count. Each card holds less
+- **Pipeline (5 µs, ring):** about 46.7 tok/s at any card count. Pipeline estimates include returning the sampled token to the first card. Each card holds less
   of the model, but one stream still visits every card in turn.
 - **NVM weight tier at 25 GB/s, overlapped with the KV tier:** 5.9 / 11.7 /
   22.4 / 37.9 tok/s for 1 / 2 / 4 / 8 cards at 256 tokens of context.
