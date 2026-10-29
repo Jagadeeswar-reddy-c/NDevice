@@ -1,0 +1,44 @@
+{
+  "evidence_class": "formal RTL verification and generic synthesis; not a physical measurement",
+  "physical_measurements": [],
+  "tool_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)\nPreparing to run yowasp-yosys. This might take a while...",
+  "stages": {
+    "proof": {
+      "status": "PASS",
+      "tool_exit_code": 0,
+      "expected_assertion_failure": false,
+      "log": "docs/reports/shared-address-proof.log",
+      "log_sha256": "6ea2ee1333001d32673dfd5e301240b7b3c8521ce285f709d7d845e41cb1975b"
+    },
+    "synthesis": {
+      "status": "PASS",
+      "tool_exit_code": 0,
+      "expected_assertion_failure": false,
+      "log": "docs/reports/shared-address-synthesis.log",
+      "log_sha256": "84a5f3af4bd5cdfd8574e474056664a37ee9e9e5c7323345d08399717f298610"
+    },
+    "negative-control": {
+      "status": "PASS",
+      "tool_exit_code": 1,
+      "expected_assertion_failure": true,
+      "log": "docs/reports/shared-address-negative-control.log",
+      "log_sha256": "7d90a6999d0b6a5a5e7f180a89571a65ad4e5547ed08011fca10f818df4e03ab"
+    }
+  },
+  "overall": "PASS",
+  "source_sha256": {
+    "hardware/rtl/p8s_backing_address.sv": "fc2da51c2bbd92f4a846fb45425d74047fa650c082d662169e1956bacb40e00e",
+    "hardware/formal/p8s_backing_address_formal.sv": "d069449ed72e292841763ed5dee2d29dd49a25ad5d356686338423b66ab783db",
+    "hardware/formal/prove_backing_address.ys": "52b1fc6ef3acf411b787a9622597ca76a5c95e8e3bac97226967889e233cd0d7",
+    "hardware/formal/synthesize_backing_address.ys": "aa0adcddcf869bf3f97867887acb041ef522736b40e06f4043d82531a58907fd",
+    "hardware/verify_address_map.py": "795a6ffe007262bc81cda39c7891d6c72fa6924edaceb6e5cc2e0c0a773f8614",
+    "hardware/verification-requirements.txt": "f1ee1471c07fdee5c3241f96774a3ac8a6637ae39b6ee74968529c8fdea4db99"
+  },
+  "negative_control": {
+    "mutation": "Zero channel and slot contribution, causing distinct module identities to alias",
+    "request_a": "0x0000000000",
+    "request_b": "0x0800000000",
+    "mutant_sha256": "d2068beb8bb4b9b73af480900a7cce2f976df99959b29a6ba742f2548780b9a3",
+    "script_sha256": "ae4f7ecbac5000fd2060df13bbc56ddd9cd4660ba1df003a1385e3e00e262e5d"
+  }
+}

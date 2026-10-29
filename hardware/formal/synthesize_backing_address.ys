@@ -1,0 +1,5 @@
+# Generic synthesis only. No FPGA/ASIC technology mapping or timing closure.
+read_verilog -sv hardware/rtl/p8s_backing_address.sv
+synth -top p8s_backing_address
+check -assert
+write_json .tools/hdl-work/backing_address_generic.json

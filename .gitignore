@@ -1,0 +1,7 @@
+# Optional, workspace-local hardware verification tools and temporary products.
+/.tools/
+
+# Python bytecode and scratch output.
+__pycache__/
+*.pyc
+/tmp/

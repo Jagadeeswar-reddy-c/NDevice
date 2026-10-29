@@ -1,0 +1,338 @@
+
+-- Executing script file `hardware\formal\prove_backing_address.ys' --
+
+1. Executing Verilog-2005 frontend: hardware/rtl/p8s_backing_address.sv
+Parsing formal SystemVerilog input from `hardware/rtl/p8s_backing_address.sv' to AST representation.
+Generating RTLIL representation for module `\p8s_backing_address'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: hardware/formal/p8s_backing_address_formal.sv
+Parsing formal SystemVerilog input from `hardware/formal/p8s_backing_address_formal.sv' to AST representation.
+Generating RTLIL representation for module `\p8s_backing_address_formal'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \p8s_backing_address_formal
+Used module:     \p8s_backing_address
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \p8s_backing_address_formal
+Used module:     \p8s_backing_address
+Removed 0 unused modules.
+Module p8s_backing_address_formal directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 30 redundant assignments.
+Promoted 30 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\p8s_backing_address_formal.$proc$hardware/formal/p8s_backing_address_formal.sv:60$29'.
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `p8s_backing_address_formal.$proc$hardware/formal/p8s_backing_address_formal.sv:60$29'.
+Cleaned up 0 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_backing_address_formal.
+<suppressed ~20 debug messages>
+Optimizing module p8s_backing_address.
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module p8s_backing_address_formal...
+Checking module p8s_backing_address...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module p8s_backing_address.
+<suppressed ~2 debug messages>
+
+3.5. Executing FUTURE pass.
+
+3.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_backing_address_formal.
+
+3.7. Executing CHECK pass (checking for obvious problems).
+Checking module p8s_backing_address_formal...
+Found and reported 0 problems.
+
+3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_backing_address_formal..
+Removed 0 unused cells and 46 unused wires.
+<suppressed ~1 debug messages>
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_backing_address_formal.
+<suppressed ~18 debug messages>
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_backing_address_formal'.
+Computing hashes of 80 cells of `\p8s_backing_address_formal'.
+Finding duplicate cells in `\p8s_backing_address_formal'.
+Computing hashes of 70 cells of `\p8s_backing_address_formal'.
+Finding duplicate cells in `\p8s_backing_address_formal'.
+Computing hashes of 69 cells of `\p8s_backing_address_formal'.
+Finding duplicate cells in `\p8s_backing_address_formal'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \p8s_backing_address_formal..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \p8s_backing_address_formal.
+Performed a total of 0 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_backing_address_formal'.
+Computing hashes of 69 cells of `\p8s_backing_address_formal'.
+Finding duplicate cells in `\p8s_backing_address_formal'.
+Removed a total of 0 cells.
+
+3.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_backing_address_formal..
+Removed 0 unused cells and 29 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_backing_address_formal.
+<suppressed ~6 debug messages>
+
+3.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \p8s_backing_address_formal..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \p8s_backing_address_formal.
+Performed a total of 0 changes.
+
+3.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_backing_address_formal'.
+Computing hashes of 63 cells of `\p8s_backing_address_formal'.
+Finding duplicate cells in `\p8s_backing_address_formal'.
+Removed a total of 0 cells.
+
+3.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_backing_address_formal..
+Removed 2 unused cells and 8 unused wires.
+<suppressed ~3 debug messages>
+
+3.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_backing_address_formal.
+
+3.9.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \p8s_backing_address_formal..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.9.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \p8s_backing_address_formal.
+Performed a total of 0 changes.
+
+3.9.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_backing_address_formal'.
+Computing hashes of 61 cells of `\p8s_backing_address_formal'.
+Finding duplicate cells in `\p8s_backing_address_formal'.
+Removed a total of 0 cells.
+
+3.9.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_backing_address_formal..
+
+3.9.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_backing_address_formal.
+
+3.9.20. Finished fast OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 38) from port A of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:16$3 ($add).
+Removed top 2 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:16$3 ($add).
+Removed top 3 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:16$5 ($add).
+Removed top 4 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:16$7 ($add).
+Removed top 6 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:16$9 ($add).
+Removed top 8 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:16$11 ($add).
+Removed top 25 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:16$13 ($add).
+Removed top 35 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:16$14 ($add).
+Removed top 1 bits (of 38) from port A of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:25$17 ($add).
+Removed top 2 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:25$17 ($add).
+Removed top 3 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:25$19 ($add).
+Removed top 4 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:25$21 ($add).
+Removed top 6 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:25$23 ($add).
+Removed top 8 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:25$25 ($add).
+Removed top 25 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:25$27 ($add).
+Removed top 35 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:25$28 ($add).
+Removed top 1 bits (of 38) from port A of cell p8s_backing_address_formal.$eq$hardware/formal/p8s_backing_address_formal.sv:83$67 ($eq).
+Removed top 1 bits (of 38) from port A of cell p8s_backing_address_formal.$eq$hardware/formal/p8s_backing_address_formal.sv:84$69 ($eq).
+Removed top 1 bits (of 38) from port A of cell p8s_backing_address_formal.$ge$hardware/formal/p8s_backing_address_formal.sv:85$71 ($ge).
+Removed top 1 bits (of 38) from port B of cell p8s_backing_address_formal.$ge$hardware/formal/p8s_backing_address_formal.sv:85$71 ($ge).
+Removed top 1 bits (of 38) from port A of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:86$72 ($add).
+Removed top 2 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:86$72 ($add).
+Removed top 1 bits (of 38) from port A of cell p8s_backing_address_formal.$lt$hardware/formal/p8s_backing_address_formal.sv:86$73 ($lt).
+Removed top 1 bits (of 38) from port A of cell p8s_backing_address_formal.$ge$hardware/formal/p8s_backing_address_formal.sv:87$76 ($ge).
+Removed top 1 bits (of 38) from port B of cell p8s_backing_address_formal.$ge$hardware/formal/p8s_backing_address_formal.sv:87$76 ($ge).
+Removed top 1 bits (of 38) from port A of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:88$77 ($add).
+Removed top 2 bits (of 38) from port B of cell p8s_backing_address_formal.$add$hardware/formal/p8s_backing_address_formal.sv:88$77 ($add).
+Removed top 1 bits (of 38) from port A of cell p8s_backing_address_formal.$lt$hardware/formal/p8s_backing_address_formal.sv:88$78 ($lt).
+Removed top 1 bits (of 38) from wire p8s_backing_address_formal.module_base_b.
+Removed top 1 bits (of 38) from wire p8s_backing_address_formal.module_base_a.
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_backing_address_formal..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_backing_address_formal.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_backing_address_formal'.
+Computing hashes of 61 cells of `\p8s_backing_address_formal'.
+Finding duplicate cells in `\p8s_backing_address_formal'.
+Removed a total of 0 cells.
+
+3.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_backing_address_formal..
+
+3.13.4. Finished fast OPT passes.
+
+3.14. Executing SORT pass.
+
+3.15. Printing statistics.
+
+=== p8s_backing_address_formal ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       53 wires
+      991 wire bits
+       26 public wires
+      446 public wire bits
+        2 ports
+       74 port bits
+       61 cells
+       16   $add
+       30   $check
+        4   $eq
+        2   $ge
+        2   $logic_and
+        1   $logic_not
+        1   $logic_or
+        2   $lt
+        1   $ne
+        2   $scopeinfo
+
+3.16. Executing CHECK pass (checking for obvious problems).
+Checking module p8s_backing_address_formal...
+Found and reported 0 problems.
+
+4. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \request_a
+Import def constraint for this timestep: \request_b
+Imported 115 cells to SAT database.
+Import proof for assert: $logic_or$hardware/formal/p8s_backing_address_formal.sv:100$103_Y when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: $logic_and$hardware/formal/p8s_backing_address_formal.sv:87$79_Y when 1'1.
+Import proof for assert: $logic_and$hardware/formal/p8s_backing_address_formal.sv:85$74_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_backing_address_formal.sv:84$69_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_backing_address_formal.sv:83$67_Y when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: $logic_or$hardware/formal/p8s_backing_address_formal.sv:100$103_Y when 1'1.
+
+Solving problem with 13641 variables and 37474 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \request_a = 37'0000000000000000000000000000000000000
+Import set-constraint: \request_b = 37'1111111111111111111111111111111111111
+Final constraint equation: { \request_b \request_a } = 74'11111111111111111111111111111111111110000000000000000000000000000000000000
+Imported 115 cells to SAT database.
+Import show expression: \request_a
+Import show expression: \request_b
+Import show expression: \address_a
+Import show expression: \address_b
+
+Solving problem with 6531 variables and 18264 clauses..
+SAT solving finished - model found:
+
+  Signal Name             Dec       Hex                                      Bin
+  --------------- ----------- --------- ----------------------------------------
+  \address_a               --        --    0000000000000000000000000000000000000
+  \address_b               --        --    1111111111111111111111111111111111111
+  \request_a               --        --    0000000000000000000000000000000000000
+  \request_b               --        --    1111111111111111111111111111111111111

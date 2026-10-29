@@ -1,0 +1,1995 @@
+
+-- Executing script file `hardware/formal/synthesize_open_rows.ys' --
+
+1. Executing Verilog-2005 frontend: hardware/rtl/p8s_row_bank.sv
+Parsing SystemVerilog input from `hardware/rtl/p8s_row_bank.sv' to AST representation.
+Generating RTLIL representation for module `\p8s_row_bank'.
+Warning: Replacing memory \row_step with list of registers. See hardware/rtl/p8s_row_bank.sv:37, hardware/rtl/p8s_row_bank.sv:26
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: hardware/rtl/p8s_open_rows.sv
+Parsing SystemVerilog input from `hardware/rtl/p8s_open_rows.sv' to AST representation.
+Generating RTLIL representation for module `\p8s_open_rows'.
+Successfully finished Verilog frontend.
+
+3. Executing SYNTH pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \p8s_open_rows
+Used module:     \p8s_row_bank
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \p8s_open_rows
+Used module:     \p8s_row_bank
+Removed 0 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 25 switch rules as full_case in process $proc$hardware/rtl/p8s_row_bank.sv:24$2 in module p8s_row_bank.
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 290 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~25 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1442'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1441'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1440'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1439'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1438'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1437'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1436'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1435'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1434'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1433'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1432'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1431'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1430'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1429'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1428'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1427'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1426'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1425'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1424'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1423'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1422'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1421'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1420'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1419'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1418'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1417'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1416'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1415'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1414'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1413'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1412'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1411'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1410'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1409'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1408'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1407'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1406'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1405'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1404'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1403'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1402'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1401'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1400'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1399'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1398'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1397'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1396'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1395'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1394'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1393'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1392'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1391'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1390'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1389'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1388'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1387'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1386'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1385'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1384'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1383'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1382'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1381'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1380'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1379'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1378'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1377'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1376'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1375'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1374'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1373'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1372'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1371'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1370'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1369'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1368'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1367'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1366'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1365'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1364'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1363'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1362'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1361'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1360'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1359'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1358'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1357'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1356'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1355'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1354'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1353'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1352'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1351'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1350'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1349'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1348'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1347'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1346'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1345'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1344'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1343'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1342'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1341'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1340'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1339'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1338'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1337'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1336'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1335'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1334'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1333'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1332'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1331'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1330'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1329'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1328'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1327'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1326'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1325'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1324'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1323'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1322'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1321'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1320'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1319'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1318'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1317'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1316'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1315'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1314'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1313'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1312'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1311'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1310'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1309'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1308'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1307'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1306'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1305'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1304'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1303'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1302'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1301'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1300'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1299'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1298'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1297'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1296'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1295'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1294'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1293'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1292'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1291'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1290'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1289'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1288'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1287'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1286'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1285'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1284'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1283'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1282'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1281'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1280'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1279'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1278'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1277'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1276'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1275'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1274'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1273'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1272'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1271'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1270'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1269'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1268'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1267'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1266'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1265'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1264'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1263'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1262'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1261'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1260'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1259'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1258'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1257'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1256'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1255'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1254'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1253'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1252'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1251'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1250'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1249'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1248'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1247'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1246'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1245'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1244'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1243'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1242'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1241'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1240'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1239'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1238'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1237'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1236'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1235'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1234'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1233'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1232'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1231'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1230'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1229'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1228'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1227'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1226'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1225'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1224'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1223'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1222'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1221'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1220'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1219'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1218'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1217'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1216'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1215'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1214'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1213'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1212'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1211'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1210'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1209'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1208'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1207'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1206'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1205'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1204'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1203'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1202'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1201'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1200'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1199'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1198'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1197'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1196'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1195'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1194'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1193'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1192'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1191'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1190'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1189'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1188'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1187'.
+Creating decoders for process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:42$418'.
+Creating decoders for process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:75$32'.
+Creating decoders for process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:24$2'.
+     1/126: $24\fault[3:3]
+     2/126: $20\issue_row[67:51]
+     3/126: $20\write_issue[3:3]
+     4/126: $20\read_issue[3:3]
+     5/126: $23\fault[3:3]
+     6/126: $5\row_step[4][16:0]
+     7/126: $21\open_step[4:4]
+     8/126: $4\row_step[4][16:0]
+     9/126: $20\open_step[4:4]
+    10/126: $22\fault[3:3]
+    11/126: $19\issue_row[67:51]
+    12/126: $19\write_issue[3:3]
+    13/126: $19\read_issue[3:3]
+    14/126: $3\row_step[4][16:0]
+    15/126: $19\open_step[4:4]
+    16/126: $21\fault[3:3]
+    17/126: $18\issue_row[67:51]
+    18/126: $18\write_issue[3:3]
+    19/126: $18\read_issue[3:3]
+    20/126: $2\row_step[4][16:0]
+    21/126: $18\open_step[4:4]
+    22/126: $20\fault[3:3]
+    23/126: $17\issue_row[67:51]
+    24/126: $17\write_issue[3:3]
+    25/126: $17\read_issue[3:3]
+    26/126: $1\row_step[4][16:0]
+    27/126: $17\open_step[4:4]
+    28/126: $19\fault[3:3]
+    29/126: $16\issue_row[67:51]
+    30/126: $16\write_issue[3:3]
+    31/126: $16\read_issue[3:3]
+    32/126: $18\fault[2:2]
+    33/126: $15\issue_row[50:34]
+    34/126: $15\write_issue[2:2]
+    35/126: $15\read_issue[2:2]
+    36/126: $17\fault[2:2]
+    37/126: $5\row_step[3][16:0]
+    38/126: $16\open_step[3:3]
+    39/126: $4\row_step[3][16:0]
+    40/126: $15\open_step[3:3]
+    41/126: $16\fault[2:2]
+    42/126: $14\issue_row[50:34]
+    43/126: $14\write_issue[2:2]
+    44/126: $14\read_issue[2:2]
+    45/126: $3\row_step[3][16:0]
+    46/126: $14\open_step[3:3]
+    47/126: $15\fault[2:2]
+    48/126: $13\issue_row[50:34]
+    49/126: $13\write_issue[2:2]
+    50/126: $13\read_issue[2:2]
+    51/126: $2\row_step[3][16:0]
+    52/126: $13\open_step[3:3]
+    53/126: $14\fault[2:2]
+    54/126: $12\issue_row[50:34]
+    55/126: $12\write_issue[2:2]
+    56/126: $12\read_issue[2:2]
+    57/126: $1\row_step[3][16:0]
+    58/126: $12\open_step[3:3]
+    59/126: $13\fault[2:2]
+    60/126: $11\issue_row[50:34]
+    61/126: $11\write_issue[2:2]
+    62/126: $11\read_issue[2:2]
+    63/126: $12\fault[1:1]
+    64/126: $10\issue_row[33:17]
+    65/126: $10\write_issue[1:1]
+    66/126: $10\read_issue[1:1]
+    67/126: $11\fault[1:1]
+    68/126: $5\row_step[2][16:0]
+    69/126: $11\open_step[2:2]
+    70/126: $4\row_step[2][16:0]
+    71/126: $10\open_step[2:2]
+    72/126: $10\fault[1:1]
+    73/126: $9\issue_row[33:17]
+    74/126: $9\write_issue[1:1]
+    75/126: $9\read_issue[1:1]
+    76/126: $3\row_step[2][16:0]
+    77/126: $9\open_step[2:2]
+    78/126: $9\fault[1:1]
+    79/126: $8\issue_row[33:17]
+    80/126: $8\write_issue[1:1]
+    81/126: $8\read_issue[1:1]
+    82/126: $2\row_step[2][16:0]
+    83/126: $8\open_step[2:2]
+    84/126: $8\fault[1:1]
+    85/126: $7\issue_row[33:17]
+    86/126: $7\write_issue[1:1]
+    87/126: $7\read_issue[1:1]
+    88/126: $1\row_step[2][16:0]
+    89/126: $7\open_step[2:2]
+    90/126: $7\fault[1:1]
+    91/126: $6\issue_row[33:17]
+    92/126: $6\write_issue[1:1]
+    93/126: $6\read_issue[1:1]
+    94/126: $6\fault[0:0]
+    95/126: $5\issue_row[16:0]
+    96/126: $5\write_issue[0:0]
+    97/126: $5\read_issue[0:0]
+    98/126: $5\fault[0:0]
+    99/126: $5\row_step[1][16:0]
+   100/126: $6\open_step[1:1]
+   101/126: $4\row_step[1][16:0]
+   102/126: $5\open_step[1:1]
+   103/126: $4\fault[0:0]
+   104/126: $4\issue_row[16:0]
+   105/126: $4\write_issue[0:0]
+   106/126: $4\read_issue[0:0]
+   107/126: $3\row_step[1][16:0]
+   108/126: $4\open_step[1:1]
+   109/126: $3\fault[0:0]
+   110/126: $3\issue_row[16:0]
+   111/126: $3\write_issue[0:0]
+   112/126: $3\read_issue[0:0]
+   113/126: $2\row_step[1][16:0]
+   114/126: $3\open_step[1:1]
+   115/126: $2\fault[0:0]
+   116/126: $2\issue_row[16:0]
+   117/126: $2\write_issue[0:0]
+   118/126: $2\read_issue[0:0]
+   119/126: $1\row_step[1][16:0]
+   120/126: $2\open_step[1:1]
+   121/126: $1\fault[0:0]
+   122/126: $1\issue_row[16:0]
+   123/126: $1\write_issue[0:0]
+   124/126: $1\read_issue[0:0]
+   125/126: $1\row_step[0][16:0]
+   126/126: $1\open_step[0:0]
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\p8s_open_rows.\bank_fault[63]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1442'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[63]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1441'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[63]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1440'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[63]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1439'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[62]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1438'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[62]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1437'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[62]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1436'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[62]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1435'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[61]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1434'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[61]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1433'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[61]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1432'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[61]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1431'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[60]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1430'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[60]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1429'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[60]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1428'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[60]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1427'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[59]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1426'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[59]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1425'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[59]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1424'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[59]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1423'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[58]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1422'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[58]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1421'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[58]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1420'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[58]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1419'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[57]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1418'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[57]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1417'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[57]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1416'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[57]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1415'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[56]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1414'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[56]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1413'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[56]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1412'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[56]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1411'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[55]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1410'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[55]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1409'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[55]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1408'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[55]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1407'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[54]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1406'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[54]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1405'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[54]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1404'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[54]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1403'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[53]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1402'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[53]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1401'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[53]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1400'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[53]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1399'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[52]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1398'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[52]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1397'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[52]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1396'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[52]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1395'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[51]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1394'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[51]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1393'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[51]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1392'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[51]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1391'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[50]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1390'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[50]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1389'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[50]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1388'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[50]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1387'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[49]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1386'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[49]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1385'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[49]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1384'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[49]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1383'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[48]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1382'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[48]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1381'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[48]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1380'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[48]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1379'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[47]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1378'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[47]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1377'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[47]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1376'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[47]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1375'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[46]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1374'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[46]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1373'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[46]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1372'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[46]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1371'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[45]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1370'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[45]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1369'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[45]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1368'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[45]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1367'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[44]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1366'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[44]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1365'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[44]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1364'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[44]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1363'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[43]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1362'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[43]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1361'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[43]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1360'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[43]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1359'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[42]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1358'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[42]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1357'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[42]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1356'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[42]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1355'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[41]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1354'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[41]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1353'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[41]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1352'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[41]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1351'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[40]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1350'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[40]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1349'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[40]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1348'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[40]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1347'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[39]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1346'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[39]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1345'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[39]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1344'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[39]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1343'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[38]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1342'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[38]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1341'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[38]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1340'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[38]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1339'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[37]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1338'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[37]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1337'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[37]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1336'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[37]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1335'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[36]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1334'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[36]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1333'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[36]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1332'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[36]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1331'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[35]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1330'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[35]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1329'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[35]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1328'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[35]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1327'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[34]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1326'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[34]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1325'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[34]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1324'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[34]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1323'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[33]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1322'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[33]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1321'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[33]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1320'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[33]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1319'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[32]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1318'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[32]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1317'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[32]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1316'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[32]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1315'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[31]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1314'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[31]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1313'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[31]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1312'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[31]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1311'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[30]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1310'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[30]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1309'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[30]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1308'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[30]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1307'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[29]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1306'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[29]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1305'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[29]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1304'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[29]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1303'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[28]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1302'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[28]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1301'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[28]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1300'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[28]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1299'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[27]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1298'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[27]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1297'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[27]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1296'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[27]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1295'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[26]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1294'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[26]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1293'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[26]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1292'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[26]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1291'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[25]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1290'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[25]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1289'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[25]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1288'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[25]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1287'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[24]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1286'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[24]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1285'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[24]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1284'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[24]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1283'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[23]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1282'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[23]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1281'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[23]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1280'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[23]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1279'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[22]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1278'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[22]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1277'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[22]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1276'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[22]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1275'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[21]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1274'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[21]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1273'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[21]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1272'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[21]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1271'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[20]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1270'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[20]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1269'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[20]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1268'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[20]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1267'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[19]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1266'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[19]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1265'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[19]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1264'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[19]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1263'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[18]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1262'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[18]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1261'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[18]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1260'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[18]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1259'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[17]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1258'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[17]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1257'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[17]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1256'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[17]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1255'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[16]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1254'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[16]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1253'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[16]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1252'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[16]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1251'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[15]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1250'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[15]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1249'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[15]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1248'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[15]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1247'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[14]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1246'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[14]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1245'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[14]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1244'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[14]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1243'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[13]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1242'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[13]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1241'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[13]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1240'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[13]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1239'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[12]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1238'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[12]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1237'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[12]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1236'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[12]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1235'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[11]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1234'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[11]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1233'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[11]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1232'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[11]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1231'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[10]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1230'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[10]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1229'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[10]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1228'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[10]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1227'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[9]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1226'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[9]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1225'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[9]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1224'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[9]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1223'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[8]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1222'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[8]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1221'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[8]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1220'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[8]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1219'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[7]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1218'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[7]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1217'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[7]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1216'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[7]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1215'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[6]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1214'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[6]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1213'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[6]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1212'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[6]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1211'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[5]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1210'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[5]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1209'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[5]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1208'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[5]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1207'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[4]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1206'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[4]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1205'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[4]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1204'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[4]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1203'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[3]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1202'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[3]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1201'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[3]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1200'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[3]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1199'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[2]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1198'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[2]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1197'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[2]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1196'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[2]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1195'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[1]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1194'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[1]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1193'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[1]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1192'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[1]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1191'.
+No latch inferred for signal `\p8s_open_rows.\bank_fault[0]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1190'.
+No latch inferred for signal `\p8s_open_rows.\bank_issue_row[0]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1189'.
+No latch inferred for signal `\p8s_open_rows.\bank_write[0]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1188'.
+No latch inferred for signal `\p8s_open_rows.\bank_read[0]' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1187'.
+No latch inferred for signal `\p8s_open_rows.\read_issue' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:42$418'.
+No latch inferred for signal `\p8s_open_rows.\write_issue' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:42$418'.
+No latch inferred for signal `\p8s_open_rows.\issue_row' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:42$418'.
+No latch inferred for signal `\p8s_open_rows.\fault' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:42$418'.
+No latch inferred for signal `\p8s_open_rows.\index' from process `\p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:42$418'.
+No latch inferred for signal `\p8s_row_bank.\read_issue' from process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\write_issue' from process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\issue_row' from process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\fault' from process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\open_step' from process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\phase' from process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\row_step[0]' from process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\row_step[1]' from process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\row_step[2]' from process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\row_step[3]' from process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\row_step[4]' from process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:24$2'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\p8s_row_bank.\bank_open' using process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:75$32'.
+  created $dff cell `$procdff$2661' with positive edge clock.
+Creating register for signal `\p8s_row_bank.\bank_row' using process `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:75$32'.
+  created $dff cell `$procdff$2662' with positive edge clock.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1442'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1441'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1440'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1439'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1438'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1437'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1436'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1435'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1434'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1433'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1432'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1431'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1430'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1429'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1428'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1427'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1426'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1425'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1424'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1423'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1422'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1421'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1420'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1419'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1418'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1417'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1416'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1415'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1414'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1413'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1412'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1411'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1410'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1409'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1408'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1407'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1406'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1405'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1404'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1403'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1402'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1401'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1400'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1399'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1398'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1397'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1396'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1395'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1394'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1393'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1392'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1391'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1390'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1389'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1388'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1387'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1386'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1385'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1384'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1383'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1382'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1381'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1380'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1379'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1378'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1377'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1376'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1375'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1374'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1373'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1372'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1371'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1370'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1369'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1368'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1367'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1366'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1365'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1364'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1363'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1362'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1361'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1360'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1359'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1358'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1357'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1356'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1355'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1354'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1353'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1352'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1351'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1350'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1349'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1348'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1347'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1346'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1345'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1344'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1343'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1342'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1341'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1340'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1339'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1338'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1337'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1336'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1335'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1334'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1333'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1332'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1331'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1330'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1329'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1328'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1327'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1326'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1325'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1324'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1323'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1322'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1321'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1320'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1319'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1318'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1317'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1316'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1315'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1314'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1313'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1312'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1311'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1310'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1309'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1308'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1307'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1306'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1305'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1304'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1303'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1302'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1301'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1300'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1299'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1298'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1297'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1296'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1295'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1294'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1293'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1292'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1291'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1290'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1289'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1288'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1287'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1286'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1285'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1284'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1283'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1282'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1281'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1280'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1279'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1278'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1277'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1276'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1275'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1274'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1273'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1272'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1271'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1270'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1269'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1268'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1267'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1266'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1265'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1264'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1263'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1262'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1261'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1260'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1259'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1258'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1257'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1256'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1255'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1254'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1253'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1252'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1251'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1250'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1249'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1248'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1247'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1246'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1245'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1244'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1243'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1242'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1241'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1240'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1239'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1238'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1237'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1236'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1235'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1234'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1233'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1232'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1231'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1230'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1229'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1228'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1227'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1226'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1225'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1224'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1223'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1222'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1221'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1220'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1219'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1218'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1217'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1216'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1215'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1214'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1213'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1212'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1211'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1210'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1209'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1208'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1207'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1206'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1205'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1204'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1203'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1202'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1201'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1200'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1199'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1198'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1197'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1196'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1195'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1194'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1193'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1192'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1191'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:36$1190'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1189'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:35$1188'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:34$1187'.
+Removing empty process `p8s_open_rows.$proc$hardware/rtl/p8s_open_rows.sv:42$418'.
+Removing empty process `p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:75$32'.
+Found and cleaned up 25 empty switches in `\p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:24$2'.
+Removing empty process `p8s_row_bank.$proc$hardware/rtl/p8s_row_bank.sv:24$2'.
+Cleaned up 25 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_open_rows.
+<suppressed ~72 debug messages>
+Optimizing module p8s_row_bank.
+<suppressed ~130 debug messages>
+
+3.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_open_rows.
+Optimizing module p8s_row_bank.
+
+3.4. Executing CHECK pass (checking for obvious problems).
+Checking module p8s_open_rows...
+Checking module p8s_row_bank...
+Found and reported 0 problems.
+
+3.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_open_rows..
+Finding unused cells or wires in module \p8s_row_bank..
+Removed 5 unused cells and 1665 unused wires.
+<suppressed ~7 debug messages>
+
+3.6. Executing OPT pass (performing simple optimizations).
+
+3.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_open_rows.
+Optimizing module p8s_row_bank.
+
+3.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_open_rows'.
+Computing hashes of 828 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+Computing hashes of 588 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+<suppressed ~720 debug messages>
+Finding identical cells in module `\p8s_row_bank'.
+Computing hashes of 552 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+Computing hashes of 456 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+Computing hashes of 428 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+<suppressed ~372 debug messages>
+Removed a total of 364 cells.
+
+3.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \p8s_open_rows..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \p8s_row_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$2153: \open_step [1] -> 1'1
+      Replacing known input bits on port B of cell $procmux$1850: \open_step [2] -> 1'1
+      Replacing known input bits on port B of cell $procmux$2456: \open_step [0] -> 1'1
+      Replacing known input bits on port B of cell $procmux$1547: \open_step [3] -> 1'1
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$2361.
+    dead port 2/2 on $mux $procmux$2359.
+    dead port 1/2 on $mux $procmux$2414.
+    dead port 1/2 on $mux $procmux$2590.
+    dead port 1/2 on $mux $procmux$2332.
+    dead port 1/2 on $mux $procmux$2326.
+    dead port 1/2 on $mux $procmux$2320.
+    dead port 1/2 on $mux $procmux$2314.
+    dead port 1/2 on $mux $procmux$2308.
+    dead port 1/2 on $mux $procmux$2302.
+    dead port 1/2 on $mux $procmux$2296.
+    dead port 1/2 on $mux $procmux$2294.
+    dead port 1/2 on $mux $procmux$2287.
+    dead port 1/2 on $mux $procmux$2285.
+    dead port 1/2 on $mux $procmux$2278.
+    dead port 1/2 on $mux $procmux$2276.
+    dead port 1/2 on $mux $procmux$2269.
+    dead port 1/2 on $mux $procmux$2267.
+    dead port 1/2 on $mux $procmux$2260.
+    dead port 1/2 on $mux $procmux$2258.
+    dead port 1/2 on $mux $procmux$2251.
+    dead port 1/2 on $mux $procmux$2249.
+    dead port 1/2 on $mux $procmux$2242.
+    dead port 1/2 on $mux $procmux$2240.
+    dead port 2/2 on $mux $procmux$2237.
+    dead port 1/2 on $mux $procmux$2229.
+    dead port 1/2 on $mux $procmux$2227.
+    dead port 2/2 on $mux $procmux$2224.
+    dead port 1/2 on $mux $procmux$2412.
+    dead port 1/2 on $mux $procmux$2588.
+    dead port 1/2 on $mux $procmux$2216.
+    dead port 1/2 on $mux $procmux$2214.
+    dead port 2/2 on $mux $procmux$2211.
+    dead port 2/2 on $mux $procmux$2409.
+    dead port 1/2 on $mux $procmux$2581.
+    dead port 1/2 on $mux $procmux$2579.
+    dead port 1/2 on $mux $procmux$2203.
+    dead port 1/2 on $mux $procmux$2201.
+    dead port 2/2 on $mux $procmux$2198.
+    dead port 2/2 on $mux $procmux$2407.
+    dead port 1/2 on $mux $procmux$2572.
+    dead port 1/2 on $mux $procmux$2188.
+    dead port 1/2 on $mux $procmux$2186.
+    dead port 2/2 on $mux $procmux$2183.
+    dead port 1/2 on $mux $procmux$2570.
+    dead port 1/2 on $mux $procmux$2175.
+    dead port 1/2 on $mux $procmux$2173.
+    dead port 2/2 on $mux $procmux$2170.
+    dead port 1/2 on $mux $procmux$2563.
+    dead port 1/2 on $mux $procmux$2561.
+    dead port 1/2 on $mux $procmux$2162.
+    dead port 1/2 on $mux $procmux$2160.
+    dead port 2/2 on $mux $procmux$2157.
+    dead port 2/2 on $mux $procmux$2155.
+    dead port 1/2 on $mux $procmux$2145.
+    dead port 1/2 on $mux $procmux$2143.
+    dead port 2/2 on $mux $procmux$2140.
+    dead port 2/2 on $mux $procmux$2138.
+    dead port 1/2 on $mux $procmux$2554.
+    dead port 1/2 on $mux $procmux$2128.
+    dead port 1/2 on $mux $procmux$2126.
+    dead port 2/2 on $mux $procmux$2123.
+    dead port 2/2 on $mux $procmux$2121.
+    dead port 1/2 on $mux $procmux$2552.
+    dead port 1/2 on $mux $procmux$2111.
+    dead port 1/2 on $mux $procmux$2109.
+    dead port 2/2 on $mux $procmux$2106.
+    dead port 2/2 on $mux $procmux$2104.
+    dead port 1/2 on $mux $procmux$2545.
+    dead port 1/2 on $mux $procmux$2095.
+    dead port 1/2 on $mux $procmux$2093.
+    dead port 2/2 on $mux $procmux$2090.
+    dead port 2/2 on $mux $procmux$2088.
+    dead port 1/2 on $mux $procmux$2611.
+    dead port 1/2 on $mux $procmux$2543.
+    dead port 2/2 on $mux $procmux$2540.
+    dead port 1/2 on $mux $procmux$2079.
+    dead port 1/2 on $mux $procmux$2077.
+    dead port 2/2 on $mux $procmux$2074.
+    dead port 2/2 on $mux $procmux$2072.
+    dead port 1/2 on $mux $procmux$2063.
+    dead port 1/2 on $mux $procmux$2061.
+    dead port 2/2 on $mux $procmux$2058.
+    dead port 2/2 on $mux $procmux$2056.
+    dead port 1/2 on $mux $procmux$2398.
+    dead port 1/2 on $mux $procmux$2029.
+    dead port 1/2 on $mux $procmux$2023.
+    dead port 1/2 on $mux $procmux$2017.
+    dead port 1/2 on $mux $procmux$2011.
+    dead port 1/2 on $mux $procmux$2005.
+    dead port 1/2 on $mux $procmux$1999.
+    dead port 1/2 on $mux $procmux$1993.
+    dead port 1/2 on $mux $procmux$1991.
+    dead port 1/2 on $mux $procmux$1984.
+    dead port 1/2 on $mux $procmux$1982.
+    dead port 1/2 on $mux $procmux$1975.
+    dead port 1/2 on $mux $procmux$1973.
+    dead port 1/2 on $mux $procmux$1966.
+    dead port 1/2 on $mux $procmux$1964.
+    dead port 1/2 on $mux $procmux$1957.
+    dead port 1/2 on $mux $procmux$1955.
+    dead port 1/2 on $mux $procmux$1948.
+    dead port 1/2 on $mux $procmux$1946.
+    dead port 1/2 on $mux $procmux$1939.
+    dead port 1/2 on $mux $procmux$1937.
+    dead port 2/2 on $mux $procmux$1934.
+    dead port 1/2 on $mux $procmux$1926.
+    dead port 1/2 on $mux $procmux$1924.
+    dead port 2/2 on $mux $procmux$1921.
+    dead port 1/2 on $mux $procmux$2396.
+    dead port 1/2 on $mux $procmux$2532.
+    dead port 1/2 on $mux $procmux$2530.
+    dead port 1/2 on $mux $procmux$1913.
+    dead port 1/2 on $mux $procmux$1911.
+    dead port 2/2 on $mux $procmux$1908.
+    dead port 2/2 on $mux $procmux$2393.
+    dead port 2/2 on $mux $procmux$2527.
+    dead port 1/2 on $mux $procmux$1900.
+    dead port 1/2 on $mux $procmux$1898.
+    dead port 2/2 on $mux $procmux$1895.
+    dead port 2/2 on $mux $procmux$2391.
+    dead port 1/2 on $mux $procmux$1885.
+    dead port 1/2 on $mux $procmux$1883.
+    dead port 2/2 on $mux $procmux$1880.
+    dead port 1/2 on $mux $procmux$2519.
+    dead port 1/2 on $mux $procmux$1872.
+    dead port 1/2 on $mux $procmux$1870.
+    dead port 2/2 on $mux $procmux$1867.
+    dead port 1/2 on $mux $procmux$2517.
+    dead port 2/2 on $mux $procmux$2514.
+    dead port 1/2 on $mux $procmux$1859.
+    dead port 1/2 on $mux $procmux$1857.
+    dead port 2/2 on $mux $procmux$1854.
+    dead port 2/2 on $mux $procmux$1852.
+    dead port 1/2 on $mux $procmux$1842.
+    dead port 1/2 on $mux $procmux$1840.
+    dead port 2/2 on $mux $procmux$1837.
+    dead port 2/2 on $mux $procmux$1835.
+    dead port 1/2 on $mux $procmux$2605.
+    dead port 1/2 on $mux $procmux$1825.
+    dead port 1/2 on $mux $procmux$1823.
+    dead port 2/2 on $mux $procmux$1820.
+    dead port 2/2 on $mux $procmux$1818.
+    dead port 1/2 on $mux $procmux$1808.
+    dead port 1/2 on $mux $procmux$1806.
+    dead port 2/2 on $mux $procmux$1803.
+    dead port 2/2 on $mux $procmux$1801.
+    dead port 1/2 on $mux $procmux$2506.
+    dead port 1/2 on $mux $procmux$1792.
+    dead port 1/2 on $mux $procmux$1790.
+    dead port 2/2 on $mux $procmux$1787.
+    dead port 2/2 on $mux $procmux$1785.
+    dead port 1/2 on $mux $procmux$2504.
+    dead port 2/2 on $mux $procmux$2501.
+    dead port 1/2 on $mux $procmux$1776.
+    dead port 1/2 on $mux $procmux$1774.
+    dead port 2/2 on $mux $procmux$1771.
+    dead port 2/2 on $mux $procmux$1769.
+    dead port 1/2 on $mux $procmux$2382.
+    dead port 1/2 on $mux $procmux$1760.
+    dead port 1/2 on $mux $procmux$1758.
+    dead port 2/2 on $mux $procmux$1755.
+    dead port 2/2 on $mux $procmux$1753.
+    dead port 1/2 on $mux $procmux$2380.
+    dead port 1/2 on $mux $procmux$1726.
+    dead port 1/2 on $mux $procmux$1720.
+    dead port 1/2 on $mux $procmux$1714.
+    dead port 1/2 on $mux $procmux$1708.
+    dead port 1/2 on $mux $procmux$1702.
+    dead port 1/2 on $mux $procmux$1696.
+    dead port 1/2 on $mux $procmux$1690.
+    dead port 1/2 on $mux $procmux$1688.
+    dead port 1/2 on $mux $procmux$1681.
+    dead port 1/2 on $mux $procmux$1679.
+    dead port 1/2 on $mux $procmux$1672.
+    dead port 1/2 on $mux $procmux$1670.
+    dead port 1/2 on $mux $procmux$1663.
+    dead port 1/2 on $mux $procmux$1661.
+    dead port 1/2 on $mux $procmux$1654.
+    dead port 1/2 on $mux $procmux$1652.
+    dead port 1/2 on $mux $procmux$1645.
+    dead port 1/2 on $mux $procmux$1643.
+    dead port 1/2 on $mux $procmux$1636.
+    dead port 1/2 on $mux $procmux$1634.
+    dead port 2/2 on $mux $procmux$1631.
+    dead port 1/2 on $mux $procmux$1623.
+    dead port 1/2 on $mux $procmux$1621.
+    dead port 2/2 on $mux $procmux$1618.
+    dead port 2/2 on $mux $procmux$2377.
+    dead port 2/2 on $mux $procmux$2375.
+    dead port 1/2 on $mux $procmux$1610.
+    dead port 1/2 on $mux $procmux$1608.
+    dead port 2/2 on $mux $procmux$1605.
+    dead port 1/2 on $mux $procmux$2635.
+    dead port 1/2 on $mux $procmux$1597.
+    dead port 1/2 on $mux $procmux$1595.
+    dead port 2/2 on $mux $procmux$1592.
+    dead port 1/2 on $mux $procmux$2599.
+    dead port 1/2 on $mux $procmux$2491.
+    dead port 1/2 on $mux $procmux$1582.
+    dead port 1/2 on $mux $procmux$1580.
+    dead port 2/2 on $mux $procmux$1577.
+    dead port 1/2 on $mux $procmux$2489.
+    dead port 2/2 on $mux $procmux$2486.
+    dead port 1/2 on $mux $procmux$1569.
+    dead port 1/2 on $mux $procmux$1567.
+    dead port 2/2 on $mux $procmux$1564.
+    dead port 1/2 on $mux $procmux$1556.
+    dead port 1/2 on $mux $procmux$1554.
+    dead port 2/2 on $mux $procmux$1551.
+    dead port 2/2 on $mux $procmux$1549.
+    dead port 1/2 on $mux $procmux$2629.
+    dead port 1/2 on $mux $procmux$1539.
+    dead port 1/2 on $mux $procmux$1537.
+    dead port 2/2 on $mux $procmux$1534.
+    dead port 2/2 on $mux $procmux$1532.
+    dead port 1/2 on $mux $procmux$2478.
+    dead port 1/2 on $mux $procmux$1522.
+    dead port 1/2 on $mux $procmux$1520.
+    dead port 2/2 on $mux $procmux$1517.
+    dead port 2/2 on $mux $procmux$1515.
+    dead port 1/2 on $mux $procmux$2476.
+    dead port 1/2 on $mux $procmux$1505.
+    dead port 1/2 on $mux $procmux$1503.
+    dead port 2/2 on $mux $procmux$1500.
+    dead port 2/2 on $mux $procmux$1498.
+    dead port 1/2 on $mux $procmux$2597.
+    dead port 2/2 on $mux $procmux$2473.
+    dead port 1/2 on $mux $procmux$1489.
+    dead port 1/2 on $mux $procmux$1487.
+    dead port 2/2 on $mux $procmux$1484.
+    dead port 2/2 on $mux $procmux$1482.
+    dead port 1/2 on $mux $procmux$2623.
+    dead port 1/2 on $mux $procmux$1473.
+    dead port 1/2 on $mux $procmux$1471.
+    dead port 2/2 on $mux $procmux$1468.
+    dead port 2/2 on $mux $procmux$1466.
+    dead port 1/2 on $mux $procmux$2366.
+    dead port 1/2 on $mux $procmux$2465.
+    dead port 1/2 on $mux $procmux$2463.
+    dead port 1/2 on $mux $procmux$1457.
+    dead port 1/2 on $mux $procmux$1455.
+    dead port 2/2 on $mux $procmux$1452.
+    dead port 2/2 on $mux $procmux$1450.
+    dead port 1/2 on $mux $procmux$2364.
+    dead port 2/2 on $mux $procmux$2460.
+    dead port 2/2 on $mux $procmux$2458.
+    dead port 1/2 on $mux $procmux$2448.
+    dead port 1/2 on $mux $procmux$2446.
+    dead port 2/2 on $mux $procmux$2443.
+    dead port 2/2 on $mux $procmux$2441.
+    dead port 1/2 on $mux $procmux$2617.
+    dead port 1/2 on $mux $procmux$2431.
+    dead port 1/2 on $mux $procmux$2429.
+    dead port 2/2 on $mux $procmux$2426.
+    dead port 2/2 on $mux $procmux$2424.
+Removed 256 multiplexer ports.
+<suppressed ~1546 debug messages>
+
+3.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \p8s_open_rows.
+  Optimizing cells in module \p8s_row_bank.
+    New ctrl vector for $pmux cell $procmux$2496: { $auto$opt_reduce.cc:137:opt_pmux$2664 $procmux$2408_CTRL $procmux$2499_CMP }
+    New ctrl vector for $pmux cell $procmux$2193: { $auto$opt_reduce.cc:137:opt_pmux$2666 $procmux$2236_CTRL $procmux$2196_CMP }
+    New ctrl vector for $pmux cell $procmux$1587: { $auto$opt_reduce.cc:137:opt_pmux$2668 $procmux$1630_CTRL $procmux$1590_CMP }
+    New ctrl vector for $pmux cell $procmux$1890: { $auto$opt_reduce.cc:137:opt_pmux$2670 $procmux$1933_CTRL $procmux$1893_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2663: { $procmux$2500_CMP $procmux$2497_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2667: { $procmux$1591_CMP $procmux$1588_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2669: { $procmux$1894_CMP $procmux$1891_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2665: { $procmux$2197_CMP $procmux$2194_CMP }
+  Optimizing cells in module \p8s_row_bank.
+Performed a total of 12 changes.
+
+3.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_open_rows'.
+Computing hashes of 588 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+Finding identical cells in module `\p8s_row_bank'.
+Computing hashes of 172 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+Removed a total of 0 cells.
+
+3.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_open_rows..
+Finding unused cells or wires in module \p8s_row_bank..
+Removed 4 unused cells and 352 unused wires.
+<suppressed ~5 debug messages>
+
+3.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_open_rows.
+Optimizing module p8s_row_bank.
+
+3.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \p8s_open_rows..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \p8s_row_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~515 debug messages>
+
+3.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \p8s_open_rows.
+  Optimizing cells in module \p8s_row_bank.
+Performed a total of 0 changes.
+
+3.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_open_rows'.
+Computing hashes of 588 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+Finding identical cells in module `\p8s_row_bank'.
+Computing hashes of 168 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+Removed a total of 0 cells.
+
+3.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_open_rows..
+Finding unused cells or wires in module \p8s_row_bank..
+
+3.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_open_rows.
+Optimizing module p8s_row_bank.
+
+3.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.7. Executing FSM pass (extract and optimize FSM).
+
+3.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+3.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_open_rows..
+Finding unused cells or wires in module \p8s_row_bank..
+
+3.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_open_rows.
+Optimizing module p8s_row_bank.
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_open_rows'.
+Computing hashes of 588 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+Finding identical cells in module `\p8s_row_bank'.
+Computing hashes of 168 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+Removed a total of 0 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \p8s_open_rows..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \p8s_row_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~515 debug messages>
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \p8s_open_rows.
+  Optimizing cells in module \p8s_row_bank.
+Performed a total of 0 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_open_rows'.
+Computing hashes of 588 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+Finding identical cells in module `\p8s_row_bank'.
+Computing hashes of 168 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+Removed a total of 0 cells.
+
+3.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_open_rows..
+Finding unused cells or wires in module \p8s_row_bank..
+
+3.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_open_rows.
+Optimizing module p8s_row_bank.
+
+3.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+3.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 5 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$683 ($eq).
+Removed top 5 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$685 ($eq).
+Removed top 5 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$687 ($eq).
+Removed top 5 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$689 ($eq).
+Removed top 4 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$691 ($eq).
+Removed top 4 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$693 ($eq).
+Removed top 4 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$695 ($eq).
+Removed top 4 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$697 ($eq).
+Removed top 4 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$699 ($eq).
+Removed top 4 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$701 ($eq).
+Removed top 4 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$703 ($eq).
+Removed top 4 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$705 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$707 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$709 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$711 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$713 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$715 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$717 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$719 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$721 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$723 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$725 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$727 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$729 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$731 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$733 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$735 ($eq).
+Removed top 3 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$737 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$739 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$741 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$743 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$745 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$747 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$749 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$751 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$753 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$755 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$757 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$759 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$761 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$763 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$765 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$767 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$769 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$771 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$773 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$775 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$777 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$779 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$781 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$783 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$785 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$787 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$789 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$791 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$793 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$795 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$797 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$799 ($eq).
+Removed top 2 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$801 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$803 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$805 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$807 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$809 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$811 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$813 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$815 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$817 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$819 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$821 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$823 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$825 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$827 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$829 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$831 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$833 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$835 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$837 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$839 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$841 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$843 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$845 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$847 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$849 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$851 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$853 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$855 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$857 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$859 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$861 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$863 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$865 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$867 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$869 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$871 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$873 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$875 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$877 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$879 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$881 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$883 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$885 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$887 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$889 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$891 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$893 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$895 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$897 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$899 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$901 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$903 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$905 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$907 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$909 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$911 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$913 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$915 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$917 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$919 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$921 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$923 ($eq).
+Removed top 1 bits (of 2) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:29$924 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$925 ($eq).
+Removed top 1 bits (of 2) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:29$926 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$927 ($eq).
+Removed top 1 bits (of 2) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:29$928 ($eq).
+Removed top 1 bits (of 6) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:28$929 ($eq).
+Removed top 1 bits (of 2) from port B of cell p8s_open_rows.$eq$hardware/rtl/p8s_open_rows.sv:29$930 ($eq).
+Removed top 2 bits (of 3) from port B of cell p8s_row_bank.$procmux$1590_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank.$procmux$1630_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank.$procmux$1630_CMP1 ($eq).
+Removed top 2 bits (of 3) from port B of cell p8s_row_bank.$procmux$1893_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank.$procmux$1933_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank.$procmux$1933_CMP1 ($eq).
+Removed top 2 bits (of 3) from port B of cell p8s_row_bank.$procmux$2196_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank.$procmux$2236_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank.$procmux$2236_CMP1 ($eq).
+Removed top 2 bits (of 3) from port B of cell p8s_row_bank.$procmux$2499_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank.$procmux$2539_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank.$procmux$2539_CMP1 ($eq).
+
+3.10. Executing PEEPOPT pass (run peephole optimizers).
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_open_rows..
+Finding unused cells or wires in module \p8s_row_bank..
+
+3.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module p8s_open_rows:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module p8s_row_bank:
+  created 0 $alu and 0 $macc cells.
+
+3.13. Executing SHARE pass (SAT-based resource sharing).
+
+3.14. Executing OPT pass (performing simple optimizations).
+
+3.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_open_rows.
+Optimizing module p8s_row_bank.
+
+3.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_open_rows'.
+Computing hashes of 588 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+Finding identical cells in module `\p8s_row_bank'.
+Computing hashes of 168 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+Removed a total of 0 cells.
+
+3.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \p8s_open_rows..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \p8s_row_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~515 debug messages>
+
+3.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \p8s_open_rows.
+  Optimizing cells in module \p8s_row_bank.
+Performed a total of 0 changes.
+
+3.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_open_rows'.
+Computing hashes of 588 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+Finding identical cells in module `\p8s_row_bank'.
+Computing hashes of 168 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+Removed a total of 0 cells.
+
+3.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_open_rows..
+Finding unused cells or wires in module \p8s_row_bank..
+
+3.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_open_rows.
+Optimizing module p8s_row_bank.
+
+3.14.9. Finished fast OPT passes. (There is nothing left to do.)
+
+3.15. Executing MEMORY pass.
+
+3.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+3.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_open_rows..
+Finding unused cells or wires in module \p8s_row_bank..
+
+3.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_open_rows..
+Finding unused cells or wires in module \p8s_row_bank..
+
+3.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_open_rows..
+Finding unused cells or wires in module \p8s_row_bank..
+
+3.17. Executing OPT pass (performing simple optimizations).
+
+3.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_open_rows.
+Optimizing module p8s_row_bank.
+<suppressed ~28 debug messages>
+
+3.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_open_rows'.
+Computing hashes of 588 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+Finding identical cells in module `\p8s_row_bank'.
+Computing hashes of 160 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+Removed a total of 0 cells.
+
+3.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_open_rows..
+Finding unused cells or wires in module \p8s_row_bank..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+3.17.5. Finished fast OPT passes.
+
+3.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+3.19. Executing OPT pass (performing simple optimizations).
+
+3.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_open_rows.
+Optimizing module p8s_row_bank.
+
+3.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_open_rows'.
+Computing hashes of 588 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+Finding identical cells in module `\p8s_row_bank'.
+Computing hashes of 160 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+Removed a total of 0 cells.
+
+3.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \p8s_open_rows..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \p8s_row_bank..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~499 debug messages>
+
+3.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \p8s_open_rows.
+  Optimizing cells in module \p8s_row_bank.
+Performed a total of 0 changes.
+
+3.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_open_rows'.
+Computing hashes of 588 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+Finding identical cells in module `\p8s_row_bank'.
+Computing hashes of 160 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+Removed a total of 0 cells.
+
+3.19.6. Executing OPT_SHARE pass.
+
+3.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_open_rows..
+Finding unused cells or wires in module \p8s_row_bank..
+
+3.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_open_rows.
+Optimizing module p8s_row_bank.
+
+3.19.10. Finished fast OPT passes. (There is nothing left to do.)
+
+3.20. Executing TECHMAP pass (map to technology primitives).
+
+3.20.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~761 debug messages>
+
+3.21. Executing OPT pass (performing simple optimizations).
+
+3.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_open_rows.
+<suppressed ~1536 debug messages>
+Optimizing module p8s_row_bank.
+<suppressed ~216 debug messages>
+
+3.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_open_rows'.
+Computing hashes of 7456 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+Computing hashes of 6512 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+Computing hashes of 5948 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+Computing hashes of 5768 cells of `\p8s_open_rows'.
+Finding duplicate cells in `\p8s_open_rows'.
+<suppressed ~5064 debug messages>
+Finding identical cells in module `\p8s_row_bank'.
+Computing hashes of 1008 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+Computing hashes of 984 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+Computing hashes of 980 cells of `\p8s_row_bank'.
+Finding duplicate cells in `\p8s_row_bank'.
+<suppressed ~84 debug messages>
+Removed a total of 1716 cells.
+
+3.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_open_rows..
+Finding unused cells or wires in module \p8s_row_bank..
+Removed 0 unused cells and 1949 unused wires.
+<suppressed ~2 debug messages>
+
+3.21.5. Finished fast OPT passes.
+
+3.22. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `p8s_open_rows'. Setting top module to p8s_open_rows.
+
+3.22.1. Analyzing design hierarchy..
+Top module:  \p8s_open_rows
+Used module:     \p8s_row_bank
+
+3.22.2. Analyzing design hierarchy..
+Top module:  \p8s_open_rows
+Used module:     \p8s_row_bank
+Removed 0 unused modules.
+
+3.23. Printing statistics.
+
+=== p8s_open_rows ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1024 wires
+    12415 wire bits
+      397 public wires
+     7006 public wire bits
+       12 ports
+     1342 port bits
+     5704 cells
+      296   $_NOT_
+     5408   $_OR_
+       64 submodules
+       64   p8s_row_bank
+
+=== p8s_row_bank ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      300 wires
+     1110 wire bits
+       20 public wires
+      314 public wire bits
+       13 ports
+      192 port bits
+      980 cells
+      100   $_AND_
+       18   $_DFF_P_
+      750   $_MUX_
+       40   $_NOT_
+       72   $_OR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+    68424 p8s_open_rows
+      980 p8s_row_bank
+
+        +----------Count including submodules.
+        | 
+    20224 wires
+    83455 wire bits
+     1677 public wires
+    27102 public wire bits
+      844 ports
+    13630 port bits
+        - memories
+        - memory bits
+        - processes
+    68424 cells
+     6400   $_AND_
+     1152   $_DFF_P_
+    48000   $_MUX_
+     2856   $_NOT_
+    10016   $_OR_
+       64 submodules
+       64   p8s_row_bank
+
+3.24. Executing CHECK pass (checking for obvious problems).
+Checking module p8s_open_rows...
+Checking module p8s_row_bank...
+Found and reported 0 problems.
+
+4. Executing CHECK pass (checking for obvious problems).
+Checking module p8s_open_rows...
+Checking module p8s_row_bank...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== p8s_open_rows ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1024 wires
+    12415 wire bits
+      397 public wires
+     7006 public wire bits
+       12 ports
+     1342 port bits
+     5704 cells
+      296   $_NOT_
+     5408   $_OR_
+       64 submodules
+       64   p8s_row_bank
+
+=== p8s_row_bank ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      300 wires
+     1110 wire bits
+       20 public wires
+      314 public wire bits
+       13 ports
+      192 port bits
+      980 cells
+      100   $_AND_
+       18   $_DFF_P_
+      750   $_MUX_
+       40   $_NOT_
+       72   $_OR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+    68424 p8s_open_rows
+      980 p8s_row_bank
+
+        +----------Count including submodules.
+        | 
+    20224 wires
+    83455 wire bits
+     1677 public wires
+    27102 public wire bits
+      844 ports
+    13630 port bits
+        - memories
+        - memory bits
+        - processes
+    68424 cells
+     6400   $_AND_
+     1152   $_DFF_P_
+    48000   $_MUX_
+     2856   $_NOT_
+    10016   $_OR_
+       64 submodules
+       64   p8s_row_bank
+
+6. Executing JSON backend.

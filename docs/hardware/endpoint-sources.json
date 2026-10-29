@@ -1,0 +1,93 @@
+{
+  "reviewed_on": "2026-10-15",
+  "classification": "public primary-source endpoint and measurement-method review; calculations are not physical evidence",
+  "physical_measurements": [],
+  "sources": [
+    {
+      "id": "gms_interface",
+      "title": "Interface Solutions",
+      "url": "https://www.greenmountainsemi.com/interface-solutions",
+      "locator": "LPDDR4X/5/5X Secondary/Slave memory-side PHY entries, dated May 1 2024",
+      "scope": "manufacturer advertises a different-protocol memory-side PHY and custom services; no DDR3 endpoint, license, quote or P8S host qualification established",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "gms_hpc",
+      "title": "High-Performance Computing",
+      "url": "https://www.greenmountainsemi.com/high-performance-computing",
+      "locator": "Examples of Completed Projects",
+      "scope": "manufacturer project-experience claims only; not project-accessible NVM/PHY specifications",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "gms_ip",
+      "title": "Our IP",
+      "url": "https://www.greenmountainsemi.com/our-ip",
+      "scope": "IP development and contact/access lead; no form submitted or agreement accepted",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "smartdv_ddr3",
+      "title": "DDR3 Synthesizable Transactor",
+      "url": "https://www.smart-dv.com/simxl/ddr3.html",
+      "scope": "synthesizable verification/emulation model features; no physical DDR3 memory-side PHY or production-use rights established",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "smartdv_simxl",
+      "title": "SmartDV Newsletter Q2 2021: SimXL",
+      "url": "https://www.smart-dv.com/newsletters/2021-q2.html",
+      "scope": "verification testbench/RTL/emulator interface role; no actual DIMM pin qualification",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "samsung_axdimm",
+      "title": "Samsung Brings In-Memory Processing Power to Wider Range of Applications",
+      "revision": "August 24 2021",
+      "url": "https://news.samsung.com/global/samsung-brings-in-memory-processing-power-to-wider-range-of-applications",
+      "scope": "manufacturer DRAM research reference, excluded as DRAM-free DDR3 replacement; no unseen paper timing used",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "alliance_ddr3_reference",
+      "title": "AS4C128M8D3 1Gb x8 Automotive DDR3 datasheet",
+      "revision": "2.0, April 2016",
+      "url": "https://www.alliancememory.com/wp-content/uploads/AS4C128M8D3-12BAN_Alliance-Memory_1Gb-DDR3_128M-x8_AS4C128M8D3-Automotive-40105C_Rev-2.0.pdf",
+      "locator": "PDF pp5-8, 30-31 and 53; zero-based page labels in browser extraction",
+      "scope": "primary DDR3 command/signal/MPR/calibration reference, not proposed P8S component or complete custom-PHY specification",
+      "access_note": "Public manufacturer PDF viewed without registration; document retains Confidential marking and copyright; no redistribution permission established",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "amd_write_leveling",
+      "title": "UG586 Write Leveling",
+      "revision": "4.2, November 13 2024",
+      "url": "https://docs.amd.com/r/en-US/ug586_7Series_MIS/Write-Leveling",
+      "scope": "controller-driven DQS versus memory-device DQ feedback; not an offered memory-side implementation",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "keysight_ddr3_methods",
+      "title": "D9030DDRC DDR3 and LPDDR3 Compliance Test Application Methods of Implementation",
+      "url": "https://www.keysight.com/zm/en/assets/9922-01253/reference-guides/D9030DDRC-DDR3-Test-Software-MOI-latest.pdf",
+      "scope": "instrument-vendor method categories for separating read/write electrical/timing measurements; no equipment selection, installed software, P8S traces or compliance claim",
+      "local_path": null,
+      "sha256": null
+    }
+  ],
+  "related_ledgers": [
+    "docs/hardware/review-sources.json",
+    "docs/hardware/fast-nvm-sources.json",
+    "docs/hardware/route-sources.json"
+  ],
+  "supplier_contact_made": false,
+  "hardware_ordered": false
+}

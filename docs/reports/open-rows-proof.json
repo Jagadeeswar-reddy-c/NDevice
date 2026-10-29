@@ -1,0 +1,168 @@
+{
+  "run_date": "2026-10-29",
+  "evidence_class": "formal RTL verification and generic synthesis only",
+  "physical_measurements": [],
+  "overall": "PASS",
+  "logic_scope": "one normalized four-phase channel, 64 logical banks",
+  "source_sha256": {
+    "hardware/rtl/p8s_row_bank.sv": "350563dc59717ca9d926b9c42b308ec490dc5d353c9ef3634f25bebfb92d25b6",
+    "hardware/rtl/p8s_open_rows.sv": "614b1d04b9700cb995c4dc7162b08898bbe72794bad05c61a30895fa11c59010",
+    "hardware/formal/p8s_row_bank_formal.sv": "85eb0c64a15ce3eebb221e0fcea27436807a8304cba011803c9c93be5d432886",
+    "hardware/formal/p8s_open_rows_formal.sv": "b622155be0aafaa6096b71a55d434d67c9ccc8fcedd3281577906d27e4df1771",
+    "hardware/formal/prove_open_rows.ys": "93af294a37baa18bb29b023a046f3f4c2ac50eab946199a125373f85a523e77a",
+    "hardware/formal/prove_open_rows_channel.ys": "68a7cde3e1b6d766c55133abc8821994f9e8f699588480d4d81348a24d47138e",
+    "hardware/formal/synthesize_open_rows.ys": "63725b632d51fd78b5a49a3bfb1f3392da66d56e28b8d599f0220c0e88e4b0b1",
+    "hardware/verify_open_rows.py": "d32e78422354bc5e16f790f2a958a51f2b99891d9c569382b9c04dfe0015cf18",
+    "hardware/verification-requirements.txt": "f1ee1471c07fdee5c3241f96774a3ac8a6637ae39b6ee74968529c8fdea4db99"
+  },
+  "stages": {
+    "bank-proof": {
+      "status": "PASS",
+      "tool_exit_codes": [
+        0
+      ],
+      "expected_assertion_failure": false,
+      "required_marker_count": 1,
+      "marker_policy": "exact",
+      "observed_marker_count": 1,
+      "log": "docs/reports/open-rows-bank-proof.log",
+      "log_sha256": "1cab117c148c72cfcc9d2c94e2a6c18e1f143b29fcf5bf12169126db0ff31629"
+    },
+    "negative-ap": {
+      "status": "PASS",
+      "tool_exit_codes": [
+        1
+      ],
+      "expected_assertion_failure": true,
+      "required_marker_count": 1,
+      "marker_policy": "exact",
+      "observed_marker_count": 1,
+      "log": "docs/reports/open-rows-negative-ap.log",
+      "log_sha256": "4f66d679190df3bf92a3fdb5bd60d503685b31af4d69a37bebed4f7b03d7ba22"
+    },
+    "negative-slot": {
+      "status": "PASS",
+      "tool_exit_codes": [
+        1
+      ],
+      "expected_assertion_failure": true,
+      "required_marker_count": 1,
+      "marker_policy": "exact",
+      "observed_marker_count": 1,
+      "log": "docs/reports/open-rows-negative-slot.log",
+      "log_sha256": "b6eb808ca06f9d52d0bd9783dbad357ddc5bf8289bbfa021628732e5b9e582af"
+    },
+    "channel-proof": {
+      "status": "PASS",
+      "tool_exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_assertion_failure": false,
+      "required_marker_count": 64,
+      "marker_policy": "exact",
+      "observed_marker_count": 64,
+      "log": "docs/reports/open-rows-channel-proof.log",
+      "log_sha256": "51abbed41c7110fff9b89d98cbc587f23bb9a3291d606f6750abfb2e346203f0"
+    },
+    "synthesis": {
+      "status": "PASS",
+      "tool_exit_codes": [
+        0
+      ],
+      "expected_assertion_failure": false,
+      "required_marker_count": null,
+      "marker_policy": "at_least_one",
+      "observed_marker_count": 3,
+      "log": "docs/reports/open-rows-synthesis.log",
+      "log_sha256": "81586a836a891681b2dfbe130ad8d6e6a9744b8c5ce0f18aa976dda149d114c1"
+    }
+  },
+  "tool_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+  "bank_partitions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "expanded_script_sha256": {
+    ".tools/hdl-work/prove-row-banks-0.ys": "f84ce77768eca64fc368d419ad3aa357d807dc4e736f357f32def3c368276c62",
+    ".tools/hdl-work/prove-row-banks-1.ys": "c69fb1414b4e9038e4ddb0c1624b89a275a0ad28f07424bda2d2ed288d57d24c",
+    ".tools/hdl-work/prove-row-banks-2.ys": "7d6cd2756992bbb5be94c7c272052969acaa60678b79786453900c82a20b8f11",
+    ".tools/hdl-work/prove-row-banks-3.ys": "cb94dc699c88ee5ffd0a36ce5580fe388d1080bdbb6d3a809e4d51173dfbcb89"
+  },
+  "negative_controls": {
+    "negative-ap": {
+      "mutation": "Accept unsupported AP reads/writes without a fault",
+      "mutant_sha256": "5dbd0a3b636875a646a322d3588d64e34ad6ffa5a0d8a2d90310af0d75bd77f2",
+      "script_sha256": "84ccb536e75aa599154240c9a50bdeb0616965e4c4e3e8f80640abcd6f0c5e70"
+    },
+    "negative-slot": {
+      "mutation": "Drop slot from PREA rank decode, closing the other slot's rank too",
+      "mutant_sha256": "fb06ec52474bf7bb5059259a2996ec188070a88f6382f07e4147ebb5bdba6b87",
+      "script_sha256": "0327b334412304491794185e9c68ef5777297aa04d722fcb9650e1d8e17fd083"
+    }
+  }
+}

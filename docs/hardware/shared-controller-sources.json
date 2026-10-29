@@ -1,0 +1,54 @@
+{
+  "reviewed_on": "2026-10-15",
+  "classification": "reference host geometry, development tools and proposed controller design; no P8S physical measurements",
+  "physical_measurements": [],
+  "sources": [
+    {
+      "id": "intel_comet_lake",
+      "title": "10th Generation Intel Core Processors Datasheet Volume 1",
+      "revision": "615211-008, February 2022",
+      "url": "https://cdrdv2-public.intel.com/615211/615211-008.pdf",
+      "locator": "printed p18 Table 2-4; p20 Table 2-10; p22 frequency selection",
+      "scope": "standard desktop UDIMM geometry and host timing support, not NVM-module compatibility or a fabrication pinout",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "kingston_32gb_reference",
+      "title": "KVR32N22D8/32 module datasheet",
+      "url": "https://www.kingston.com/datasheets/KVR32N22D8_32.pdf",
+      "scope": "32 GB-labeled dual-rank x8 DRAM module reference only; not proposed P8S memory media or verified fixture QVL",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "st_spd_reference",
+      "title": "M34E04 EE1004 EEPROM",
+      "url": "https://www.st.com/en/memories/m34e04.html",
+      "scope": "SPD configuration EEPROM role only; no payload capacity or selected production BOM",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "yosys_sat",
+      "title": "Yosys SAT command documentation",
+      "url": "https://yosyshq.readthedocs.io/projects/yosys/en/v0.51/cmd/sat.html",
+      "scope": "formal proof and failure option semantics; actual tool identifies itself as Yosys 0.70 and its logs/version are retained separately",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "yowasp",
+      "title": "YoWASP project usage",
+      "url": "https://yowasp.org/",
+      "scope": "author's Python/WASM packaging instructions; YoWASP identifies itself as unofficial packaging; installed only as optional development tooling",
+      "local_path": null,
+      "sha256": null
+    }
+  ],
+  "formal_evidence": "docs/reports/shared-address-proof.json",
+  "additional_formal_evidence": ["docs/reports/open-rows-proof.json"],
+  "related_ledgers": ["docs/hardware/endpoint-sources.json", "docs/hardware/route-sources.json"],
+  "supplier_contact_made": false,
+  "hardware_ordered": false
+}

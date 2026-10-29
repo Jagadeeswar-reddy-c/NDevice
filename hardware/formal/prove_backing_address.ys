@@ -1,0 +1,20 @@
+# Run from the repository/workspace root:
+#   yosys -s hardware/formal/prove_backing_address.ys
+#
+# This is a two-state combinational proof, not a DDR4 protocol, timing,
+# metastability, electrical, endurance, persistence, or capacity measurement.
+read_verilog -formal -sv hardware/rtl/p8s_backing_address.sv
+read_verilog -formal -sv hardware/formal/p8s_backing_address_formal.sv
+prep -top p8s_backing_address_formal -flatten
+
+# SAT assertion proving does not consume cover cells. Remove those cells,
+# then prove all field, partition, boundary, and two-request properties.
+chformal -cover -remove
+# Recent Yosys frontends use $check cells; SAT consumes the lowered forms.
+chformal -lower
+sat -verify -prove-asserts -set-def-inputs
+
+# Produce an explicit satisfying boundary model. The requests are free input
+# tuples, so this also shows that both endpoints of the full 37-bit range can
+# occur without assumptions on a nonexistent backend or host controller.
+sat -set request_a 37'd0 -set request_b 37'h1fffffffff -show request_a -show request_b -show address_a -show address_b

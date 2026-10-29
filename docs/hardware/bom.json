@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-14",
+  "classification": "proposed hardware plan; unbuilt and unmeasured",
+  "procurement_authorized": false,
+  "hardware_ordered": false,
+  "prototype": {
+    "external_memory_part": "MR5A16ACYS35",
+    "external_capacity_bytes": 4194304,
+    "organization": "one x16 asynchronous bank",
+    "controller_board": "Digilent Cmod A7-35T",
+    "board_sku": "410-328-35",
+    "board_selection_status": "conditional recommendation; revision, electrical, thermal and timing gates remain",
+    "onboard_sram_policy": "512 KiB onboard SRAM must be disclosed, disabled and unused for workload/cache; any FPGA boot ROM and transaction registers must be disclosed separately when implemented",
+    "ddr_policy": "No DDR DRAM or DRAM cache allowed; reviewed public board inventory shows SRAM and QSPI flash, no DDR device; actual revision/assembly verification remains"
+  },
+  "items": [
+    {
+      "id": "fpga_board",
+      "description": "Digilent Cmod A7-35T",
+      "manufacturer": "Digilent",
+      "manufacturer_sku": "410-328-35",
+      "distributor_sku": "1286-1130-ND",
+      "quantity": 1,
+      "unit_price": 104,
+      "currency": "USD",
+      "extended_price": 104,
+      "price_classification": "public distributor quantity-one listing snapshot; not a binding quote",
+      "supplier": "DigiKey US",
+      "source_url": "https://www.digikey.com/en/products/detail/digilent-inc/410-328-35/6133793",
+      "observed_date": "2026-10-14",
+      "reported_stock_units": 980,
+      "stock_classification": "public listing snapshot; recheck before any authorized order",
+      "manufacturer_lead_time_weeks": 4,
+      "tax_shipping_tariff": "not included or calculated; destination unknown for this US listing",
+      "owned": false,
+      "ordered": false
+    },
+    {
+      "id": "mram",
+      "description": "32 Mbit x16 Toggle MRAM, exact TSOP54 part",
+      "manufacturer": "Everspin",
+      "manufacturer_sku": "MR5A16ACYS35",
+      "distributor_sku": "819-MR5A16ACYS35-ND",
+      "quantity": 1,
+      "unit_price": 110.09,
+      "currency": "USD",
+      "extended_price": 110.09,
+      "price_classification": "public distributor quantity-one tray listing snapshot; not a binding quote",
+      "supplier": "DigiKey US",
+      "source_url": "https://www.digikey.com/en/products/detail/everspin-technologies-inc/MR5A16ACYS35/13157972",
+      "observed_date": "2026-10-14",
+      "reported_stock_units": 351,
+      "stock_classification": "public listing snapshot; recheck before any authorized order",
+      "manufacturer_lead_time_weeks": 26,
+      "tax_shipping_tariff": "not included or calculated; destination unknown for this US listing",
+      "electrical_attributes_authority": "manufacturer MR5A16A v1.1 datasheet, not distributor metadata",
+      "engineering_grade": "industrial C grade, -40 to +85 degrees C; manufacturer printed p12 Figure 4.1/Table 4.1",
+      "aec_q100_qualification": "manufacturer printed p1 states these products are not AEC Q-100 qualified",
+      "distributor_metadata_conflict": "DigiKey attributes list Automotive/AEC-Q100; use its listing only for price/stock, not engineering grade or qualification",
+      "owned": false,
+      "ordered": false
+    },
+    {
+      "id": "mram_carrier",
+      "description": "Custom carrier PCB for TSOP54 MRAM and Cmod DIP/Pmod connections",
+      "quantity": 1,
+      "unit_price": null,
+      "currency": null,
+      "extended_price": null,
+      "price_classification": "quote required; unknown, not zero",
+      "design_gate": "Schematic, footprint, stackup, ground return, trace lengths and fabrication/assembly quote required",
+      "source_url": null,
+      "ordered": false
+    },
+    {
+      "id": "passives",
+      "description": "Local decoupling, bulk capacitors, pullups and any source termination",
+      "quantity": null,
+      "unit_price": null,
+      "currency": null,
+      "extended_price": null,
+      "price_classification": "quote required; unknown, not zero",
+      "design_gate": "Exact values, voltage ratings, placement, quantities and supplier quotes follow electrical review",
+      "source_url": null,
+      "ordered": false
+    },
+    {
+      "id": "power_supervisor",
+      "description": "Startup/brownout supervisor and hardware write-inhibit/output gating",
+      "quantity": null,
+      "unit_price": null,
+      "currency": null,
+      "extended_price": null,
+      "price_classification": "quote required; unknown, not zero",
+      "design_gate": "Thresholds, tolerances, delay and unconfigured-FPGA behavior require design and quote",
+      "source_url": null,
+      "ordered": false
+    },
+    {
+      "id": "mram_supply",
+      "description": "Regulated and switchable MRAM supply plus current sensing",
+      "quantity": 1,
+      "unit_price": null,
+      "currency": null,
+      "extended_price": null,
+      "price_classification": "quote required; unknown, not zero",
+      "design_gate": "Separate qualified operating point or justified board rail; rail tolerance, headroom and thermal review required",
+      "source_url": null,
+      "ordered": false
+    },
+    {
+      "id": "io_isolation",
+      "description": "Power-off protection/isolation for MRAM signals during independently cut supply",
+      "quantity": null,
+      "unit_price": null,
+      "currency": null,
+      "extended_price": null,
+      "price_classification": "quote required; unknown, not zero",
+      "design_gate": "42-signal fault behavior and added delay need specification; architecture and quantity unresolved",
+      "source_url": null,
+      "ordered": false
+    },
+    {
+      "id": "connectors",
+      "description": "DIP sockets/headers, Pmod ground/power connections and probe points",
+      "quantity": null,
+      "unit_price": null,
+      "currency": null,
+      "extended_price": null,
+      "price_classification": "quote required; unknown, not zero",
+      "design_gate": "Actual footprint, signal integrity, mounting and quote required",
+      "source_url": null,
+      "ordered": false
+    },
+    {
+      "id": "usb_cable",
+      "description": "Micro-USB cable for onboard programming/UART/power",
+      "quantity": 1,
+      "unit_price": null,
+      "currency": null,
+      "extended_price": null,
+      "price_classification": "quote required; unknown, not zero",
+      "design_gate": "Not assumed included; compatible cable and quote or confirmed existing cable required",
+      "source_url": null,
+      "ordered": false
+    },
+    {
+      "id": "oscilloscope",
+      "description": "Oscilloscope and suitable probes for pin/rail timing",
+      "quantity": 1,
+      "unit_price": null,
+      "currency": null,
+      "extended_price": null,
+      "price_classification": "quote required; unknown, not zero",
+      "design_gate": "Instrument bandwidth, loading and channel budget selected from test requirements; owned equipment unknown",
+      "source_url": null,
+      "ordered": false
+    },
+    {
+      "id": "logic_analysis",
+      "description": "Logic analyzer or documented FPGA capture path for transaction/address/data verification",
+      "quantity": 1,
+      "unit_price": null,
+      "currency": null,
+      "extended_price": null,
+      "price_classification": "quote required; unknown, not zero",
+      "design_gate": "Instrument or capture architecture and timing accuracy require selection; quote required if purchased",
+      "source_url": null,
+      "ordered": false
+    },
+    {
+      "id": "bench_supply",
+      "description": "Controlled bench supply and cutoff/brownout fixture",
+      "quantity": 1,
+      "unit_price": null,
+      "currency": null,
+      "extended_price": null,
+      "price_classification": "quote required; unknown, not zero",
+      "design_gate": "Current capacity, cutoff profile, safety and rail isolation required; quote required",
+      "source_url": null,
+      "ordered": false
+    },
+    {
+      "id": "thermal_measurement",
+      "description": "Temperature/current measurement accessories",
+      "quantity": null,
+      "unit_price": null,
+      "currency": null,
+      "extended_price": null,
+      "price_classification": "quote required; unknown, not zero",
+      "design_gate": "Probe/shunt/thermometer choice, calibration and quote required",
+      "source_url": null,
+      "ordered": false
+    },
+    {
+      "id": "assembly",
+      "description": "TSOP soldering/assembly and inspection consumables or service",
+      "quantity": null,
+      "unit_price": null,
+      "currency": null,
+      "extended_price": null,
+      "price_classification": "quote required; unknown, not zero",
+      "design_gate": "User capability, assembly yield and actual quote unresolved",
+      "source_url": null,
+      "ordered": false
+    }
+  ],
+  "costs": {
+    "currency": "USD",
+    "partial_known_subtotal": 214.09,
+    "subtotal_item_ids": [
+      "fpga_board",
+      "mram"
+    ],
+    "complete_budget": null,
+    "unpriced_item_count": 12,
+    "shipping": null,
+    "tax": null,
+    "tariffs": null,
+    "foreign_exchange_conversion": null,
+    "scope": "Two quantity-one component prices only. Excludes carrier fabrication/assembly, passives, supervision, supply/isolation, cabling, equipment, shipping, tax and tariffs. No EUR or landed-cost estimate."
+  },
+  "pin_budget": {
+    "classification": "proposed allocation; no PCB or XDC implementation validated",
+    "required_mram_signals": 42,
+    "address_signals": 21,
+    "data_signals": 16,
+    "enables": 3,
+    "byte_enables": 2,
+    "direct_dip_gpio": 44,
+    "dip_gpio_banks": {
+      "16": 5,
+      "34": 23,
+      "35": 16
+    },
+    "pmod_gpio": 8,
+    "pmod_bank": 14,
+    "spare_dip_gpio": 2,
+    "total_spare_gpio": 10,
+    "excluded_dip_pins": {
+      "15": "scaled analog input",
+      "16": "scaled analog input",
+      "24": "VU power; near 5 V when USB powered",
+      "25": "ground"
+    },
+    "proposed_address_dip_pins": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "proposed_data_dip_pins": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "proposed_controls_dip_pins": {
+      "CE_n": 42,
+      "OE_n": 43,
+      "WE_n": 44,
+      "LB_n": 45,
+      "UB_n": 46
+    },
+    "spare_dip_pins": [
+      47,
+      48
+    ],
+    "pmod_pin_numbers": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      8,
+      9,
+      10
+    ],
+    "io_standard": "LVCMOS33; banks supplied from board VCC3V3 in reviewed schematic",
+    "uart_fpga_package_pins": {
+      "tx_input_to_usb": "J17",
+      "rx_output_from_usb": "J18"
+    },
+    "clock": {
+      "input_mhz": 12,
+      "fpga_package_pin": "L17",
+      "proposed_controller_clock_mhz": 100,
+      "status": "MMCM configuration, constraints and timing closure required"
+    }
+  },
+  "engineering_gates": [
+    "Confirm supplied board revision against Rev B manual/B.1 public schematic and inspect assembly for no DDR DRAM.",
+    "Hold onboard SRAM CE/OE/WE inactive; prohibit FPGA SRAM payload caching/staging in main-memory test.",
+    "Review MR5 0.600 W package rating versus 0.648 W at 3.6 V and 180 mA; nominal 3.3 V gives 0.594 W and board rail maximum 3.465 V gives 0.6237 W. These are budget calculations, not physical measurements.",
+    "Shared board VCC3V3 regulator limit is 0.6 A total, not free peripheral capacity; loaded headroom and transient response unknown.",
+    "Verify electrical VIH/VIL/VOH/VOL, output load, overshoot, rail tolerances and power-off back-powering for exact board/device revisions.",
+    "Use short PCB routes and ground return; 42 direct DIP signals have no series protection. Pmod has 200 ohm series resistors and is reserved for slow diagnostics/control.",
+    "No 100 MHz/40 ns waveform is validated by board selection or software simulation; timing closure and pin/rail measurements remain.",
+    "All acquisitions, spending and orders require explicit user authorization."
+  ],
+  "sources": [
+    {
+      "id": "board_product",
+      "url": "https://digilent.com/shop/cmod-a7-35t-breadboardable-artix-7-fpga-module/",
+      "title": "Cmod A7-35T product page",
+      "retrieved_date": "2026-10-14",
+      "locator": "SKU and system/expansion features; manufacturer price observed $107, not used in subtotal"
+    },
+    {
+      "id": "board_manual",
+      "url": "https://digilent.com/reference/_media/reference/programmable-logic/cmod-a7/cmod_a7_rm.pdf",
+      "title": "Cmod A7 Reference Manual",
+      "revision": "Rev B; revised October 4, 2019; DOC 502-328",
+      "retrieved_date": "2026-10-14",
+      "locator": "pp1-3 inventory/power; p6 clock/UART; pp8-11 DIP/voltage/Pmod",
+      "sha256": null,
+      "access": "web PDF extraction succeeded; direct local download blocked by HTTP challenge"
+    },
+    {
+      "id": "board_schematic",
+      "url": "https://digilent.com/reference/_media/reference/programmable-logic/cmod-a7/cmod_a7_sch.pdf",
+      "title": "Cmod A7 schematic",
+      "revision": "B.1; 2016-02-09; DOC 500-328; seven sheets",
+      "retrieved_date": "2026-10-14",
+      "locator": "sheets1,3 GPIO; sheet4 VCCO; sheet6 SRAM; sheet7 supply; sheet5 intentionally blank",
+      "sha256": null,
+      "access": "web PDF extraction succeeded; direct local download blocked by HTTP challenge"
+    },
+    {
+      "id": "board_xdc",
+      "url": "https://raw.githubusercontent.com/Digilent/digilent-xdc/master/Cmod-A7-Master.xdc",
+      "title": "Official Digilent Cmod-A7 Master XDC",
+      "revision": "Rev B header; master snapshot",
+      "retrieved_date": "2026-10-14",
+      "sha256": "56568DF3868EF359E938EF8DEFAB33E1814FE4153435E99E13DA9260D9DB4EAF",
+      "locator": "GPIO lines35-78, JA lines19-26, UART lines80-81, sysclk line6; count derived from44 pio declarations"
+    },
+    {
+      "id": "board_price",
+      "url": "https://www.digikey.com/en/products/detail/digilent-inc/410-328-35/6133793",
+      "title": "DigiKey 410-328-35 listing",
+      "retrieved_date": "2026-10-14",
+      "locator": "quantity1 USD104.00; reported stock980; not an order or binding quote"
+    },
+    {
+      "id": "mram_price",
+      "url": "https://www.digikey.com/en/products/detail/everspin-technologies-inc/MR5A16ACYS35/13157972",
+      "title": "DigiKey MR5A16ACYS35 listing",
+      "retrieved_date": "2026-10-14",
+      "locator": "quantity1 USD110.09; reported stock351; not an order or binding quote"
+    },
+    {
+      "id": "mram_datasheet",
+      "url": "https://www.everspin.com/sites/default/files/MR5A16A%20Datasheet%20v1.1.pdf",
+      "title": "MR5A16A manufacturer datasheet",
+      "revision": "v1.1; January 10, 2023",
+      "retrieved_date": "2026-10-14",
+      "locator": "Existing source catalog/review: printed p4 Table2.1 and footnote3, current and timing tables; consult docs/devices/catalog.json"
+    }
+  ]
+}

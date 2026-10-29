@@ -1,0 +1,86 @@
+{
+  "reviewed_on": "2026-10-15",
+  "classification": "manufacturer/standard/OS documentation and browser observations; no P8S physical measurements",
+  "physical_measurements": [],
+  "sources": [
+    {
+      "id": "avalanche_current_families",
+      "title": "Ava-MRAM Datasheets",
+      "url": "https://www.avalanche-technology.com/support/ava-mram-datasheets/",
+      "locator": "Space Grade/E Parallel x32; Space Grade-R Sync Parallel x32; contact footer",
+      "scope": "family densities, interface categories and public contact address only; full device timing and exact ordering codes unverified",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "avalanche_sync_viewer",
+      "title": "Synchronous Parallel Persistent SRAM x32 Memory",
+      "url": "https://www.avalanche-technology.com/resources/synchronous-parallel-persistent-sram-x32-memory/",
+      "observation_method": "browser accessibility state of manufacturer resource page and embedded viewer",
+      "observed": "embedded accessrelay.s5labs.io viewer displayed Email field and Continue button before document access",
+      "scope": "document access gate only; no timing inferred",
+      "contact_details_entered": false,
+      "form_submitted": false,
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "avalanche_contact",
+      "title": "CONTACT",
+      "url": "https://www.avalanche-technology.com/contact/",
+      "scope": "public supplier contact destination; no message sent",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "cxl30",
+      "title": "Compute Express Link Specification 3.0",
+      "url": "https://computeexpresslink.org/wp-content/uploads/2024/02/CXL-3.0-Specification.pdf",
+      "locator": "section 13, Table 13-2",
+      "scope": "device-interface latency targets and accommodation of slower persistent media; not CPU timing or zero-DDR boot proof",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "linux_cxl_early_boot",
+      "title": "CXL early boot documentation",
+      "url": "https://www.kernel.org/doc/html/latest/driver-api/cxl/linux/early-boot.html",
+      "scope": "firmware attributes/kernel policy determine ordinary SystemRAM versus driver-managed memory; no exact installed OS verified",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "supermicro_memory_support",
+      "title": "SYS-122C-TN / X14DBHM memory support and installation",
+      "url": "https://www.supermicro.com/support/manuals/product/system/sys-122c-tn/Content/component-installation/memory-support-installation/memory-support-x14dbhm.htm",
+      "scope": "reviewed CXL configurations include native DDR5; does not establish zero-DDR boot or universal impossibility",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "rtile_pcie_guide",
+      "title": "R-Tile Avalon Streaming Intel FPGA IP for PCI Express User Guide",
+      "document": "683501",
+      "url": "https://www.intel.com/programmable/technical-pdfs/683501.pdf",
+      "locator": "section 2.1 and references to CXL assets 763328 / 763513",
+      "scope": "separate interface roles and access requirements; no selected or licensed NVM endpoint",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "altera_scoped_support_reply",
+      "title": "PCIe enumeration failure for CXL IP: employee reply",
+      "url": "https://community.altera.com/discussions/ip-and-transceiver/pcie-enumeration-failure-for-cxl-ip/349586/replies/351159",
+      "scope": "reported BIOS modification for one scoped IP/platform combination; no claim about all EPYC systems or later resolution",
+      "local_path": null,
+      "sha256": null
+    }
+  ],
+  "related_ledgers": [
+    "docs/hardware/fast-nvm-sources.json",
+    "docs/hardware/review-sources.json",
+    "docs/devices/catalog.json"
+  ],
+  "supplier_contact_made": false,
+  "hardware_ordered": false
+}

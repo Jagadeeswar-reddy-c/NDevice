@@ -1,0 +1,6 @@
+arrival_ns,address,operation,size_bytes
+0,0x0,R,64
+0,0x40,W,64
+25,8,W,8
+40,0x80,R,64
+100,0x40,R,64

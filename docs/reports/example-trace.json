@@ -1,0 +1,369 @@
+{
+  "classification": "illustrative simulation; not hardware measurements",
+  "workload": {
+    "source": "CSV trace",
+    "path": "traces\\example.csv",
+    "requests": 5,
+    "observed_write_ratio": 0.4,
+    "trace_sha256": "50ee00c32b6c87018b892075bccadec3ef2fa58dd8c82635774dc6809b189984"
+  },
+  "source_sha256": {
+    "memory_sim.py": "fc72011ad7520a258238e88ed65dd3027537c8eedff6e2dfab1ef3bd0e0e6b22",
+    "workloads.py": "fe2b6965c1076068aec1d282097e19249d2ae542d081e2fffe87983777d91efa",
+    "artifacts.py": "75cc733a785ef6596813124b7bfd258a0322cf2f53036b76ef7a73dd19f64c98"
+  },
+  "physical_validation": "none; no DIMM compatibility, retention or power-loss validation",
+  "vendor_specifications_used": [],
+  "runs": [
+    {
+      "assumptions": {
+        "banks": 1,
+        "read_ns": 100,
+        "write_ns": 150,
+        "line_bytes": 64,
+        "read_jitter_ns": 20,
+        "write_jitter_ns": 30,
+        "bus_gbps": 12.8,
+        "turnaround_ns": 0,
+        "scheduler": "fifo",
+        "seed": 1,
+        "capacity_bytes": 1048576,
+        "endurance_cycles": 100,
+        "write_amplification": 1,
+        "read_energy_nj": null,
+        "write_energy_nj": null,
+        "bus_energy_pj_per_byte": null,
+        "idle_power_mw": null,
+        "cost_per_gb": null
+      },
+      "summary": {
+        "count": 5,
+        "duration_ns": 663.625,
+        "traffic_horizon_ns": 100,
+        "payload_bytes": 264,
+        "read_bytes": 192,
+        "write_bytes": 72,
+        "payload_gbps": 0.39781503107929933,
+        "read_gbps": 0.2893200226031268,
+        "write_gbps": 0.10849500847617254,
+        "reads": {
+          "count": 3,
+          "mean_ns": 397.0833333333333,
+          "p50_ns": 534.625,
+          "p95_ns": 563.625,
+          "p99_ns": 563.625,
+          "max_ns": 563.625,
+          "mean_service_ns": 96.0,
+          "mean_queue_ns": 296.0833333333333,
+          "mean_bus_wait_ns": 0.0
+        },
+        "writes": {
+          "count": 2,
+          "mean_ns": 350.8125,
+          "p50_ns": 273.0,
+          "p95_ns": 428.625,
+          "p99_ns": 428.625,
+          "max_ns": 428.625,
+          "mean_service_ns": 177.5,
+          "mean_queue_ns": 170.5,
+          "mean_bus_wait_ns": 0.0
+        },
+        "all_requests": {
+          "count": 5,
+          "mean_ns": 378.575,
+          "p50_ns": 428.625,
+          "p95_ns": 563.625,
+          "p99_ns": 563.625,
+          "max_ns": 563.625,
+          "mean_service_ns": 128.6,
+          "mean_queue_ns": 245.85,
+          "mean_bus_wait_ns": 0.0
+        },
+        "bank_media_utilization": [
+          0.9689207006969297
+        ],
+        "bank_occupied_utilization": [
+          1.0
+        ],
+        "bus_utilization": 0.031079299303070258,
+        "written_lines": 2,
+        "write_cycles_total": 2,
+        "max_line_write_cycles": 1,
+        "worn_lines": 0,
+        "over_budget_writes": 0,
+        "remaining_hottest_line_cycles": 99,
+        "capacity_bytes": 1048576,
+        "energy_nj": null,
+        "cost_assumption": null
+      }
+    },
+    {
+      "assumptions": {
+        "banks": 2,
+        "read_ns": 100,
+        "write_ns": 150,
+        "line_bytes": 64,
+        "read_jitter_ns": 20,
+        "write_jitter_ns": 30,
+        "bus_gbps": 12.8,
+        "turnaround_ns": 0,
+        "scheduler": "fifo",
+        "seed": 1,
+        "capacity_bytes": 1048576,
+        "endurance_cycles": 100,
+        "write_amplification": 1,
+        "read_energy_nj": null,
+        "write_energy_nj": null,
+        "bus_energy_pj_per_byte": null,
+        "idle_power_mw": null,
+        "cost_per_gb": null
+      },
+      "summary": {
+        "count": 5,
+        "duration_ns": 394.625,
+        "traffic_horizon_ns": 100,
+        "payload_bytes": 264,
+        "read_bytes": 192,
+        "write_bytes": 72,
+        "payload_gbps": 0.6689895470383276,
+        "read_gbps": 0.4865378523915109,
+        "write_gbps": 0.1824516946468166,
+        "reads": {
+          "count": 3,
+          "mean_ns": 205.54166666666666,
+          "p50_ns": 169.0,
+          "p95_ns": 354.625,
+          "p99_ns": 354.625,
+          "max_ns": 354.625,
+          "mean_service_ns": 96.0,
+          "mean_queue_ns": 104.54166666666667,
+          "mean_bus_wait_ns": 0.0
+        },
+        "writes": {
+          "count": 2,
+          "mean_ns": 214.3125,
+          "p50_ns": 180.0,
+          "p95_ns": 248.625,
+          "p99_ns": 248.625,
+          "max_ns": 248.625,
+          "mean_service_ns": 177.5,
+          "mean_queue_ns": 34.0,
+          "mean_bus_wait_ns": 0.0
+        },
+        "all_requests": {
+          "count": 5,
+          "mean_ns": 209.05,
+          "p50_ns": 180.0,
+          "p95_ns": 354.625,
+          "p99_ns": 354.625,
+          "max_ns": 354.625,
+          "mean_service_ns": 128.6,
+          "mean_queue_ns": 76.325,
+          "mean_bus_wait_ns": 0.0
+        },
+        "bank_media_utilization": [
+          0.9730757047830219,
+          0.656319290465632
+        ],
+        "bank_occupied_utilization": [
+          1.0,
+          0.6816598036110231
+        ],
+        "bus_utilization": 0.05226480836236934,
+        "written_lines": 2,
+        "write_cycles_total": 2,
+        "max_line_write_cycles": 1,
+        "worn_lines": 0,
+        "over_budget_writes": 0,
+        "remaining_hottest_line_cycles": 99,
+        "capacity_bytes": 1048576,
+        "energy_nj": null,
+        "cost_assumption": null
+      }
+    },
+    {
+      "assumptions": {
+        "banks": 4,
+        "read_ns": 100,
+        "write_ns": 150,
+        "line_bytes": 64,
+        "read_jitter_ns": 20,
+        "write_jitter_ns": 30,
+        "bus_gbps": 12.8,
+        "turnaround_ns": 0,
+        "scheduler": "fifo",
+        "seed": 1,
+        "capacity_bytes": 1048576,
+        "endurance_cycles": 100,
+        "write_amplification": 1,
+        "read_energy_nj": null,
+        "write_energy_nj": null,
+        "bus_energy_pj_per_byte": null,
+        "idle_power_mw": null,
+        "cost_per_gb": null
+      },
+      "summary": {
+        "count": 5,
+        "duration_ns": 273.625,
+        "traffic_horizon_ns": 100,
+        "payload_bytes": 264,
+        "read_bytes": 192,
+        "write_bytes": 72,
+        "payload_gbps": 0.964824120603015,
+        "read_gbps": 0.7016902695294656,
+        "write_gbps": 0.2631338510735496,
+        "reads": {
+          "count": 3,
+          "mean_ns": 127.66666666666667,
+          "p50_ns": 121.0,
+          "p95_ns": 169.0,
+          "p99_ns": 169.0,
+          "max_ns": 169.0,
+          "mean_service_ns": 96.0,
+          "mean_queue_ns": 26.666666666666668,
+          "mean_bus_wait_ns": 0.0
+        },
+        "writes": {
+          "count": 2,
+          "mean_ns": 214.3125,
+          "p50_ns": 180.0,
+          "p95_ns": 248.625,
+          "p99_ns": 248.625,
+          "max_ns": 248.625,
+          "mean_service_ns": 177.5,
+          "mean_queue_ns": 34.0,
+          "mean_bus_wait_ns": 0.0
+        },
+        "all_requests": {
+          "count": 5,
+          "mean_ns": 162.325,
+          "p50_ns": 169.0,
+          "p95_ns": 248.625,
+          "p99_ns": 248.625,
+          "max_ns": 248.625,
+          "mean_service_ns": 128.6,
+          "mean_queue_ns": 29.6,
+          "mean_bus_wait_ns": 0.0
+        },
+        "bank_media_utilization": [
+          0.979442667884879,
+          0.9465509365006852,
+          0.42393787117405207,
+          0.0
+        ],
+        "bank_occupied_utilization": [
+          1.0,
+          0.983097304705345,
+          0.44221105527638194,
+          0.0
+        ],
+        "bus_utilization": 0.07537688442211055,
+        "written_lines": 2,
+        "write_cycles_total": 2,
+        "max_line_write_cycles": 1,
+        "worn_lines": 0,
+        "over_budget_writes": 0,
+        "remaining_hottest_line_cycles": 99,
+        "capacity_bytes": 1048576,
+        "energy_nj": null,
+        "cost_assumption": null
+      }
+    },
+    {
+      "assumptions": {
+        "banks": 8,
+        "read_ns": 100,
+        "write_ns": 150,
+        "line_bytes": 64,
+        "read_jitter_ns": 20,
+        "write_jitter_ns": 30,
+        "bus_gbps": 12.8,
+        "turnaround_ns": 0,
+        "scheduler": "fifo",
+        "seed": 1,
+        "capacity_bytes": 1048576,
+        "endurance_cycles": 100,
+        "write_amplification": 1,
+        "read_energy_nj": null,
+        "write_energy_nj": null,
+        "bus_energy_pj_per_byte": null,
+        "idle_power_mw": null,
+        "cost_per_gb": null
+      },
+      "summary": {
+        "count": 5,
+        "duration_ns": 273.625,
+        "traffic_horizon_ns": 100,
+        "payload_bytes": 264,
+        "read_bytes": 192,
+        "write_bytes": 72,
+        "payload_gbps": 0.964824120603015,
+        "read_gbps": 0.7016902695294656,
+        "write_gbps": 0.2631338510735496,
+        "reads": {
+          "count": 3,
+          "mean_ns": 127.66666666666667,
+          "p50_ns": 121.0,
+          "p95_ns": 169.0,
+          "p99_ns": 169.0,
+          "max_ns": 169.0,
+          "mean_service_ns": 96.0,
+          "mean_queue_ns": 26.666666666666668,
+          "mean_bus_wait_ns": 0.0
+        },
+        "writes": {
+          "count": 2,
+          "mean_ns": 214.3125,
+          "p50_ns": 180.0,
+          "p95_ns": 248.625,
+          "p99_ns": 248.625,
+          "max_ns": 248.625,
+          "mean_service_ns": 177.5,
+          "mean_queue_ns": 34.0,
+          "mean_bus_wait_ns": 0.0
+        },
+        "all_requests": {
+          "count": 5,
+          "mean_ns": 162.325,
+          "p50_ns": 169.0,
+          "p95_ns": 248.625,
+          "p99_ns": 248.625,
+          "max_ns": 248.625,
+          "mean_service_ns": 128.6,
+          "mean_queue_ns": 29.6,
+          "mean_bus_wait_ns": 0.0
+        },
+        "bank_media_utilization": [
+          0.979442667884879,
+          0.9465509365006852,
+          0.42393787117405207,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bank_occupied_utilization": [
+          1.0,
+          0.983097304705345,
+          0.44221105527638194,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bus_utilization": 0.07537688442211055,
+        "written_lines": 2,
+        "write_cycles_total": 2,
+        "max_line_write_cycles": 1,
+        "worn_lines": 0,
+        "over_budget_writes": 0,
+        "remaining_hottest_line_cycles": 99,
+        "capacity_bytes": 1048576,
+        "energy_nj": null,
+        "cost_assumption": null
+      }
+    }
+  ]
+}

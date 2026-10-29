@@ -1,0 +1,79 @@
+{
+  "reviewed_on": "2026-10-14",
+  "classification": "hardware source evidence; not physical measurements",
+  "physical_measurements": [],
+  "sources": [
+    {
+      "id": "intel_desktop_ddr3",
+      "title": "Desktop 4th Generation Intel Core Processor Family Datasheet Volume 1",
+      "revision": "328897-010; March 2015",
+      "url": "https://cdrdv2-public.intel.com/328897/4th-gen-core-family-desktop-vol-1-datasheet.pdf",
+      "local_path": "docs/sources/intel-328897-010.pdf",
+      "sha256": "947f3f84d9cc7c1b89ebf29a9cd6380665b295f6d0aeb1d2ff3f2b762dfa8768",
+      "locator": "printed pp18-20, section2.1, Tables4/6",
+      "scope": "family interface limits; actual H81/i3 stock-host settings and training unmeasured"
+    },
+    {
+      "id": "emd3d256m",
+      "title": "EMD3D256M08BS1 / EMD3D256M16BS1 Datasheet",
+      "revision": "1.3; October 2018; filename has older v1.0",
+      "url": "https://www.everspin.com/sites/default/files/EMD3D256MxxBS1_datasheet_v1.0_020918.pdf",
+      "local_path": "docs/sources/emd3d256m-rev1.3.pdf",
+      "sha256": "ecdc349aad9492b50e77ae4c0761ed2f401dc742f2653fbf7b83d8d7c136e692",
+      "locator": "pp1-2; p19 Table10; p20 Table11; p24 functional limits; p25 command/persistence boundary",
+      "scope": "historical family specification; complete current order code, buffer technology, stock, cost and H81 compatibility unverified"
+    },
+    {
+      "id": "asus_h81_manual",
+      "title": "ASUS H81M-K User Guide",
+      "revision": "E8601; first edition August 2013",
+      "url": "https://dlcdnet.asus.com/pub/ASUS/mb/LGA1150/H81M-K/E8601_H81M-K.pdf",
+      "sha256": null,
+      "locator": "pp1-7/1-8, module capacity and excluded small-chip densities",
+      "scope": "manufacturer manual; web extraction available, no local copy/hash in this ledger"
+    },
+    {
+      "id": "amd_mig",
+      "title": "7-Series Memory Interface Solutions User Guide UG586",
+      "revision": "4.2; November 13, 2024",
+      "url": "https://docs.amd.com/r/en-US/ug586_7Series_MIS",
+      "sha256": null,
+      "locator": "Core Architecture and AXI4 Slave Interface Block",
+      "scope": "controller-master role; no qualified DDR3 memory endpoint identified"
+    },
+    {
+      "id": "amd_artix7",
+      "title": "AMD Artix 7 FPGA product page",
+      "url": "https://www.amd.com/en/products/adaptive-socs-and-fpgas/fpga/artix-7.html",
+      "sha256": null,
+      "locator": "DDR3-1066 product capability",
+      "scope": "advertised controller capability; not memory-endpoint qualification"
+    },
+    {
+      "id": "historical_mram_udimm",
+      "title": "Everspin Previews Upcoming Products at Electronica",
+      "revision": "November 8, 2016",
+      "url": "https://www.everspin.com/file/1198/download",
+      "sha256": null,
+      "scope": "historical1GByte quad-rank UDIMM announcement, not current supply or stock-PC compatibility evidence"
+    },
+    {
+      "id": "avalanche_parallel_lead",
+      "title": "1Gbit-8Gbit x32 Parallel MRAM Memory resource page",
+      "url": "https://www.avalanche-technology.com/resources/1gbit-8gbit-x32-parallel-mram-memory-space-grade-e/",
+      "sha256": null,
+      "scope": "research lead only; linked viewer returned no readable datasheet, no registration/contact made"
+    },
+    {
+      "id": "issi_ddr3_signal_role",
+      "title": "ISSI IS43/46TR16640ED / IS43/46TR81280ED DDR3 SDRAM datasheet",
+      "url": "https://www.issi.com/WW/pdf/43-46TR16640ED-81280ED.pdf",
+      "sha256": null,
+      "locator": "section1.3 pin descriptions",
+      "scope": "DDR3 CKE input-role reference; not H81 or NVM compatibility evidence"
+    }
+  ],
+  "existing_device_evidence": "docs/devices/catalog.json; MR5/EM064/EMD4E001G sources remain separate",
+  "supplier_contact_made": false,
+  "hardware_ordered": false
+}

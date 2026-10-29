@@ -1,0 +1,109 @@
+{
+  "reviewed_on": "2026-10-15",
+  "classification": "hardware research documentation; no P8S physical measurements",
+  "physical_measurements": [],
+  "sources": [
+    {
+      "id": "netsol32",
+      "title": "32Mb PPI MRAM S3R3216x1M",
+      "revision": "1.4, May 2025",
+      "url": "https://netsol.co.kr/wp-content/uploads/2025/05/S3R3216x1M_rev1.4.pdf",
+      "local_path": "docs/sources/netsol-s3r3216x1m-rev1.4.pdf",
+      "sha256": "40c2dc54e4303d22bf8ccbd43dca9dc60b6c6938ed61b95b7bc27dddbb7a907f",
+      "evidence_scope": "manufacturer document; specifications conditional on exact voltage and test conditions"
+    },
+    {
+      "id": "netsol64",
+      "title": "64Mb PPI MRAM S3R6416x1M",
+      "revision": "1.0, January 2025",
+      "url": "https://netsol.co.kr/wp-content/uploads/2025/01/S3R6416x1M_rev1.0.pdf",
+      "local_path": "docs/sources/netsol-s3r6416x1m-rev1.0.pdf",
+      "sha256": "2f9956e32291430e428341a98869686e153de26bcec8864a13b1829ad3f599da",
+      "evidence_scope": "manufacturer document; product list labels family engineering samples"
+    },
+    {
+      "id": "netsol16_current",
+      "title": "8Mb / 16Mb PPI MRAM M-die 1.8V",
+      "revision": "1.4, September 2026",
+      "url": "https://netsol.co.kr/wp-content/uploads/2026/10/S3R1680xxR1M_rev1.4.pdf",
+      "local_path": "docs/sources/netsol-s3r1680xxr1m-rev1.4.pdf",
+      "sha256": "f42f815bca2438a9a07092ed31cf29039e98ee72245bf15c097baa421cd0dbc6",
+      "evidence_scope": "current product-page link; removes TSOP packages"
+    },
+    {
+      "id": "netsol16_superseded",
+      "title": "8Mb / 16Mb PPI MRAM M-die 1.8V",
+      "revision": "1.3, January 2025",
+      "url": "https://netsol.co.kr/wp-content/uploads/2025/01/S3R1680xxR1M_rev1.3.pdf",
+      "local_path": "docs/sources/netsol-s3r1680xxr1m-rev1.3.pdf",
+      "sha256": "aefca27761b843455e20a4b64067968e350f0d08b35438818debd4d29528d727",
+      "evidence_scope": "superseded version retained for comparison; do not select its removed TSOP options"
+    },
+    {
+      "id": "netsol_appnote",
+      "title": "4Mb-64Mb PPI MRAM application note",
+      "revision": "1.2, September 2025; upload path 2026/05",
+      "url": "https://netsol.co.kr/wp-content/uploads/2026/05/S3Rxxxxx1M_Application_Note_rev1.2.pdf",
+      "local_path": "docs/sources/netsol-s3rxxxxx1m-appnote-rev1.2.pdf",
+      "sha256": "e66b1178961b0476aba982b20e7c77c8a7330768cbb79bcb230f7ca6fa5f1f6d",
+      "evidence_scope": "internal page buffer and page-write transfer explanation; not an independent timing override"
+    },
+    {
+      "id": "ramxeed_feram",
+      "title": "MB85R8M2TA Memory FeRAM 8Mbit",
+      "revision": "DS501-00070-2v1-E; copyright 2024",
+      "url": "https://www.ramxeed.com/assets/images/products/datasheet/FeRAM/p1/MB85R8M2TA-DS2v1-E.pdf",
+      "local_path": "docs/sources/ramxeed-mb85r8m2ta-ds2v1.pdf",
+      "sha256": "781e430986d38f0153596bad62389b64a267c3543f9dd15a6f17c01ac97e6062",
+      "evidence_scope": "manufacturer datasheet; cover 10 years versus p17 40 years retention at 85 C needs clarification"
+    },
+    {
+      "id": "ramxeed_reram",
+      "title": "MB85AS12MT Memory ReRAM 12Mbit SPI",
+      "revision": "DS501-00071-1v1-E; copyright 2024",
+      "url": "https://www.ramxeed.com/assets/images/products/datasheet/ReRAM/MB85AS12MT-DS1v1-E.pdf",
+      "local_path": "docs/sources/ramxeed-mb85as12mt-ds1v1.pdf",
+      "sha256": "214a698784b61fd5a4d018a037f405f3105cc5e320192a8f019740c3d6640ef4",
+      "evidence_scope": "manufacturer datasheet; SPI transfer is separate from internal write completion"
+    },
+    {
+      "id": "netsol_products",
+      "title": "Parallel Products",
+      "url": "https://netsol.co.kr/parallel-products/",
+      "evidence_scope": "live manufacturer listing: 32 Mb mass production, 64 Mb engineering samples; not verified stock/price",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "ramxeed_reram_products",
+      "title": "ReRAM Product List",
+      "url": "https://www.ramxeed.com/products/reram/reram-products.html",
+      "evidence_scope": "manufacturer status only: 12 Mb sales inquiry; 8 Mb mass production",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "tsmc_isscc2023",
+      "title": "TSMC Technology at 2023 ISSCC: 16 nm 32 Mb embedded STT-MRAM abstract",
+      "url": "https://research.tsmc.com/english/collaborations/events/event/conferences-9.html",
+      "evidence_scope": "manufacturer research demonstration, not orderable packaged part or P8S measurement",
+      "local_path": null,
+      "sha256": null
+    },
+    {
+      "id": "tsmc_envm",
+      "title": "Embedded Non-Volatile Memory Technology",
+      "url": "https://www.tsmc.com/schinese/dedicatedFoundry/technology/specialty/eflash",
+      "evidence_scope": "foundry platform availability; no project-accessible macro timing/license/cost established",
+      "local_path": null,
+      "sha256": null
+    }
+  ],
+  "retrieval_notes": [
+    "Local PDF copies downloaded from public manufacturer URLs without account, contact form, payment or NDA acceptance.",
+    "NETSOL documents have confidential/proprietary footer markings despite being public manufacturer downloads. No redistribution permission was established.",
+    "Avalanche older indexed parallel PDFs returned 404; no local PDF was obtained and no current specification was inferred from cached search text.",
+    "Crossbar old high-performance product brief returned 404; no archived copy or current packaged component was established.",
+    "Manufacturer marketing terminology such as virtually unlimited is not substituted for numerical endurance-table conditions."
+  ]
+}

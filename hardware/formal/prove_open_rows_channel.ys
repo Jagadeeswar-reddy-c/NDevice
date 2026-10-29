@@ -1,0 +1,6 @@
+read_verilog -formal -sv hardware/rtl/p8s_row_bank.sv hardware/rtl/p8s_open_rows.sv hardware/formal/p8s_open_rows_formal.sv
+# This direct script checks bank 0. verify_open_rows.py expands it for all 64.
+chparam -set WATCH_BANK 0 p8s_open_rows_formal
+prep -top p8s_open_rows_formal -flatten
+async2sync
+sat -verify -prove-asserts -seq 2 -tempinduct -maxsteps 4 -timeout 20

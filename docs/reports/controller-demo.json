@@ -1,0 +1,2138 @@
+{
+  "classification": "cycle-behavioral software simulation; not RTL or physical measurements",
+  "config": {
+    "capacity_bytes": 4194304,
+    "clock_ns": 10,
+    "read_access_ns": 35,
+    "read_cycle_ns": 35,
+    "write_cycle_ns": 35,
+    "write_pulse_ns": 20,
+    "write_recovery_ns": 20,
+    "turnaround_ns": 20,
+    "startup_ns": 3000000
+  },
+  "assumptions": {
+    "initial_media": "UNKNOWN; diagnostic initialization uses modeled controller writes",
+    "byte_order": "little endian",
+    "single_outstanding_request": true,
+    "commit_policy": "modeled word commit at end of write recovery",
+    "interrupted_write_policy": "current selected byte lanes UNKNOWN; earlier completed words retained",
+    "fault_sampling": "clock edges before phase completion; analog waveform not represented",
+    "startup_fast_forward": "inactive cycles skipped without shortening configured guard",
+    "response_hold_cycles": 3,
+    "demo_limits": {
+      "max_capacity_bytes": 4194304,
+      "max_cut_positions_per_fault": 1000,
+      "max_total_steps": 100000
+    },
+    "step_budget_upper_bound": 602
+  },
+  "vendor_reference": {
+    "manufacturer": "Everspin",
+    "title": "MR5A16A datasheet",
+    "revision": "v1.1, January 10, 2023",
+    "url": "https://www.everspin.com/sites/default/files/MR5A16A%20Datasheet%20v1.1.pdf",
+    "local_path": "docs/sources/mr5a16a-v1.1.pdf",
+    "sha256": "8835255eedb8788d4877477aaf5ddeea0b36cef764c59e7bdcd8f1636255f345"
+  },
+  "source_catalog_sha256": "189344e11c45e38e5313ca0f29797c117754464183dd35a3dbacf4bae7ac0283",
+  "implementation_sha256": {
+    "experiments\\controller_demo.py": "9849b0feec319b9a9635c7e1be3c822e45b8730de0a7be2cef3651ff093cc575",
+    "simulator\\controller.py": "b6e6e7f9301a16e020461ff5a09801b3799bbf77b19f4ce89fbd2f361bafc33a",
+    "simulator\\artifacts.py": "75cc733a785ef6596813124b7bfd258a0322cf2f53036b76ef7a73dd19f64c98"
+  },
+  "clean_transactions": [
+    {
+      "request": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": true,
+        "data": 287454020
+      },
+      "response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": true,
+        "data": null,
+        "error": null,
+        "known_mask": 4294967295
+      },
+      "accepted_ns": 3000010,
+      "generated_ns": 3000090,
+      "consumed_ns": 3000130,
+      "response_latency_ns": 80,
+      "acknowledgement_latency_ns": 120
+    },
+    {
+      "request": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": 0
+      },
+      "response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": 287454020,
+        "error": null,
+        "known_mask": 4294967295
+      },
+      "accepted_ns": 3000140,
+      "generated_ns": 3000240,
+      "consumed_ns": 3000250,
+      "response_latency_ns": 100,
+      "acknowledgement_latency_ns": 110
+    },
+    {
+      "request": {
+        "address": 1,
+        "size_bytes": 1,
+        "write": true,
+        "data": 170
+      },
+      "response": {
+        "address": 1,
+        "size_bytes": 1,
+        "write": true,
+        "data": null,
+        "error": null,
+        "known_mask": 255
+      },
+      "accepted_ns": 3000260,
+      "generated_ns": 3000320,
+      "consumed_ns": 3000330,
+      "response_latency_ns": 60,
+      "acknowledgement_latency_ns": 70
+    },
+    {
+      "request": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": 0
+      },
+      "response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": 287484484,
+        "error": null,
+        "known_mask": 4294967295
+      },
+      "accepted_ns": 3000340,
+      "generated_ns": 3000440,
+      "consumed_ns": 3000450,
+      "response_latency_ns": 100,
+      "acknowledgement_latency_ns": 110
+    },
+    {
+      "request": {
+        "address": 1,
+        "size_bytes": 2,
+        "write": false,
+        "data": 0
+      },
+      "response": {
+        "address": 1,
+        "size_bytes": 2,
+        "write": false,
+        "data": null,
+        "error": "misaligned_address",
+        "known_mask": 0
+      },
+      "accepted_ns": 3000460,
+      "generated_ns": 3000460,
+      "consumed_ns": 3000470,
+      "response_latency_ns": 0,
+      "acknowledgement_latency_ns": 10
+    },
+    {
+      "request": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": 0
+      },
+      "response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": 287484484,
+        "error": null,
+        "known_mask": 4294967295
+      },
+      "accepted_ns": 6000500,
+      "generated_ns": 6000580,
+      "consumed_ns": 6000590,
+      "response_latency_ns": 80,
+      "acknowledgement_latency_ns": 90
+    }
+  ],
+  "pin_ticks": [
+    {
+      "time_ns": 0,
+      "phase": "STARTUP",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000000,
+      "phase": "IDLE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": true,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000010,
+      "phase": "WRITE_PULSE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": true,
+        "we_n": false,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": true,
+        "dq_out": 13124
+      },
+      "request_ready": false,
+      "request_accepted": true,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000020,
+      "phase": "WRITE_PULSE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": true,
+        "we_n": false,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": true,
+        "dq_out": 13124
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000030,
+      "phase": "WRITE_RECOVERY",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": true,
+        "dq_out": 13124
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000040,
+      "phase": "WRITE_RECOVERY",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": true,
+        "dq_out": 13124
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000050,
+      "phase": "WRITE_PULSE",
+      "pins": {
+        "word_address": 1,
+        "ce_n": false,
+        "oe_n": true,
+        "we_n": false,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": true,
+        "dq_out": 4386
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000060,
+      "phase": "WRITE_PULSE",
+      "pins": {
+        "word_address": 1,
+        "ce_n": false,
+        "oe_n": true,
+        "we_n": false,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": true,
+        "dq_out": 4386
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000070,
+      "phase": "WRITE_RECOVERY",
+      "pins": {
+        "word_address": 1,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": true,
+        "dq_out": 4386
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000080,
+      "phase": "WRITE_RECOVERY",
+      "pins": {
+        "word_address": 1,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": true,
+        "dq_out": 4386
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000090,
+      "phase": "RESPONSE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": true,
+        "data": null,
+        "error": null,
+        "known_mask": 4294967295
+      },
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000100,
+      "phase": "RESPONSE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": true,
+        "data": null,
+        "error": null,
+        "known_mask": 4294967295
+      },
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000110,
+      "phase": "RESPONSE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": true,
+        "data": null,
+        "error": null,
+        "known_mask": 4294967295
+      },
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000120,
+      "phase": "RESPONSE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": true,
+        "data": null,
+        "error": null,
+        "known_mask": 4294967295
+      },
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000130,
+      "phase": "IDLE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": true,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": true,
+        "data": null,
+        "error": null,
+        "known_mask": 4294967295
+      }
+    },
+    {
+      "time_ns": 3000140,
+      "phase": "TURNAROUND",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": true,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000150,
+      "phase": "TURNAROUND",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000160,
+      "phase": "READ",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000170,
+      "phase": "READ",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000180,
+      "phase": "READ",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000190,
+      "phase": "READ",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000200,
+      "phase": "READ",
+      "pins": {
+        "word_address": 1,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000210,
+      "phase": "READ",
+      "pins": {
+        "word_address": 1,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000220,
+      "phase": "READ",
+      "pins": {
+        "word_address": 1,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000230,
+      "phase": "READ",
+      "pins": {
+        "word_address": 1,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000240,
+      "phase": "RESPONSE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": 287454020,
+        "error": null,
+        "known_mask": 4294967295
+      },
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000250,
+      "phase": "IDLE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": true,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": 287454020,
+        "error": null,
+        "known_mask": 4294967295
+      }
+    },
+    {
+      "time_ns": 3000260,
+      "phase": "TURNAROUND",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": true,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000270,
+      "phase": "TURNAROUND",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000280,
+      "phase": "WRITE_PULSE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": true,
+        "we_n": false,
+        "lb_n": true,
+        "ub_n": false,
+        "data_oe": true,
+        "dq_out": 43520
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000290,
+      "phase": "WRITE_PULSE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": true,
+        "we_n": false,
+        "lb_n": true,
+        "ub_n": false,
+        "data_oe": true,
+        "dq_out": 43520
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000300,
+      "phase": "WRITE_RECOVERY",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": false,
+        "data_oe": true,
+        "dq_out": 43520
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000310,
+      "phase": "WRITE_RECOVERY",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": false,
+        "data_oe": true,
+        "dq_out": 43520
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000320,
+      "phase": "RESPONSE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": {
+        "address": 1,
+        "size_bytes": 1,
+        "write": true,
+        "data": null,
+        "error": null,
+        "known_mask": 255
+      },
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000330,
+      "phase": "IDLE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": true,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": {
+        "address": 1,
+        "size_bytes": 1,
+        "write": true,
+        "data": null,
+        "error": null,
+        "known_mask": 255
+      }
+    },
+    {
+      "time_ns": 3000340,
+      "phase": "TURNAROUND",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": true,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000350,
+      "phase": "TURNAROUND",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000360,
+      "phase": "READ",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000370,
+      "phase": "READ",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000380,
+      "phase": "READ",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000390,
+      "phase": "READ",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000400,
+      "phase": "READ",
+      "pins": {
+        "word_address": 1,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000410,
+      "phase": "READ",
+      "pins": {
+        "word_address": 1,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000420,
+      "phase": "READ",
+      "pins": {
+        "word_address": 1,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000430,
+      "phase": "READ",
+      "pins": {
+        "word_address": 1,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000440,
+      "phase": "RESPONSE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": 287484484,
+        "error": null,
+        "known_mask": 4294967295
+      },
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000450,
+      "phase": "IDLE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": true,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": 287484484,
+        "error": null,
+        "known_mask": 4294967295
+      }
+    },
+    {
+      "time_ns": 3000460,
+      "phase": "RESPONSE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": true,
+      "response": {
+        "address": 1,
+        "size_bytes": 2,
+        "write": false,
+        "data": null,
+        "error": "misaligned_address",
+        "known_mask": 0
+      },
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000470,
+      "phase": "IDLE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": true,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": {
+        "address": 1,
+        "size_bytes": 2,
+        "write": false,
+        "data": null,
+        "error": "misaligned_address",
+        "known_mask": 0
+      }
+    },
+    {
+      "time_ns": 3000480,
+      "phase": "OFF",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 3000490,
+      "phase": "STARTUP",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 6000490,
+      "phase": "IDLE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": true,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 6000500,
+      "phase": "READ",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": true,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 6000510,
+      "phase": "READ",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 6000520,
+      "phase": "READ",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 6000530,
+      "phase": "READ",
+      "pins": {
+        "word_address": 0,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 6000540,
+      "phase": "READ",
+      "pins": {
+        "word_address": 1,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 6000550,
+      "phase": "READ",
+      "pins": {
+        "word_address": 1,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 6000560,
+      "phase": "READ",
+      "pins": {
+        "word_address": 1,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 6000570,
+      "phase": "READ",
+      "pins": {
+        "word_address": 1,
+        "ce_n": false,
+        "oe_n": false,
+        "we_n": true,
+        "lb_n": false,
+        "ub_n": false,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": null
+    },
+    {
+      "time_ns": 6000580,
+      "phase": "RESPONSE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": false,
+      "request_accepted": false,
+      "response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": 287484484,
+        "error": null,
+        "known_mask": 4294967295
+      },
+      "consumed_response": null
+    },
+    {
+      "time_ns": 6000590,
+      "phase": "IDLE",
+      "pins": {
+        "word_address": 0,
+        "ce_n": true,
+        "oe_n": true,
+        "we_n": true,
+        "lb_n": true,
+        "ub_n": true,
+        "data_oe": false,
+        "dq_out": null
+      },
+      "request_ready": true,
+      "request_accepted": false,
+      "response": null,
+      "consumed_response": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": 287484484,
+        "error": null,
+        "known_mask": 4294967295
+      }
+    }
+  ],
+  "media_events": [
+    {
+      "time_ns": 0,
+      "kind": "startup_started",
+      "address": null,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000000,
+      "kind": "startup_complete",
+      "address": null,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000010,
+      "kind": "request_accepted",
+      "address": 0,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000010,
+      "kind": "word_started",
+      "address": 0,
+      "byte_enable": 3,
+      "data": 13124,
+      "reason": "WRITE_PULSE"
+    },
+    {
+      "time_ns": 3000050,
+      "kind": "word_committed",
+      "address": 0,
+      "byte_enable": 3,
+      "data": 13124,
+      "reason": null
+    },
+    {
+      "time_ns": 3000050,
+      "kind": "word_started",
+      "address": 2,
+      "byte_enable": 3,
+      "data": 4386,
+      "reason": "WRITE_PULSE"
+    },
+    {
+      "time_ns": 3000090,
+      "kind": "word_committed",
+      "address": 2,
+      "byte_enable": 3,
+      "data": 4386,
+      "reason": null
+    },
+    {
+      "time_ns": 3000090,
+      "kind": "response_generated",
+      "address": 0,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000130,
+      "kind": "response_consumed",
+      "address": 0,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000140,
+      "kind": "request_accepted",
+      "address": 0,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000160,
+      "kind": "word_started",
+      "address": 0,
+      "byte_enable": 3,
+      "data": null,
+      "reason": "READ"
+    },
+    {
+      "time_ns": 3000200,
+      "kind": "word_sampled",
+      "address": 0,
+      "byte_enable": 3,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000200,
+      "kind": "word_started",
+      "address": 2,
+      "byte_enable": 3,
+      "data": null,
+      "reason": "READ"
+    },
+    {
+      "time_ns": 3000240,
+      "kind": "word_sampled",
+      "address": 2,
+      "byte_enable": 3,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000240,
+      "kind": "response_generated",
+      "address": 0,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000250,
+      "kind": "response_consumed",
+      "address": 0,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000260,
+      "kind": "request_accepted",
+      "address": 1,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000280,
+      "kind": "word_started",
+      "address": 0,
+      "byte_enable": 2,
+      "data": 43520,
+      "reason": "WRITE_PULSE"
+    },
+    {
+      "time_ns": 3000320,
+      "kind": "word_committed",
+      "address": 0,
+      "byte_enable": 2,
+      "data": 43520,
+      "reason": null
+    },
+    {
+      "time_ns": 3000320,
+      "kind": "response_generated",
+      "address": 1,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000330,
+      "kind": "response_consumed",
+      "address": 1,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000340,
+      "kind": "request_accepted",
+      "address": 0,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000360,
+      "kind": "word_started",
+      "address": 0,
+      "byte_enable": 3,
+      "data": null,
+      "reason": "READ"
+    },
+    {
+      "time_ns": 3000400,
+      "kind": "word_sampled",
+      "address": 0,
+      "byte_enable": 3,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000400,
+      "kind": "word_started",
+      "address": 2,
+      "byte_enable": 3,
+      "data": null,
+      "reason": "READ"
+    },
+    {
+      "time_ns": 3000440,
+      "kind": "word_sampled",
+      "address": 2,
+      "byte_enable": 3,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000440,
+      "kind": "response_generated",
+      "address": 0,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000450,
+      "kind": "response_consumed",
+      "address": 0,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000460,
+      "kind": "request_accepted",
+      "address": 1,
+      "byte_enable": null,
+      "data": null,
+      "reason": "misaligned_address"
+    },
+    {
+      "time_ns": 3000460,
+      "kind": "response_generated",
+      "address": null,
+      "byte_enable": null,
+      "data": null,
+      "reason": "misaligned_address"
+    },
+    {
+      "time_ns": 3000470,
+      "kind": "response_consumed",
+      "address": 1,
+      "byte_enable": null,
+      "data": null,
+      "reason": "misaligned_address"
+    },
+    {
+      "time_ns": 3000480,
+      "kind": "power_off",
+      "address": null,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 3000490,
+      "kind": "startup_started",
+      "address": null,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 6000490,
+      "kind": "startup_complete",
+      "address": null,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 6000500,
+      "kind": "request_accepted",
+      "address": 0,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 6000500,
+      "kind": "word_started",
+      "address": 0,
+      "byte_enable": 3,
+      "data": null,
+      "reason": "READ"
+    },
+    {
+      "time_ns": 6000540,
+      "kind": "word_sampled",
+      "address": 0,
+      "byte_enable": 3,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 6000540,
+      "kind": "word_started",
+      "address": 2,
+      "byte_enable": 3,
+      "data": null,
+      "reason": "READ"
+    },
+    {
+      "time_ns": 6000580,
+      "kind": "word_sampled",
+      "address": 2,
+      "byte_enable": 3,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 6000580,
+      "kind": "response_generated",
+      "address": 0,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    },
+    {
+      "time_ns": 6000590,
+      "kind": "response_consumed",
+      "address": 0,
+      "byte_enable": null,
+      "data": null,
+      "reason": null
+    }
+  ],
+  "final_clean_bytes": [
+    68,
+    170,
+    34,
+    17
+  ],
+  "fault_sweep": [
+    {
+      "fault": "power_loss",
+      "cut_cycle": 1,
+      "cut_offset_ns": 10,
+      "phase_before_cut": "WRITE_PULSE",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        null,
+        null,
+        187,
+        170
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 4294901760
+      }
+    },
+    {
+      "fault": "power_loss",
+      "cut_cycle": 2,
+      "cut_offset_ns": 20,
+      "phase_before_cut": "WRITE_PULSE",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        null,
+        null,
+        187,
+        170
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 4294901760
+      }
+    },
+    {
+      "fault": "power_loss",
+      "cut_cycle": 3,
+      "cut_offset_ns": 30,
+      "phase_before_cut": "WRITE_RECOVERY",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        null,
+        null,
+        187,
+        170
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 4294901760
+      }
+    },
+    {
+      "fault": "power_loss",
+      "cut_cycle": 4,
+      "cut_offset_ns": 40,
+      "phase_before_cut": "WRITE_RECOVERY",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        null,
+        null,
+        187,
+        170
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 4294901760
+      }
+    },
+    {
+      "fault": "power_loss",
+      "cut_cycle": 5,
+      "cut_offset_ns": 50,
+      "phase_before_cut": "WRITE_PULSE",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        68,
+        51,
+        null,
+        null
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 65535
+      }
+    },
+    {
+      "fault": "power_loss",
+      "cut_cycle": 6,
+      "cut_offset_ns": 60,
+      "phase_before_cut": "WRITE_PULSE",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        68,
+        51,
+        null,
+        null
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 65535
+      }
+    },
+    {
+      "fault": "power_loss",
+      "cut_cycle": 7,
+      "cut_offset_ns": 70,
+      "phase_before_cut": "WRITE_RECOVERY",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        68,
+        51,
+        null,
+        null
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 65535
+      }
+    },
+    {
+      "fault": "power_loss",
+      "cut_cycle": 8,
+      "cut_offset_ns": 80,
+      "phase_before_cut": "WRITE_RECOVERY",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        68,
+        51,
+        null,
+        null
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 65535
+      }
+    },
+    {
+      "fault": "power_loss",
+      "cut_cycle": 9,
+      "cut_offset_ns": 90,
+      "phase_before_cut": "RESPONSE",
+      "response_generated_before_cut": true,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        68,
+        51,
+        34,
+        17
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": 287454020,
+        "error": null,
+        "known_mask": 4294967295
+      }
+    },
+    {
+      "fault": "reset",
+      "cut_cycle": 1,
+      "cut_offset_ns": 10,
+      "phase_before_cut": "WRITE_PULSE",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        null,
+        null,
+        187,
+        170
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 4294901760
+      }
+    },
+    {
+      "fault": "reset",
+      "cut_cycle": 2,
+      "cut_offset_ns": 20,
+      "phase_before_cut": "WRITE_PULSE",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        null,
+        null,
+        187,
+        170
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 4294901760
+      }
+    },
+    {
+      "fault": "reset",
+      "cut_cycle": 3,
+      "cut_offset_ns": 30,
+      "phase_before_cut": "WRITE_RECOVERY",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        null,
+        null,
+        187,
+        170
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 4294901760
+      }
+    },
+    {
+      "fault": "reset",
+      "cut_cycle": 4,
+      "cut_offset_ns": 40,
+      "phase_before_cut": "WRITE_RECOVERY",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        null,
+        null,
+        187,
+        170
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 4294901760
+      }
+    },
+    {
+      "fault": "reset",
+      "cut_cycle": 5,
+      "cut_offset_ns": 50,
+      "phase_before_cut": "WRITE_PULSE",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        68,
+        51,
+        null,
+        null
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 65535
+      }
+    },
+    {
+      "fault": "reset",
+      "cut_cycle": 6,
+      "cut_offset_ns": 60,
+      "phase_before_cut": "WRITE_PULSE",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        68,
+        51,
+        null,
+        null
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 65535
+      }
+    },
+    {
+      "fault": "reset",
+      "cut_cycle": 7,
+      "cut_offset_ns": 70,
+      "phase_before_cut": "WRITE_RECOVERY",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        68,
+        51,
+        null,
+        null
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 65535
+      }
+    },
+    {
+      "fault": "reset",
+      "cut_cycle": 8,
+      "cut_offset_ns": 80,
+      "phase_before_cut": "WRITE_RECOVERY",
+      "response_generated_before_cut": false,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        68,
+        51,
+        null,
+        null
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": null,
+        "error": "unknown_data",
+        "known_mask": 65535
+      }
+    },
+    {
+      "fault": "reset",
+      "cut_cycle": 9,
+      "cut_offset_ns": 90,
+      "phase_before_cut": "RESPONSE",
+      "response_generated_before_cut": true,
+      "response_consumed": false,
+      "bytes_after_cut": [
+        68,
+        51,
+        34,
+        17
+      ],
+      "readback": {
+        "address": 0,
+        "size_bytes": 4,
+        "write": false,
+        "data": 287454020,
+        "error": null,
+        "known_mask": 4294967295
+      }
+    }
+  ],
+  "physical_measurements": [],
+  "rtl_synthesized": false,
+  "soft_cpu_execution": false,
+  "limitations": [
+    "Digital phase intentions do not verify voltage, rise/fall, setup/hold, routing or FPGA timing.",
+    "UNKNOWN state is conservative bookkeeping, not a prediction of actual corrupted bits or failure rates.",
+    "Completed simulated writes do not establish hardware durability, retention or power-loss recovery.",
+    "No energy, endurance-lifetime, DDR3/DDR5 performance or DIMM compatibility is physically validated."
+  ]
+}

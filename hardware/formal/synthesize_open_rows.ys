@@ -1,0 +1,5 @@
+read_verilog -sv hardware/rtl/p8s_row_bank.sv hardware/rtl/p8s_open_rows.sv
+synth -top p8s_open_rows -noabc
+check -assert
+stat
+write_json .tools/hdl-work/open_rows_netlist.json

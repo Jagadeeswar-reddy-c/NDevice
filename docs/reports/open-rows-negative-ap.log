@@ -1,0 +1,837 @@
+
+-- Executing script file `.tools/hdl-work/negative-ap.ys' --
+
+1. Executing Verilog-2005 frontend: .tools/hdl-work/negative-ap.sv
+Parsing formal SystemVerilog input from `.tools/hdl-work/negative-ap.sv' to AST representation.
+Generating RTLIL representation for module `\p8s_row_bank'.
+Warning: Replacing memory \row_step with list of registers. See .tools/hdl-work/negative-ap.sv:37, .tools/hdl-work/negative-ap.sv:26
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: hardware/formal/p8s_row_bank_formal.sv
+Parsing formal SystemVerilog input from `hardware/formal/p8s_row_bank_formal.sv' to AST representation.
+Generating RTLIL representation for module `\p8s_row_bank_formal'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \p8s_row_bank_formal
+Used module:     \p8s_row_bank
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \p8s_row_bank_formal
+Used module:     \p8s_row_bank
+Removed 0 unused modules.
+Module p8s_row_bank_formal directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 25 switch rules as full_case in process $proc$.tools/hdl-work/negative-ap.sv:24$2 in module p8s_row_bank.
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 24 redundant assignments.
+Promoted 63 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:46$281'.
+  Set init value: \past_valid = 1'0
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~27 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:46$281'.
+Creating decoders for process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:33$277'.
+Creating decoders for process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:33$273'.
+Creating decoders for process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:33$269'.
+Creating decoders for process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:33$265'.
+Creating decoders for process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:22$264'.
+Creating decoders for process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:35$232'.
+Creating decoders for process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:35$177'.
+Creating decoders for process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:35$122'.
+Creating decoders for process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:35$67'.
+Creating decoders for process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:47$32'.
+     1/4: $assert$hardware/formal/p8s_row_bank_formal.sv:54$42_EN
+     2/4: $assert$hardware/formal/p8s_row_bank_formal.sv:53$40_EN
+     3/4: $assert$hardware/formal/p8s_row_bank_formal.sv:51$38_EN
+     4/4: $assert$hardware/formal/p8s_row_bank_formal.sv:50$36_EN
+Creating decoders for process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:75$28'.
+Creating decoders for process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:24$2'.
+     1/126: $24\fault[3:3]
+     2/126: $20\issue_row[67:51]
+     3/126: $20\write_issue[3:3]
+     4/126: $20\read_issue[3:3]
+     5/126: $23\fault[3:3]
+     6/126: $5\row_step[4][16:0]
+     7/126: $21\open_step[4:4]
+     8/126: $4\row_step[4][16:0]
+     9/126: $20\open_step[4:4]
+    10/126: $22\fault[3:3]
+    11/126: $19\issue_row[67:51]
+    12/126: $19\write_issue[3:3]
+    13/126: $19\read_issue[3:3]
+    14/126: $3\row_step[4][16:0]
+    15/126: $19\open_step[4:4]
+    16/126: $21\fault[3:3]
+    17/126: $18\issue_row[67:51]
+    18/126: $18\write_issue[3:3]
+    19/126: $18\read_issue[3:3]
+    20/126: $2\row_step[4][16:0]
+    21/126: $18\open_step[4:4]
+    22/126: $20\fault[3:3]
+    23/126: $17\issue_row[67:51]
+    24/126: $17\write_issue[3:3]
+    25/126: $17\read_issue[3:3]
+    26/126: $1\row_step[4][16:0]
+    27/126: $17\open_step[4:4]
+    28/126: $19\fault[3:3]
+    29/126: $16\issue_row[67:51]
+    30/126: $16\write_issue[3:3]
+    31/126: $16\read_issue[3:3]
+    32/126: $18\fault[2:2]
+    33/126: $15\issue_row[50:34]
+    34/126: $15\write_issue[2:2]
+    35/126: $15\read_issue[2:2]
+    36/126: $17\fault[2:2]
+    37/126: $5\row_step[3][16:0]
+    38/126: $16\open_step[3:3]
+    39/126: $4\row_step[3][16:0]
+    40/126: $15\open_step[3:3]
+    41/126: $16\fault[2:2]
+    42/126: $14\issue_row[50:34]
+    43/126: $14\write_issue[2:2]
+    44/126: $14\read_issue[2:2]
+    45/126: $3\row_step[3][16:0]
+    46/126: $14\open_step[3:3]
+    47/126: $15\fault[2:2]
+    48/126: $13\issue_row[50:34]
+    49/126: $13\write_issue[2:2]
+    50/126: $13\read_issue[2:2]
+    51/126: $2\row_step[3][16:0]
+    52/126: $13\open_step[3:3]
+    53/126: $14\fault[2:2]
+    54/126: $12\issue_row[50:34]
+    55/126: $12\write_issue[2:2]
+    56/126: $12\read_issue[2:2]
+    57/126: $1\row_step[3][16:0]
+    58/126: $12\open_step[3:3]
+    59/126: $13\fault[2:2]
+    60/126: $11\issue_row[50:34]
+    61/126: $11\write_issue[2:2]
+    62/126: $11\read_issue[2:2]
+    63/126: $12\fault[1:1]
+    64/126: $10\issue_row[33:17]
+    65/126: $10\write_issue[1:1]
+    66/126: $10\read_issue[1:1]
+    67/126: $11\fault[1:1]
+    68/126: $5\row_step[2][16:0]
+    69/126: $11\open_step[2:2]
+    70/126: $4\row_step[2][16:0]
+    71/126: $10\open_step[2:2]
+    72/126: $10\fault[1:1]
+    73/126: $9\issue_row[33:17]
+    74/126: $9\write_issue[1:1]
+    75/126: $9\read_issue[1:1]
+    76/126: $3\row_step[2][16:0]
+    77/126: $9\open_step[2:2]
+    78/126: $9\fault[1:1]
+    79/126: $8\issue_row[33:17]
+    80/126: $8\write_issue[1:1]
+    81/126: $8\read_issue[1:1]
+    82/126: $2\row_step[2][16:0]
+    83/126: $8\open_step[2:2]
+    84/126: $8\fault[1:1]
+    85/126: $7\issue_row[33:17]
+    86/126: $7\write_issue[1:1]
+    87/126: $7\read_issue[1:1]
+    88/126: $1\row_step[2][16:0]
+    89/126: $7\open_step[2:2]
+    90/126: $7\fault[1:1]
+    91/126: $6\issue_row[33:17]
+    92/126: $6\write_issue[1:1]
+    93/126: $6\read_issue[1:1]
+    94/126: $6\fault[0:0]
+    95/126: $5\issue_row[16:0]
+    96/126: $5\write_issue[0:0]
+    97/126: $5\read_issue[0:0]
+    98/126: $5\fault[0:0]
+    99/126: $5\row_step[1][16:0]
+   100/126: $6\open_step[1:1]
+   101/126: $4\row_step[1][16:0]
+   102/126: $5\open_step[1:1]
+   103/126: $4\fault[0:0]
+   104/126: $4\issue_row[16:0]
+   105/126: $4\write_issue[0:0]
+   106/126: $4\read_issue[0:0]
+   107/126: $3\row_step[1][16:0]
+   108/126: $4\open_step[1:1]
+   109/126: $3\fault[0:0]
+   110/126: $3\issue_row[16:0]
+   111/126: $3\write_issue[0:0]
+   112/126: $3\read_issue[0:0]
+   113/126: $2\row_step[1][16:0]
+   114/126: $3\open_step[1:1]
+   115/126: $2\fault[0:0]
+   116/126: $2\issue_row[16:0]
+   117/126: $2\write_issue[0:0]
+   118/126: $2\read_issue[0:0]
+   119/126: $1\row_step[1][16:0]
+   120/126: $2\open_step[1:1]
+   121/126: $1\fault[0:0]
+   122/126: $1\issue_row[16:0]
+   123/126: $1\write_issue[0:0]
+   124/126: $1\read_issue[0:0]
+   125/126: $1\row_step[0][16:0]
+   126/126: $1\open_step[0:0]
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\p8s_row_bank_formal.\saved[4]' from process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:33$277'.
+No latch inferred for signal `\p8s_row_bank_formal.\saved[3]' from process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:33$273'.
+No latch inferred for signal `\p8s_row_bank_formal.\saved[2]' from process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:33$269'.
+No latch inferred for signal `\p8s_row_bank_formal.\saved[1]' from process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:33$265'.
+No latch inferred for signal `\p8s_row_bank_formal.\saved[0]' from process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:22$264'.
+No latch inferred for signal `\p8s_row_bank.\read_issue' from process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\write_issue' from process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\issue_row' from process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\fault' from process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\open_step' from process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\phase' from process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\row_step[0]' from process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\row_step[1]' from process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\row_step[2]' from process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\row_step[3]' from process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:24$2'.
+No latch inferred for signal `\p8s_row_bank.\row_step[4]' from process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:24$2'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\p8s_row_bank_formal.\past_valid' using process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:47$32'.
+  created $dff cell `$procdff$1512' with positive edge clock.
+Creating register for signal `\p8s_row_bank_formal.$past$hardware/formal/p8s_row_bank_formal.sv:50$29$0' using process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:47$32'.
+  created $dff cell `$procdff$1513' with positive edge clock.
+Creating register for signal `\p8s_row_bank_formal.$past$hardware/formal/p8s_row_bank_formal.sv:51$30$0' using process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:47$32'.
+  created $dff cell `$procdff$1514' with positive edge clock.
+Creating register for signal `\p8s_row_bank_formal.$past$hardware/formal/p8s_row_bank_formal.sv:52$31$0' using process `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:47$32'.
+  created $dff cell `$procdff$1515' with positive edge clock.
+Creating register for signal `\p8s_row_bank.\bank_open' using process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:75$28'.
+  created $dff cell `$procdff$1516' with positive edge clock.
+Creating register for signal `\p8s_row_bank.\bank_row' using process `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:75$28'.
+  created $dff cell `$procdff$1517' with positive edge clock.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:46$281'.
+Removing empty process `p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:33$277'.
+Removing empty process `p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:33$273'.
+Removing empty process `p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:33$269'.
+Removing empty process `p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:33$265'.
+Removing empty process `p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:22$264'.
+Removing empty process `p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:35$232'.
+Removing empty process `p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:35$177'.
+Removing empty process `p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:35$122'.
+Removing empty process `p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:35$67'.
+Found and cleaned up 2 empty switches in `\p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:47$32'.
+Removing empty process `p8s_row_bank_formal.$proc$hardware/formal/p8s_row_bank_formal.sv:47$32'.
+Removing empty process `p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:75$28'.
+Found and cleaned up 25 empty switches in `\p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:24$2'.
+Removing empty process `p8s_row_bank.$proc$.tools/hdl-work/negative-ap.sv:24$2'.
+Cleaned up 27 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_row_bank_formal.
+<suppressed ~1 debug messages>
+Optimizing module p8s_row_bank.
+<suppressed ~146 debug messages>
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module p8s_row_bank_formal...
+Checking module p8s_row_bank...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module p8s_row_bank.
+<suppressed ~1 debug messages>
+
+3.5. Executing FUTURE pass.
+
+3.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_row_bank_formal.
+
+3.7. Executing CHECK pass (checking for obvious problems).
+Checking module p8s_row_bank_formal...
+Found and reported 0 problems.
+
+3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_row_bank_formal..
+Removed 9 unused cells and 572 unused wires.
+<suppressed ~10 debug messages>
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_row_bank_formal.
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_row_bank_formal'.
+Computing hashes of 791 cells of `\p8s_row_bank_formal'.
+Finding duplicate cells in `\p8s_row_bank_formal'.
+Computing hashes of 647 cells of `\p8s_row_bank_formal'.
+Finding duplicate cells in `\p8s_row_bank_formal'.
+Computing hashes of 611 cells of `\p8s_row_bank_formal'.
+Finding duplicate cells in `\p8s_row_bank_formal'.
+<suppressed ~540 debug messages>
+Removed a total of 180 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \p8s_row_bank_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $flatten\dut.$procmux$701: \dut.open_step [2] -> 1'1
+      Replacing known input bits on port B of cell $flatten\dut.$procmux$1004: \dut.open_step [1] -> 1'1
+      Replacing known input bits on port B of cell $flatten\dut.$procmux$1307: \dut.open_step [0] -> 1'1
+      Replacing known input bits on port B of cell $flatten\dut.$procmux$398: \dut.open_step [3] -> 1'1
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\dut.$procmux$669.
+    dead port 2/2 on $mux $flatten\dut.$procmux$671.
+    dead port 1/2 on $mux $flatten\dut.$procmux$674.
+    dead port 1/2 on $mux $flatten\dut.$procmux$676.
+    dead port 2/2 on $mux $flatten\dut.$procmux$686.
+    dead port 2/2 on $mux $flatten\dut.$procmux$688.
+    dead port 1/2 on $mux $flatten\dut.$procmux$691.
+    dead port 1/2 on $mux $flatten\dut.$procmux$693.
+    dead port 2/2 on $mux $flatten\dut.$procmux$703.
+    dead port 2/2 on $mux $flatten\dut.$procmux$705.
+    dead port 1/2 on $mux $flatten\dut.$procmux$708.
+    dead port 1/2 on $mux $flatten\dut.$procmux$710.
+    dead port 2/2 on $mux $flatten\dut.$procmux$718.
+    dead port 1/2 on $mux $flatten\dut.$procmux$721.
+    dead port 1/2 on $mux $flatten\dut.$procmux$723.
+    dead port 2/2 on $mux $flatten\dut.$procmux$333.
+    dead port 2/2 on $mux $flatten\dut.$procmux$731.
+    dead port 1/2 on $mux $flatten\dut.$procmux$734.
+    dead port 1/2 on $mux $flatten\dut.$procmux$736.
+    dead port 2/2 on $mux $flatten\dut.$procmux$335.
+    dead port 1/2 on $mux $flatten\dut.$procmux$338.
+    dead port 1/2 on $mux $flatten\dut.$procmux$340.
+    dead port 2/2 on $mux $flatten\dut.$procmux$746.
+    dead port 1/2 on $mux $flatten\dut.$procmux$749.
+    dead port 1/2 on $mux $flatten\dut.$procmux$751.
+    dead port 2/2 on $mux $flatten\dut.$procmux$759.
+    dead port 1/2 on $mux $flatten\dut.$procmux$762.
+    dead port 1/2 on $mux $flatten\dut.$procmux$764.
+    dead port 2/2 on $mux $flatten\dut.$procmux$349.
+    dead port 2/2 on $mux $flatten\dut.$procmux$351.
+    dead port 2/2 on $mux $flatten\dut.$procmux$604.
+    dead port 2/2 on $mux $flatten\dut.$procmux$772.
+    dead port 1/2 on $mux $flatten\dut.$procmux$775.
+    dead port 1/2 on $mux $flatten\dut.$procmux$777.
+    dead port 1/2 on $mux $flatten\dut.$procmux$354.
+    dead port 1/2 on $mux $flatten\dut.$procmux$356.
+    dead port 2/2 on $mux $flatten\dut.$procmux$606.
+    dead port 2/2 on $mux $flatten\dut.$procmux$785.
+    dead port 1/2 on $mux $flatten\dut.$procmux$788.
+    dead port 1/2 on $mux $flatten\dut.$procmux$790.
+    dead port 1/2 on $mux $flatten\dut.$procmux$797.
+    dead port 1/2 on $mux $flatten\dut.$procmux$799.
+    dead port 1/2 on $mux $flatten\dut.$procmux$806.
+    dead port 1/2 on $mux $flatten\dut.$procmux$808.
+    dead port 1/2 on $mux $flatten\dut.$procmux$815.
+    dead port 1/2 on $mux $flatten\dut.$procmux$817.
+    dead port 1/2 on $mux $flatten\dut.$procmux$824.
+    dead port 1/2 on $mux $flatten\dut.$procmux$826.
+    dead port 1/2 on $mux $flatten\dut.$procmux$833.
+    dead port 1/2 on $mux $flatten\dut.$procmux$835.
+    dead port 1/2 on $mux $flatten\dut.$procmux$842.
+    dead port 1/2 on $mux $flatten\dut.$procmux$844.
+    dead port 1/2 on $mux $flatten\dut.$procmux$850.
+    dead port 1/2 on $mux $flatten\dut.$procmux$856.
+    dead port 1/2 on $mux $flatten\dut.$procmux$862.
+    dead port 1/2 on $mux $flatten\dut.$procmux$868.
+    dead port 1/2 on $mux $flatten\dut.$procmux$874.
+    dead port 1/2 on $mux $flatten\dut.$procmux$880.
+    dead port 2/2 on $mux $flatten\dut.$procmux$907.
+    dead port 2/2 on $mux $flatten\dut.$procmux$909.
+    dead port 1/2 on $mux $flatten\dut.$procmux$912.
+    dead port 1/2 on $mux $flatten\dut.$procmux$914.
+    dead port 2/2 on $mux $flatten\dut.$procmux$366.
+    dead port 2/2 on $mux $flatten\dut.$procmux$368.
+    dead port 1/2 on $mux $flatten\dut.$procmux$609.
+    dead port 2/2 on $mux $flatten\dut.$procmux$923.
+    dead port 2/2 on $mux $flatten\dut.$procmux$925.
+    dead port 1/2 on $mux $flatten\dut.$procmux$928.
+    dead port 1/2 on $mux $flatten\dut.$procmux$930.
+    dead port 1/2 on $mux $flatten\dut.$procmux$371.
+    dead port 1/2 on $mux $flatten\dut.$procmux$373.
+    dead port 1/2 on $mux $flatten\dut.$procmux$611.
+    dead port 2/2 on $mux $flatten\dut.$procmux$939.
+    dead port 2/2 on $mux $flatten\dut.$procmux$941.
+    dead port 1/2 on $mux $flatten\dut.$procmux$944.
+    dead port 1/2 on $mux $flatten\dut.$procmux$946.
+    dead port 2/2 on $mux $flatten\dut.$procmux$955.
+    dead port 2/2 on $mux $flatten\dut.$procmux$957.
+    dead port 1/2 on $mux $flatten\dut.$procmux$960.
+    dead port 1/2 on $mux $flatten\dut.$procmux$962.
+    dead port 2/2 on $mux $flatten\dut.$procmux$972.
+    dead port 2/2 on $mux $flatten\dut.$procmux$974.
+    dead port 1/2 on $mux $flatten\dut.$procmux$977.
+    dead port 1/2 on $mux $flatten\dut.$procmux$979.
+    dead port 2/2 on $mux $flatten\dut.$procmux$383.
+    dead port 2/2 on $mux $flatten\dut.$procmux$989.
+    dead port 2/2 on $mux $flatten\dut.$procmux$991.
+    dead port 1/2 on $mux $flatten\dut.$procmux$994.
+    dead port 1/2 on $mux $flatten\dut.$procmux$996.
+    dead port 2/2 on $mux $flatten\dut.$procmux$385.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1006.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1008.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1011.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1013.
+    dead port 1/2 on $mux $flatten\dut.$procmux$388.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1021.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1024.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1026.
+    dead port 1/2 on $mux $flatten\dut.$procmux$390.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1034.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1037.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1039.
+    dead port 2/2 on $mux $flatten\dut.$procmux$400.
+    dead port 2/2 on $mux $flatten\dut.$procmux$402.
+    dead port 1/2 on $mux $flatten\dut.$procmux$405.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1049.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1052.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1054.
+    dead port 1/2 on $mux $flatten\dut.$procmux$407.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1062.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1065.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1067.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1075.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1078.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1080.
+    dead port 2/2 on $mux $flatten\dut.$procmux$415.
+    dead port 1/2 on $mux $flatten\dut.$procmux$418.
+    dead port 2/2 on $mux $flatten\dut.$procmux$620.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1088.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1091.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1093.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1100.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1102.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1109.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1111.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1118.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1120.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1127.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1129.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1136.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1138.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1145.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1147.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1153.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1159.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1165.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1171.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1177.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1183.
+    dead port 1/2 on $mux $flatten\dut.$procmux$420.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1210.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1212.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1215.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1217.
+    dead port 2/2 on $mux $flatten\dut.$procmux$622.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1226.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1228.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1231.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1233.
+    dead port 2/2 on $mux $flatten\dut.$procmux$428.
+    dead port 1/2 on $mux $flatten\dut.$procmux$431.
+    dead port 1/2 on $mux $flatten\dut.$procmux$625.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1242.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1244.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1247.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1249.
+    dead port 1/2 on $mux $flatten\dut.$procmux$433.
+    dead port 1/2 on $mux $flatten\dut.$procmux$627.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1258.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1260.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1263.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1265.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1275.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1277.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1280.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1282.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1292.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1294.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1297.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1299.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1309.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1311.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1314.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1316.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1324.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1327.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1329.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1337.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1340.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1342.
+    dead port 2/2 on $mux $flatten\dut.$procmux$317.
+    dead port 2/2 on $mux $flatten\dut.$procmux$443.
+    dead port 1/2 on $mux $flatten\dut.$procmux$446.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1352.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1355.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1357.
+    dead port 1/2 on $mux $flatten\dut.$procmux$448.
+    dead port 2/2 on $mux $flatten\dut.$procmux$319.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1365.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1368.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1370.
+    dead port 2/2 on $mux $flatten\dut.$procmux$636.
+    dead port 2/2 on $mux $flatten\dut.$procmux$638.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1378.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1381.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1383.
+    dead port 2/2 on $mux $flatten\dut.$procmux$456.
+    dead port 1/2 on $mux $flatten\dut.$procmux$641.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1391.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1394.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1396.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1403.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1405.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1412.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1414.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1421.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1423.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1430.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1432.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1439.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1441.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1448.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1450.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1456.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1462.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1468.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1474.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1480.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1486.
+    dead port 1/2 on $mux $flatten\dut.$procmux$459.
+    dead port 1/2 on $mux $flatten\dut.$procmux$461.
+    dead port 2/2 on $mux $flatten\dut.$procmux$301.
+    dead port 2/2 on $mux $flatten\dut.$procmux$303.
+    dead port 1/2 on $mux $flatten\dut.$procmux$643.
+    dead port 2/2 on $mux $flatten\dut.$procmux$469.
+    dead port 1/2 on $mux $flatten\dut.$procmux$322.
+    dead port 1/2 on $mux $flatten\dut.$procmux$472.
+    dead port 1/2 on $mux $flatten\dut.$procmux$474.
+    dead port 1/2 on $mux $flatten\dut.$procmux$306.
+    dead port 1/2 on $mux $flatten\dut.$procmux$308.
+    dead port 1/2 on $mux $flatten\dut.$procmux$324.
+    dead port 2/2 on $mux $flatten\dut.$procmux$482.
+    dead port 1/2 on $mux $flatten\dut.$procmux$485.
+    dead port 1/2 on $mux $flatten\dut.$procmux$487.
+    dead port 1/2 on $mux $flatten\dut.$procmux$494.
+    dead port 1/2 on $mux $flatten\dut.$procmux$496.
+    dead port 2/2 on $mux $flatten\dut.$procmux$652.
+    dead port 1/2 on $mux $flatten\dut.$procmux$503.
+    dead port 1/2 on $mux $flatten\dut.$procmux$505.
+    dead port 1/2 on $mux $flatten\dut.$procmux$512.
+    dead port 1/2 on $mux $flatten\dut.$procmux$514.
+    dead port 1/2 on $mux $flatten\dut.$procmux$521.
+    dead port 1/2 on $mux $flatten\dut.$procmux$523.
+    dead port 2/2 on $mux $flatten\dut.$procmux$654.
+    dead port 1/2 on $mux $flatten\dut.$procmux$530.
+    dead port 1/2 on $mux $flatten\dut.$procmux$532.
+    dead port 1/2 on $mux $flatten\dut.$procmux$657.
+    dead port 1/2 on $mux $flatten\dut.$procmux$539.
+    dead port 1/2 on $mux $flatten\dut.$procmux$541.
+    dead port 1/2 on $mux $flatten\dut.$procmux$547.
+    dead port 1/2 on $mux $flatten\dut.$procmux$553.
+    dead port 1/2 on $mux $flatten\dut.$procmux$559.
+    dead port 1/2 on $mux $flatten\dut.$procmux$659.
+    dead port 1/2 on $mux $flatten\dut.$procmux$565.
+    dead port 1/2 on $mux $flatten\dut.$procmux$571.
+    dead port 1/2 on $mux $flatten\dut.$procmux$577.
+Removed 256 multiplexer ports.
+<suppressed ~1586 debug messages>
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \p8s_row_bank_formal.
+    New ctrl vector for $pmux cell $flatten\dut.$procmux$1044: { $auto$opt_reduce.cc:137:opt_pmux$1520 $flatten\dut.$procmux$908_CTRL $flatten\dut.$procmux$973_CMP }
+    New ctrl vector for $pmux cell $flatten\dut.$procmux$438: { $auto$opt_reduce.cc:137:opt_pmux$1522 $flatten\dut.$procmux$318_CTRL $flatten\dut.$procmux$367_CMP }
+    New ctrl vector for $pmux cell $flatten\dut.$procmux$1347: { $auto$opt_reduce.cc:137:opt_pmux$1524 $flatten\dut.$procmux$1211_CTRL $flatten\dut.$procmux$1276_CMP }
+    New ctrl vector for $pmux cell $flatten\dut.$procmux$741: { $auto$opt_reduce.cc:137:opt_pmux$1526 $flatten\dut.$procmux$605_CTRL $flatten\dut.$procmux$670_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$1519: { $flatten\dut.$procmux$1019_CMP $flatten\dut.$procmux$1048_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$1523: { $flatten\dut.$eq$.tools/hdl-work/negative-ap.sv:39$5_Y $flatten\dut.$procmux$1322_CMP $flatten\dut.$procmux$1351_CMP [0] }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$1521: { $flatten\dut.$eq$.tools/hdl-work/negative-ap.sv:39$23_Y $flatten\dut.$procmux$413_CMP $flatten\dut.$procmux$442_CMP [0] }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$1525: { $flatten\dut.$eq$.tools/hdl-work/negative-ap.sv:39$17_Y $flatten\dut.$procmux$716_CMP $flatten\dut.$procmux$745_CMP [0] }
+  Optimizing cells in module \p8s_row_bank_formal.
+Performed a total of 12 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_row_bank_formal'.
+Computing hashes of 355 cells of `\p8s_row_bank_formal'.
+Finding duplicate cells in `\p8s_row_bank_formal'.
+Computing hashes of 353 cells of `\p8s_row_bank_formal'.
+Finding duplicate cells in `\p8s_row_bank_formal'.
+Computing hashes of 352 cells of `\p8s_row_bank_formal'.
+Finding duplicate cells in `\p8s_row_bank_formal'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+3.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_row_bank_formal..
+Removed 4 unused cells and 411 unused wires.
+<suppressed ~5 debug messages>
+
+3.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_row_bank_formal.
+
+3.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \p8s_row_bank_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~564 debug messages>
+
+3.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \p8s_row_bank_formal.
+Performed a total of 0 changes.
+
+3.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_row_bank_formal'.
+Computing hashes of 348 cells of `\p8s_row_bank_formal'.
+Finding duplicate cells in `\p8s_row_bank_formal'.
+Removed a total of 0 cells.
+
+3.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_row_bank_formal..
+
+3.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_row_bank_formal.
+
+3.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 bits (of 32) from port B of cell p8s_row_bank_formal.$ge$hardware/formal/p8s_row_bank_formal.sv:41$88 ($ge).
+Removed top 29 bits (of 32) from port B of cell p8s_row_bank_formal.$ge$hardware/formal/p8s_row_bank_formal.sv:41$143 ($ge).
+Removed top 29 bits (of 32) from port B of cell p8s_row_bank_formal.$ge$hardware/formal/p8s_row_bank_formal.sv:41$198 ($ge).
+Removed top 29 bits (of 32) from port B of cell p8s_row_bank_formal.$ge$hardware/formal/p8s_row_bank_formal.sv:41$253 ($ge).
+Removed top 2 bits (of 3) from port B of cell p8s_row_bank_formal.$flatten\dut.$procmux$1276_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell p8s_row_bank_formal.$flatten\dut.$procmux$973_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell p8s_row_bank_formal.$flatten\dut.$procmux$670_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell p8s_row_bank_formal.$flatten\dut.$procmux$367_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank_formal.$flatten\dut.$eq$.tools/hdl-work/negative-ap.sv:59$27 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank_formal.$flatten\dut.$eq$.tools/hdl-work/negative-ap.sv:58$26 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank_formal.$flatten\dut.$eq$.tools/hdl-work/negative-ap.sv:59$21 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank_formal.$flatten\dut.$eq$.tools/hdl-work/negative-ap.sv:58$20 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank_formal.$flatten\dut.$eq$.tools/hdl-work/negative-ap.sv:59$15 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank_formal.$flatten\dut.$eq$.tools/hdl-work/negative-ap.sv:58$14 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank_formal.$flatten\dut.$eq$.tools/hdl-work/negative-ap.sv:59$9 ($eq).
+Removed top 1 bits (of 3) from port B of cell p8s_row_bank_formal.$flatten\dut.$eq$.tools/hdl-work/negative-ap.sv:58$8 ($eq).
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_row_bank_formal..
+
+3.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module p8s_row_bank_formal.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\p8s_row_bank_formal'.
+Computing hashes of 348 cells of `\p8s_row_bank_formal'.
+Finding duplicate cells in `\p8s_row_bank_formal'.
+Removed a total of 0 cells.
+
+3.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \p8s_row_bank_formal..
+
+3.13.4. Finished fast OPT passes.
+
+3.14. Executing SORT pass.
+
+3.15. Printing statistics.
+
+=== p8s_row_bank_formal ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      326 wires
+     1551 wire bits
+       60 public wires
+      625 public wire bits
+        7 ports
+       94 port bits
+      348 cells
+       28   $check
+        6   $dff
+       38   $eq
+        4   $ge
+       68   $logic_and
+       26   $logic_not
+       32   $logic_or
+      125   $mux
+       12   $pmux
+        8   $reduce_or
+        1   $scopeinfo
+
+3.16. Executing CHECK pass (checking for obvious problems).
+Checking module p8s_row_bank_formal...
+Found and reported 0 problems.
+
+4. Executing ASYNC2SYNC pass.
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \clk
+Import def constraint for this timestep: \reset
+Import def constraint for this timestep: \bank_select
+Import def constraint for this timestep: \rank_select
+Import def constraint for this timestep: \auto_precharge
+Import def constraint for this timestep: \command
+Import def constraint for this timestep: \activate_row
+Imported 416 cells to SAT database.
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1549 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1545 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1543 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1539 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1537 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1533 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$1531 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$1527 = 1'0
+Import set-constraint from init attribute: \past_valid = 1'0
+Final init constraint equation: { \past_valid $auto$async2sync.cc:107:execute$1527 $auto$async2sync.cc:116:execute$1531 $auto$async2sync.cc:107:execute$1533 $auto$async2sync.cc:116:execute$1537 $auto$async2sync.cc:107:execute$1539 $auto$async2sync.cc:116:execute$1543 $auto$async2sync.cc:107:execute$1545 $auto$async2sync.cc:116:execute$1549 } = 9'001010101
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \clk
+Import def constraint for this timestep: \reset
+Import def constraint for this timestep: \bank_select
+Import def constraint for this timestep: \rank_select
+Import def constraint for this timestep: \auto_precharge
+Import def constraint for this timestep: \command
+Import def constraint for this timestep: \activate_row
+Imported 416 cells to SAT database.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \clk
+Import def constraint for this timestep: \reset
+Import def constraint for this timestep: \bank_select
+Import def constraint for this timestep: \rank_select
+Import def constraint for this timestep: \auto_precharge
+Import def constraint for this timestep: \command
+Import def constraint for this timestep: \activate_row
+Imported 416 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$1549 when $auto$async2sync.cc:107:execute$1545.
+Import proof for assert: $auto$async2sync.cc:116:execute$1543 when $auto$async2sync.cc:107:execute$1539.
+Import proof for assert: $auto$async2sync.cc:116:execute$1537 when $auto$async2sync.cc:107:execute$1533.
+Import proof for assert: $auto$async2sync.cc:116:execute$1531 when $auto$async2sync.cc:107:execute$1527.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:43$98_Y when 1'1.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:43$263_Y when 1'1.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:43$208_Y when 1'1.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:43$153_Y when 1'1.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:42$94_Y when 1'1.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:42$259_Y when 1'1.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:42$204_Y when 1'1.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:42$149_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:39$91_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:39$256_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:39$201_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:39$146_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:38$78_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:38$243_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:38$188_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:38$133_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:37$75_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:37$240_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:37$185_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:37$130_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:36$71_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:36$236_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:36$181_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:36$126_Y when 1'1.
+
+** Trying induction with length 1 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \clk
+Import def constraint for this timestep: \reset
+Import def constraint for this timestep: \bank_select
+Import def constraint for this timestep: \rank_select
+Import def constraint for this timestep: \auto_precharge
+Import def constraint for this timestep: \command
+Import def constraint for this timestep: \activate_row
+Imported 416 cells to SAT database.
+Import proof for assert: $auto$async2sync.cc:116:execute$1549 when $auto$async2sync.cc:107:execute$1545.
+Import proof for assert: $auto$async2sync.cc:116:execute$1543 when $auto$async2sync.cc:107:execute$1539.
+Import proof for assert: $auto$async2sync.cc:116:execute$1537 when $auto$async2sync.cc:107:execute$1533.
+Import proof for assert: $auto$async2sync.cc:116:execute$1531 when $auto$async2sync.cc:107:execute$1527.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:43$98_Y when 1'1.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:43$263_Y when 1'1.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:43$208_Y when 1'1.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:43$153_Y when 1'1.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:42$94_Y when 1'1.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:42$259_Y when 1'1.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:42$204_Y when 1'1.
+Import proof for assert: $logic_not$hardware/formal/p8s_row_bank_formal.sv:42$149_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:39$91_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:39$256_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:39$201_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:39$146_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:38$78_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:38$243_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:38$188_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:38$133_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:37$75_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:37$240_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:37$185_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:37$130_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:36$71_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:36$236_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:36$181_Y when 1'1.
+Import proof for assert: $eq$hardware/formal/p8s_row_bank_formal.sv:36$126_Y when 1'1.
+
+[base case 1] Solving problem with 87096 variables and 238997 clauses..
+SAT temporal induction proof finished - model found for base case: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Time Signal Name                                                       Dec       Hex                  Bin
+  ---- --------------------------------------------------------- ----------- --------- --------------------
+  init $auto$async2sync.cc:107:execute$1527                                0         0                    0
+  init $auto$async2sync.cc:107:execute$1533                                0         0                    0
+  init $auto$async2sync.cc:107:execute$1539                                0         0                    0
+  init $auto$async2sync.cc:107:execute$1545                                0         0                    0
+  init $auto$async2sync.cc:116:execute$1531                                1         1                    1
+  init $auto$async2sync.cc:116:execute$1537                                1         1                    1
+  init $auto$async2sync.cc:116:execute$1543                                1         1                    1
+  init $auto$async2sync.cc:116:execute$1549                                1         1                    1
+  init $past$hardware/formal/p8s_row_bank_formal.sv:50$29$0                0         0                    0
+  init $past$hardware/formal/p8s_row_bank_formal.sv:51$30$0            81404     13dfc    10011110111111100
+  init $past$hardware/formal/p8s_row_bank_formal.sv:52$31$0                0         0                    0
+  init \dut.bank_open                                                      1         1                    1
+  init \dut.bank_row                                                   81404     13dfc    10011110111111100
+  init \past_valid                                                         0         0                    0
+
+ERROR: Called with -verify and proof did fail!

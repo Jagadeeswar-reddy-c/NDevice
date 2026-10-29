@@ -1,0 +1,4 @@
+read_verilog -formal -sv hardware/rtl/p8s_row_bank.sv hardware/formal/p8s_row_bank_formal.sv
+prep -top p8s_row_bank_formal -flatten
+async2sync
+sat -verify -prove-asserts -set-def-inputs -set-init-def -seq 2 -tempinduct -maxsteps 4
