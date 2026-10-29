@@ -10,8 +10,8 @@ nonvolatile memory, and low-latency links between cards.
 **v1 plan** ([ADR 0014](docs/decisions/0014-v1-single-device.md)): base design is a CIX P1-class SoC with 32 GB and two striped PCIe 4.0 SSDs; a single
 low-price device on a low-cost Arm SoC, built software-first. The software
 includes flash expert offload with prefetch, an 8-bit KV cache and MoE-aware
-speculative decoding. The memory size (32 or 64 GB) will be chosen near
-production, when memory prices are known.
+speculative decoding. A 64 GB, single-SSD variant is the upgrade path if
+the two-SSD design falls short.
 
 **Later, multi-card design** ([ADR 0012](docs/decisions/0012-usb-c-port-architecture.md),
 [ADR 0013](docs/decisions/0013-ncard-link-pcie-peer-connector.md)): each card has
