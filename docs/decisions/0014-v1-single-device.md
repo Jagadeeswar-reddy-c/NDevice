@@ -322,3 +322,30 @@ Readings:
   - SSD random-read rate for expert-sized chunks;
   - MoE speculative-decoding acceptance;
   - real memory efficiency on the chip.
+
+## Second measurement: SSD reads (2026-10-29)
+
+[The SSD measurement](../reports/ssd-read.md) shows that expert-sized (4–16 MB)
+random reads reach about 3.4 GB/s on this PC's PCIe 3.0 NVMe drive, close to
+its limit. SATA reaches only about 0.54 GB/s.
+
+Decode tok/s for CIX P1, 32 GB, hit rate 0.75, full software stack, by flash
+read rate:
+
+| Flash read rate | Without prefetch | With prefetch |
+|---|---|---|
+| 3.4 GB/s (one measured Gen3 drive) | 7.4 / 6.6 | 8.6 / 7.6 |
+| 6.8 GB/s (two Gen3, or about one Gen4) | 12.8 / 10.6 | 17.2 / 13.5 |
+| 12 GB/s (two Gen4, assumed) | 19.0 / 14.5 | 30.3 / 20.4 |
+
+(256 / 64K tokens of context.)
+
+Readings:
+
+- **Flash bandwidth is the deciding hardware number for a 32 GB device.**
+  Beating Tiiny's 16.85 tok/s at short context needs at least about
+  6.8–12 GB/s, which means two PCIe 4.0 SSDs striped.
+- **A 64 GB device is barely flash-sensitive** (hit rate about 0.99).
+- **The trade-off for v1:** spend on memory (64 GB) or on SSD bandwidth (two
+  Gen4 drives with 32 GB). Neither price has been sourced for that
+  comparison yet.

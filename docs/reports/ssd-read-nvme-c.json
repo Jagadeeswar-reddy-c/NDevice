@@ -1,0 +1,116 @@
+{
+  "classification": "measured on the tested drive only",
+  "file_gb": 8.0,
+  "reads_per_thread": 300,
+  "seed": 7,
+  "results": [
+    {
+      "block_mb": 1.0,
+      "threads": 1,
+      "reads": 300,
+      "gb_per_s": 0.4342064453609532,
+      "latency_ms_p50": 0.41960005182772875,
+      "latency_ms_p99": 0.5990000208839774,
+      "latency_ms_mean": 0.4454033336757372
+    },
+    {
+      "block_mb": 1.0,
+      "threads": 4,
+      "reads": 1200,
+      "gb_per_s": 3.3535705654711925,
+      "latency_ms_p50": 1.2375999940559268,
+      "latency_ms_p99": 1.4451000606641173,
+      "latency_ms_mean": 1.2410280811794414
+    },
+    {
+      "block_mb": 1.0,
+      "threads": 8,
+      "reads": 2400,
+      "gb_per_s": 3.357549950561514,
+      "latency_ms_p50": 2.4838000535964966,
+      "latency_ms_p99": 2.6856999611482024,
+      "latency_ms_mean": 2.477485374013971
+    },
+    {
+      "block_mb": 1.0,
+      "threads": 16,
+      "reads": 4800,
+      "gb_per_s": 3.3198285221212975,
+      "latency_ms_p50": 4.974500043317676,
+      "latency_ms_p99": 8.25840001925826,
+      "latency_ms_mean": 4.970926479096913
+    },
+    {
+      "block_mb": 4.0,
+      "threads": 1,
+      "reads": 300,
+      "gb_per_s": 2.9044623040890256,
+      "latency_ms_p50": 1.3897999888285995,
+      "latency_ms_p99": 1.8112000543624163,
+      "latency_ms_mean": 1.4395273325499147
+    },
+    {
+      "block_mb": 4.0,
+      "threads": 4,
+      "reads": 1200,
+      "gb_per_s": 3.368188425067325,
+      "latency_ms_p50": 4.875500104390085,
+      "latency_ms_p99": 9.205600013956428,
+      "latency_ms_mean": 4.969264582711427
+    },
+    {
+      "block_mb": 4.0,
+      "threads": 8,
+      "reads": 2400,
+      "gb_per_s": 3.38388315882694,
+      "latency_ms_p50": 9.766499977558851,
+      "latency_ms_p99": 14.367899973876774,
+      "latency_ms_mean": 9.873893416127732
+    },
+    {
+      "block_mb": 4.0,
+      "threads": 16,
+      "reads": 4800,
+      "gb_per_s": 3.39049783974294,
+      "latency_ms_p50": 19.53779999166727,
+      "latency_ms_p99": 26.163100032135844,
+      "latency_ms_mean": 19.516734292289282
+    },
+    {
+      "block_mb": 16.0,
+      "threads": 1,
+      "reads": 300,
+      "gb_per_s": 3.05322501434315,
+      "latency_ms_p50": 5.196499987505376,
+      "latency_ms_p99": 9.04530007392168,
+      "latency_ms_mean": 5.486975673896572
+    },
+    {
+      "block_mb": 16.0,
+      "threads": 4,
+      "reads": 1200,
+      "gb_per_s": 3.424868830173996,
+      "latency_ms_p50": 19.392500049434602,
+      "latency_ms_p99": 24.739600019529462,
+      "latency_ms_mean": 19.563083585138276
+    },
+    {
+      "block_mb": 16.0,
+      "threads": 8,
+      "reads": 2400,
+      "gb_per_s": 3.4287748943990426,
+      "latency_ms_p50": 38.793500047177076,
+      "latency_ms_p99": 45.05980003159493,
+      "latency_ms_mean": 39.077082249568775
+    },
+    {
+      "block_mb": 16.0,
+      "threads": 16,
+      "reads": 4800,
+      "gb_per_s": 3.4000205004520216,
+      "latency_ms_p50": 77.94160000048578,
+      "latency_ms_p99": 129.0830000070855,
+      "latency_ms_mean": 78.06671933397108
+    }
+  ]
+}

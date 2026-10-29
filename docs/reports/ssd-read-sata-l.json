@@ -1,0 +1,44 @@
+{
+  "classification": "measured on the tested drive only",
+  "file_gb": 3.999997952,
+  "reads_per_thread": 100,
+  "seed": 7,
+  "results": [
+    {
+      "block_mb": 4.0,
+      "threads": 1,
+      "reads": 100,
+      "gb_per_s": 0.37818429694647054,
+      "latency_ms_p50": 8.053100085817277,
+      "latency_ms_p99": 8.406999986618757,
+      "latency_ms_mean": 8.077212002826855
+    },
+    {
+      "block_mb": 4.0,
+      "threads": 4,
+      "reads": 400,
+      "gb_per_s": 0.5235490922607786,
+      "latency_ms_p50": 31.642300076782703,
+      "latency_ms_p99": 44.185200007632375,
+      "latency_ms_mean": 31.912401748704724
+    },
+    {
+      "block_mb": 16.0,
+      "threads": 1,
+      "reads": 100,
+      "gb_per_s": 0.530264478377995,
+      "latency_ms_p50": 31.078700092621148,
+      "latency_ms_p99": 55.75419997330755,
+      "latency_ms_mean": 31.625888998387385
+    },
+    {
+      "block_mb": 16.0,
+      "threads": 4,
+      "reads": 400,
+      "gb_per_s": 0.5419836344000643,
+      "latency_ms_p50": 122.71549995057285,
+      "latency_ms_p99": 156.19180002249777,
+      "latency_ms_mean": 123.34100275475066
+    }
+  ]
+}
