@@ -50,21 +50,48 @@ Test procedure after installation:
 
 | Item | Why | Price |
 |---|---|---|
-| Radxa Orion O6N, 32 GB (CIX P1 family, CD8160) | 2 × M.2 PCIe Gen4 x4; 12 V DC or 20 V USB-C (65 W+) power | $199 launch price (cnx-software, 2P); **current stock and price unverified** |
+| Radxa Orion O6N, 32 GB, 5000–5500 MT/s (CIX P1 family, CD8160) | 2 × M.2 PCIe Gen4 x4; 12 V DC (5.5 × 2.5 mm) power | **$649, in stock** at Arace on 2026-10-30 (1P store). The launch price was $199 (2P). Import duties are paid by the buyer. The 6000 MT/s and 48 GB variants are sold out, and no 64 GB variant is listed |
 | 12 V / 5 A power supply (5.5/2.5 mm) | Board power; was free during pre-order | not checked |
 | The two SSDs from stage 1 | Striped flash tier | already counted |
 | M.2 heatsinks and an active cooler | Sustained reads throttle hot drives | not checked |
 | USB-C data cable (USB 3.x) | Laptop link (device mode) tests | not checked |
 | Optional USB-C / DC power meter | Energy per token | not checked |
 
-**Rough total, stages 1 and 2:** about $320–500 with 500 GB drives, or about $600–700 with 1 TB drives, plus the unchecked items.
+**Rough total, stages 1 and 2:** about €200 for two P310 500 GB drives plus
+$649 for the O6N 32 GB board, so about $870 plus the power supply, import
+duties and the unchecked items.
+
+The board's price has more than tripled since launch, in line with 2026
+memory prices.
+
+**The in-stock O6N runs its memory slower than assumed.** At 5000–5500 MT/s
+on a 128-bit bus it gives about 80–88 GB/s (computed), not the 100 GB/s
+assumed. Option A estimates (hit rate 0.75, 12 GB/s flash, full software)
+fall to:
+
+- **17.3–18.0 / 12.9–13.6 tok/s without prefetch** (256 / 64K tokens of
+  context), barely above Tiiny's reported 16.85 at short context;
+- **about 30.3 / 18.8–19.5 tok/s with prefetch.**
+
+## Where to buy (links checked 2026-10-30)
+
+- **Crucial P310 500 GB (CT500P310SSD801), Amazon.de, €99.99:**
+  https://www.amazon.de/dp/B0DC8K6KQD
+- **Radxa Orion O6N, Arace (Radxa partner store), $649 for 32 GB:**
+  https://arace.tech/products/radxa-orion-o6n
+- **Radxa product page** (specifications and regional partners):
+  https://www.radxa.com/products/orion/o6n/
+- **12 V DC power supply,** 5.5 × 2.5 mm barrel and at least 5 A (60 W):
+  any reputable brand; no specific listing checked.
+
+Prices and stock change quickly; confirm before ordering.
 
 **Checks before buying the board:**
 
-- **Memory bandwidth of the CD8160** (O6N) versus the CD8180 (O6).
+- **Memory bandwidth of the CD8160** (O6N) versus the CD8180 (O6). The in-stock 5000–5500 MT/s variant computes to about 80–88 GB/s; measure it.
 - **Whether CIX USB device mode works** on the O6N's USB-C ports. Linux
   patches were posted in Sept 2026.
-- **Whether a 64 GB O6N exists**, for option B.
+- **Option B on the O6N:** no 64 GB variant is listed, and 48 GB is sold out.
 
 ## Not needed yet
 
