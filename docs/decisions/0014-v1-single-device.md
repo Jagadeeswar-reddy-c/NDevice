@@ -349,3 +349,78 @@ Readings:
 - **The trade-off for v1:** spend on memory (64 GB) or on SSD bandwidth (two
   Gen4 drives with 32 GB). Neither price has been sourced for that
   comparison yet.
+
+## Memory versus SSD: prices (2026-10-29)
+
+Prices (2P unless noted):
+
+- **PCIe 4.0 1 TB NVMe (~7 GB/s rated), retail, Oct 2026:**
+  - Crucial P310: $199.99 (Micro Center / Newegg);
+  - WD SN7100: $214.70;
+  - Samsung 990 EVO Plus: $237 (2 TB: $365.99 on Amazon, 2026-10-27).
+
+  NAND contract prices rose about 303% year on year: a 256 GB TLC SSD
+  contract went from $33.30 to $134.20 by Q3 2026. TrendForce forecasts
+  +15–20% more in Q4.
+- **Mobile DRAM contract:**
+  - about $19.3–19.8/GB in Q2 2026 (TrendForce via press);
+  - long-term agreements reported between $7.8 and $21/GB.
+
+  Extra 32 GB ≈ **$620–670** at Q2 contract prices (computed), or $250–670
+  across the reported LTA range.
+- **CIX P1 boards (Radxa list prices, older and pre-spike):**
+  - Orion O6: 32 GB $299, 64 GB $449, so a $150 step;
+  - the Orion O6 has one M.2 Gen4 x4 slot plus a PCIe x16 slot wired Gen4 x8,
+    so a second SSD needs an adapter card;
+  - the Orion O6N has two M.2 Gen4 x4 slots.
+
+  These list prices predate the memory spike and are not a guide to current
+  cost.
+
+Decode tok/s (CIX P1 class, full software stack) at 256 / 64K tokens of
+context, with incremental hardware cost:
+
+| Configuration | Without prefetch | With prefetch | Extra cost (vs. 32 GB + 1 SSD) |
+|---|---|---|---|
+| C: 32 GB + 1 Gen4 SSD | 11.7 / 9.8 | 15.2 / 12.2 | baseline |
+| A: 32 GB + 2 Gen4 SSDs (striped) | 19.0 / 14.5 | 30.3 / 20.4 | about +$200 (one retail SSD) |
+| B: 64 GB + 1 Gen4 SSD | 34.7 / 22.3 | 38.2 / 23.7 | about +$620–670 (contract memory) |
+
+Gen4 is assumed at 6 GB/s per drive (rated ~7). Hit rates come from the
+OLMoE measurement: 0.75 for 32 GB, 0.99 for 64 GB.
+
+Readings:
+
+- **The baseline (C) does not beat Tiiny** at short context.
+- **A is the cheapest configuration that does.** It relies on unmeasured Gen4
+  striping and, for the larger margin, on expert prediction for prefetch.
+- **B costs about three times more extra** but is about twice as fast without
+  prefetch, and depends little on the SSD or on prediction. Cost per added
+  tok/s is similar: about $27 for A and about $28 for B, without prefetch.
+- **Both memory and NAND prices are still rising** (Q4 2026 forecasts:
+  DRAM +10–15%, NAND +15–20%).
+
+## Decision: option A is the v1 base (user, 2026-10-29)
+
+v1 is designed around **a CIX P1-class SoC with 32 GB of unified memory and
+two striped PCIe 4.0 NVMe SSDs** (estimated extra cost about $200 over one
+SSD), running the software stack:
+
+- flash expert offload with LRU caching;
+- an 8-bit KV cache;
+- MoE-aware speculative decoding;
+- tuned kernels;
+- expert prefetch where prediction allows.
+
+Option B (64 GB + one SSD) stays as the upgrade path if A's unmeasured parts
+fall short. The board must offer two Gen4 x4 NVMe links natively, as on the
+Orion O6N, or through the x8 slot.
+
+Risks to retire before hardware selection:
+
+1. Striping read throughput across two NVMe drives.
+2. GPT-OSS-family routing hit rates.
+3. MoE speculative-decoding acceptance.
+4. Expert-prediction accuracy for prefetch.
+5. Real memory efficiency and NVMe throughput on a CIX P1 board.
+6. The laptop USB device-mode link.

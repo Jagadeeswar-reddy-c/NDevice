@@ -7,7 +7,7 @@ split-memory edge devices such as the Tiiny AI Pocket Lab. The design uses one
 unified high-bandwidth memory pool per card, a weight tier that targets
 nonvolatile memory, and low-latency links between cards.
 
-**v1 plan** ([ADR 0014](docs/decisions/0014-v1-single-device.md)): a single
+**v1 plan** ([ADR 0014](docs/decisions/0014-v1-single-device.md)): base design is a CIX P1-class SoC with 32 GB and two striped PCIe 4.0 SSDs; a single
 low-price device on a low-cost Arm SoC, built software-first. The software
 includes flash expert offload with prefetch, an 8-bit KV cache and MoE-aware
 speculative decoding. The memory size (32 or 64 GB) will be chosen near
