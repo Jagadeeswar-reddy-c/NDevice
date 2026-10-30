@@ -1,0 +1,401 @@
+{
+  "classification": "measured acceptance for the given model pair and prompts; not a device speed",
+  "model": "gpt-oss-20b.gguf",
+  "draft": "gpt-oss-20b-eagle3.gguf",
+  "spec_type": "draft-eagle3",
+  "temperature": 0,
+  "max_tokens": 256,
+  "reasoning_effort": "low",
+  "summary": [
+    {
+      "draft_length": 2,
+      "n_predict": 1729,
+      "n_drafted": 1640,
+      "n_accept": 907,
+      "passes": 822,
+      "accept_rate": 0.5530487804878049,
+      "tokens_per_pass": 2.1034063260340634
+    },
+    {
+      "draft_length": 3,
+      "n_predict": 1731,
+      "n_drafted": 2147,
+      "n_accept": 1014,
+      "passes": 717,
+      "accept_rate": 0.47228691197019096,
+      "tokens_per_pass": 2.414225941422594
+    },
+    {
+      "draft_length": 4,
+      "n_predict": 1736,
+      "n_drafted": 2675,
+      "n_accept": 1064,
+      "passes": 672,
+      "accept_rate": 0.3977570093457944,
+      "tokens_per_pass": 2.5833333333333335
+    },
+    {
+      "draft_length": 5,
+      "n_predict": 1735,
+      "n_drafted": 3235,
+      "n_accept": 1085,
+      "passes": 650,
+      "accept_rate": 0.33539412673879443,
+      "tokens_per_pass": 2.669230769230769
+    }
+  ],
+  "runs": [
+    {
+      "prompt": "code-palindrome",
+      "kind": "coding",
+      "draft_length": 2,
+      "n_predict": 259,
+      "n_drafted": 237,
+      "n_accept": 140,
+      "passes": 119,
+      "accept_rate": 0.5907172995780591,
+      "tokens_per_pass": 2.176470588235294
+    },
+    {
+      "prompt": "code-palindrome",
+      "kind": "coding",
+      "draft_length": 3,
+      "n_predict": 257,
+      "n_drafted": 300,
+      "n_accept": 157,
+      "passes": 100,
+      "accept_rate": 0.5233333333333333,
+      "tokens_per_pass": 2.57
+    },
+    {
+      "prompt": "code-palindrome",
+      "kind": "coding",
+      "draft_length": 4,
+      "n_predict": 261,
+      "n_drafted": 365,
+      "n_accept": 169,
+      "passes": 92,
+      "accept_rate": 0.46301369863013697,
+      "tokens_per_pass": 2.8369565217391304
+    },
+    {
+      "prompt": "code-palindrome",
+      "kind": "coding",
+      "draft_length": 5,
+      "n_predict": 262,
+      "n_drafted": 459,
+      "n_accept": 170,
+      "passes": 92,
+      "accept_rate": 0.37037037037037035,
+      "tokens_per_pass": 2.847826086956522
+    },
+    {
+      "prompt": "code-lru",
+      "kind": "coding",
+      "draft_length": 2,
+      "n_predict": 257,
+      "n_drafted": 226,
+      "n_accept": 144,
+      "passes": 113,
+      "accept_rate": 0.6371681415929203,
+      "tokens_per_pass": 2.274336283185841
+    },
+    {
+      "prompt": "code-lru",
+      "kind": "coding",
+      "draft_length": 3,
+      "n_predict": 259,
+      "n_drafted": 302,
+      "n_accept": 158,
+      "passes": 101,
+      "accept_rate": 0.5231788079470199,
+      "tokens_per_pass": 2.5643564356435644
+    },
+    {
+      "prompt": "code-lru",
+      "kind": "coding",
+      "draft_length": 4,
+      "n_predict": 259,
+      "n_drafted": 369,
+      "n_accept": 166,
+      "passes": 93,
+      "accept_rate": 0.44986449864498645,
+      "tokens_per_pass": 2.78494623655914
+    },
+    {
+      "prompt": "code-lru",
+      "kind": "coding",
+      "draft_length": 5,
+      "n_predict": 257,
+      "n_drafted": 440,
+      "n_accept": 169,
+      "passes": 88,
+      "accept_rate": 0.3840909090909091,
+      "tokens_per_pass": 2.9204545454545454
+    },
+    {
+      "prompt": "math-trains",
+      "kind": "math",
+      "draft_length": 2,
+      "n_predict": 259,
+      "n_drafted": 217,
+      "n_accept": 150,
+      "passes": 109,
+      "accept_rate": 0.6912442396313364,
+      "tokens_per_pass": 2.376146788990826
+    },
+    {
+      "prompt": "math-trains",
+      "kind": "math",
+      "draft_length": 3,
+      "n_predict": 260,
+      "n_drafted": 280,
+      "n_accept": 166,
+      "passes": 94,
+      "accept_rate": 0.5928571428571429,
+      "tokens_per_pass": 2.765957446808511
+    },
+    {
+      "prompt": "math-trains",
+      "kind": "math",
+      "draft_length": 4,
+      "n_predict": 260,
+      "n_drafted": 336,
+      "n_accept": 175,
+      "passes": 85,
+      "accept_rate": 0.5208333333333334,
+      "tokens_per_pass": 3.0588235294117645
+    },
+    {
+      "prompt": "math-trains",
+      "kind": "math",
+      "draft_length": 5,
+      "n_predict": 260,
+      "n_drafted": 403,
+      "n_accept": 178,
+      "passes": 82,
+      "accept_rate": 0.44168734491315137,
+      "tokens_per_pass": 3.1707317073170733
+    },
+    {
+      "prompt": "qa-photosynthesis",
+      "kind": "qa",
+      "draft_length": 2,
+      "n_predict": 257,
+      "n_drafted": 248,
+      "n_accept": 133,
+      "passes": 124,
+      "accept_rate": 0.5362903225806451,
+      "tokens_per_pass": 2.0725806451612905
+    },
+    {
+      "prompt": "qa-photosynthesis",
+      "kind": "qa",
+      "draft_length": 3,
+      "n_predict": 257,
+      "n_drafted": 317,
+      "n_accept": 151,
+      "passes": 106,
+      "accept_rate": 0.47634069400630913,
+      "tokens_per_pass": 2.4245283018867925
+    },
+    {
+      "prompt": "qa-photosynthesis",
+      "kind": "qa",
+      "draft_length": 4,
+      "n_predict": 257,
+      "n_drafted": 393,
+      "n_accept": 158,
+      "passes": 99,
+      "accept_rate": 0.4020356234096692,
+      "tokens_per_pass": 2.595959595959596
+    },
+    {
+      "prompt": "qa-photosynthesis",
+      "kind": "qa",
+      "draft_length": 5,
+      "n_predict": 257,
+      "n_drafted": 470,
+      "n_accept": 162,
+      "passes": 95,
+      "accept_rate": 0.3446808510638298,
+      "tokens_per_pass": 2.705263157894737
+    },
+    {
+      "prompt": "qa-tcp",
+      "kind": "qa",
+      "draft_length": 2,
+      "n_predict": 258,
+      "n_drafted": 255,
+      "n_accept": 130,
+      "passes": 128,
+      "accept_rate": 0.5098039215686274,
+      "tokens_per_pass": 2.015625
+    },
+    {
+      "prompt": "qa-tcp",
+      "kind": "qa",
+      "draft_length": 3,
+      "n_predict": 259,
+      "n_drafted": 333,
+      "n_accept": 148,
+      "passes": 111,
+      "accept_rate": 0.4444444444444444,
+      "tokens_per_pass": 2.3333333333333335
+    },
+    {
+      "prompt": "qa-tcp",
+      "kind": "qa",
+      "draft_length": 4,
+      "n_predict": 260,
+      "n_drafted": 424,
+      "n_accept": 154,
+      "passes": 106,
+      "accept_rate": 0.3632075471698113,
+      "tokens_per_pass": 2.452830188679245
+    },
+    {
+      "prompt": "qa-tcp",
+      "kind": "qa",
+      "draft_length": 5,
+      "n_predict": 260,
+      "n_drafted": 509,
+      "n_accept": 158,
+      "passes": 102,
+      "accept_rate": 0.3104125736738703,
+      "tokens_per_pass": 2.549019607843137
+    },
+    {
+      "prompt": "summarize-memory",
+      "kind": "summarization",
+      "draft_length": 2,
+      "n_predict": 132,
+      "n_drafted": 126,
+      "n_accept": 69,
+      "passes": 63,
+      "accept_rate": 0.5476190476190477,
+      "tokens_per_pass": 2.0952380952380953
+    },
+    {
+      "prompt": "summarize-memory",
+      "kind": "summarization",
+      "draft_length": 3,
+      "n_predict": 132,
+      "n_drafted": 165,
+      "n_accept": 77,
+      "passes": 55,
+      "accept_rate": 0.4666666666666667,
+      "tokens_per_pass": 2.4
+    },
+    {
+      "prompt": "summarize-memory",
+      "kind": "summarization",
+      "draft_length": 4,
+      "n_predict": 132,
+      "n_drafted": 216,
+      "n_accept": 78,
+      "passes": 54,
+      "accept_rate": 0.3611111111111111,
+      "tokens_per_pass": 2.4444444444444446
+    },
+    {
+      "prompt": "summarize-memory",
+      "kind": "summarization",
+      "draft_length": 5,
+      "n_predict": 132,
+      "n_drafted": 250,
+      "n_accept": 82,
+      "passes": 50,
+      "accept_rate": 0.328,
+      "tokens_per_pass": 2.64
+    },
+    {
+      "prompt": "translate-de",
+      "kind": "translation",
+      "draft_length": 2,
+      "n_predict": 50,
+      "n_drafted": 74,
+      "n_accept": 13,
+      "passes": 37,
+      "accept_rate": 0.17567567567567569,
+      "tokens_per_pass": 1.3513513513513513
+    },
+    {
+      "prompt": "translate-de",
+      "kind": "translation",
+      "draft_length": 3,
+      "n_predict": 50,
+      "n_drafted": 108,
+      "n_accept": 14,
+      "passes": 36,
+      "accept_rate": 0.12962962962962962,
+      "tokens_per_pass": 1.3888888888888888
+    },
+    {
+      "prompt": "translate-de",
+      "kind": "translation",
+      "draft_length": 4,
+      "n_predict": 50,
+      "n_drafted": 140,
+      "n_accept": 15,
+      "passes": 35,
+      "accept_rate": 0.10714285714285714,
+      "tokens_per_pass": 1.4285714285714286
+    },
+    {
+      "prompt": "translate-de",
+      "kind": "translation",
+      "draft_length": 5,
+      "n_predict": 50,
+      "n_drafted": 175,
+      "n_accept": 15,
+      "passes": 35,
+      "accept_rate": 0.08571428571428572,
+      "tokens_per_pass": 1.4285714285714286
+    },
+    {
+      "prompt": "write-story",
+      "kind": "creative",
+      "draft_length": 2,
+      "n_predict": 257,
+      "n_drafted": 257,
+      "n_accept": 128,
+      "passes": 129,
+      "accept_rate": 0.4980544747081712,
+      "tokens_per_pass": 1.9922480620155039
+    },
+    {
+      "prompt": "write-story",
+      "kind": "creative",
+      "draft_length": 3,
+      "n_predict": 257,
+      "n_drafted": 342,
+      "n_accept": 143,
+      "passes": 114,
+      "accept_rate": 0.41812865497076024,
+      "tokens_per_pass": 2.254385964912281
+    },
+    {
+      "prompt": "write-story",
+      "kind": "creative",
+      "draft_length": 4,
+      "n_predict": 257,
+      "n_drafted": 432,
+      "n_accept": 149,
+      "passes": 108,
+      "accept_rate": 0.3449074074074074,
+      "tokens_per_pass": 2.3796296296296298
+    },
+    {
+      "prompt": "write-story",
+      "kind": "creative",
+      "draft_length": 5,
+      "n_predict": 257,
+      "n_drafted": 529,
+      "n_accept": 151,
+      "passes": 106,
+      "accept_rate": 0.28544423440453687,
+      "tokens_per_pass": 2.4245283018867925
+    }
+  ]
+}

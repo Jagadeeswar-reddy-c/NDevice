@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from simulator.expert_cache import hit_rates, read_trace
+from simulator.expert_cache import hit_rates, pass_union_factors, read_trace
 
 
 WORKSPACE = Path(__file__).resolve().parents[1]
@@ -62,6 +62,25 @@ class PolicyTests(unittest.TestCase):
                 rate(ROWS, "lru", **kwargs)
         with self.assertRaises(ValueError):
             hit_rates(ROWS, 4, [0.5], ["fifo"], 0)
+
+
+class PassUnionTests(unittest.TestCase):
+    def test_union_by_hand(self):
+        # w=2: {0,1,2} and {0,1,3} -> 3 experts vs 2 per token; w=3: {0,1,2}, t3 dropped; w=4: all four.
+        got = {u["window"]: (u["passes"], u["mean_union"], u["union_factor"])
+               for u in pass_union_factors(ROWS, [1, 2, 3, 4])}
+        self.assertEqual(got, {1: (4, 2.0, 1.0), 2: (2, 3.0, 1.5), 3: (1, 3.0, 1.5), 4: (1, 4.0, 2.0)})
+
+    def test_layers_are_separate(self):
+        rows = ROWS + [(t, 1, (5, 6)) for t in range(4)]
+        (u,) = pass_union_factors(rows, [2])
+        self.assertEqual((u["passes"], u["mean_union"], u["union_factor"]), (4, 2.5, 1.25))
+
+    def test_invalid_windows(self):
+        with self.assertRaises(ValueError):
+            pass_union_factors(ROWS, [0])
+        with self.assertRaises(ValueError):
+            pass_union_factors(ROWS, [5])
 
 
 class TraceFileTests(unittest.TestCase):

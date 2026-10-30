@@ -446,3 +446,43 @@ locality:
 With prefetch, DRAM and flash reads are nearly balanced at these hit rates,
 so a higher hit rate can slightly lower speed in the model. Speculative
 decoding remains necessary to beat Tiiny at short context.
+
+## Fourth measurement: speculative decoding on GPT-OSS-20B (2026-10-30)
+
+The [speculative-decoding measurement](../reports/gptoss20b-speculative.md)
+used the RedHatAI EAGLE-3 draft in llama.cpp, greedy, on 8 prompts. It gives
+**2.10 / 2.41 / 2.58 / 2.67 tokens per pass** at draft lengths 2 / 3 / 4 / 5
+(measured).
+
+Verification has a cost on an MoE model:
+
+- **Expert reads:** a 3-token pass reads 1.94× the experts of one token, and
+  a 4-token pass 2.26× (measured from the routing trace).
+- **Draft reads:** about 0.108× of a 120B token per drafted token (computed).
+- **Net effect:** the effective pass read factor is about 1.87 at n = 2, not
+  the 1.55 assumed above. The weight-bound gain falls from about 1.6× to
+  about 1.1×.
+
+Re-estimate for option A on the O6N, decode tok/s at 256 / 64K tokens of
+context:
+
+| | Hit 0.80 | Hit 0.84 |
+|---|---|---|
+| Speculative only | 13.2–13.8 / 10.0–10.6 | 14.2–15.0 / 10.6–11.3 |
+| Prefetch only | 23.4 / 10.8–11.3 | 22.3–24.5 / 10.5–11.6 |
+| Speculative + prefetch | 26.3 / 16.2–16.8 | 25.1–27.6 / 15.7–17.2 |
+
+Tiiny's reported figures: 16.85 / 4.47.
+
+**Consequences:**
+
+- **Prefetch replaces speculative decoding as the lever that decides the
+  short-context comparison.** Speculative decoding still roughly doubles the
+  long-context gain over prefetch alone.
+- **Next risk to measure:** expert-prediction accuracy for prefetch, meaning
+  how well the experts a token will need can be guessed one layer ahead from
+  the routing trace and hidden states.
+- **Software priority:**
+  1. prefetch;
+  2. MoE-aware speculative decoding with short drafts (n = 2–3);
+  3. and only then longer drafts.

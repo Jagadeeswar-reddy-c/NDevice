@@ -18,6 +18,12 @@ the rest. Policies:
 * optimal: Belady's MIN, which evicts the expert needed furthest in the
   future. It needs the future, so it is an upper bound, not a real policy.
 
+--pass-windows also reports the pass union factor: a speculative verification
+pass over w consecutive tokens needs the union of their experts in each layer.
+The factor is that union's mean size divided by one token's expert count; it
+bounds `simulator.ncard --pass-read-factor` from above, because attention and
+other shared weights are read once per pass regardless of w.
+
 Outputs are measurements of the given trace only, not of any device.
 """
 from __future__ import annotations
@@ -146,6 +152,31 @@ def hit_rates(rows, experts_per_layer: int, fractions: list[float], policies: li
     return results
 
 
+def pass_union_factors(rows, windows: list[int]) -> list[dict]:
+    """Mean experts per layer needed by a pass over `w` consecutive tokens, relative to one token.
+
+    Each layer's token sequence is cut into non-overlapping windows of w tokens;
+    a trailing partial window is dropped.
+    """
+    if any(w < 1 for w in windows):
+        raise ValueError("pass windows must be >= 1")
+    layers = per_layer_requests(rows)
+    results = []
+    for w in windows:
+        union = single = passes = 0
+        for requests in layers.values():
+            for start in range(0, len(requests) - w + 1, w):
+                window = requests[start:start + w]
+                union += len({e for _, experts in window for e in experts})
+                single += sum(len(experts) for _, experts in window) / w
+                passes += 1
+        if passes == 0:
+            raise ValueError(f"trace too short for a pass window of {w}")
+        results.append(dict(window=w, passes=passes, mean_union=union / passes,
+                            union_factor=union / single))
+    return results
+
+
 def _fractions(text: str) -> list[float]:
     try:
         return [float(item) for item in text.split(",")]
@@ -161,12 +192,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cache-fractions", type=_fractions, default=[0.25, 0.5, 0.75, 0.9])
     parser.add_argument("--policies", default=",".join(POLICIES))
     parser.add_argument("--warmup-fraction", type=float, default=0.2)
+    parser.add_argument("--pass-windows", type=lambda t: [int(x) for x in t.split(",")], default=[],
+                        help="comma-separated verification pass sizes, for example 1,2,4,8")
     parser.add_argument("--json", type=Path)
     args = parser.parse_args(argv)
     try:
         rows = read_trace(args.trace)
         results = hit_rates(rows, args.experts_per_layer, args.cache_fractions,
                             args.policies.split(","), args.warmup_fraction)
+        unions = pass_union_factors(rows, args.pass_windows)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print("measured on the given routing trace; not a device measurement")
@@ -174,9 +208,15 @@ def main(argv: list[str] | None = None) -> int:
     for r in results:
         print(f"{r['cache_fraction']:>7.2f} {r['capacity_per_layer']:>9} {r['policy']:>8} "
               f"{r['hit_rate']:>9.3f}")
+    if unions:
+        print(f"{'pass window':>11} {'mean experts':>12} {'union factor':>12}")
+        for u in unions:
+            print(f"{u['window']:>11} {u['mean_union']:>12.2f} {u['union_factor']:>12.3f}")
     if args.json:
         document = dict(trace=str(args.trace), experts_per_layer=args.experts_per_layer,
                         warmup_fraction=args.warmup_fraction, results=results)
+        if unions:
+            document["pass_unions"] = unions
         args.json.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
     return 0
 

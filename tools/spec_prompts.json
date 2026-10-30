@@ -1,0 +1,10 @@
+[
+  {"id": "code-palindrome", "kind": "coding", "text": "Write a Python function that checks whether a string is a palindrome, ignoring case and punctuation, with unit tests."},
+  {"id": "code-lru", "kind": "coding", "text": "Implement an LRU cache class in C++ with get and put in O(1), and explain the design briefly."},
+  {"id": "math-trains", "kind": "math", "text": "Two trains leave stations 300 km apart at the same time and travel toward each other at 70 km/h and 80 km/h. When and where do they meet? Show the steps."},
+  {"id": "qa-photosynthesis", "kind": "qa", "text": "Explain how photosynthesis works and why it matters for life on Earth."},
+  {"id": "qa-tcp", "kind": "qa", "text": "What is the difference between TCP and UDP, and when would you use each?"},
+  {"id": "summarize-memory", "kind": "summarization", "text": "Summarize the following in three bullet points: Large language models generate text one token at a time. For each token, every weight that takes part in the computation must be read from memory, so on a single user device the speed is usually limited by memory bandwidth rather than arithmetic. Mixture-of-experts models reduce this cost by routing each token to a few experts out of many, so only a fraction of the weights are read per token. Speculative decoding reduces it further by letting a small draft model propose several tokens that the large model then checks in one pass. Both ideas trade extra complexity for fewer bytes read per generated token."},
+  {"id": "translate-de", "kind": "translation", "text": "Translate into German: The meeting has been moved to Thursday afternoon because the project manager is travelling. Please bring the updated budget and the list of open issues."},
+  {"id": "write-story", "kind": "creative", "text": "Write a short story of about 200 words about a lighthouse keeper who finds a message in a bottle."}
+]
