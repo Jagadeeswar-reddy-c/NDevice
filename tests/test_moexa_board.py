@@ -233,7 +233,7 @@ class KicadTests(unittest.TestCase):
         # Connector pin -> 220 nF (SuperSpeed) or common-mode choke (USB 2) -> SoC USB0 ball (O6N sheets 09, 25).
         u = next(p for p in gen_kicad.read_power_sheet("o6n_sheet09")["parts"] if p["ref"] == "U160G")
         ball = {q["name"]: q["number"] for q in u["pins"]}
-        conn = self.by_source("Power: USB-C PD input 20 V -> 12 V", "J1")
+        conn = self.by_source("Power: USB-C 1: laptop link (device mode)", "J1")
         lanes = {"A2": "USB0_TX0_P", "A3": "USB0_TX0_N", "B11": "USB0_RX0_P", "B10": "USB0_RX0_N",
                  "B2": "USB0_TX1_P", "B3": "USB0_TX1_N", "A11": "USB0_RX1_P", "A10": "USB0_RX1_N"}
         for pin, soc in lanes.items():
@@ -290,51 +290,41 @@ class KicadTests(unittest.TestCase):
         # A rail drawn with two names is one net: VDDA_PLL is +1.8V_RUN on the O6N sheet 11.
         self.assertEqual(gen_kicad.NET_ALIAS.get("VDDA_PLL"), "+1.8V_RUN")
 
-    def test_usb_pd_input_requests_20v_and_4a(self):
-        # TPS25730 ADCINx decode (SLVSGP9 Table 8-1) from the divider values actually in the netlist.
-        ranges = [(0.0, 0.0228), (0.0229, 0.0722), (0.0723, 0.1425), (0.1425, 0.2372), (0.2373, 0.3671),
-                  (0.3672, 0.7064), (0.7065, 0.9060), (0.9061, 1.0)]
+    def test_outside_connectors_are_dc_jack_and_two_usb_c(self):
+        # Decided 2026-10-30: one 12 V jack, USB-C 1 to the laptop, USB-C 2 spare; nothing else outside.
+        outside = sorted(self.values[r] for r, (sh, src) in self.sources.items()
+                         if r.startswith("J") and ("USB-C" in sh or "DC input" in sh))
+        self.assertEqual(outside, ["DC_5525 (5.5 x 2.5 mm, 12 V)", "USB-C 1 (laptop, data)", "USB-C 2 (spare, host)"])
 
-        def ohms(v):
-            m = re.match(r"([\d.]+)\s*([KM]?)", v.upper())
-            return float(m.group(1)) * {"": 1, "K": 1e3, "M": 1e6}[m.group(2)]
+    def test_dc_jack_soft_start_feeds_12v_run(self):
+        # O6N sheet 42: jack -> AONR21357 P-FET (gate RC via 100K/220nF, switched by 2N7002) -> +12V_RUN.
+        jack = self.by_source("Power: 12 V DC input", "J1")
+        q7 = self.by_source("Power: 12 V DC input", "Q7")
+        self.assertEqual(self.net_of(jack, "2"), "GND")
+        self.assertEqual(self.net_of(q7, "1"), self.net_of(jack, "1"))  # source on the jack
+        self.assertEqual(self.net_of(q7, "5"), "+12V_RUN")              # drain on the board rail
 
-        def decoded(net):
-            nodes = self.nets[net]
-            if any(r == "U7" for r, _ in nodes) and len(nodes) == 1:
-                self.fail(net)
-            up = [r for r, _ in nodes if r.startswith("R") and "/PD_LDO_3V3" in
-                  {self.net_of(r, "1"), self.net_of(r, "2")} | {self.net_of(r, "1").split("/")[-1]}]
-            ups = [r for r, _ in nodes if r.startswith("R") and
-                   any(n.endswith("PD_LDO_3V3") for n in (self.net_of(r, "1"), self.net_of(r, "2")))]
-            downs = [r for r, _ in nodes if r.startswith("R") and "GND" in (self.net_of(r, "1"), self.net_of(r, "2"))]
-            if not ups and not downs:
-                return 7 if net.endswith("PD_LDO_3V3") else None
-            ratio = ohms(self.values[downs[0]]) / (ohms(self.values[ups[0]]) + ohms(self.values[downs[0]]))
-            return next(i for i, (lo, hi) in enumerate(ranges) if lo <= ratio <= hi)
-        pd = self.by_source("Power: USB-C PD input 20 V -> 12 V", "U1")
-        self.assertEqual(self.values[pd], "TPS25730DREFR")
-        adc = {pin: self.net_of(pd, num) for pin, num in (("ADCIN1", "2"), ("ADCIN2", "3"), ("ADCIN3", "5"), ("ADCIN4", "7"))}
-        self.assertTrue(adc["ADCIN2"].endswith("PD_LDO_3V3"))           # 7: max 20 V
-        self.assertEqual(decoded(adc["ADCIN1"]), 4)                     # min 20 V (Table 8-4)
-        self.assertEqual((decoded(adc["ADCIN3"]), decoded(adc["ADCIN4"])), (4, 3))  # 4 A / 5 A (Table 8-6)
+    def test_usb_c_roles(self):
+        # USB-C 1 is a device (Rd 5.1K on CC to ground); USB-C 2 is a host (Rp 56K to 5 V, VBUS from SY6282).
+        for sheet, rail in (("Power: USB-C 1: laptop link (device mode)", "GND"),
+                            ("Power: USB-C 2: spare host port", "+5V_ALW")):
+            conn = self.by_source(sheet, "J1")
+            for cc in ("A5", "B5"):
+                (r,) = [x for x, _ in self.nets[self.net_of(conn, cc)] if x.startswith("R")]
+                self.assertIn(rail, (self.net_of(r, "1"), self.net_of(r, "2")), (sheet, cc))
+        sw = self.by_source("Power: USB-C 2: spare host port", "U1")
+        host = self.by_source("Power: USB-C 2: spare host port", "J1")
+        self.assertEqual(self.net_of(sw, "5"), "+5V_ALW")
+        self.assertEqual(self.net_of(sw, "1"), self.net_of(host, "A4"))
 
-    def test_buck_makes_12v_from_the_pd_bus(self):
-        bk = self.by_source("Power: USB-C PD input 20 V -> 12 V", "U2")
-        self.assertEqual(self.net_of(bk, "14"), "+VBUS_PD")             # VIN1
-        self.assertEqual(self.net_of(bk, "13"), "+VBUS_PD")             # EN tied to VIN (Figure 9-1)
-        fb = self.nets[self.net_of(bk, "7")]
-        top = self.by_source("Power: USB-C PD input 20 V -> 12 V", "R20")
-        bot = self.by_source("Power: USB-C PD input 20 V -> 12 V", "R21")
-        self.assertIn((top, "2"), fb)
-        self.assertEqual(self.net_of(top, "1"), "+12V_RUN")
-        vout = 1.0 * (1 + 100e3 / 9.09e3)                               # VFB = 1 V (SNVSBZ4A 9.2.2.2)
-        self.assertEqual((self.values[top], self.values[bot]), ("100K 1%", "9.09K 1%"))
-        self.assertAlmostEqual(vout, 12.0, delta=0.05)
-        sw = self.net_of(bk, "16")
-        inductor = {r for r, _ in self.nets[sw] if r.startswith("L")}
-        (lr,) = inductor
-        self.assertIn("+12V_RUN", (self.net_of(lr, "1"), self.net_of(lr, "2")))
+    def test_usb_c_2_data_reaches_soc_usb1(self):
+        u = next(p for p in gen_kicad.read_power_sheet("o6n_sheet09")["parts"] if p["ref"] == "U160G")
+        ball = {q["name"]: q["number"] for q in u["pins"]}
+        conn = self.by_source("Power: USB-C 2: spare host port", "J1")
+        for pin, soc in {"A2": "USB1_TX0_P", "B11": "USB1_RX0_P", "B2": "USB1_TX1_P", "A11": "USB1_RX1_P"}.items():
+            (c,) = [r for r, _ in self.nets[self.net_of(conn, pin)] if r.startswith("C")]
+            far = {self.net_of(c, "1"), self.net_of(c, "2")} - {self.net_of(conn, pin)}
+            self.assertEqual(far, {self.net_of("U1", ball[soc])}, pin)
 
     def test_o6n_regulator_spot_checks(self):
         # Sheet 36: TPS51285B VO1 (pin 14) on +5V_ALW; L15 from the 3.3 V switch node to +3.3V_DS5.

@@ -1,0 +1,626 @@
+{
+ "sheet": "usbc2",
+ "title": "USB-C 2: spare host port",
+ "source": "Moexa design: the O6N USB0 path (sheets 09, 25) applied to SoC USB1; VBUS switch as O6N sheet 25 (SY6282)",
+ "method": "Rp 56K source advertisement; VBUS on whenever the board is on (attach detection TBD)",
+ "parts": [
+  {
+   "ref": "J1",
+   "value": "USB-C 2 (spare, host)",
+   "lib": "Connector:USB_C_Receptacle",
+   "footprint": "Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A",
+   "pins": [
+    {
+     "number": "A1",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "A12",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "B1",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "B12",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "SH",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "A4",
+     "name": null,
+     "net": "USBC1_VBUS"
+    },
+    {
+     "number": "A9",
+     "name": null,
+     "net": "USBC1_VBUS"
+    },
+    {
+     "number": "B4",
+     "name": null,
+     "net": "USBC1_VBUS"
+    },
+    {
+     "number": "B9",
+     "name": null,
+     "net": "USBC1_VBUS"
+    },
+    {
+     "number": "A5",
+     "name": null,
+     "net": "USBC1_CC1"
+    },
+    {
+     "number": "B5",
+     "name": null,
+     "net": "USBC1_CC2"
+    },
+    {
+     "number": "A6",
+     "name": null,
+     "net": "USBC1_HS_D+_CONN"
+    },
+    {
+     "number": "B6",
+     "name": null,
+     "net": "USBC1_HS_D+_CONN"
+    },
+    {
+     "number": "A7",
+     "name": null,
+     "net": "USBC1_HS_D-_CONN"
+    },
+    {
+     "number": "B7",
+     "name": null,
+     "net": "USBC1_HS_D-_CONN"
+    },
+    {
+     "number": "A2",
+     "name": null,
+     "net": "USBC1_TX1+_CONN"
+    },
+    {
+     "number": "A3",
+     "name": null,
+     "net": "USBC1_TX1-_CONN"
+    },
+    {
+     "number": "B11",
+     "name": null,
+     "net": "USBC1_RX1+_CONN"
+    },
+    {
+     "number": "B10",
+     "name": null,
+     "net": "USBC1_RX1-_CONN"
+    },
+    {
+     "number": "B2",
+     "name": null,
+     "net": "USBC1_TX2+_CONN"
+    },
+    {
+     "number": "B3",
+     "name": null,
+     "net": "USBC1_TX2-_CONN"
+    },
+    {
+     "number": "A11",
+     "name": null,
+     "net": "USBC1_RX2+_CONN"
+    },
+    {
+     "number": "A10",
+     "name": null,
+     "net": "USBC1_RX2-_CONN"
+    },
+    {
+     "number": "A8",
+     "name": null,
+     "net": "NC"
+    },
+    {
+     "number": "B8",
+     "name": null,
+     "net": "NC"
+    }
+   ]
+  },
+  {
+   "ref": "C1",
+   "value": "220nF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_TX1-_CONN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_TXAN"
+    }
+   ]
+  },
+  {
+   "ref": "C2",
+   "value": "220nF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_TX1+_CONN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_TXAP"
+    }
+   ]
+  },
+  {
+   "ref": "C3",
+   "value": "220nF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_RX1-_CONN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_RXAN"
+    }
+   ]
+  },
+  {
+   "ref": "C4",
+   "value": "220nF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_RX1+_CONN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_RXAP"
+    }
+   ]
+  },
+  {
+   "ref": "C5",
+   "value": "220nF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_TX2-_CONN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_TXBN"
+    }
+   ]
+  },
+  {
+   "ref": "C6",
+   "value": "220nF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_TX2+_CONN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_TXBP"
+    }
+   ]
+  },
+  {
+   "ref": "C7",
+   "value": "220nF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_RX2-_CONN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_RXBN"
+    }
+   ]
+  },
+  {
+   "ref": "C8",
+   "value": "220nF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_RX2+_CONN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_RXBP"
+    }
+   ]
+  },
+  {
+   "ref": "D1",
+   "value": "ESDL2012MX4T5G",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "USBC1_TX1-_CONN"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "D2",
+   "value": "ESDL2012MX4T5G",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "USBC1_TX1+_CONN"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "D3",
+   "value": "ESDL2012MX4T5G",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "USBC1_RX1-_CONN"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "D4",
+   "value": "ESDL2012MX4T5G",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "USBC1_RX1+_CONN"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "D5",
+   "value": "ESDL2012MX4T5G",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "USBC1_TX2-_CONN"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "D6",
+   "value": "ESDL2012MX4T5G",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "USBC1_TX2+_CONN"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "D7",
+   "value": "ESDL2012MX4T5G",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "USBC1_RX2-_CONN"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "D8",
+   "value": "ESDL2012MX4T5G",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "USBC1_RX2+_CONN"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "D9",
+   "value": "MESD5V0UF06B",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "USBC1_HS_D+_CONN"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "D10",
+   "value": "MESD5V0UF06B",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "USBC1_HS_D-_CONN"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "L1",
+   "value": "MCZ1210AH900L2",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "1",
+     "name": null,
+     "net": "USBC1_HS_D-_CONN"
+    },
+    {
+     "number": "2",
+     "name": null,
+     "net": "USBC1_HS_D+_CONN"
+    },
+    {
+     "number": "3",
+     "name": null,
+     "net": "USB1_DP"
+    },
+    {
+     "number": "4",
+     "name": null,
+     "net": "USB1_DN"
+    }
+   ]
+  },
+  {
+   "ref": "R1",
+   "value": "499R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USB1_HS_RTRIM"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R2",
+   "value": "6.04K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USB1_SS_REXT"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "U1",
+   "value": "SY6282ACC",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "1",
+     "name": "VOUT",
+     "net": "USBC1_VBUS"
+    },
+    {
+     "number": "2",
+     "name": "GND",
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": "OCB",
+     "net": "NC"
+    },
+    {
+     "number": "4",
+     "name": "EN",
+     "net": "USBC1_VBUS_EN"
+    },
+    {
+     "number": "5",
+     "name": "IN",
+     "net": "+5V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "R3",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+5V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_VBUS_EN"
+    }
+   ]
+  },
+  {
+   "ref": "C11",
+   "value": "10UF 10V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_VBUS"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C12",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_VBUS"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C13",
+   "value": "1UF 10V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+5V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R4",
+   "value": "56K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+5V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_CC1"
+    }
+   ]
+  },
+  {
+   "ref": "R5",
+   "value": "56K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+5V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_CC2"
+    }
+   ]
+  }
+ ]
+}

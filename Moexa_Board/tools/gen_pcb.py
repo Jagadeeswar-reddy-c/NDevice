@@ -46,18 +46,17 @@ GAP = 0.4  # mm between packed courtyards
 SOC_BOX = (42, 36, 74, 68)
 DRAM_BOXES = {"U2": (42, 10, 57, 28), "U3": (59, 10, 74, 28), "U4": (42, 76, 57, 94), "U5": (59, 76, 74, 94)}
 VCORE_BOX = (76, 30, 99, 74)       # core power stages and their inductors, beside the SoC
-INPUT_KEEPOUT = (22, 99, 40, 117)  # LM61495 and its inductor (footprints TBD), next to the USB-C input
 # Packing zones per group of schematic sheets; a group overflows into its next zone.
 ZONES = {
     "pcie": [(76, 8, 99, 28)],
     "socpwr": [(40, 29, 76, 35.5), (40, 68.5, 76, 75.5), (8, 9, 40, 74), (101, 92, 151, 117)],
     "memory": [(8, 9, 40, 74)],
-    "input": [(12, 78, 40, 98), (12, 99, 21, 117)],
+    "input": [(14, 78, 40, 117), (14, 119, 40, 136)],  # 12 V jack circuit and both USB-C ports
     "vcore": [(42, 96, 99, 117), (76, 76, 99, 95), (8, 78, 11.5, 112)],
-    "aux": [(101, 92, 151, 117), (152, 30, 158, 88), (152, 89, 158, 130), (8, 119, 151, 136)],
-    "boot": [(8, 119, 151, 136)],  # crystals and flash: to move next to the SoC once its footprint exists
+    "aux": [(101, 92, 151, 117), (152, 30, 158, 88), (152, 89, 158, 130), (42, 119, 151, 136)],
+    "boot": [(42, 119, 151, 136), (101, 92, 151, 117)],  # crystals and flash: to move next to the SoC once its footprint exists
 }
-USB_C_Y = 105.0  # USB-C receptacle on the left edge, beside the input zone
+EDGE_Y = {"usb": (88.0, 104.0), "dc": 122.0}  # left-edge connectors: USB-C 1 (laptop), USB-C 2, 12 V jack
 
 
 def mm(x: float, y: float) -> "pcbnew.VECTOR2I":
@@ -126,7 +125,7 @@ def group_of(sheet: str) -> str:
         return "boot"
     if sheet.startswith("Power: SoC"):
         return "socpwr"  # SoC supply decoupling: as close around the SoC as the keep-outs allow
-    if "USB-C" in sheet:
+    if "USB-C" in sheet or "DC input" in sheet:
         return "input"
     if "boot" in sheet:
         return "boot"
@@ -217,17 +216,32 @@ def build(sch: Path = KICAD_DIR / "moexa_board.kicad_sch", out: Path = PCB) -> d
         fps[ref] = fp
     boxes = {ref: fp_box(fp) for ref, fp in fps.items()}
 
-    # USB-C receptacle on the left edge: its opening (footprint +Y side) faces out of the board.
-    usb = [r for r, c in comps.items() if c["footprint"].startswith("Connector_USB")]
-    for ref in usb:
+    # Outside connectors on the left edge (decided 2026-10-30: 12 V jack + USB-C 1 laptop + USB-C 2 spare).
+    usb = sorted((r for r, c in comps.items() if c["footprint"].startswith("Connector_USB")),
+                 key=lambda r: comps[r]["sheetname"])
+    for ref, y in zip(usb, EDGE_Y["usb"]):
         FIXED.add(ref)
         fp = fps[ref]
         fp.SetOrientationDegrees(270)
         fp.SetPosition(mm(0, 0))
         pads = {p.GetNumber(): p.GetPosition() for p in fp.Pads()}
-        if pcbnew.ToMM(pads["A1"].x) < 0:  # signal pads must be inboard of the opening
+        if pcbnew.ToMM(pads["A1"].x) < 0:  # signal pads must be inboard of the opening (footprint +Y side)
             fp.SetOrientationDegrees(90)
-        fp.SetPosition(mm(5.25, USB_C_Y))  # fab body front (5.23 mm from origin) flush with the edge
+        fp.SetPosition(mm(5.25, y))  # fab body front (5.23 mm from origin) flush with the edge
+    for ref in (r for r, c in comps.items() if c["footprint"].startswith("Connector_BarrelJack")):
+        FIXED.add(ref)
+        fp = fps[ref]
+        best = None
+        for rot in (0, 90, 180, 270):  # pads inboard, so the plug opening faces out of the left edge
+            fp.SetOrientationDegrees(rot)
+            fp.SetPosition(mm(0, 0))
+            mean_x = sum(pcbnew.ToMM(p.GetPosition().x) for p in fp.Pads()) / max(1, len(list(fp.Pads())))
+            if best is None or mean_x > best[0]:
+                best = (mean_x, rot)
+        fp.SetOrientationDegrees(best[1])
+        fp.SetPosition(mm(0, 0))
+        left = pcbnew.ToMM(fp.GetCourtyard(pcbnew.F_CrtYd).BBox().GetLeft())
+        fp.SetPosition(mm(-left + 0.3, EDGE_Y["dc"]))  # courtyard just inside the edge
 
     pos = placement(comps, boxes)
     placed = []
@@ -273,8 +287,6 @@ def build(sch: Path = KICAD_DIR / "moexa_board.kicad_sch", out: Path = PCB) -> d
         add_text(board, box[0] + 0.5, box[1] + 1, f"{ref} LPDDR5\nx32 16 GB\nfootprint TBD", size=1.0)
     add_rect(board, *VCORE_BOX, pcbnew.Cmts_User, 0.15)
     add_text(board, VCORE_BOX[0] + 0.5, VCORE_BOX[1] + 1, "Core power stages (8)\n+ inductors\nfootprints TBD", size=1.0)
-    add_rect(board, *INPUT_KEEPOUT, pcbnew.Cmts_User, 0.15)
-    add_text(board, INPUT_KEEPOUT[0] + 0.5, INPUT_KEEPOUT[1] + 1, "LM61495 buck\n+ 4.7 uH inductor\nfootprints TBD", size=1.0)
     for name, zones in ZONES.items():
         for z in zones:
             add_rect(board, *z, pcbnew.Dwgs_User, 0.05)

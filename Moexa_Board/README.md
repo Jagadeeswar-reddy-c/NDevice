@@ -50,8 +50,8 @@ memory bandwidth and compute are set by the chip. It can:
 | Memory | LPDDR5, 128-bit, 5000/6000 MT/s, up to 64 GB; Moexa One uses 32 GB | **64 GB** at the fastest bin offered | More of the model stays in RAM. 64 GB lifts the expert-cache hit rate to about 0.99 (v2 analysis, simulation) |
 | NVMe | 2 × M.2 M-key, PCIe Gen4 x4 | **2 × M.2 Gen4 x4**, same wiring as the O6N | Moexa stripes two SSDs; more slots add cost without a current use |
 | Accelerator | Top M.2 slot takes a card up to 160 TOPS (V1.20) | None on v2.0. Free PCIe lanes are kept for one later | No measured benefit yet |
-| Laptop link | USB-C (USB 3.2 Gen 2 + DP Alt), 2 × 2.5 GbE | 1 × USB-C in device mode (USB networking), 1 × 2.5 GbE | One-cable laptop link |
-| Power in | 12 V barrel, ≥ 60 W; ATX 4-pin | USB-C PD input (ADR 0012) | Common chargers |
+| Outside connectors | USB-C, 2 × 2.5 GbE, HDMI, DP, USB-A, SD, GPIO… | **Only three** (decided 2026-10-30): 12 V DC jack, USB-C 1 (laptop link, device mode), USB-C 2 (spare, host) | Plug and use; nothing else to wire |
+| Power in | 12 V barrel, ≥ 60 W; ATX 4-pin | 12 V DC jack, as the O6N | Proven input; no USB-PD power stage needed |
 | Remove | HDMI, DP, MIPI CSI ×2, M.2 B-key and SIM, M.2 E-key, 40-pin GPIO, extra USB-A | See the keep/remove table below | Cost, area, power |
 | Cooling | 75 × 75 mm heatsink holes, PWM fan headers | Heatsink plus case airflow sized for SoC + 2 SSDs | Sustained reads heat the drives |
 | Later | — | Moexa Link peer connector (ADR 0013) | Multi-device |
@@ -82,11 +82,12 @@ memory bandwidth and compute are set by the chip. It can:
 | 05, 14, 15 | LPDDR5 (4 x32 packages) | **Keep, 64 GB** (drawn) |
 | 18 | M.2 NVMe slot (PCIE1 x4) | **Keep** (SSD0, drawn) |
 | 24 | M.2 M-key slot (PCIE0 lanes 0–3) | **Keep** (SSD1, drawn) |
-| 25 | USB-C with PD controller | **Keep and adapt:** power input plus device-mode data link to the laptop (ADR 0017) |
-| 22 | 2.5 GbE #1 (PCIE3) | **Keep** |
+| 25 | USB-C with PD controller | **Adapt:** data path kept for USB-C 1 (laptop, device mode); the PD MCU and VBUS source are not taken |
+| 42 | 12 V DC jack | **Keep** (jack and soft-start switch; SATA power connector removed) |
+| 22 | 2.5 GbE #1 (PCIE3) | Remove (no Ethernet on Moexa) |
 | 13 | Debug UART | **Keep** |
 | 32 | SPI NOR flash (firmware) | **Keep** |
-| 27 | USB 3.0 | Keep one port for service |
+| 27 | USB 3.0 | Remove; USB-C 2 is the spare port |
 | 30 | Fan connector | **Keep** |
 | 45, 46 | Power button and LED, board ID | **Keep** |
 | 33–44 | Power sequencing and regulators | **Keep and resize** for the smaller board |
@@ -239,7 +240,7 @@ sheet:
 
 | Sheet | Contents | Parts | Source |
 |---|---|---|---|
-| USB-C PD input | TPS25730D PD sink (20 V only; 4 A operating, 5 A max) → **LM61495 buck 20 V → 12 V** → `+12V_RUN` | 50 | **Our design** (option 1, chosen 2026-10-30) from TI SLVSGP9 and SNVSBZ4A |
+| 12 V DC input | DC jack → AONR21357 soft-start switch → `+12V_RUN` | 20 | O6N sheet 42 (read from the rendered sheet), SATA power left out |
 | O6N 36 | TPS51285B dual buck: `+5V_ALW`, `+3.3V_DS5` | 65 | Recovered from the O6N PDF |
 | O6N 37 | SY83088: `+1.8V_ALW` | 28 | Recovered |
 | O6N 39 | JW5229: `+0.75V_ALW` | 15 | Recovered |
@@ -253,40 +254,37 @@ sheet:
 
 **Left out on purpose:**
 
-- **O6N 42 (12 V DC jack):** replaced by the USB-C input.
 - **O6N 44 (rail discharge):** mostly camera rails; to revisit.
-- **O6N 25 (USB-C with a PD MCU):** its role moves to the TPS25730.
+- **O6N 25 PD MCU and VBUS source:** USB-C 1 is a data-only device port.
 
-#### The USB-C input (our design)
+#### Outside connectors (decided 2026-10-30)
 
-- **Settings, from TI's ADCIN tables:** resistor dividers on ADCIN1–4 set
-  min 20 V and max 20 V (Tables 8-4 and 8-5), with 4 A operating and 5 A
-  maximum current (Table 8-6). That gives 80 W, against about 75 W estimated
-  for the SoC plus 2 SSDs.
-  - **5 A needs** a 5 A e-marked cable and a 100 W charger.
-  - **A 60 W (3 A) charger will be refused,** because it cannot meet 4 A at
-    20 V. This is deliberate and still to be tested.
-- **Buck converter:**
-  - LM61495 at 400 kHz;
-  - RT, SPSP and SYNC/MODE tied to VCC and EN tied to VIN, as TI's Figure 9-1;
-  - feedback 100k/9.09k sets 12.0 V (VFB = 1 V);
-  - 4.7 µH inductor (TI Eq. 5 gives 4.0 µH at 30% ripple);
-  - CIN, CBOOT, CVCC, RFF and CFF from TI Table 9-2.
-- **Choices still to check against the datasheet equations:** output
-  capacitors (4 × 22 µF plus 100 µF polymer, a target) and the inductor
-  part, which must have Isat ≥ the LM61495 current limit.
-- **Protection** (added after the audit below): a TVS on VBUS (TI suggests
-  TVS2200, SLVSGP9 6.1 note 4) and a Schottky diode from VBUS to GND (8.5).
-  The Schottky part is still to be chosen.
-- **Ratings checked:**
-  - **Bulk capacitance:** about 75 µF on the sink side, within the 100 µF
-    cSnkBulkPd limit;
-  - **LM61495 RESET:** the 12 V pull-up is within its 20 V absolute maximum;
-  - **LM61495 BIAS:** the 12 V output is within its 16 V absolute maximum,
-    and BIAS accepts 3.3–12 V.
-- **USB data** (D±, SuperSpeed) goes from the same connector to the SoC's
-  USB controller, for device mode under ADR 0017. That path, with ESD
-  protection, is a sheet still to draw.
+**Three connectors only:** a 12 V DC jack, USB-C 1 for the laptop link,
+and USB-C 2 as a spare. There is no Ethernet and no USB-A.
+
+- **12 V jack:** O6N sheet 42 as drawn: input capacitors, then a P-MOSFET
+  soft-start switch (AONR21357, gate RC switched by a 2N7002), then
+  `+12V_RUN` with its output bank.
+  - **Footprint:** Wuerth 694108106102 (5.5 × 2.5 mm). Its pad numbering
+    still has to be checked against the O6N symbol's P/G pins.
+- **USB-C 1 (laptop, device mode):** the O6N USB0 data path (above).
+  - **CC lines:** 5.1 kΩ Rd to ground, the standard Type-C sink marking, in
+    place of the O6N PD MCU.
+  - **VBUS:** only sensed, with the O6N divider values (5 V from the laptop);
+    the board is powered by the jack.
+- **USB-C 2 (spare, host):** SoC USB1, which has the same two-lane Type-C
+  structure as USB0, so no switch is needed.
+  - **Data path:** the same parts as USB-C 1 — 220 nF per lane, ESD,
+    common-mode choke, and RTRIM/REXT as the O6N (R1739, R1674).
+  - **Power out:** 5 V VBUS from an SY6282 switch on `+5V_ALW`, the O6N's
+    own VBUS-switch part. CC carries 56 kΩ Rp to 5 V, advertising default
+    USB power.
+  - **Known simplification:** VBUS is on whenever the board is on.
+    Type-C-correct attach detection (a TUSB320-class part) is a follow-up.
+- **Removed with this decision:** the USB-PD sink (TPS25730D), the 20 → 12 V
+  buck (LM61495), its VBUS TVS and Schottky, and the 2.5 GbE port. The
+  earlier USB-PD design stays in git history.
+- **Internal debug header:** kept. It is not an outside port.
 
 #### How the O6N power sheets were recovered
 
@@ -507,8 +505,8 @@ Built from O6N sheets 07, 08, 13, 32 and 46, and curated:
   right of the outline until the floorplan is decided. About 140 parts have
   no footprint yet: ICs, inductors and large capacitors, which need part
   choices.
-- **HDI rules (targets),** set in the project file because the TPS25730D's
-  0.4 mm-pitch WQFN needs them:
+- **HDI rules (targets),** set in the project file for the fine-pitch parts
+  (the SoC and LPDDR5 BGAs, still TBD):
   - 0.1 mm clearance and track;
   - 0.2 mm drill;
   - 0.25 mm copper-to-edge.
@@ -543,11 +541,10 @@ Built from O6N sheets 07, 08, 13, 32 and 46, and curated:
      these rails to U1;
    - memory decoupling (sheets 14–15 capacitor banks);
    - sideband level shifting for the M.2 slots;
-   - 2.5 GbE, debug UART, SPI flash, fan.
+   - fan connector, power button and LED.
 3. **Part choices** for parts without footprints:
    - inductors;
    - large capacitors;
-   - the LM61495 VQFN-HR footprint;
    - the AU4683 and AU4851 packages.
 4. **Choose the 16 GB x32 LPDDR5 part** and get its package drawing, then the
    P1 package drawing from CIX. Both are needed before routing.

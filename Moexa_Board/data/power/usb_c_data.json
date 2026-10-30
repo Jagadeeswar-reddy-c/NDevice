@@ -1,9 +1,142 @@
 {
  "sheet": "usbdata",
- "title": "USB-C data (device mode)",
+ "title": "USB-C 1: laptop link (device mode)",
  "source": "Radxa Orion O6N schematic v1.11 sheets 09 and 25 (USB0 path), adapted for a 20 V sink port",
- "method": "Connections recovered with tools/o6n_netlist.py and read from the rendered sheets; VBUS-detect divider recalculated for 20 V (our design)",
+ "method": "Connections recovered with tools/o6n_netlist.py and read from the rendered sheets; VBUS-detect divider recalculated for 20 V (our design); CC Rd 5.1K added (UFP); VBUS divider back to the O6N values (5 V laptop VBUS)",
  "parts": [
+  {
+   "ref": "J1",
+   "value": "USB-C 1 (laptop, data)",
+   "lib": "Connector:USB_C_Receptacle",
+   "footprint": "Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A",
+   "pins": [
+    {
+     "number": "A1",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "A12",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "B1",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "B12",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "SH",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "A4",
+     "name": null,
+     "net": "USBC0_VBUS"
+    },
+    {
+     "number": "A9",
+     "name": null,
+     "net": "USBC0_VBUS"
+    },
+    {
+     "number": "B4",
+     "name": null,
+     "net": "USBC0_VBUS"
+    },
+    {
+     "number": "B9",
+     "name": null,
+     "net": "USBC0_VBUS"
+    },
+    {
+     "number": "A5",
+     "name": null,
+     "net": "USBC0_CC1"
+    },
+    {
+     "number": "B5",
+     "name": null,
+     "net": "USBC0_CC2"
+    },
+    {
+     "number": "A6",
+     "name": null,
+     "net": "USBC0_HS_D+_CONN"
+    },
+    {
+     "number": "B6",
+     "name": null,
+     "net": "USBC0_HS_D+_CONN"
+    },
+    {
+     "number": "A7",
+     "name": null,
+     "net": "USBC0_HS_D-_CONN"
+    },
+    {
+     "number": "B7",
+     "name": null,
+     "net": "USBC0_HS_D-_CONN"
+    },
+    {
+     "number": "A2",
+     "name": null,
+     "net": "USBC0_TX1+_CONN"
+    },
+    {
+     "number": "A3",
+     "name": null,
+     "net": "USBC0_TX1-_CONN"
+    },
+    {
+     "number": "B11",
+     "name": null,
+     "net": "USBC0_RX1+_CONN"
+    },
+    {
+     "number": "B10",
+     "name": null,
+     "net": "USBC0_RX1-_CONN"
+    },
+    {
+     "number": "B2",
+     "name": null,
+     "net": "USBC0_TX2+_CONN"
+    },
+    {
+     "number": "B3",
+     "name": null,
+     "net": "USBC0_TX2-_CONN"
+    },
+    {
+     "number": "A11",
+     "name": null,
+     "net": "USBC0_RX2+_CONN"
+    },
+    {
+     "number": "A10",
+     "name": null,
+     "net": "USBC0_RX2-_CONN"
+    },
+    {
+     "number": "A8",
+     "name": null,
+     "net": "NC"
+    },
+    {
+     "number": "B8",
+     "name": null,
+     "net": "NC"
+    }
+   ]
+  },
   {
    "ref": "U160G",
    "value": "CIX_P1",
@@ -106,12 +239,12 @@
     {
      "number": "H10",
      "name": "USB1_HS_DN",
-     "net": "NC"
+     "net": "USB1_DN"
     },
     {
      "number": "G10",
      "name": "USB1_HS_DP",
-     "net": "NC"
+     "net": "USB1_DP"
     },
     {
      "number": "M18",
@@ -306,52 +439,52 @@
     {
      "number": "J13",
      "name": "USB1_HS_RTRIM",
-     "net": "NC"
+     "net": "USB1_HS_RTRIM"
     },
     {
      "number": "E10",
      "name": "USB1_RX0_N",
-     "net": "NC"
+     "net": "USBC1_RXAN"
     },
     {
      "number": "D10",
      "name": "USB1_RX0_P",
-     "net": "NC"
+     "net": "USBC1_RXAP"
     },
     {
      "number": "E8",
      "name": "USB1_RX1_N",
-     "net": "NC"
+     "net": "USBC1_RXBN"
     },
     {
      "number": "D8",
      "name": "USB1_RX1_P",
-     "net": "NC"
+     "net": "USBC1_RXBP"
     },
     {
      "number": "K12",
      "name": "USB1_SS_REXT",
-     "net": "NC"
+     "net": "USB1_SS_REXT"
     },
     {
      "number": "B8",
      "name": "USB1_TX0_N",
-     "net": "NC"
+     "net": "USBC1_TXAN"
     },
     {
      "number": "A8",
      "name": "USB1_TX0_P",
-     "net": "NC"
+     "net": "USBC1_TXAP"
     },
     {
      "number": "B7",
      "name": "USB1_TX1_N",
-     "net": "NC"
+     "net": "USBC1_TXBN"
     },
     {
      "number": "A7",
      "name": "USB1_TX1_P",
-     "net": "NC"
+     "net": "USBC1_TXBP"
     },
     {
      "number": "K13",
@@ -529,7 +662,7 @@
      "net": "NC"
     }
    ],
-   "note": "SoC USB unit (O6N sheet 09). Only USB0 (the USB-C port) is used; USB1-9 are unconnected on Moexa."
+   "note": "SoC USB unit (O6N sheet 09). USB0 = USB-C 1 (laptop), USB1 = USB-C 2 (spare host); USB2-9 unconnected."
   },
   {
    "ref": "C1",
@@ -895,7 +1028,7 @@
     {
      "number": null,
      "name": null,
-     "net": "USBC_VBUS"
+     "net": "USBC0_VBUS"
     },
     {
      "number": null,
@@ -927,22 +1060,6 @@
    ]
   },
   {
-   "ref": "R4",
-   "value": "30.1K 1%",
-   "pins": [
-    {
-     "number": null,
-     "name": null,
-     "net": "USB0_VBUS_CLAMP"
-    },
-    {
-     "number": null,
-     "name": null,
-     "net": "USB0_VBUS"
-    }
-   ]
-  },
-  {
    "ref": "R5",
    "value": "10K 1%",
    "pins": [
@@ -966,6 +1083,70 @@
      "number": null,
      "name": null,
      "net": "USB0_VBUS"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R4",
+   "value": "16.5K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USB0_VBUS_CLAMP"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "USB0_VBUS"
+    }
+   ]
+  },
+  {
+   "ref": "R6",
+   "value": "5.1K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC0_CC1"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R7",
+   "value": "5.1K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC0_CC2"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C10",
+   "value": "1UF 10V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC0_VBUS"
     },
     {
      "number": null,
