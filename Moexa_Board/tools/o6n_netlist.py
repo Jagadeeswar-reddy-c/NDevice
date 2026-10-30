@@ -366,11 +366,13 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
                 sym_name[i] = "PORT"
         elif levels >= 3:
             # A ground symbol may carry its own name underneath (an analog ground such as VR1_AGND).
-            under = [w for w in words if re.fullmatch(r"[A-Z0-9_]*GND[A-Z0-9_]*", w["text"]) and w["text"] != "GND"
-                     and box[0] - 8 <= w["cx"] <= box[2] + 8 and box[3] - 1 <= w["cy"] <= box[3] + 7]
-            sym_name[i] = under[0]["text"] if under else "GND"
-            if under:
-                used_words.add(id(under[0]))
+            # Rotated ones carry it beside them (VSSA0_GND on the SoC power sheet).
+            gname = [w for w in words if re.fullmatch(r"[A-Z0-9_]*GND[A-Z0-9_]*", w["text"]) and w["text"] != "GND"
+                     and ((box[0] - 8 <= w["cx"] <= box[2] + 8 and box[3] - 1 <= w["cy"] <= box[3] + 7)
+                          or (0 <= w["x"] - box[2] <= 4 and box[1] - 2 <= w["cy"] <= box[3] + 2))]
+            sym_name[i] = gname[0]["text"] if gname else "GND"
+            if gname:
+                used_words.add(id(gname[0]))
         elif plus:
             w = min(plus, key=lambda w: math.dist((w["cx"], w["cy"]), ((box[0] + box[2]) / 2, box[1])))
             sym_name[i] = w["text"]
@@ -378,7 +380,16 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
         elif any(w["text"] in ("IN", "OUT", "BI") for w in cands):
             sym_name[i] = "PORT"
         else:
-            sym_name[i] = None
+            # A power symbol whose rail name has no "+" (VDDA_PLL): the word just above its bar.
+            named = [w for w in words if re.fullmatch(r"[A-Z][A-Z0-9_]{2,}", w["text"]) and not REF.match(w["text"])
+                     and w["color"] not in ("#0000ff", "#004080") and id(w) not in used_words
+                     and box[0] - 25 <= w["cx"] <= box[2] + 25 and box[1] - 7 <= w["cy"] <= box[1] + 0.5]
+            if named and len(sym) <= 3:
+                w = min(named, key=lambda w: math.dist((w["cx"], w["cy"]), ((box[0] + box[2]) / 2, box[1])))
+                sym_name[i] = w["text"]
+                used_words.add(id(w))
+            else:
+                sym_name[i] = None
 
     if DEBUG:
         for i, sym in enumerate(symbols):
@@ -397,7 +408,8 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
     # Wire labels: net-colored text sitting just above a wire.
     for w in words:
         if (w["color"] == "#ff0000" or (w["color"] == "?" and ("_" in w["text"] or w["text"].startswith("+"))
-                                         and not REF.match(w["text"])))                 and id(w) not in used_words and w["text"] not in ("IN", "OUT", "BI"):
+                                         and not REF.match(w["text"])))                 and id(w) not in used_words and w["text"] not in ("IN", "OUT", "BI") \
+                and not re.fullmatch(r"[\d.]+\s*m?A", w["text"]):  # current annotations, not net names
             best, bd_ = None, None
             for i, (_, a, b) in enumerate(wires):
                 if abs(a[1] - b[1]) < 0.05 and min(a[0], b[0]) - 2 <= w["cx"] <= max(a[0], b[0]) + 2:
@@ -430,6 +442,8 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
     def rdist(bdy, w):
         x0, y0, x1, y1 = bdy["box"]
         d = math.hypot(max(x0 - w["cx"], 0, w["cx"] - x1), max(y0 - w["cy"], 0, w["cy"] - y1))
+        if y0 - 1 <= w["cy"] <= y1 + 1 and 0 <= w["x"] - x1 <= 3.0:
+            d = min(d, 0.5 * (w["x"] - x1))  # a reference written right after the body, on its row
         d += 6.0 if w["cy"] > y1 + 1 else 0.0  # references sit above or beside a body
         kind = re.match(r"[A-Z]+", w["text"]).group(0)
         if bdy["shape"] and kind in ("R", "C") and kind != bdy["shape"]:
@@ -443,6 +457,28 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
         if bi not in owner and wi not in taken:
             owner[bi] = refs[wi]
             taken.add(wi)
+    # Pin numbers: each number word belongs to one pin. Score every (stub, word) pair, preferring words
+    # just above a horizontal pin (just left of a vertical one), and assign closest pairs first.
+    NUM = re.compile(r"\d{1,3}|[A-Z]{1,2}\d{1,2}")
+    numwords = [w for w in words if NUM.fullmatch(w["text"]) and not (REF.match(w["text"]) and w["color"] == "#000080")]
+    cand = []
+    for i, s in enumerate(stubs):
+        mid = ((s["inner"][0] + s["outer"][0]) / 2, (s["inner"][1] + s["outer"][1]) / 2)
+        horiz = abs(s["inner"][1] - s["outer"][1]) < 0.05
+        for wi, w in enumerate(numwords):
+            d = math.dist((w["cx"], w["cy"]), mid)
+            if d >= 6.5:
+                continue
+            band = (s["inner"][1] - 4.5 <= w["cy"] <= s["inner"][1] + 0.3) if horiz else \
+                   (s["inner"][0] - 4.5 <= w["cx"] <= s["inner"][0] + 0.3)
+            cand.append((d + (0.0 if band else 10.0), i, wi))
+    stub_num, taken_w = {}, set()
+    for _, i, wi in sorted(cand):
+        if i not in stub_num and wi not in taken_w:
+            stub_num[i] = numwords[wi]
+            taken_w.add(wi)
+    used_words.update(id(w) for w in stub_num.values())
+
     parts = []
     for bi, bdy in enumerate(body_list):
         x0, y0, x1, y1 = bdy["box"]
@@ -453,16 +489,7 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
             # pin number: small text beside the stub; pin name: text just inside the body
             mid = ((s["inner"][0] + s["outer"][0]) / 2, (s["inner"][1] + s["outer"][1]) / 2)
             horiz = abs(s["inner"][1] - s["outer"][1]) < 0.05
-            numw = [w for w in words if re.fullmatch(r"\d{1,3}|[A-Z]{1,2}\d{1,2}", w["text"])
-                    and not (REF.match(w["text"]) and w["color"] == "#000080") and
-                    math.dist((w["cx"], w["cy"]), mid) < 4.5]
-            # Pin numbers are written just above a horizontal pin line (just left of a vertical one).
-            if horiz:
-                above = [w for w in numw if s["inner"][1] - 4.5 <= w["cy"] <= s["inner"][1] + 0.3]
-            else:
-                above = [w for w in numw if s["inner"][0] - 4.5 <= w["cx"] <= s["inner"][0] + 0.3]
-            numw = above or numw
-            numw.sort(key=lambda w: math.dist((w["cx"], w["cy"]), mid))
+            numw = [stub_num[i]] if i in stub_num else []
             namew = [w for w in words if w["color"] in ("#004080", "?") and not REF.match(w["text"])
                      and not re.fullmatch(r"\d{1,3}", w["text"])
                      and math.dist((w["cx"], w["cy"]), s["inner"]) < 3 + max(w["w"], w["h"])
@@ -546,6 +573,35 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
         if part["ref"]:
             by_ref[part["ref"]] = part
     parts = list(by_ref.values()) + [p for p in parts if not p["ref"]]
+
+    # Two-pin parts drawn touching (parallel capacitors) merge into one body with 2k pins: split them
+    # into pairs that share a column (or row) and give each extra pair the nearest unused reference.
+    used_refs = {p["ref"] for p in parts if p["ref"]}
+    spare = [w for w in refs if w["text"] not in used_refs]
+    extra = []
+    for part in parts:
+        kind = re.match(r"[A-Z]+", part["ref"] or "?")
+        if not kind or kind.group(0) not in ("R", "C", "L") or len(part["pins"]) <= 2 or len(part["pins"]) % 2:
+            continue
+        vertical = len({round(p["at"][0], 1) for p in part["pins"]}) * 2 == len(part["pins"])
+        key_ = (lambda p: round(p["at"][0], 1)) if vertical else (lambda p: round(p["at"][1], 1))
+        cols: dict[float, list] = {}
+        for p in part["pins"]:
+            cols.setdefault(key_(p), []).append(p)
+        pairs = [v for _, v in sorted(cols.items())]
+        if any(len(v) != 2 for v in pairs):
+            continue
+        part["pins"] = pairs[0]
+        for pr in pairs[1:]:
+            cx = sum(p["at"][0] for p in pr) / 2
+            cy = sum(p["at"][1] for p in pr) / 2
+            near = sorted((w for w in spare if w["text"][0] == part["ref"][0]),
+                          key=lambda w: math.dist((w["cx"], w["cy"]), (cx, cy)))
+            ref = near[0]["text"] if near and math.dist((near[0]["cx"], near[0]["cy"]), (cx, cy)) < 15 else None
+            if near and ref:
+                spare.remove(near[0])
+            extra.append(dict(ref=ref, box=part["box"], pins=pr, value=""))
+    parts += extra
 
     # Name every net: label/symbol names, else an anonymous id.
     net_names = {}

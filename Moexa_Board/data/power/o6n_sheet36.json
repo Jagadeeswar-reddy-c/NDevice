@@ -326,7 +326,7 @@
   },
   {
    "ref": "C893",
-   "value": "100NF 25V",
+   "value": "22UF 16V",
    "pins": [
     {
      "number": null,
@@ -630,7 +630,7 @@
   },
   {
    "ref": "C1868",
-   "value": "22UF 16V",
+   "value": "100NF 25V",
    "pins": [
     {
      "number": null,

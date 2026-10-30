@@ -32,14 +32,31 @@ SHARE = Path("C:/Program Files/KiCad/10.0/share/kicad")
 CLI = Path("C:/Program Files/KiCad/10.0/bin/kicad-cli.exe")
 PCB = KICAD_DIR / "moexa_board.kicad_pcb"
 
-# Targets (not derived from any datasheet): outline, copper layers.
-BOARD_W, BOARD_H = 130.0, 100.0
+# Targets (not derived from any datasheet): outline, copper layers. 160 x 120 mm, parts on the top side
+# only (decided 2026-10-30: cheaper assembly and easier bring-up for the first board).
+BOARD_W, BOARD_H = 160.0, 120.0
 COPPER_LAYERS = 10  # placeholder until the P1 package and LPDDR5 guidelines are known
 # Socket positions (socket footprint origin). Cards extend +Y about 80 mm.
-SOCKETS = {"J1": (82.0, 10.0), "J2": (110.0, 10.0)}
+SOCKETS = {"J1": (112.0, 10.0), "J2": (140.0, 10.0)}
 M2_CARD_LEN = 80.0  # M.2 type 2280 card length
 MOUNT_INSET = 4.0
-STAGING_X = BOARD_W + 30.0  # unplaced power parts wait to the right of the outline
+GAP = 0.4  # mm between packed courtyards
+
+# Floorplan (mm, top-left origin). Keep-outs for parts without footprints yet; sizes are placeholders.
+SOC_BOX = (42, 36, 74, 68)
+DRAM_BOXES = {"U2": (42, 10, 57, 28), "U3": (59, 10, 74, 28), "U4": (42, 76, 57, 94), "U5": (59, 76, 74, 94)}
+VCORE_BOX = (76, 30, 99, 74)       # core power stages and their inductors, beside the SoC
+INPUT_KEEPOUT = (22, 99, 40, 117)  # LM61495 and its inductor (footprints TBD), next to the USB-C input
+# Packing zones per group of schematic sheets; a group overflows into its next zone.
+ZONES = {
+    "pcie": [(76, 8, 99, 28)],
+    "socpwr": [(40, 29, 76, 35.5), (40, 68.5, 76, 75.5), (8, 9, 40, 74), (101, 92, 151, 117)],
+    "memory": [(8, 9, 40, 74)],
+    "input": [(12, 78, 40, 98), (12, 99, 21, 117)],
+    "vcore": [(42, 96, 99, 117), (76, 76, 99, 95), (8, 78, 11.5, 112)],
+    "aux": [(101, 92, 151, 117), (152, 30, 158, 88), (152, 89, 158, 110)],
+}
+USB_C_Y = 105.0  # USB-C receptacle on the left edge, beside the input zone
 
 
 def mm(x: float, y: float) -> "pcbnew.VECTOR2I":
@@ -99,56 +116,72 @@ def add_text(board, x, y, text, layer=pcbnew.Cmts_User, size=1.2):
     board.Add(t)
 
 
-def placement(comps: dict) -> dict[str, tuple[float, float, float]]:
-    """(x, y, rotation) per reference. Groups follow the schematic sheets."""
+def group_of(sheet: str) -> str:
+    if sheet in ("SoC PCIe", "NVMe x2"):
+        return "pcie"
+    if sheet.startswith("Memory") or sheet == "Power memory rails":
+        return "memory"
+    if sheet.startswith("Power: SoC"):
+        return "socpwr"  # SoC supply decoupling: as close around the SoC as the keep-outs allow
+    if "USB-C" in sheet:
+        return "input"
+    if "VCORE" in sheet:
+        return "vcore"
+    return "aux"
+
+
+def fp_box(fp):
+    """Courtyard box (x0, y0, x1, y1) of a footprint at the origin, in mm."""
+    cy = fp.GetCourtyard(pcbnew.F_CrtYd)
+    bb = cy.BBox() if cy.OutlineCount() else fp.GetBoundingBox(False)
+    return (pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom()))
+
+
+CURSOR: dict[tuple, tuple] = {}  # zone -> (x, y, row height): zones shared by several groups fill in turn
+
+
+def pack(refs: list[str], zones: list[tuple], boxes: dict) -> dict[str, tuple[float, float, float]]:
+    """Shelf-pack footprints into the zones, tallest first; raise if they do not fit."""
+    out = {}
+    order = sorted(refs, key=lambda r: (-(boxes[r][3] - boxes[r][1]), r))
+    zi = 0
+    x, y, row = CURSOR.get(zones[0], (zones[0][0], zones[0][1], 0.0))
+    for ref in order:
+        bx0, by0, bx1, by1 = boxes[ref]
+        w, h = bx1 - bx0 + GAP, by1 - by0 + GAP
+        while True:
+            zx0, zy0, zx1, zy1 = zones[zi]
+            if x + w > zx1:
+                x, y, row = zx0, y + row, 0.0
+            if y + h <= zy1 and x + w <= zx1:
+                break
+            CURSOR[zones[zi]] = (zones[zi][2], zones[zi][3], 0.0)  # this zone is full
+            zi += 1
+            if zi == len(zones):
+                raise ValueError(f"zones full: {len(out)} of {len(refs)} placed")
+            x, y, row = CURSOR.get(zones[zi], (zones[zi][0], zones[zi][1], 0.0))
+        out[ref] = (x - bx0 + GAP / 2, y - by0 + GAP / 2, 0.0)
+        x += w
+        row = max(row, h)
+        CURSOR[zones[zi]] = (x, y, row)
+    return out
+
+
+def placement(comps: dict, boxes: dict) -> dict[str, tuple[float, float, float]]:
+    """(x, y, rotation) per reference, by floorplan zone."""
     pos = {ref: (*xy, 0.0) for ref, xy in SOCKETS.items()}
-
-    def on(sheet, prefix=None, value=None, exclude_value=None):
-        refs = [r for r, c in comps.items() if c["sheetname"] == sheet and c["footprint"]
-                and (prefix is None or re.match(prefix + r"\d", r))
-                and (value is None or c["value"].startswith(value))
-                and (exclude_value is None or not c["value"].startswith(exclude_value))]
-        return sorted(refs, key=lambda r: (re.match(r"\D+", r).group(0), int(re.search(r"\d+", r).group(0))))
-
-    # AC-coupling caps: one column per slot, between the SoC area and the sockets.
-    for i, ref in enumerate(on("NVMe x2", "C", value="220nF")):
-        slot, k = divmod(i, 8)
-        pos[ref] = (56.0 + 7.0 * slot, 18.0 + 3.5 * k, 0.0)
-    # Slot decoupling: beside each socket, outside the card area.
-    for i, ref in enumerate(on("NVMe x2", "C", exclude_value="220nF")):
-        slot, k = divmod(i, 3)
-        sx, sy = SOCKETS[f"J{slot + 1}"]
-        pos[ref] = (sx - 14.0, sy + 2.0 + 4.0 * k, 90.0)
-    # Clock and REXT resistors between the SoC and the sockets.
-    for i, ref in enumerate(on("SoC PCIe", "R")):
-        row, col = divmod(i, 4)
-        pos[ref] = (54.0 + 3.5 * col, 64.0 + 3.0 * row, 0.0)
-    # Memory ZQ resistors and reset gating, in a column beside the SoC per memory sheet.
-    for col, sheet in enumerate(("Memory PHY0-1", "Memory PHY2-3")):
-        for i, ref in enumerate(on(sheet)):
-            pos[ref] = (5.0 + 6.0 * col, 28.0 + 5.0 * i, 0.0)
-    # Memory PMIC passives: a block below the clock resistors (the SC6301 footprint is TBD).
-    for i, ref in enumerate(on("Power memory rails")):
-        row, col = divmod(i, 5)
-        pos[ref] = (52.0 + 4.0 * col, 74.0 + 3.6 * row, 0.0)
-    # Power-tree parts (USB-C input and the O6N regulators): a staging area beside the board, one
-    # block per sheet, until the floorplan is decided. They are not placed on the board yet.
-    y, big_x = 20.0, STAGING_X
-    for sheet in sorted({c["sheetname"] for c in comps.values() if c["sheetname"].startswith("Power:")}):
-        refs = on(sheet)
-        large = [r for r in refs if comps[r]["footprint"].startswith(("Connector_USB", "Package_DFN_QFN"))]
-        for ref in large:  # connectors and QFNs in their own row above the grid
-            pos[ref] = (big_x, 0.0, 0.0)
-            big_x += 20.0
-        small = [r for r in refs if r not in large]
-        for i, ref in enumerate(small):
-            row, col = divmod(i, 20)
-            pos[ref] = (STAGING_X + 5.0 * col, y + 5.0 * row, 0.0)
-        y += 5.0 * ((len(small) + 19) // 20) + 12.0
-    missing = [r for r, c in comps.items() if c["footprint"] and r not in pos]
-    if missing:
-        raise ValueError(f"no placement rule for {missing}")
+    groups: dict[str, list[str]] = {}
+    for ref, c in comps.items():
+        if c["footprint"] and ref not in pos and ref not in FIXED:
+            groups.setdefault(group_of(c["sheetname"]), []).append(ref)
+    CURSOR.clear()
+    for g in ("pcie", "memory", "socpwr", "input", "vcore", "aux"):  # the SoC ring fills before the overflow zones
+        if g in groups:
+            pos.update(pack(groups[g], ZONES[g], boxes))
     return pos
+
+
+FIXED = set()  # references placed by hand in build() (the USB-C receptacle)
 
 
 def build(sch: Path = KICAD_DIR / "moexa_board.kicad_sch", out: Path = PCB) -> dict:
@@ -166,21 +199,40 @@ def build(sch: Path = KICAD_DIR / "moexa_board.kicad_sch", out: Path = PCB) -> d
         netinfo[name] = n
     pad_net = {(ref, pin): name for name, nodes in nets.items() for ref, pin in nodes}
 
-    pos = placement(comps)
-    placed, skipped = [], []
+    # Load every footprint first: packing needs their courtyard sizes.
+    fps, skipped = {}, []
     for ref, c in sorted(comps.items()):
         if not c["footprint"]:
-            skipped.append(ref)  # CIX P1 (package not public); power flags have no footprint
+            skipped.append(ref)  # P1, LPDDR5, regulators and inductors without a chosen package; power flags
             continue
         fp = load_fp(c["footprint"])
         fp.SetReference(ref)
         fp.SetValue(c["value"])
         fp.SetPath(pcbnew.KIID_PATH(f"{c['sheet']}{c['uuid']}"))
-        x, y, rot = pos[ref]
-        fp.SetPosition(mm(x, y))
-        fp.SetOrientationDegrees(rot)
-        if ref.startswith("Q"):  # SOT-323 reference sits on its own outline at this text size
-            fp.Reference().SetPosition(mm(x + 2.8, y))
+        fps[ref] = fp
+    boxes = {ref: fp_box(fp) for ref, fp in fps.items()}
+
+    # USB-C receptacle on the left edge: its opening (footprint +Y side) faces out of the board.
+    usb = [r for r, c in comps.items() if c["footprint"].startswith("Connector_USB")]
+    for ref in usb:
+        FIXED.add(ref)
+        fp = fps[ref]
+        fp.SetOrientationDegrees(270)
+        fp.SetPosition(mm(0, 0))
+        pads = {p.GetNumber(): p.GetPosition() for p in fp.Pads()}
+        if pcbnew.ToMM(pads["A1"].x) < 0:  # signal pads must be inboard of the opening
+            fp.SetOrientationDegrees(90)
+        fp.SetPosition(mm(5.25, USB_C_Y))  # fab body front (5.23 mm from origin) flush with the edge
+
+    pos = placement(comps, boxes)
+    placed = []
+    for ref, fp in fps.items():
+        if ref not in FIXED:
+            x, y, rot = pos[ref]
+            fp.SetPosition(mm(x, y))
+            fp.SetOrientationDegrees(rot)
+            if not ref.startswith("J"):
+                fp.Reference().SetVisible(False)  # dense packing: references stay on the fab layer
         board.Add(fp)
         for pad in fp.Pads():
             name = pad_net.get((ref, pad.GetNumber()))
@@ -208,16 +260,23 @@ def build(sch: Path = KICAD_DIR / "moexa_board.kicad_sch", out: Path = PCB) -> d
         h.SetPosition(mm(sx, sy + M2_CARD_LEN - 2.0))
         board.Add(h)
 
-    # Keep-outs for parts without footprints yet.
-    add_rect(board, 16, 31, 48, 61, pcbnew.Cmts_User, 0.15)
-    add_text(board, 17, 32, "U1 CIX P1 (package drawing TBD;\nsize is a placeholder)")
-    # Four x32 LPDDR5 packages, two above and two below the SoC (sizes are placeholders).
-    for ref, (x0, y0) in zip(("U2", "U3", "U4", "U5"), ((16, 9), (33, 9), (16, 66), (33, 66))):
-        add_rect(board, x0, y0, x0 + 15, y0 + 18, pcbnew.Cmts_User, 0.15)
-        add_text(board, x0 + 0.5, y0 + 1, f"{ref} LPDDR5\nx32 16 GB\nfootprint TBD", size=1.0)
+    # Keep-outs for parts without footprints yet (sizes are placeholders).
+    add_rect(board, *SOC_BOX, pcbnew.Cmts_User, 0.15)
+    add_text(board, SOC_BOX[0] + 1, SOC_BOX[1] + 1, "U1 CIX P1 (package drawing TBD;\nsize is a placeholder)")
+    for ref, box in DRAM_BOXES.items():
+        add_rect(board, *box, pcbnew.Cmts_User, 0.15)
+        add_text(board, box[0] + 0.5, box[1] + 1, f"{ref} LPDDR5\nx32 16 GB\nfootprint TBD", size=1.0)
+    add_rect(board, *VCORE_BOX, pcbnew.Cmts_User, 0.15)
+    add_text(board, VCORE_BOX[0] + 0.5, VCORE_BOX[1] + 1, "Core power stages (8)\n+ inductors\nfootprints TBD", size=1.0)
+    add_rect(board, *INPUT_KEEPOUT, pcbnew.Cmts_User, 0.15)
+    add_text(board, INPUT_KEEPOUT[0] + 0.5, INPUT_KEEPOUT[1] + 1, "LM61495 buck\n+ 4.7 uH inductor\nfootprints TBD", size=1.0)
+    for name, zones in ZONES.items():
+        for z in zones:
+            add_rect(board, *z, pcbnew.Dwgs_User, 0.05)
+        add_text(board, zones[0][0], zones[0][1] - 1.2, f"zone: {name}", pcbnew.Dwgs_User, size=0.8)
     add_text(board, 2, BOARD_H + 3,
-             f"Moexa Board v2 PCB draft 0 - placement only, not routed. {BOARD_W:g} x {BOARD_H:g} mm and "
-             f"{COPPER_LAYERS} layers are targets. Generated by Moexa_Board/tools/gen_pcb.py.", size=1.5)
+             f"Moexa Board v2 PCB draft 0 - placement only, not routed. {BOARD_W:g} x {BOARD_H:g} mm, top side only, "
+             f"{COPPER_LAYERS} layers (targets). Generated by Moexa_Board/tools/gen_pcb.py.", size=1.5)
 
     out.parent.mkdir(parents=True, exist_ok=True)
     board.Save(str(out))

@@ -259,9 +259,28 @@ def p1_symbol_text(balls: dict, mem: dict) -> str:
     placed = {e[0] for lr in units[1:] for side in lr for e in side if e}
     if placed != set(mem):
         raise ValueError(f"P1 memory pins not placed: {sorted(set(mem) - placed)}")
+    # Units 6+: power and ground balls from the O6N SoC power sheets (10-12), one unit per source unit.
+    seen = {b for b, _ in balls.values()} | {b for b, _ in mem.values()}
+    for sheet, src in SOC_POWER_UNITS:
+        part = next(p for p in read_power_sheet(sheet)["parts"] if p["ref"] == src)
+        pins = sorted(part["pins"], key=lambda q: natural(q["name"] or q["number"]))
+        clash = {q["number"] for q in pins} & seen
+        if clash or len({q["number"] for q in pins}) != len(pins):
+            raise ValueError(f"P1 {src}: duplicate balls {sorted(clash)[:5]}")
+        seen |= {q["number"] for q in pins}
+        entries = [(q["name"] or q["number"], q["number"], "passive") for q in pins]
+        half = (len(entries) + 1) // 2
+        units.append((entries[:half], entries[half:]))
     return box_symbol("CIX_P1", "CIX_P1",
-                      "CIX P1 (CD8180). Unit 1 PCIe, units 2-5 LPDDR5 PHY0-3. Balls from the Radxa Orion O6N "
-                      "schematic v1.11 sheets 04, 05 and 08. Package footprint not public: TBD.", units)
+                      "CIX P1 (CD8180). Unit 1 PCIe, units 2-5 LPDDR5 PHY0-3, units 6+ power and ground. Balls from "
+                      "the Radxa Orion O6N schematic v1.11 sheets 04, 05, 08, 10, 11, 12. Package footprint not "
+                      "public: TBD.", units)
+
+
+# O6N SoC power units (sheet data file, source reference) -> CIX_P1 units 6, 7, ...
+SOC_POWER_UNITS = [("o6n_sheet10", "U160H"), ("o6n_sheet11", "U160I"), ("o6n_sheet12", "U160J"),
+                   ("o6n_sheet12", "U160K"), ("o6n_sheet12", "U160L"), ("o6n_sheet12", "U160M"),
+                   ("o6n_sheet12", "U160N")]
 
 
 def dram_symbol_text(ballout: dict) -> str:
@@ -743,7 +762,7 @@ def build_power_mem(d: Design, sh: Sheet):
 POWER_DIR = BOARD / "data" / "power"
 # Sheets drawn from data/power/*.json: Radxa Orion O6N power sheets recovered by tools/o6n_netlist.py, and the
 # Moexa USB-C PD input (option 1). The O6N 12 V DC jack (sheet 42) is replaced by the USB-C input.
-POWER_SHEETS = ["usb_pd_input", "o6n_sheet36", "o6n_sheet37", "o6n_sheet39", "o6n_sheet41", "o6n_sheet38",
+POWER_SHEETS = ["o6n_sheet10", "o6n_sheet11", "o6n_sheet12", "usb_pd_input", "o6n_sheet36", "o6n_sheet37", "o6n_sheet39", "o6n_sheet41", "o6n_sheet38",
                 "o6n_sheet43", "o6n_sheet33", "o6n_sheet35", "o6n_sheet34"]
 # Signals that leave the drawn sheets for parts not drawn yet (SoC USB/PMIC/sleep pins, SoC-side
 # +3.3V_LDO loads). KiCad warns that their labels have one pin; the tests allow exactly these.
@@ -796,11 +815,50 @@ def generic_symbol(d: Design, part: dict) -> str:
     return f"Moexa:{name}"
 
 
+NET_ALIAS: dict[str, str] = {}  # every name of a multi-name net -> one canonical name (built in generate)
+# Design choice (not from the O6N schematic, which draws them as separately named power symbols): the SoC's
+# analog grounds VSSA0-6_GND join the main ground. To confirm with the CIX P1 hardware design guide.
+GROUND_ALIASES = {f"VSSA{i}_GND": "GND" for i in range(7)}
+
+
+def build_aliases(docs: list[dict]) -> None:
+    """A net drawn with two names (a rail with two power symbols, "+1.8V_RUN/VDDA_PLL") is one net:
+    union all its names and map each to one name, a "+" rail if it has one."""
+    parent: dict[str, str] = {}
+
+    def find(a):
+        parent.setdefault(a, a)
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    for doc in docs:
+        for p in doc["parts"]:
+            for pin in p["pins"]:
+                names = pin["net"].split("/") if not re.fullmatch(r"N\d{3}", pin["net"]) else []
+                for a in names[1:]:
+                    parent[find(a)] = find(names[0])
+    for a, g in GROUND_ALIASES.items():
+        parent[find(a)] = find(g)
+    groups: dict[str, list[str]] = {}
+    for a in list(parent):
+        groups.setdefault(find(a), []).append(a)
+    NET_ALIAS.clear()
+    for members in groups.values():
+        rails = sorted(m for m in members if m.startswith("+"))
+        if len(rails) > 1:  # two different rails joined would be an extraction error
+            raise ValueError(f"net with two rails: {members}")
+        canon = "GND" if "GND" in members else min(members, key=lambda m: (not m.startswith("+"), len(m), m))
+        for m in members:
+            NET_ALIAS[m] = canon
+
+
 def power_net(sheet_key: str, net: str) -> str:
-    """Anonymous nets stay local to their sheet; KiCad-unsafe characters are replaced."""
+    """Anonymous nets stay local to their sheet; named ones go through the alias map."""
     if re.fullmatch(r"N\d{3}", net):
         return f"{sheet_key}_{net}"
-    return net.replace(" ", "_")
+    first = net.split("/")[0]
+    return NET_ALIAS.get(first, first).replace(" ", "_")
 
 
 def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):
@@ -820,11 +878,13 @@ def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):
     x, y_top = 38.1, 50.8
     row_h = 0.0
     # ICs, transistors and connectors along the top.
+    soc_units = {src: 6 + i for i, (sheet, src) in enumerate(SOC_POWER_UNITS) if sheet == doc.get("name")}
     for p in big + [p for p in small if p.get("lib") and p.get("lib") != "Connector:TestPoint"]:
-        lib = p.get("lib") or generic_symbol(d, p)
+        unit = soc_units.get(p["ref"], 1)
+        lib = "Moexa:CIX_P1" if p["ref"] in soc_units else (p.get("lib") or generic_symbol(d, p))
         sym = d.symbol(lib)
-        ys = [q[3] for q in sym.pins] or [0]
-        xs = [q[2] for q in sym.pins] or [0]
+        ys = [q[3] for q in sym.pins if q[5] in (0, unit)] or [0]
+        xs = [q[2] for q in sym.pins if q[5] in (0, unit)] or [0]
         h = max(ys) - min(ys) + 10.16
         w = max(xs) - min(xs) + 76.2
         if x + w > d.paper_w(sh.paper) - 30:
@@ -834,8 +894,11 @@ def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):
         cx = x + w / 2
         cx, cy = round(cx / 2.54) * 2.54, round(cy / 2.54) * 2.54
         fp = p.get("footprint", "")
-        pins = sh.place(lib, cx, cy, d.next_ref(part_kind(p["ref"]) if part_kind(p["ref"]) in ("U", "Q", "J") else "U"),
-                        p["value"], footprint=fp, fields={"Source_Ref": p["ref"]})
+        if p["ref"] in soc_units:  # the SoC itself: a unit of U1
+            pins = sh.place(lib, cx, cy, "U1", "CIX_P1", footprint="", unit=unit)
+        else:
+            pins = sh.place(lib, cx, cy, d.next_ref(part_kind(p["ref"]) if part_kind(p["ref"]) in ("U", "Q", "J") else "U"),
+                            p["value"], footprint=fp, fields={"Source_Ref": p["ref"]})
         for q in p["pins"]:
             if q["number"] in pins:
                 px, py, ang = pins[q["number"]]
@@ -925,11 +988,15 @@ def generate(share: Path = DEFAULT_SHARE, out: Path = OUT) -> list[Path]:
     build_power_mem(d, pwr_mem)
     subs = [(soc, "soc"), (nvme, "nvme"), (mem_a, "memory_a"), (mem_b, "memory_b"), (pwr_mem, "power_mem")]
     docs = [read_power_sheet(name) for name in POWER_SHEETS]
+    for name, doc in zip(POWER_SHEETS, docs):
+        doc["name"] = name
+    build_aliases(docs)
     for doc in docs:  # named nets are shared between sheets; anonymous ones stay local
         for p in doc["parts"]:
             for pin in p["pins"]:
-                if not re.fullmatch(r"N\d{3}|NC|GND", pin["net"]) and not pin["net"].startswith("+"):
-                    d.global_nets.add(pin["net"].replace(" ", "_"))
+                net = power_net("", pin["net"])
+                if not re.fullmatch(r"_N\d{3}|NC|GND", net) and not net.startswith("+"):
+                    d.global_nets.add(net)
     # References fixed by hand above (U1 P1, U2-U5 DRAM, U6 SC6301, J1-J2 slots): continue after them.
     d._refs["U"] = max(d._refs.get("U", 0), 6)
     d._refs["J"] = max(d._refs.get("J", 0), 2)

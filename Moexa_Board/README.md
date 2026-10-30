@@ -3,12 +3,14 @@
 P8S's own motherboard for Moexa, built around a bought SoC or compute module
 ([ADR 0016](../docs/decisions/0016-hardware-strategy-own-board-and-os.md)).
 
-**Status (2026-10-30):** schematic draft 0 in KiCad 10. It has 765 parts and
-910 nets on 16 sheets:
+**Status (2026-10-30):** schematic draft 0 in KiCad 10. It has 1,035 parts
+and 934 nets on 19 sheets:
 
 - the SoC PCIe interface;
 - two NVMe slots;
 - the full 128-bit LPDDR5 memory system (four packages);
+- **all 1,598 SoC balls on nets:** PCIe, LPDDR5, and every power and ground
+  ball (O6N sheets 10–12), with their decoupling;
 - **the complete power tree:**
   - the USB-C PD 20 V input and the 20 V → 12 V buck (our design, from the TI
     datasheets);
@@ -19,7 +21,9 @@ P8S's own motherboard for Moexa, built around a bought SoC or compute module
 
 - **ERC:** 0 errors. The 14 warnings are all signals that go to sheets not
   drawn yet; they are listed and enforced by the tests.
-- **PCB placement draft:** DRC shows 0 violations; nothing is routed.
+- **PCB placement draft:** 160 × 120 mm, parts on the top side only, every
+  footprinted part placed inside the outline. DRC shows 0 violations;
+  nothing is routed.
 - **Readiness:** not fabrication-ready, and nothing is ordered.
 
 **Design direction set by the user on 2026-10-30:** two SSDs, more RAM, and
@@ -363,6 +367,31 @@ the PD controller, TVS and buck next to it.
 - **Fit:** the 130 × 100 mm (13,000 mm²) single-sided outline is likely too
   tight. Floorplan and board size are the next decision.
 
+### SoC power and ground (O6N sheets 10–12)
+
+The SoC's 1,231 power and ground balls are recovered with the same tool and
+added to U1 as units 6–12. The checks:
+
+- every ball has a number;
+- no ball repeats;
+- none collides with the 367 PCIe and LPDDR5 balls already in the design.
+
+**Two kinds of names found on these sheets:**
+
+- **Rails drawn with two power symbols are one net:**
+  - `VDDA_PLL` = `+1.8V_RUN`;
+  - `VDDA_DOD` = `+0.75V_SOC`;
+  - `VDDA_PVT` = `+VDDA_OSC_S5`;
+  - and others; the generator merges every multi-name net under one name.
+- **Analog grounds `VSSA0`–`VSSA6_GND`:** the O6N draws them as separately
+  named power symbols.
+  - **Our choice:** they join the main GND, the usual single-ground-plane
+    practice.
+  - **To confirm** with the CIX P1 hardware design guide.
+
+**Check:** every SoC supply net has a source (a regulator, switch, inductor
+or filter).
+
 ## PCB draft 0 (placement only)
 
 [`tools/gen_pcb.py`](tools/gen_pcb.py) runs with KiCad's own Python and builds
@@ -372,7 +401,17 @@ the PD controller, TVS and buck next to it.
 "C:/Program Files/KiCad/10.0/bin/python.exe" Moexa_Board/tools/gen_pcb.py
 ```
 
-- **Board:** 130 × 100 mm outline and 10 copper layers (targets).
+- **Board:** 160 × 120 mm outline, parts on the top side only (chosen
+  2026-10-30 for cheaper assembly and easier bring-up), 10 copper layers
+  (target).
+- **Floorplan:**
+  - SoC in the middle-left, four LPDDR5 packages above and below it;
+  - SoC decoupling packed around it;
+  - core power stages (footprints TBD) between the SoC and the SSD sockets;
+  - USB-C on the left edge, with the PD controller and buck beside it;
+  - standby power and sequencing along the bottom.
+- **Placement method:** parts are packed into these zones from their real
+  courtyard sizes. A test checks that every courtyard is inside the outline.
 - **Mounting:** M3 corner holes.
 - **SSDs:** two M.2 2280 sockets with card areas and M2 standoffs. The
   standoff position is approximate, to be checked against the TE socket

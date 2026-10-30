@@ -226,7 +226,20 @@ class KicadTests(unittest.TestCase):
             doc = gen_kicad.read_power_sheet(name)
             title = f"Power: {doc['title']}"
             placed = sorted(src for sh, src in self.sources.values() if sh == title)
-            self.assertEqual(placed, sorted(p["ref"] for p in doc["parts"]), name)
+            soc = {src for sheet, src in gen_kicad.SOC_POWER_UNITS if sheet == name}  # these become units of U1
+            self.assertEqual(placed, sorted(p["ref"] for p in doc["parts"] if p["ref"] not in soc), name)
+
+    def test_soc_power_and_ground_balls(self):
+        # Every SoC ball from the O6N (PCIe, LPDDR5, power, ground) is on a net, each ball once.
+        u1 = [p for n, nodes in self.nets.items() for r, p in nodes if r == "U1"]
+        self.assertEqual(len(u1), len(set(u1)))
+        expected = 83 + 284 + sum(len(next(q for q in gen_kicad.read_power_sheet(sh)["parts"] if q["ref"] == src)["pins"])
+                                  for sh, src in gen_kicad.SOC_POWER_UNITS)
+        self.assertEqual(len(u1), expected)
+        ground = [p for n, nodes in self.nets.items() if n == "GND" for r, p in nodes if r == "U1"]
+        self.assertGreater(len(ground), 800)  # O6N sheet 12 plus the VSSA analog grounds
+        # A rail drawn with two names is one net: VDDA_PLL is +1.8V_RUN on the O6N sheet 11.
+        self.assertEqual(gen_kicad.NET_ALIAS.get("VDDA_PLL"), "+1.8V_RUN")
 
     def test_usb_pd_input_requests_20v_and_4a(self):
         # TPS25730 ADCINx decode (SLVSGP9 Table 8-1) from the divider values actually in the netlist.
@@ -305,11 +318,19 @@ class PcbTests(unittest.TestCase):
             shutil.copy(ROOT / "Moexa_Board" / "kicad" / "moexa_board.kicad_pro", Path(tmp) / "moexa_board.kicad_pro")
             script = ("import sys; sys.dont_write_bytecode = True; sys.path.insert(0, sys.argv[1]); "
                       "import gen_pcb; from pathlib import Path; "
-                      "r = gen_pcb.build(out=Path(sys.argv[2])); print(len(r['placed']), r['skipped'])")
+                      "r = gen_pcb.build(out=Path(sys.argv[2])); import pcbnew; "
+                      "b = pcbnew.LoadBoard(sys.argv[2]); W, H = gen_pcb.BOARD_W, gen_pcb.BOARD_H; "
+                      "out = [f.GetReference() for f in b.GetFootprints() if (lambda bb: pcbnew.ToMM(bb.GetLeft()) < -1.5 "
+                      "or pcbnew.ToMM(bb.GetTop()) < 0 or pcbnew.ToMM(bb.GetRight()) > W or pcbnew.ToMM(bb.GetBottom()) > H)"
+                      "(f.GetCourtyard(pcbnew.F_CrtYd).BBox())]; "
+                      "print(len(r['placed']), r['skipped'], '|', ' '.join(out))")
             run = subprocess.run([str(KICAD_PY), "-c", script, str(ROOT / "Moexa_Board" / "tools"), str(pcb)],
                                  capture_output=True, text=True, check=True)
-            placed, skipped = run.stdout.split(" ", 1)
-            self.assertGreater(int(placed), 600)  # board parts plus the staged power tree
+            head, outside = run.stdout.rsplit("|", 1)
+            placed, skipped = head.split(" ", 1)
+            self.assertGreater(int(placed), 600)  # every footprinted part, power tree included
+            # Floorplan: every courtyard inside the 160 x 120 mm outline (the USB-C shell may overhang the edge).
+            self.assertEqual(outside.split(), [])
             for ref in ("U1", "U2", "U3", "U4", "U5", "U6", "L1", "L2"):  # package drawings or part choice pending
                 self.assertIn(f"'{ref}'", skipped)
             drc = subprocess.run([KICAD_CLI, "pcb", "drc", "--severity-all", "-o", str(Path(tmp) / "drc.rpt"), str(pcb)],

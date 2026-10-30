@@ -55,6 +55,18 @@
       "Power memory rails"
     ],
     [
+      "53fdb4d8-30b8-5fa0-920b-acba1c1d01a7",
+      "Power: SoC power 1"
+    ],
+    [
+      "4f128cf6-ef46-532b-ace9-5fda6f910fb6",
+      "Power: SoC power 2"
+    ],
+    [
+      "2426e268-4ba9-5551-a982-ca7501bf779f",
+      "Power: SoC ground"
+    ],
+    [
       "3e2ade39-e9ee-5946-b791-8badff9045f1",
       "Power: USB-C PD input 20 V -> 12 V"
     ],
