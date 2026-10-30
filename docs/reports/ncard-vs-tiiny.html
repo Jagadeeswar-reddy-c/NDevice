@@ -92,6 +92,11 @@ td.edge { width: 14%; font-weight: 600; white-space: nowrap; }
 .risks li { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 10px; }
 .sev { font: 500 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .sev.hi { color: var(--bad); } .sev.md { color: var(--tiiny); } .sev.lo { color: var(--muted); }
+.mbar { position: relative; height: 10px; background: var(--line); border-radius: 2px; margin-top: 5px; min-width: 90px; }
+.mbar > span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--estimated); }
+.mbar.moexa > span { background: var(--ncard); }
+.mbar.tiiny > span { background: var(--tiiny); }
+tr.moexa-row th, tr.moexa-row td { background: color-mix(in srgb, var(--ncard-soft) 35%, transparent); }
 footer { font-size: .82rem; color: var(--muted); display: grid; gap: 6px; }
 a { color: var(--ncard); }
 
@@ -109,8 +114,8 @@ a { color: var(--ncard); }
 <div class="wrap">
   <header>
     <span class="eyebrow">P8S · Moexa One, option A · GPT-OSS-120B decode · 30 Oct 2026</span>
-    <h1><span class="ncard">Moexa One</span> <span class="vs">vs</span> <span class="tiiny">Tiiny Pocket Lab</span></h1>
-    <p class="muted">Every number on this page carries its evidence level. Tiiny's figures are reported by others; Moexa's speeds are estimates built on our own measurements. No Moexa device exists yet, so nothing here is a head-to-head benchmark.</p>
+    <h1><span class="ncard">Moexa One</span> <span class="vs">vs</span> <span class="tiiny">Tiiny</span> <span class="vs">and the market</span></h1>
+    <p class="muted">Every number on this page carries its evidence level. Competitor figures are reported by others; Moexa's speeds are estimates built on our own measurements and on Orion O6 benchmarks reported by others. No Moexa device exists yet, so nothing here is a head-to-head benchmark.</p>
     <div class="legend">
       <span class="tag m">Measured by us</span>
       <span class="tag e">Estimated (simulator)</span>
@@ -127,9 +132,22 @@ a { color: var(--ncard); }
   <section aria-labelledby="speed-h">
     <div style="display:grid;gap:6px">
       <h2 id="speed-h">Decode speed, tokens per second</h2>
-      <p class="muted">Each Moexa bar spans the low and high cases: expert hit rate 0.80 to 0.84 and board memory 80 to 88 GB/s. The orange line is Tiiny's reported figure. Software levers are cumulative from top to bottom.</p>
+      <p class="muted">Each Moexa bar spans the low and high cases: expert hit rate 0.80 to 0.84, board memory 80 to 88 GB/s and, where stated, memory efficiency 40 to 45% (implied by Orion O6 benchmarks). The orange line is Tiiny's reported figure.</p>
     </div>
     <div class="charts" id="charts"></div>
+  </section>
+
+  <section aria-labelledby="mkt-h">
+    <div style="display:grid;gap:6px">
+      <h2 id="mkt-h">The whole market, GPT-OSS-120B</h2>
+      <p class="muted">Bars are drawn to scale within each column: answer speed up to 80 tok/s, prompt reading on a log scale from 10 to 2,000 tok/s. Competitor figures are reported by others, some through secondary aggregators; llama.cpp results vary 2–3× with build and backend.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Device</th><th scope="col">Price (2026)</th><th scope="col">Memory</th><th scope="col">Answer speed, short chat</th><th scope="col">Prompt reading</th></tr></thead>
+        <tbody id="market"></tbody>
+      </table>
+    </div>
   </section>
 
   <section aria-labelledby="spec-h">
@@ -157,7 +175,8 @@ a { color: var(--ncard); }
 
   <footer>
     <span>Tiiny sources: bay41, "I Reverse-Engineered the TiinyAI Pocket Lab From Marketing Photos" (speeds and memory split); Notebookcheck (80 GB LPDDR5X); Kickstarter listing (price). Secondary sources; not verified by us.</span>
-    <span>Moexa sources: ADR 0014 and the reports gptoss20b-expert-cache, gptoss20b-speculative, gptoss20b-prefetch and ssd-read in the P8S Moexa repository.</span>
+    <span>Moexa sources: ADR 0014 and the reports gptoss20b-expert-cache, gptoss20b-speculative, gptoss20b-prefetch, ssd-read and market-survey-2026-10 in the P8S Moexa repository. Orion O6 efficiency and prompt-reading figures are scaled from benchmarks reported on the Radxa forum.</span>
+    <span>Market sources: Framework community and llama.cpp discussion #16578 (AMD Strix Halo, DGX Spark), openclawdc (GB10 and Thor prices), llmcheck and bestllmfor (M5 Max, Ollama), StorageReview and jonathanmann.tech (Arc Pro B70), grigio.org and profesionalreview (Panther Lake), pricepertoken (cloud). Full list in docs/reports/market-survey-2026-10.md.</span>
   </footer>
 </div>
 
@@ -166,27 +185,39 @@ const TIINY = { short: 16.85, long: 4.47 };
 
 // Moexa decode estimates [low, high], tok/s. kind: m = measured input, e = estimate.
 const SPEED = [
-  { name: "Tiiny Pocket Lab", note: "reported", tag: "r", tiiny: true, short: [16.85, 16.85], long: [4.47, 4.47] },
-  { name: "Moexa, plain offload", note: "no speculative decoding, no prefetch", tag: "e", short: [11.7, 13.4], long: [7.4, 8.3] },
-  { name: "+ speculative decoding", note: "measured acceptance, 2-token drafts", tag: "e", short: [13.2, 15.0], long: [10.0, 11.3] },
-  { name: "+ prefetch, measured accuracy", note: "router predicts the next layer; misses only", tag: "e", short: null, long: null, id: "pf" },
-  { name: "+ prefetch, perfect accuracy", note: "upper bound", tag: "e", dashed: true, short: [25.1, 27.6], long: [15.7, 17.2] },
+  { name: "Tiiny Pocket Lab", note: "reported (bay41); vendor claims 21.14", tag: "r", tiiny: true, short: [16.85, 16.85], long: [4.47, 4.47] },
+  { name: "Moexa, plain offload", note: "no speculative decoding or prefetch; measured efficiency", tag: "e", short: [9.4, 11.3], long: [5.5, 6.7] },
+  { name: "Moexa, full software", note: "measured prefetch and speculative factors; measured efficiency 40–45%", tag: "e", short: null, long: null, id: "pf" },
+  { name: "Same, if tuned kernels reach 60%", note: "the earlier assumption", tag: "e", short: [18.5, 21.4], long: [12.9, 14.6] },
+  { name: "Upper bound", note: "perfect prefetch at 60% efficiency", tag: "e", dashed: true, short: [25.1, 27.6], long: [15.7, 17.2] },
+];
+
+// Market, GPT-OSS-120B. tg = answer speed short chat [low, high]; pp = prompt reading [low, high]; null = not found.
+const MARKET = [
+  { name: "Moexa One", note: "estimate", cls: "moexa", price: "≈ $870 in parts", mem: "32 GB + 2 SSDs", tg: [14.2, 17.0], pp: [15, 49] },
+  { name: "Tiiny Pocket Lab", note: "not shipping yet", cls: "tiiny", price: "$1,299–1,499", mem: "80 GB (two pools)", tg: [16.85, 21.14], pp: [10.6, 10.6], ppNote: "at 65K: ≈ 28 min to first token" },
+  { name: "Intel Arc Pro B70 32 GB", note: "add-in card, needs a host PC", price: "$1,500–2,400", mem: "32 GB, 608 GB/s", tg: [12.8, 12.8], pp: [40, 40] },
+  { name: "Intel Panther Lake mini PC", note: "ASUS NUC 16 Pro; 120B not reported", price: "≈ $1,600 (32 GB)", mem: "up to 96 GB", tg: null, pp: null, tgNote: "not reported", ppNote: "not reported (633 on a 35B-A3B model)" },
+  { name: "AMD Strix Halo 128 GB", note: "Framework, GMKtec", price: "$3,449–3,649", mem: "128 GB, 256 GB/s", tg: [41, 55], pp: [539, 1000] },
+  { name: "NVIDIA DGX Spark", note: "GB10 boxes", price: "$4,699–8,224", mem: "128 GB, 273 GB/s", tg: [36, 53], pp: [1689, 2009] },
+  { name: "Apple Mac Studio M5 Max", note: "Ollama", price: "$5,099", mem: "128 GB", tg: [76, 76], pp: [1388, 1388] },
+  { name: "Cloud API", note: "cheapest providers", price: "$0.15–0.19 per million output tokens", mem: "—", tg: null, pp: null, tgNote: "fast", ppNote: "fast" },
 ];
 
 const VERDICT = [
   { k: "Short chat (256 tokens)", big: "pf-short", note: "" },
   { k: "Long chat (64K tokens)", big: "pf-long", note: "" },
-  { k: "Parts cost", big: "≈$870", sub: "vs $1,299+", note: "Prototype parts plus PSU and duties. Not a retail price." },
-  { k: "Prompt processing", big: "Tiiny", sub: "≈160 vs 30 TOPS", note: "Tiiny's extra NPU gives a faster first token on long prompts." },
+  { k: "Parts cost", big: "≈$870", sub: "vs $1,299+", note: "Prototype parts. Not a retail price. The only way found to run 120B under $1,000." },
+  { k: "Prompt reading", big: "Both slow", sub: "≈15–49 vs 10.6 tok/s", note: "A 64K prompt takes 20–70 min on Moexa and about 28 min on Tiiny; 128 GB boxes take about 1 min." },
 ];
 
 const SPEC = [
-  ["Price", "$1,299–1,499 (Kickstarter and listing)", "r", "≈$870 in parts: Orion O6N 32 GB $649 + 2 × Crucial P310 500 GB €99.99, plus PSU and import duties. Product goal: under $1,299", "e", "Moexa", "n"],
+  ["Price", "$1,299–1,499 (Kickstarter and listing)", "r", "≈$870 in parts: Orion O6N 32 GB $649 + 2 × Crucial P310 500 GB €99.99, plus PSU and case. Product goal: under $1,299", "e", "Moexa", "n"],
   ["Memory", "80 GB LPDDR5X in two pools (32 + 48 GB) joined by a ≈6–8 GB/s link", "r", "32 GB in one pool. GPT-OSS-120B does not fit, so about 20% of expert reads stream from SSD", "e", "Tiiny", "ti"],
   ["Memory bandwidth", "≈154 GB/s on the 48 GB NPU pool", "r", "80–88 GB/s (CD8160 at 5000–5500 MT/s, 128-bit bus; computed, not measured)", "e", "Tiiny", "ti"],
-  ["Bandwidth actually used", "≈28% of its ceiling (computed from its reported speed)", "r", "60% assumed with tuned kernels. Unproven", "t", "Open", "o"],
+  ["Bandwidth actually used", "≈28% of its ceiling (computed from its reported speed)", "r", "35–45% implied by Orion O6 benchmarks reported by others; 60% is the tuned-kernel goal", "e", "Moexa, narrowly", "n"],
   ["Flash tier", "1 TB SSD", "r", "2 × PCIe 4.0 500 GB striped (1 TB). 12 GB/s assumed; one PCIe 3.0 drive measured 3.4 GB/s on expert-sized reads", "e", "Moexa", "n"],
-  ["Prompt compute", "≈160 TOPS discrete NPU", "r", "30 TOPS NPU on the CIX P1", "r", "Tiiny", "ti"],
+  ["Prompt reading", "10.6 tok/s at 65K, ≈28 min to the first token (bay41), despite a 160 TOPS NPU", "r", "≈15–49 tok/s estimated, CPU only. The 30 TOPS NPU cannot run LLMs yet and the GPU is slower than the CPU in llama.cpp", "e", "Even (both slow)", "o"],
   ["Model class", "GPT-OSS-120B class MoE", "r", "Same class on one device, through expert offload", "t", "Even", "o"],
   ["Decode, 256 tokens", "16.85 tok/s", "r", "pf-short-spec", "e", "pf-short-edge", "n"],
   ["Decode, 64K tokens", "4.47 tok/s", "r", "pf-long-spec", "e", "Moexa", "n"],
@@ -203,20 +234,21 @@ const EVIDENCE = [
   { k: "Prefetch prediction", num: "pf-ev", tag: "m", text: "pf-ev-text" },
   { k: "SSD reads", num: "3.4 GB/s", tag: "m", text: "One PCIe 3.0 NVMe drive, 4–16 MB random reads at 1–4 in flight. Two PCIe 4.0 drives are still to be measured." },
   { k: "Board memory", num: "80–88 GB/s", tag: "e", text: "Computed from the O6N's 5000–5500 MT/s memory on a 128-bit bus. To be measured on a board." },
-  { k: "Efficiency", num: "60%", tag: "e", text: "Assumed share of peak bandwidth with tuned kernels. Tiiny's reported speed implies about 28%." },
+  { k: "Efficiency", num: "35–45%", tag: "e", text: "Share of peak bandwidth implied by Orion O6 benchmarks reported on the Radxa forum (Qwen3-30B-A3B, CPU only). 60% is the goal with tuned kernels; Tiiny's reported speed implies about 28%." },
 ];
 
 const RISKS = [
+  ["hi", "Prompt reading: an estimated 15–49 tok/s, so a pasted 64K-token document takes 20–70 minutes. Every 128 GB box reads 340–2,000 tok/s. Fixes: ik_llama.cpp kernels (about 2× reported), KV-cache reuse, an M.2 AI accelerator card, or a strong-GPU v2 platform."],
+  ["hi", "Memory efficiency: Orion O6 benchmarks imply 35–45%. At that level short chats only tie Tiiny; beating it needs tuned kernels."],
   ["hi", "GPT-OSS-120B itself is unmeasured. It has 128 experts per layer against the 20B's 32, so reuse and prediction may be worse."],
   ["hi", "Prefetch decides the short-chat result. The estimate overlaps reads over a whole token; one layer ahead leaves about 1.5 ms per layer to fetch a ≈13 MB expert, which is tight at 12 GB/s."],
   ["md", "Two PCIe 4.0 SSDs must deliver about 12 GB/s together on the CIX P1. Only one PCIe 3.0 drive has been measured."],
-  ["md", "60% memory efficiency is assumed. At Tiiny's implied 28%, Moexa would be slower than Tiiny at short context."],
   ["md", "USB device mode on the CIX P1 is unproven; without it, the laptop link needs Ethernet or a bridge chip."],
-  ["lo", "Prompt processing (time to first token) favors Tiiny's 160 TOPS NPU."],
+  ["md", "Cost per token: $870 buys about 5 billion output tokens from the cheapest cloud providers. The local case rests on privacy, offline use and a fixed one-time cost."],
 ];
 
 /* ---------- prefetch-measured values are filled from PF ---------- */
-const PF = { short: [18.5, 21.4], long: [12.9, 14.6], evNum: "67%",
+const PF = { short: [14.2, 17.0], long: [9.4, 11.4], evNum: "67%",
   evText: "of DRAM misses fetched in time by applying the next layer's router to the current hidden state; about 40% of fetches wasted (GPT-OSS-20B at a 0.80 hit rate). Fetching more guesses always lowered speed." };
 
 function fmt(r) { return r[0] === r[1] ? r[0].toFixed(2) : `${r[0].toFixed(1)}–${r[1].toFixed(1)}`; }
@@ -262,7 +294,20 @@ function render() {
   charts.replaceChildren(chart("Short chat, 256 tokens of context", "short", 30, [0, 5, 10, 15, 20, 25, 30]),
                          chart("Long chat, 64K tokens of context", "long", 20, [0, 5, 10, 15, 20]));
 
-  const best = PF || { short: SPEED[4].short, long: SPEED[4].long };
+  const best = PF || { short: SPEED[3].short, long: SPEED[3].long };
+
+  const LOG_MIN = Math.log10(10), LOG_MAX = Math.log10(2000);
+  const ppPct = v => Math.max(2, (Math.log10(v) - LOG_MIN) / (LOG_MAX - LOG_MIN) * 100);
+  const rng = r => r[0] === r[1] ? `${r[0]}` : `${r[0]}–${r[1]}`;
+  document.getElementById("market").replaceChildren(...MARKET.map(m => {
+    const tr = document.createElement("tr");
+    if (m.cls === "moexa") tr.className = "moexa-row";
+    const bar = (pct, cls) => `<div class="mbar ${cls || ""}"><span style="width:${pct}%"></span></div>`;
+    const tg = m.tg ? `${rng(m.tg)} tok/s${bar(Math.min(m.tg[1] / 80 * 100, 100), m.cls)}` : `<span class="muted">${m.tgNote}</span>`;
+    const pp = m.pp ? `${rng(m.pp)} tok/s${m.ppNote ? `<br><span class="muted">${m.ppNote}</span>` : ""}${bar(ppPct(m.pp[1]), m.cls)}` : `<span class="muted">${m.ppNote}</span>`;
+    tr.innerHTML = `<th scope="row">${m.name}<br><span class="muted" style="font-weight:400">${m.note}</span></th><td>${m.price}</td><td>${m.mem}</td><td class="val" style="text-align:left">${tg}</td><td class="val" style="text-align:left">${pp}</td>`;
+    return tr;
+  }));
   const v = document.getElementById("verdict");
   v.replaceChildren(...VERDICT.map(item => {
     const d = document.createElement("div");
@@ -273,7 +318,7 @@ function render() {
     }
     if (big === "pf-long") {
       big = fmt(best.long); sub = "vs 4.47";
-      note = `About ${(best.long[0] / TIINY.long).toFixed(1)}× Tiiny or more (estimate). Long chats are where a unified pool wins.`;
+      note = `About ${(best.long[0] / TIINY.long).toFixed(1)}× Tiiny or more (estimate). Long chats are Moexa's clearest win over Tiiny.`;
     }
     d.innerHTML = `<span class="eyebrow">${item.k}</span><span class="big">${big} <small>${sub}</small></span><span class="muted" style="font-size:.86rem">${note}</span>`;
     return d;

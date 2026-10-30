@@ -42,8 +42,9 @@ Those move to v2.
 
 | Measure | Minimum to release | Goal (current estimate) | Tiiny (reported) |
 |---|---|---|---|
-| Decode, GPT-OSS-120B, 256 tokens | 17 tok/s | 18.5–21.4 | 16.85 |
-| Decode, GPT-OSS-120B, 64K tokens | 6 tok/s | 12.9–14.6 | 4.47 |
+| Decode, GPT-OSS-120B, 256 tokens | 17 tok/s | 14.2–17.0 at the efficiency measured on this chip; 18.5–21.4 if 60% is reached | 16.85 (vendor claim 21.14) |
+| Decode, GPT-OSS-120B, 64K tokens | 6 tok/s | 9.4–11.4 (12.9–14.6 at 60%) | 4.47 |
+| Prompt reading, GPT-OSS-120B | 50 tok/s, and a repeated document or system prompt is not re-read (KV-cache reuse) | ≥ 100 tok/s | 10.6 at 65K (about 28 min to the first token) |
 | Laptop link | works on Windows, macOS, Linux | USB-C driverless | USB-C |
 | Parts cost | under $1,000 | about $870 | $1,299–1,499 retail |
 
@@ -57,9 +58,9 @@ The holiday weeks (24 December – 3 January) are planned at reduced capacity.
 | When | Work | Exit check |
 |---|---|---|
 | **Week 1–2: 15–28 Nov 2026** | Kick-off. SSD striping test on the PC. Download GPT-OSS-120B and record its routing on the PC (memory-mapped; slow but free). Start the offload engine in llama.cpp | Two Gen4 drives measured; 120B trace recorded |
-| **Week 3–6: 29 Nov – 23 Dec** | Engine on the PC: LRU expert cache, ≥4 MB NVMe reads, router-gated prefetch, EAGLE-3 n = 2, KV8. 120B hit-rate, prefetch and speculative measurements | Engine runs the 120B with a 32 GB cache limit; 120B numbers replace the 20B stand-in |
+| **Week 3–6: 29 Nov – 23 Dec** | Engine on the PC: LRU expert cache, ≥4 MB NVMe reads, router-gated prefetch, EAGLE-3 n = 2, KV8, ik_llama.cpp prompt kernels, KV-cache reuse on the SSD. 120B hit-rate, prefetch and speculative measurements | Engine runs the 120B with a 32 GB cache limit; 120B numbers replace the 20B stand-in |
 | **Week 5–8: 14 Dec – 8 Jan 2027** (board arrives) | Board bring-up: Linux image, memory bandwidth, NVMe striping on the SoC, port the engine, USB device mode. Holidays at reduced pace | Bandwidth and striping measured on the board |
-| **Week 9–10: 11–22 Jan** | Tuning on the board: kernels, prefetch timing, speculative settings | **Gate 1 (22 Jan):** measured ≥17 / ≥6 tok/s and a working laptop link |
+| **Week 9–10: 11–22 Jan** | Tuning on the board: kernels, prefetch timing, speculative settings | **Gate 1 (22 Jan):** measured ≥17 / ≥6 tok/s decode, ≥50 tok/s prompt reading with KV-cache reuse, and a working laptop link |
 | **Week 11–14: 25 Jan – 19 Feb** | Product software: API server, model manager, setup flow, OS image and updates, case and thermals, energy measurement | **Gate 2 (19 Feb):** feature freeze |
 | **Week 15–18: 22 Feb – 19 Mar** | Beta with 5–10 testers, fixes, benchmark report, build guide, docs | No open blocking bugs |
 | **Week 19–20: 20–31 Mar** | Release: software 1.0, image downloads, report and guide; optional small-batch sign-up | **Release 31 Mar 2027** |
@@ -71,8 +72,15 @@ moves to mid-April, or the beta shortens to three weeks.
 ## Gates and fallbacks
 
 - **Gate 1 fails on speed** (measured below 17 tok/s at 256 tokens):
-  - release anyway as the long-context device, where the lead is about 3×;
+  - release anyway as the long-context device, where the lead over Tiiny is
+    about 2–2.5×;
   - or move the release to a 64 GB board, if one can be bought.
+- **Gate 1 fails on prompt reading** (below 50 tok/s):
+  - test an M.2 AI accelerator card in the top slot (costs one SSD slot);
+  - position the release as chat-first and do not promise long-document
+    reading;
+  - move the v2 decision toward a platform with a strong GPU (Intel Panther
+    Lake or AMD Strix Halo).
 - **USB device mode fails:** ship with the Ethernet link and keep USB-C as a
   1.1 update.
 - **GPT-OSS-120B does not behave like the 20B** (hit rate, prediction): use
@@ -119,13 +127,33 @@ settled when ordering in January 2027. Parts can be bought anywhere.
   - USB4 fast path;
   - nonvolatile weight tier (ADR 0011).
 
+## Market position (market survey, 2026-10-30)
+
+See the [market survey](../reports/market-survey-2026-10.md).
+
+- **Moexa One is the only way found to run GPT-OSS-120B for under $1,000.**
+- Every 128 GB box is 2–4× faster at answering and 10–60× faster at reading
+  prompts, but costs 4–6× more ($3,400–8,200):
+  - AMD Strix Halo;
+  - NVIDIA DGX Spark;
+  - Mac Studio M5 Max.
+- Against Tiiny:
+  - roughly a tie at short context;
+  - about 2–2.5× faster at 64K;
+  - equally slow at reading long prompts.
+- **Release message:** private, offline 120B AI, chat-first. Do not promise
+  fast reading of large pasted documents until Gate 1 measures it.
+
 ## Top risks
 
-1. **GPT-OSS-120B is unmeasured.** It has 128 experts per layer against 32,
+1. **Prompt reading is slow.** It is estimated at 15–49 tok/s, so a 64K
+   prompt takes 22–73 min. It is a Gate 1 criterion now.
+2. **Memory efficiency:** Orion O6 benchmarks imply 35–45%, not 60%. At that
+   level short-chat speed only ties Tiiny.
+3. **GPT-OSS-120B is unmeasured.** It has 128 experts per layer against 32,
    which may lower hit rates and prediction accuracy.
-2. **Per-layer prefetch timing is tight:** about 1.4 ms per layer against
+4. **Per-layer prefetch timing is tight:** about 1.4 ms per layer against
    about 1.1 ms per 13 MB expert.
-3. **Memory efficiency:** 60% is assumed. Tiiny's reported speed implies 28%.
-4. **CIX USB device-mode Linux support is new** (patches posted Sept 2026).
-5. **Memory and NAND prices are still rising** (Q4 2026 forecasts:
+5. **CIX USB device-mode Linux support is new** (patches posted Sept 2026).
+6. **Memory and NAND prices are still rising** (Q4 2026 forecasts:
    +10–20%).

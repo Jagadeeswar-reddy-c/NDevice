@@ -527,3 +527,46 @@ option A remains ahead of Tiiny in the estimate.
 4. 60% memory efficiency on the CIX P1.
 
 A side-by-side comparison page is in `docs/reports/ncard-vs-tiiny.html`.
+
+## Market check and efficiency correction (2026-10-30)
+
+The [market survey](../reports/market-survey-2026-10.md) changes two
+assumptions behind this ADR.
+
+**1. Memory efficiency.** Orion O6 benchmarks reported on the Radxa forum
+(Qwen3-30B-A3B, CPU only) imply only about **35–45%** of peak memory
+bandwidth during decode, not the 60% assumed above. At 40–45%, option A's
+full software stack estimates:
+
+- **14.2–17.0 tok/s** at 256 tokens of context;
+- **9.4–11.4 tok/s** at 64K.
+
+That **ties or loses** against Tiiny at short context (16.85 reported, 21.14
+vendor claim). It still wins at 64K, about 2–2.5× against Tiiny's 4.47.
+
+**2. Prompt reading (prefill).** The same benchmarks scaled to 120B give
+about **15–49 tok/s**:
+
+- a 64K-token prompt takes 22–73 minutes;
+- every 128 GB box reports 340–2,000 tok/s (AMD Strix Halo $3.4–3.6k, NVIDIA
+  DGX Spark $4.7–8.2k, Mac Studio M5 Max $5.1k).
+
+Tiiny is equally slow: about 28 min to the first token at 65K (bay41). The
+board's NPU cannot run LLMs today, and its GPU is slower than its CPU in
+llama.cpp.
+
+**Position.** Moexa One is the only way found to run a 120B model under
+$1,000. It loses on speed to everything costing $3,000+ and roughly ties
+Tiiny. The product is positioned as **private, offline 120B, chat-first**.
+
+**Next steps, in the order of the release plan:**
+
+1. **Measure efficiency and prompt reading at Gate 1** (22 Jan). Prompt
+   reading is now a Gate 1 criterion.
+2. **Prefill fixes, in order:**
+   1. ik_llama.cpp kernels (about 2× reported);
+   2. KV-cache reuse on the SSD;
+   3. an M.2 AI accelerator card in the top slot (costs one SSD);
+   4. a v2 platform with a strong GPU (Intel Panther Lake or AMD Strix Halo).
+3. **Treat the software as the main asset.** It can also target other 32 GB
+   machines.

@@ -74,8 +74,9 @@ ol.risks { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
   <section>
     <h2>Release promise</h2>
     <div class="promise">
-      <div><span class="eyebrow">Short chat, 120B</span><span class="big">≥ 17 <small>tok/s minimum</small></span><span class="muted" style="font-size:.86rem">Goal 18.5–21.4 (estimate). Tiiny reports 16.85.</span></div>
-      <div><span class="eyebrow">64K-token chat, 120B</span><span class="big">≥ 6 <small>tok/s minimum</small></span><span class="muted" style="font-size:.86rem">Goal 12.9–14.6 (estimate). Tiiny reports 4.47.</span></div>
+      <div><span class="eyebrow">Short chat, 120B</span><span class="big">≥ 17 <small>tok/s minimum</small></span><span class="muted" style="font-size:.86rem">Estimate 14.2–17.0 at this chip's measured efficiency, 18.5–21.4 at 60%. Tiiny reports 16.85.</span></div>
+      <div><span class="eyebrow">64K-token chat, 120B</span><span class="big">≥ 6 <small>tok/s minimum</small></span><span class="muted" style="font-size:.86rem">Estimate 9.4–11.4 (12.9–14.6 at 60%). Tiiny reports 4.47.</span></div>
+      <div><span class="eyebrow">Prompt reading, 120B</span><span class="big">≥ 50 <small>tok/s minimum</small></span><span class="muted" style="font-size:.86rem">Estimate 15–49 today; goal ≥ 100 with faster kernels and KV-cache reuse. Tiiny: 10.6 at 65K.</span></div>
       <div><span class="eyebrow">Parts cost</span><span class="big">≈ $870 <small>under $1,000</small></span><span class="muted" style="font-size:.86rem">Board $649 + 2 SSDs, plus PSU and case. Tiiny lists $1,299–1,499.</span></div>
       <div><span class="eyebrow">Laptop link</span><span class="big">USB-C</span><span class="muted" style="font-size:.86rem">Driverless USB network on Windows, macOS and Linux; Ethernet fallback.</span></div>
     </div>
@@ -90,7 +91,7 @@ ol.risks { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
   <section>
     <h2>Gates and fallbacks</h2>
     <div class="gates">
-      <div class="gate"><span class="when">22 Jan 2027<br><span class="eyebrow">Gate 1</span></span><div><strong>Measured on the board: ≥17 tok/s at 256 tokens, ≥6 at 64K, laptop link working.</strong><p class="muted">If speed falls short: release as the long-context device (about 3× Tiiny) or switch to a 64 GB board if one can be bought. If USB device mode fails: ship on Ethernet and add USB-C in 1.1.</p></div></div>
+      <div class="gate"><span class="when">22 Jan 2027<br><span class="eyebrow">Gate 1</span></span><div><strong>Measured on the board: ≥17 tok/s at 256 tokens, ≥6 at 64K, ≥50 tok/s prompt reading with KV-cache reuse, laptop link working.</strong><p class="muted">If answer speed falls short: release as the long-context device (about 2–2.5× Tiiny) or switch to a 64 GB board if one can be bought. If prompt reading falls short: test an M.2 AI accelerator card, release as chat-first, and steer v2 toward a strong-GPU platform. If USB device mode fails: ship on Ethernet and add USB-C in 1.1.</p></div></div>
       <div class="gate"><span class="when">19 Feb 2027<br><span class="eyebrow">Gate 2</span></span><div><strong>Feature freeze.</strong><p class="muted">API server, model manager, setup flow, OS image, case and thermals complete; beta starts.</p></div></div>
       <div class="gate"><span class="when">31 Mar 2027<br><span class="eyebrow">Release</span></span><div><strong>Software 1.0, image downloads, build guide, measured benchmark report.</strong><p class="muted">Optional sign-up for a small hand-assembled batch.</p></div></div>
     </div>
@@ -126,6 +127,11 @@ ol.risks { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
   </section>
 
   <section>
+    <h2>Market position</h2>
+    <p class="muted">Moexa One is the only way found to run GPT-OSS-120B for under $1,000. Boxes with 128 GB (AMD Strix Halo, NVIDIA DGX Spark, Mac Studio M5 Max) answer 2–4× faster and read prompts 10–60× faster, but cost $3,400–8,200. Against Tiiny it roughly ties on short chats, is about 2–2.5× faster on long chats, and is equally slow at reading long prompts. Release message: private, offline 120B AI, chat-first. Details: docs/reports/market-survey-2026-10.md.</p>
+  </section>
+
+  <section>
     <h2>Not in this release</h2>
     <ul class="plain muted">
       <li>Custom PCB, enclosure tooling, FCC/CE certification and retail sales</li>
@@ -137,9 +143,10 @@ ol.risks { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
   <section>
     <h2>Top risks</h2>
     <ol class="risks">
+      <li>Prompt reading is slow: an estimated 15–49 tok/s, so a 64K prompt takes 22–73 minutes. Every 128 GB box reads 340–2,000 tok/s. Now a Gate 1 criterion.</li>
+      <li>Memory efficiency: Orion O6 benchmarks imply 35–45%, not 60%. At that level short chats only tie Tiiny.</li>
       <li>GPT-OSS-120B is unmeasured: 128 experts per layer against the 20B's 32 may lower hit rates and prediction accuracy. Recording it on the PC is the first task.</li>
       <li>Prefetch timing is tight: about 1.4 ms per layer against about 1.1 ms to read one 13 MB expert.</li>
-      <li>60% memory efficiency is assumed; Tiiny's reported speed implies 28%.</li>
       <li>CIX USB device-mode Linux support is new (patches posted Sept 2026).</li>
       <li>Memory and NAND prices are still rising (Q4 2026 forecasts +10–20%).</li>
     </ol>
@@ -154,7 +161,7 @@ const pct = d => ((d - START) / (END - START)) * 100;
 const D = (y, m, d) => Date.UTC(y, m - 1, d);
 const TASKS = [
   ["Kick-off; SSD striping test; record 120B routing", D(2026,11,15), D(2026,11,28)],
-  ["Offload engine on the PC; 120B measurements", D(2026,11,29), D(2026,12,23)],
+  ["Offload engine, prompt kernels, KV reuse; 120B measurements", D(2026,11,29), D(2026,12,23)],
   ["Board bring-up: bandwidth, NVMe, USB link", D(2026,12,14), D(2027,1,8)],
   ["Tuning on the board", D(2027,1,11), D(2027,1,22), D(2027,1,22)],
   ["Product software, case, thermals, energy", D(2027,1,25), D(2027,2,19), D(2027,2,19)],
