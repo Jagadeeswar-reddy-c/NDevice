@@ -68,9 +68,11 @@ class LanePlanTests(unittest.TestCase):
                     self.assertIn(f"{s['ctrl']}_{d}{l}_P", balls)
             self.assertIn(len(s["lanes"]), (1, 2, 4))
 
-    def test_unconfirmed_lanes_are_labeled_as_assumptions(self):
-        j3 = next(s for s in gen_kicad.SLOTS if s["ref"] == "J3")
-        self.assertIn("ASSUMPTION", j3["basis"])
+    def test_two_ssds_on_lanes_proven_by_the_o6n(self):
+        # Moexa stripes two SSDs; both slots use wiring the Orion O6N already ships.
+        self.assertEqual([(s["ref"], s["ctrl"], s["lanes"]) for s in gen_kicad.SLOTS],
+                         [("J1", "PCIE1", [0, 1, 2, 3]), ("J2", "PCIE0", [0, 1, 2, 3])])
+        self.assertTrue(all("as Orion O6N" in s["basis"] for s in gen_kicad.SLOTS))
 
 
 @unittest.skipUnless(HAVE_KICAD, "KiCad 10 not installed")

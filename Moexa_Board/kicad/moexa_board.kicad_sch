@@ -5,13 +5,13 @@
 (lib_symbols
 
 )
-(text "Moexa Board v2.0 - lane plan (CIX P1: PCIE0 x8, PCIE1 x4, PCIE2 x2, PCIE3 x1, PCIE4 x1 = 16 lanes)\n\nJ1 SSD0: PCIE1 x4 (lanes 0-3), REFCLK1 - as Orion O6N M.2 NVMe slot (PCIE1 x4)\nJ2 SSD1: PCIE0 x4 (lanes 0-3), REFCLK0 - as Orion O6N M-key slot (PCIE0 lanes 0-3)\nJ3 SSD2: PCIE0 x4 (lanes 4-7), REFCLK4 - ASSUMPTION: PCIE0 x8 splits into x4+x4; unused on O6N; confirm in CIX P1 TRM\nJ4 SSD3: PCIE2 x2 (lanes 0-1), REFCLK2 - PCIE2 x2 (O6N Wi-Fi port); half the bandwidth of x4\nPCIE3 x1: 2.5 GbE (sheet pending).  PCIE4 x1: unused (its REFCLK4 feeds J3).\n\nSource of P1 ball numbers: Radxa Orion O6N schematic v1.11 (public), sheets 04 and 08;\nMoexa_Board/data/cix_p1_pcie_balls.csv.\n\nOpen before layout: CIX P1 TRM (bifurcation, refclk mapping), package footprint, LPDDR5,\npower tree (USB-C PD in), sideband level shifting, USB-C device port, ethernet, debug UART." (exclude_from_sim no) (at 25.4 25.4 0) (effects (font (size 1.524 1.524)) (justify left top)) (uuid "6916d329-ee30-5d91-b170-29141c6573e8"))
+(text "Moexa Board v2.0 - lane plan (CIX P1: PCIE0 x8, PCIE1 x4, PCIE2 x2, PCIE3 x1, PCIE4 x1 = 16 lanes)\n\nJ1 SSD0: PCIE1 x4 (lanes 0-3), REFCLK1 - as Orion O6N M.2 NVMe slot (PCIE1 x4)\nJ2 SSD1: PCIE0 x4 (lanes 0-3), REFCLK0 - as Orion O6N M-key slot (PCIE0 lanes 0-3)\nPCIE3 x1: 2.5 GbE (sheet pending).  Unused: PCIE0 lanes 4-7, PCIE2 x2, PCIE4 x1.\n\nSource of P1 ball numbers: Radxa Orion O6N schematic v1.11 (public), sheets 04 and 08;\nMoexa_Board/data/cix_p1_pcie_balls.csv.\n\nOpen before layout: CIX P1 TRM (bifurcation, refclk mapping), package footprint, LPDDR5,\npower tree (USB-C PD in), sideband level shifting, USB-C device port, ethernet, debug UART." (exclude_from_sim no) (at 25.4 25.4 0) (effects (font (size 1.524 1.524)) (justify left top)) (uuid "6916d329-ee30-5d91-b170-29141c6573e8"))
 (sheet (at 50.8 120.65) (size 76.2 38.1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "a5d0a6e1-f345-5af2-b39e-f49077421bf4")
   (property "Sheetname" "SoC PCIe" (at 50.8 119.95 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
   (property "Sheetfile" "soc_pcie.kicad_sch" (at 50.8 159.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491" (page "2")))))
 (sheet (at 152.4 120.65) (size 76.2 38.1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "cc11bbf9-bbc3-54dc-b832-bc292b017ac3")
-  (property "Sheetname" "NVMe x4" (at 152.4 119.95 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+  (property "Sheetname" "NVMe x2" (at 152.4 119.95 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
   (property "Sheetfile" "nvme.kicad_sch" (at 152.4 159.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491" (page "3")))))
 (sheet_instances (path "/" (page "1")))

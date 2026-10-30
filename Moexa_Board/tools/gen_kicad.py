@@ -5,7 +5,7 @@ PCIe interface, and a hierarchical schematic:
 
     moexa_board.kicad_sch   root: lane plan, notes, sheet symbols
     soc_pcie.kicad_sch      CIX P1 PCIe unit, reference clocks, REXT resistors
-    nvme.kicad_sch          four M.2 M-key slots with AC-coupling and decoupling
+    nvme.kicad_sch          two M.2 M-key slots with AC-coupling and decoupling
 
 The P1 ball numbers come from data/cix_p1_pcie_balls.csv, read from the public
 Radxa Orion O6N schematic v1.11. Standard parts (M.2 socket, R, C, power) are
@@ -41,14 +41,12 @@ SLOTS = [
          basis="as Orion O6N M.2 NVMe slot (PCIE1 x4)"),
     dict(ref="J2", name="SSD1", ctrl="PCIE0", lanes=[0, 1, 2, 3], clk=0,
          basis="as Orion O6N M-key slot (PCIE0 lanes 0-3)"),
-    dict(ref="J3", name="SSD2", ctrl="PCIE0", lanes=[4, 5, 6, 7], clk=4,
-         basis="ASSUMPTION: PCIE0 x8 splits into x4+x4; unused on O6N; confirm in CIX P1 TRM"),
-    dict(ref="J4", name="SSD3", ctrl="PCIE2", lanes=[0, 1], clk=2,
-         basis="PCIE2 x2 (O6N Wi-Fi port); half the bandwidth of x4"),
 ]
+# Moexa One stripes two SSDs (ADR 0014); v2 keeps two. Extra slots can be added
+# later from PCIE0 lanes 4-7 (needs the x8 split, unconfirmed) or PCIE2 x2.
 # P1 interfaces not used on this revision (ethernet sheet pending).
-UNUSED_CTRL = ("PCIE3", "PCIE4")
-UNUSED_CLK = (3,)
+UNUSED_CTRL = ("PCIE2", "PCIE3", "PCIE4")
+UNUSED_CLK = (2, 3, 4)
 
 # M.2 Socket 3 key M pin numbers (KiCad Connector:Bus_M.2_Socket_M).
 M2_PER = {0: ("43", "41"), 1: ("31", "29"), 2: ("19", "17"), 3: ("7", "5")}  # (p, n)
@@ -353,7 +351,7 @@ def build_soc(d: Design, sh: Sheet):
 
 def build_nvme(d: Design, sh: Sheet):
     m2 = d.symbol("Connector:Bus_M.2_Socket_M")
-    origins = [(30.48, 45.72), (325.12, 45.72), (30.48, 240.03), (325.12, 240.03)]
+    origins = [(25.4, 33.02), (25.4, 149.86)]
     for slot, (bx, by) in zip(SLOTS, origins):
         nets = slot_nets(slot)
         sx, sy = bx + 160.02, by + 60.96
@@ -408,12 +406,12 @@ def build_nvme(d: Design, sh: Sheet):
                 f"REFCLK{slot['clk']}. Basis: {slot['basis']}.", size=1.524)
     # The power sheet (USB-C PD input, regulators) is pending; flag the rails as driven.
     for i, rail in enumerate(("power:+3V3", "power:GND")):
-        x, y = 30.48 + 25.4 * i, 383.54
+        x, y = 30.48 + 25.4 * i, 269.24
         sh.power(rail, x, y)
         sh.place("power:PWR_FLAG", x, y, d.next_ref("#FLG"), "PWR_FLAG", footprint="")
-    sh.text(30.48, 400.05,
+    sh.text(30.48, 276.86,
             "Not connected on this revision (marked X): PERST#, CLKREQ#, PEWAKE# need 1.8 V <-> 3.3 V level shifting "
-            "and GPIO assignment;\nSMBus, SUSCLK, LED, DEVSLP, PEDET unused. 3.3 V rail sizing: up to 4 SSDs x ~2.5 A "
+            "and GPIO assignment;\nSMBus, SUSCLK, LED, DEVSLP, PEDET unused. 3.3 V rail sizing: 2 SSDs x ~2.5 A "
             "peak (target, check SSD datasheets).")
 
 
@@ -422,7 +420,7 @@ def build_root(d: Design, sh: Sheet, subs: list[Sheet]) -> str:
     for s in SLOTS:
         lines.append(f"{s['ref']} {s['name']}: {s['ctrl']} x{len(s['lanes'])} (lanes {s['lanes'][0]}-{s['lanes'][-1]}), "
                      f"REFCLK{s['clk']} - {s['basis']}")
-    lines += ["PCIE3 x1: 2.5 GbE (sheet pending).  PCIE4 x1: unused (its REFCLK4 feeds J3).", "",
+    lines += ["PCIE3 x1: 2.5 GbE (sheet pending).  Unused: PCIE0 lanes 4-7, PCIE2 x2, PCIE4 x1.", "",
               "Source of P1 ball numbers: Radxa Orion O6N schematic v1.11 (public), sheets 04 and 08;",
               "Moexa_Board/data/cix_p1_pcie_balls.csv.", "",
               "Open before layout: CIX P1 TRM (bifurcation, refclk mapping), package footprint, LPDDR5,",
@@ -447,7 +445,7 @@ def generate(share: Path = DEFAULT_SHARE, out: Path = OUT) -> list[Path]:
     d = Design(share, read_balls())
     root = Sheet(d, f"{PROJECT}.kicad_sch", "Moexa Board v2", "A3", "/")
     soc = Sheet(d, "soc_pcie.kicad_sch", "SoC PCIe", "A3", f"/{root.uuid}/{d.uid('sheet', 'soc')}")
-    nvme = Sheet(d, "nvme.kicad_sch", "NVMe x4", "A2", f"/{root.uuid}/{d.uid('sheet', 'nvme')}")
+    nvme = Sheet(d, "nvme.kicad_sch", "NVMe x2", "A3", f"/{root.uuid}/{d.uid('sheet', 'nvme')}")
     build_soc(d, soc)
     build_nvme(d, nvme)
     # The sheet symbol UUID is the last element of each child's instance path.
@@ -460,7 +458,7 @@ def generate(share: Path = DEFAULT_SHARE, out: Path = OUT) -> list[Path]:
         "moexa.kicad_sym": f"(kicad_symbol_lib (version 20241209) (generator \"moexa_gen_kicad\") (generator_version \"10.0\")\n{d.p1_lib}\n)\n",
         "sym-lib-table": "(sym_lib_table\n  (version 7)\n  (lib (name \"Moexa\") (type \"KiCad\") (uri \"${KIPRJMOD}/moexa.kicad_sym\") (options \"\") (descr \"P8S Moexa board symbols\"))\n)\n",
         f"{PROJECT}.kicad_pro": json.dumps({"meta": {"filename": f"{PROJECT}.kicad_pro", "version": 3},
-                                           "sheets": [[root.uuid, "Root"], [soc.uuid, "SoC PCIe"], [nvme.uuid, "NVMe x4"]]},
+                                           "sheets": [[root.uuid, "Root"], [soc.uuid, "SoC PCIe"], [nvme.uuid, "NVMe x2"]]},
                                           indent=2) + "\n",
     }
     out.mkdir(parents=True, exist_ok=True)

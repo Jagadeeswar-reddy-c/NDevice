@@ -3,8 +3,9 @@
 P8S's own motherboard for Moexa, built around a bought SoC or compute module
 ([ADR 0016](../docs/decisions/0016-hardware-strategy-own-board-and-os.md)).
 
-**Status:** schematic draft 0 (2026-10-30): the SoC PCIe interface and four
-NVMe slots, in KiCad 10, ERC clean. Not fabrication-ready, and nothing is
+**Status:** schematic draft 0 (2026-10-30): the SoC PCIe interface and two
+NVMe slots, in KiCad 10, ERC clean. Design direction set by the user on
+2026-10-30: two SSDs, more RAM, and everything Moexa does not use removed. Not fabrication-ready, and nothing is
 ordered. This is the v2 stream (late 2027). Moexa One (Q1 2027) uses the
 off-the-shelf Radxa Orion O6N.
 
@@ -15,7 +16,7 @@ needs a different set of I/O. A board cannot make the SoC itself faster:
 memory bandwidth and compute are set by the chip. It can:
 
 - remove cost and power;
-- add flash bandwidth and an accelerator;
+- carry more RAM;
 - choose the SoC.
 
 ## Requirements v0 (targets)
@@ -23,13 +24,49 @@ memory bandwidth and compute are set by the chip. It can:
 | Area | Orion O6N today (Radxa brief v1.6) | Moexa Board target | Why |
 |---|---|---|---|
 | SoC | CIX P1 (CD8160) | CIX P1 for v2.0; re-evaluate Intel Panther Lake and AMD Strix Halo modules from measured results | Prompt reading and bandwidth are SoC limits ([market survey](../docs/reports/market-survey-2026-10.md)) |
-| Memory | LPDDR5, 128-bit, 5000/6000 MT/s, up to 64 GB | Fastest bin offered (6000 MT/s or more), 32 or 64 GB | Bandwidth sets answer speed. 64 GB lifts the hit rate to about 0.99 (v2 analysis) |
-| NVMe | 2 × M.2 M-key, PCIe Gen4 x4 | **4 × M.2 Gen4 x4** if the SoC's lanes allow (the CIX P1 has 16 PCIe Gen4 lanes, 2P; to confirm with CIX) | About 24 GB/s from flash instead of 12 |
-| Accelerator | Top M.2 slot takes a card up to 160 TOPS (V1.20) | A dedicated M.2 or PCIe x4 slot that does not cost an SSD slot | Prompt reading |
+| Memory | LPDDR5, 128-bit, 5000/6000 MT/s, up to 64 GB; Moexa One uses 32 GB | **64 GB** at the fastest bin offered | More of the model stays in RAM. 64 GB lifts the expert-cache hit rate to about 0.99 (v2 analysis, simulation) |
+| NVMe | 2 × M.2 M-key, PCIe Gen4 x4 | **2 × M.2 Gen4 x4**, same wiring as the O6N | Moexa stripes two SSDs; more slots add cost without a current use |
+| Accelerator | Top M.2 slot takes a card up to 160 TOPS (V1.20) | None on v2.0. Free PCIe lanes are kept for one later | No measured benefit yet |
 | Laptop link | USB-C (USB 3.2 Gen 2 + DP Alt), 2 × 2.5 GbE | 1 × USB-C in device mode (USB networking), 1 × 2.5 GbE | One-cable laptop link |
 | Power in | 12 V barrel, ≥ 60 W; ATX 4-pin | USB-C PD input (ADR 0012) | Common chargers |
-| Remove | HDMI, DP, MIPI CSI ×2, M.2 B-key and SIM, M.2 E-key, 40-pin GPIO, extra USB-A | Keep only a debug UART and one USB-A for service | Cost, area, power |
-| Cooling | 75 × 75 mm heatsink holes, PWM fan headers | Heatsink plus case airflow sized for SoC + 4 SSDs | Sustained reads heat the drives |
+| Remove | HDMI, DP, MIPI CSI ×2, M.2 B-key and SIM, M.2 E-key, 40-pin GPIO, extra USB-A | See the keep/remove table below | Cost, area, power |
+| Cooling | 75 × 75 mm heatsink holes, PWM fan headers | Heatsink plus case airflow sized for SoC + 2 SSDs | Sustained reads heat the drives |
+
+### More RAM: what it takes
+
+- **Packages:** the O6N carries its memory in two 315-ball LPDDR5 packages
+  on a 128-bit bus (sheets 14–15). Going from 32 GB to 64 GB means two 32 GB
+  packages in the **same footprint and routing**, not more chips.
+  - Radxa's product brief lists the board with up to 64 GB, so 64 GB is a
+    configuration the P1 vendor ecosystem already supports.
+- **Bandwidth does not change:** 128 bits at the same speed. RAM size raises
+  the cache hit rate, not the raw speed.
+- **Above 64 GB is unknown.** Radxa's brief stops at 64 GB. The P1's maximum
+  memory size has to come from CIX before anything larger is drawn.
+
+### Keep or remove, sheet by sheet (from the O6N v1.11 index)
+
+| O6N sheet | Block | v2 decision |
+|---|---|---|
+| 05, 14, 15 | LPDDR5 (2 packages) | **Keep, 64 GB** |
+| 18 | M.2 NVMe slot (PCIE1 x4) | **Keep** (SSD0, drawn) |
+| 24 | M.2 M-key slot (PCIE0 lanes 0–3) | **Keep** (SSD1, drawn) |
+| 25 | USB-C with PD controller | **Keep and adapt:** power input plus device-mode data link to the laptop (ADR 0017) |
+| 22 | 2.5 GbE #1 (PCIE3) | **Keep** |
+| 13 | Debug UART | **Keep** |
+| 32 | SPI NOR flash (firmware) | **Keep** |
+| 27 | USB 3.0 | Keep one port for service |
+| 30 | Fan connector | **Keep** |
+| 45, 46 | Power button and LED, board ID | **Keep** |
+| 33–44 | Power sequencing and regulators | **Keep and resize** for the smaller board |
+| 06, 17, 21 | DP, DP4, DP-to-HDMI | Remove |
+| 29 | MIPI cameras | Remove |
+| 19 | M.2 Wi-Fi/BT (PCIE2) | Remove |
+| 26 | M.2 B-key + SIM | Remove |
+| 23 | 2.5 GbE #2 (PCIE4) | Remove |
+| 16 | USB-to-UFS storage | Remove; the OS boots from NVMe |
+| 20, 28 | 40-pin header, USB 2.0 header | Remove |
+| 31 | TPM | Remove (optional later) |
 | Later | — | Moexa Link peer connector (ADR 0013) | Multi-device |
 
 ## What the public Orion O6N schematic tells us
@@ -78,27 +115,23 @@ python -m unittest tests.test_moexa_board    # lane-to-ball connectivity from th
 |---|---|---|---|---|
 | J1 SSD0 | PCIE1 x4 | REFCLK1 | ≈ 7.9 GB/s | Same as the O6N NVMe slot |
 | J2 SSD1 | PCIE0 lanes 0–3 | REFCLK0 | ≈ 7.9 GB/s | Same as the O6N M-key slot |
-| J3 SSD2 | PCIE0 lanes 4–7 | REFCLK4 | ≈ 7.9 GB/s | **Assumption:** PCIE0 splits into x4 + x4. Must be confirmed in the CIX P1 TRM |
-| J4 SSD3 | PCIE2 x2 | REFCLK2 | ≈ 3.9 GB/s | Same lanes as the O6N Wi-Fi port |
 | 2.5 GbE | PCIE3 x1 | REFCLK3 | — | Sheet pending |
+| Free | PCIE0 lanes 4–7, PCIE2 x2, PCIE4 x1 | REFCLK2, 4 | — | Left unconnected. Available for a third SSD or an accelerator later |
 
-- **Flash bandwidth:** four slots give about 27.6 GB/s of raw link bandwidth
-  (computed), against 15.8 GB/s on the O6N's two x4 slots.
+- **Flash bandwidth:** two x4 slots give about 15.8 GB/s of raw link
+  bandwidth (computed).
   - Real SSDs deliver less than the link allows. Our expert reader measured
     2.4–2.6 GB/s on this PC's drive (Moexa_Engine read benchmark).
   - Per-drive speed on the board is measured at board bring-up.
-- **Accelerator:** there is no dedicated slot left. An M.2 M-key accelerator
-  would replace one SSD.
-- **If J3's x4 + x4 split is not supported,** J3 drops out and the board has
-  three slots. A PCIe Gen4 switch is the other option, but it costs money and
-  power.
+- **Both slots copy wiring the O6N already ships,** so the slots carry no
+  unconfirmed assumption.
 
 **Drawn so far:**
 
 - the P1 PCIe unit, with balls from the CSV;
 - reference clock networks;
 - REXT resistors;
-- four M.2 M-key 2280 slots (TE 2x38 socket footprint), each with 220 nF
+- two M.2 M-key 2280 slots (TE 2x38 socket footprint), each with 220 nF
   coupling capacitors and 3.3 V decoupling.
 
 **Marked not-connected in the draft, pending the next sheets:**
@@ -106,7 +139,7 @@ python -m unittest tests.test_moexa_board    # lane-to-ball connectivity from th
 - PERST#, CLKREQ# and PEWAKE#, which need level shifting and a GPIO
   assignment. The O6N's GPIO-to-ball mapping is not readable from the PDF
   text, so no ball number is guessed;
-- PCIE3 and PCIE4, the ethernet lanes.
+- PCIE3 (ethernet, sheet pending) and the free lanes.
 
 The power rails carry PWR_FLAGs until the power sheet exists. The P1 package
 footprint is not public, so U1 has no footprint yet.
@@ -117,18 +150,19 @@ footprint is not public, so U1 has no footprint yet.
    compute module (SoM) available? A module avoids LPDDR5 routing, the
    hardest part of the board.
 2. **PCIe lane map:** answered from the O6N schematic: x8 + x4 + x2 + x1 + x1.
-   **Still open:** whether PCIE0 x8 can split into x4 + x4 (CIX P1 TRM), and
-   whether any reference clock can drive any controller.
-3. **USB device-mode support:** the CIX Linux patches were posted in Sept
+   Two SSDs need no split of PCIE0.
+3. **Memory above 64 GB:** the P1's maximum memory size, from CIX.
+4. **USB device-mode support:** the CIX Linux patches were posted in Sept
    2026; does the target port support it in hardware?
-4. **Power budget:** SoC (Radxa states about 55 W at full load) plus up to 4
-   SSDs, within USB-C PD (240 W EPR available).
+5. **Power budget:** SoC (Radxa states about 55 W at full load) plus 2 SSDs,
+   within USB-C PD (240 W EPR available).
 
 ## Next steps
 
 1. Ask Radxa and CIX about a P1 module or reference design. Contact only with
    the user's approval.
-2. **Next sheets:**
+2. **Next sheets**, in the order of the keep list:
+   - LPDDR5 at 64 GB (sheets 14–15 as the reference);
    - power input (USB-C PD, following the O6N's sheets 25 and 33–43);
    - sideband level shifting;
    - USB-C device port;
