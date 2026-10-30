@@ -7,8 +7,15 @@ project(moexa_engine CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+find_package(Threads REQUIRED)
+
 add_library(moexa_engine INTERFACE)
 target_include_directories(moexa_engine INTERFACE include)
+target_link_libraries(moexa_engine INTERFACE Threads::Threads)
+
+# Expert-read benchmark: the C++ successor of tools/ssd_read_bench.py, runs on Windows and Linux.
+add_executable(moexa_read_bench tools/read_bench.cpp)
+target_link_libraries(moexa_read_bench PRIVATE moexa_engine)
 
 enable_testing()
 add_executable(test_engine tests/test_engine.cpp)

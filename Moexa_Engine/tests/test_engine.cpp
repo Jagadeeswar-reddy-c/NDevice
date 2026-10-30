@@ -1,10 +1,15 @@
 // Deterministic, hand-checked tests for the Moexa engine building blocks.
+#include "moexa/direct_reader.hpp"
 #include "moexa/expert_cache.hpp"
 #include "moexa/expert_layout.hpp"
 
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
+#include <filesystem>
+#include <fstream>
 #include <stdexcept>
+#include <vector>
 
 // Variadic so braced arguments such as ExpertKey{0, 2} pass through whole.
 #define CHECK(...)                                                                      \
@@ -86,6 +91,62 @@ static void layout_rejects_bad_input() {
     CHECK(threw);
 }
 
+// Each 4096-byte block of drive d holds the byte value (d * 16 + block) & 0xFF.
+static std::uint8_t pattern(std::uint32_t drive, std::uint64_t block) {
+    return static_cast<std::uint8_t>((drive * 16 + block) & 0xFF);
+}
+
+static void direct_reader_reads_both_drives_in_parallel() {
+    namespace fs = std::filesystem;
+    const fs::path dir = fs::temp_directory_path() / "moexa_engine_test";
+    fs::create_directories(dir);
+    const std::uint64_t blocks = 64;  // 256 KiB per drive
+    std::vector<std::string> paths;
+    for (std::uint32_t d = 0; d < 2; ++d) {
+        const fs::path p = dir / ("drive" + std::to_string(d) + ".bin");
+        std::ofstream out(p, std::ios::binary | std::ios::trunc);
+        std::vector<char> block(moexa::kDirectAlign);
+        for (std::uint64_t b = 0; b < blocks; ++b) {
+            std::memset(block.data(), pattern(d, b), block.size());
+            out.write(block.data(), static_cast<std::streamsize>(block.size()));
+        }
+        paths.push_back(p.string());
+    }
+    {
+        moexa::DirectReader reader(paths, 2);
+        CHECK(reader.drives() == 2);
+        // Four 3-block reads, alternating drives, all in flight at once.
+        struct Job { std::uint32_t drive; std::uint64_t first_block; };
+        const Job jobs[] = {{0, 0}, {1, 5}, {0, 40}, {1, 61}};
+        std::vector<std::unique_ptr<moexa::AlignedBuffer>> bufs;
+        std::vector<std::future<void>> done;
+        for (const Job & j : jobs) {
+            bufs.push_back(std::make_unique<moexa::AlignedBuffer>(3 * moexa::kDirectAlign));
+            done.push_back(reader.read(j.drive, j.first_block * moexa::kDirectAlign, bufs.back()->data(),
+                                       3 * moexa::kDirectAlign));
+        }
+        for (std::size_t i = 0; i < done.size(); ++i) {
+            done[i].get();
+            const auto * bytes = static_cast<const std::uint8_t *>(bufs[i]->data());
+            for (std::uint64_t k = 0; k < 3 * moexa::kDirectAlign; ++k) {
+                CHECK(bytes[k] == pattern(jobs[i].drive, jobs[i].first_block + k / moexa::kDirectAlign));
+            }
+        }
+        // A misaligned offset is reported through the future, not lost.
+        moexa::AlignedBuffer buf(moexa::kDirectAlign);
+        bool threw = false;
+        auto bad = reader.read(0, 100, buf.data(), moexa::kDirectAlign);
+        try { bad.get(); } catch (const std::invalid_argument &) { threw = true; }
+        CHECK(threw);
+        // Reading past the end fails instead of returning short data.
+        threw = false;
+        auto past = reader.read(1, blocks * moexa::kDirectAlign, buf.data(), moexa::kDirectAlign);
+        try { past.get(); } catch (const std::runtime_error &) { threw = true; }
+        CHECK(threw);
+    }
+    fs::remove_all(dir);
+}
+
 int main() {
     lru_evicts_least_recent();
     hit_rate_counts_lookups();
@@ -93,6 +154,7 @@ int main() {
     oversize_and_reinsert();
     layout_round_robin_and_alignment();
     layout_rejects_bad_input();
+    direct_reader_reads_both_drives_in_parallel();
     std::puts("moexa engine tests: all passed");
     return 0;
 }
