@@ -1025,6 +1025,8 @@ def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str) -> float:
         px, py = 38.1 + 15.24 * c, y0 + 55.88 * r
         kind = part_kind(p["ref"])
         if kind == "TP" or p.get("lib") == "Connector:TestPoint":
+            if len(p["pins"]) != 1:  # stacked test points the extractor merged: split them in the data first
+                raise ValueError(f"{doc['title']}: test point {p['ref']} has {len(p['pins'])} pins")
             tp = sh.place("Connector:TestPoint", px, py, d.next_ref("TP"), p["value"] or p["pins"][0]["net"],
                           fields={"Source_Ref": p["ref"]})
             connect(sh, *tp["1"][:2], power_net(key, p["pins"][0]["net"]), 90)

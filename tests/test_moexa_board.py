@@ -262,6 +262,22 @@ class KicadTests(unittest.TestCase):
         self.assertTrue(any(v == "0R 1%" and r.startswith("R") and self.sources[r][1].startswith("L")
                             for r, v in self.values.items() if r in self.sources))
 
+    def test_power_good_inverter(self):
+        # O6N sheet 33: SYS_S0_PG -> Q3400 half A (pins 3-5, missed by the extractor) -> gate of half B -> PWR_GD.
+        # Without half A the gate sat on its 200K pull-up and PWR_GD could never rise.
+        q = self.by_source("Power: " + gen_kicad.read_power_sheet("o6n_sheet33")["title"], "Q3400")
+        self.assertEqual(self.net_of(q, "5"), "SYS_S0_PG")
+        self.assertEqual(self.net_of(q, "3"), self.net_of(q, "2"))  # drain A drives gate B
+        self.assertEqual(self.net_of(q, "6"), "PWR_GD")
+        self.assertEqual((self.net_of(q, "1"), self.net_of(q, "4")), ("GND", "GND"))
+
+    def test_jtag_test_points(self):
+        # O6N sheet 07 TP3-TP9: one probe per JTAG signal (the extractor had merged them into one part).
+        tps = {self.net_of(r, "1") for r, (sh, src) in self.sources.items()
+               if src in ("TP3", "TP4", "TP5", "TP6", "TP7", "TP8", "TP9") and "boot" in sh}
+        self.assertEqual(tps, {"SOC_JTAG_TDI", "SOC_JTAG_TDO", "SOC_JTAG_TCK", "SOC_JTAG_TMS", "SOC_JTAG_TRST_L",
+                               "SOC_JTAG_DBG_RST_L", "SOC_JTAG_RESET_L"})
+
     def test_unfitted_parts_are_dnp(self):
         # O6N "NC" parts keep their pads but are marked do-not-populate, so the BOM leaves them out.
         text = "".join(f.read_text(encoding="utf-8") for f in self.out.glob("pwr_*.kicad_sch"))

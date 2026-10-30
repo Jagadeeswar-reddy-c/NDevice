@@ -625,6 +625,20 @@ these parts with `value_source` or `gate_source`.
   size when its drawing would run past the title block. Before, O6N sheet 12
   (SoC grounds) ran off its A2 page and the root sheet's boxes ran off A3.
   A test checks that every placed item is on its paper.
+- **Reference audit (2026-10-31):** every part reference printed on the O6N
+  pages we use was compared with the recovered parts. Two real misses were
+  found:
+  - **Q3400 half A** (sheet 33, drawn small) was missing. It inverts
+    `SYS_S0_PG` onto the gate of half B. Without it the gate stayed on its
+    200 kΩ pull-up and `PWR_GD` could never rise. Both halves are now one
+    BSS138BKS, with the pinning from Nexperia's data sheet.
+  - **JTAG test points TP3–TP9** (sheet 07, stacked) had been merged into
+    one part, so only TCK had a probe. They are split now. The generator
+    refuses a test point with more than one pin, and tests cover both
+    fixes.
+  - **Known omission:** unfitted ESD diodes D1, D2, D22 and D23
+    ("NC/ESD5311N") on the sheet 13 UART test lines are not drawn.
+  - The other hits were SoC ball names and regulator pin names.
 - **Datasheet review:** see [`parts_selection.md`](parts_selection.md).
   - Inductors, bulk capacitors and the crystal are chosen against the O6N
     ratings (Vishay IHLP, Panasonic POSCAP, Samsung MLCC, Abracon ABM8).

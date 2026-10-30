@@ -219,25 +219,42 @@
    "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
-   "ref": "Q3400B",
+   "ref": "Q3400",
    "value": "BSS138BKS",
+   "footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
    "pins": [
     {
-     "number": "6",
-     "name": null,
-     "net": "PWR_GD"
-    },
-    {
      "number": "1",
-     "name": null,
+     "name": "S1",
      "net": "GND"
     },
     {
      "number": "2",
-     "name": null,
+     "name": "G1",
      "net": "N001"
+    },
+    {
+     "number": "6",
+     "name": "D1",
+     "net": "PWR_GD"
+    },
+    {
+     "number": "3",
+     "name": "D2",
+     "net": "N001"
+    },
+    {
+     "number": "4",
+     "name": "S2",
+     "net": "GND"
+    },
+    {
+     "number": "5",
+     "name": "G2",
+     "net": "SYS_S0_PG"
     }
-   ]
+   ],
+   "note": "Q3400A + Q3400B, one dual FET. Q3400A (pins 3-5, drawn small) was missed by the extractor and read from the rendered sheet: SYS_S0_PG inverts through it to the gate of Q3400B, which drives PWR_GD. Pinning: Nexperia BSS138BKS data sheet Rev. 1, table 2 (1 S1, 2 G1, 3 D2, 4 S2, 5 G2, 6 D1)."
   },
   {
    "ref": "R27",

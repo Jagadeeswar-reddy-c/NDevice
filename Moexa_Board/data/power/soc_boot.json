@@ -502,45 +502,95 @@
    ]
   },
   {
-   "ref": "TP5",
-   "value": "",
+   "ref": "TP3",
+   "value": "SOC_JTAG_TDI",
+   "lib": "Connector:TestPoint",
    "pins": [
     {
-     "number": null,
-     "name": null,
-     "net": "SOC_JTAG_TCK"
-    },
-    {
-     "number": null,
-     "name": null,
-     "net": "SOC_JTAG_TMS"
-    },
-    {
-     "number": null,
-     "name": null,
-     "net": "SOC_JTAG_TRST_L"
-    },
-    {
-     "number": null,
-     "name": null,
-     "net": "SOC_JTAG_DBG_RST_L"
-    },
-    {
-     "number": null,
-     "name": null,
-     "net": "SOC_JTAG_RESET_L"
-    },
-    {
-     "number": null,
-     "name": null,
-     "net": "SOC_JTAG_TDO"
-    },
-    {
-     "number": null,
+     "number": "1",
      "name": null,
      "net": "SOC_JTAG_TDI"
     }
-   ]
+   ],
+   "note": "JTAG test points TP3-TP9 (stacked on O6N sheet 07) were merged into one part by the extractor; split by the label on each test point wire"
+  },
+  {
+   "ref": "TP4",
+   "value": "SOC_JTAG_TDO",
+   "lib": "Connector:TestPoint",
+   "pins": [
+    {
+     "number": "1",
+     "name": null,
+     "net": "SOC_JTAG_TDO"
+    }
+   ],
+   "note": "JTAG test points TP3-TP9 (stacked on O6N sheet 07) were merged into one part by the extractor; split by the label on each test point wire"
+  },
+  {
+   "ref": "TP5",
+   "value": "SOC_JTAG_TCK",
+   "lib": "Connector:TestPoint",
+   "pins": [
+    {
+     "number": "1",
+     "name": null,
+     "net": "SOC_JTAG_TCK"
+    }
+   ],
+   "note": "JTAG test points TP3-TP9 (stacked on O6N sheet 07) were merged into one part by the extractor; split by the label on each test point wire"
+  },
+  {
+   "ref": "TP6",
+   "value": "SOC_JTAG_TMS",
+   "lib": "Connector:TestPoint",
+   "pins": [
+    {
+     "number": "1",
+     "name": null,
+     "net": "SOC_JTAG_TMS"
+    }
+   ],
+   "note": "JTAG test points TP3-TP9 (stacked on O6N sheet 07) were merged into one part by the extractor; split by the label on each test point wire"
+  },
+  {
+   "ref": "TP7",
+   "value": "SOC_JTAG_TRST_L",
+   "lib": "Connector:TestPoint",
+   "pins": [
+    {
+     "number": "1",
+     "name": null,
+     "net": "SOC_JTAG_TRST_L"
+    }
+   ],
+   "note": "JTAG test points TP3-TP9 (stacked on O6N sheet 07) were merged into one part by the extractor; split by the label on each test point wire"
+  },
+  {
+   "ref": "TP8",
+   "value": "SOC_JTAG_DBG_RST_L",
+   "lib": "Connector:TestPoint",
+   "pins": [
+    {
+     "number": "1",
+     "name": null,
+     "net": "SOC_JTAG_DBG_RST_L"
+    }
+   ],
+   "note": "JTAG test points TP3-TP9 (stacked on O6N sheet 07) were merged into one part by the extractor; split by the label on each test point wire"
+  },
+  {
+   "ref": "TP9",
+   "value": "SOC_JTAG_RESET_L",
+   "lib": "Connector:TestPoint",
+   "pins": [
+    {
+     "number": "1",
+     "name": null,
+     "net": "SOC_JTAG_RESET_L"
+    }
+   ],
+   "note": "JTAG test points TP3-TP9 (stacked on O6N sheet 07) were merged into one part by the extractor; split by the label on each test point wire"
   },
   {
    "ref": "C42",
