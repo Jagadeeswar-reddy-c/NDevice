@@ -623,7 +623,7 @@
 (symbol (lib_id "Moexa:X_SY83088ARHC") (at 91.44 66.04 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b5a1abed-f7af-5a58-94b9-61a476c7134d")
   (property "Reference" "U14" (at 91.44 50.8 0) (effects (font (size 1.27 1.27))))
   (property "Value" "SY83088ARHC" (at 91.44 81.28 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "" (at 91.44 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "Moexa_FP:Silergy_QFN-16-1EP_2.5x2.5mm_P0.45mm_EP0.7x0.8mm" (at 91.44 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "" (at 91.44 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Source_Ref" "U73" (at 91.44 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "159b77cd-5be1-53a6-9a90-1f7bc732f5c1"))(pin "10" (uuid "30e0e7ee-bc5f-57d9-936c-9e3a99bd07aa"))(pin "11" (uuid "e8d8577f-1b68-519a-bda2-1f542a2f2b37"))(pin "12" (uuid "3147393f-eb8f-5f35-9995-3ee968cbd5c3"))(pin "13" (uuid "681e6ded-5739-559d-856a-e74d76bf9b0e"))(pin "14" (uuid "92307747-ad89-54e9-8935-b2125750866f"))(pin "15" (uuid "5ad4fbf7-d8c2-535f-8a3f-622c055cd163"))(pin "16" (uuid "930c783f-ae64-5708-a4ad-6a2f297bd12a"))(pin "17" (uuid "2b499c69-a91d-5123-8aae-b4d63eda1a68"))(pin "2" (uuid "6c0dd031-1558-5a83-9f7b-0a9c21e8d6f6"))(pin "3" (uuid "f81a2379-1282-58e8-a423-788068d030ef"))(pin "4" (uuid "de890651-74cb-56a8-8b54-b7ee03acb300"))(pin "5" (uuid "153cd63a-6578-5e79-bf16-00ab43277c67"))(pin "6" (uuid "10c0bf8c-0a45-5f96-a7a5-757b9e7b24cb"))(pin "7" (uuid "474608d1-ae05-505d-93d6-2d12c1f71165"))(pin "8" (uuid "0478efc0-05d0-569a-8d63-030ae53294e6"))(pin "9" (uuid "633d2878-4bea-56b1-9883-1b9675f13c97"))

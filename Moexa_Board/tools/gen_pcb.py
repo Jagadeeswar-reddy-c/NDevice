@@ -54,7 +54,8 @@ ZONES = {
     "input": [(14, 78, 40, 117), (18, 119, 40, 136)],  # 12 V jack circuit and both USB-C ports
     "vcore": [(42, 96, 99, 117), (76, 76, 99, 95), (8, 78, 11.5, 112)],
     "aux": [(101, 92, 151, 117), (152, 30, 158, 88), (152, 89, 158, 130), (42, 119, 151, 136),
-            (8, 138, 151, 146), (18, 119, 40, 136)],  # bottom strip (fan, key, LED), then beside the DC jack
+            (8, 138, 151, 146), (18, 119, 40, 136),  # bottom strip (fan, key, LED), then beside the DC jack
+            (8, 9, 40, 74), (42, 96, 99, 117), (76, 76, 99, 95), (14, 78, 40, 117)],  # then what other groups left
     "boot": [(42, 119, 151, 136), (101, 92, 151, 117)],  # crystals and flash: to move next to the SoC once its footprint exists
 }
 EDGE_Y = {"usb": (88.0, 104.0), "dc": 122.0}  # left-edge connectors: USB-C 1 (laptop), USB-C 2, 12 V jack
@@ -91,7 +92,9 @@ def parse_netlist(text: str):
 
 def load_fp(lib_fp: str):
     lib, name = lib_fp.split(":", 1)
-    fp = pcbnew.FootprintLoad(str(SHARE / "footprints" / f"{lib}.pretty"), name)
+    # Moexa_FP: our own footprints (tools/gen_footprints.py), kept beside the board
+    path = KICAD_DIR / "moexa.pretty" if lib == "Moexa_FP" else SHARE / "footprints" / f"{lib}.pretty"
+    fp = pcbnew.FootprintLoad(str(path), name)
     if fp is None:
         raise FileNotFoundError(lib_fp)
     return fp
