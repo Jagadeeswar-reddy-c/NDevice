@@ -1,0 +1,45 @@
+{
+  "classification": "measured on the given server and machine only",
+  "server": "http://127.0.0.1:8081",
+  "results": [
+    {
+      "doc_chars": 8000,
+      "cold": {
+        "prompt_tokens": 1723,
+        "prompt_s": 19.743319,
+        "prompt_tok_s": 87.27002790159041
+      },
+      "warm": {
+        "prompt_tokens": 8,
+        "prompt_s": 0.44955700000000004,
+        "prompt_tok_s": 17.79529625831652
+      }
+    },
+    {
+      "doc_chars": 32000,
+      "cold": {
+        "prompt_tokens": 5194,
+        "prompt_s": 62.301495,
+        "prompt_tok_s": 83.36878593362808
+      },
+      "warm": {
+        "prompt_tokens": 8,
+        "prompt_s": 0.627015,
+        "prompt_tok_s": 12.758865417892714
+      }
+    },
+    {
+      "doc_chars": 128000,
+      "cold": {
+        "prompt_tokens": 22805,
+        "prompt_s": 390.859945,
+        "prompt_tok_s": 58.345707437481224
+      },
+      "warm": {
+        "prompt_tokens": 8,
+        "prompt_s": 1.8938789999999999,
+        "prompt_tok_s": 4.224134699207289
+      }
+    }
+  ]
+}

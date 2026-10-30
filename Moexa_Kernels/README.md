@@ -87,6 +87,41 @@ Decode is best at 4–8 threads and gets slower at 12–16, while prompt reading
 keeps getting faster up to 16 threads. The two need different thread counts,
 which is the first, cheap tuning target.
 
+## Step 3: prompt reading and saved-work reuse (measured 2026-10-30, host PC)
+
+Setup:
+
+- **Tool:** `prefill_bench.py` against `llama-server`.
+- **Model:** GPT-OSS-20B.
+- **Threads:** `-t 6` for answering, `-tb 16` for prompt reading;
+  `--cache-reuse 256`.
+- **Documents:** cut from a novel (Pride and Prejudice).
+- **Method:** each document is sent with one question (cold), then with a
+  different question. The second request shares the whole document as a
+  prefix.
+- **Timings:** the server's own (`prompt_n`, `prompt_ms`).
+
+| Document | Cold: tokens read, time, rate | Reused: new tokens read, time |
+|---:|---|---|
+| 8,000 chars | 1,723 tok, 19.7 s, 87.3 tok/s | 8 tok, 0.45 s |
+| 32,000 chars | 5,194 tok, 62.3 s, 83.4 tok/s | 8 tok, 0.63 s |
+| 128,000 chars | 22,805 tok, 390.9 s, 58.3 tok/s | 8 tok, 1.89 s |
+
+**Findings:**
+
+- **Prompt reading slows as the document grows:** 87 → 58 tok/s at about
+  23K tokens, because attention over the earlier tokens costs more.
+- **Reusing saved work removes nearly the whole cost when the start of the
+  prompt repeats:** 391 s → 1.9 s, about 200× for a 23K-token document.
+  - **Repeats:** chat turns (each one appends), the same document asked
+    again, and system prompts.
+  - **Does not help:** a brand-new document pasted in, which still costs
+    the full cold read.
+  - So the Gate 1 requirement "a repeated document is not re-read" is met by
+    llama-server's prompt cache. The cold rate is the open problem.
+- **These are PC figures for the 20B.** The board with the 120B will be
+  slower (estimated 15–49 tok/s cold, [market survey](../docs/reports/market-survey-2026-10.md)).
+
 ## Next steps
 
 1. **Pin decode threads to the performance cores.** Use separate thread

@@ -15,6 +15,7 @@ import moexa_cli  # noqa: E402
 
 class MockDevice(BaseHTTPRequestHandler):
     with_status = True
+    loading = False
     requests: list = []
 
     def log_message(self, *args):  # keep test output clean
@@ -30,7 +31,10 @@ class MockDevice(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/health":
-            self._json(200, {"status": "ok"})
+            if MockDevice.loading:
+                self._json(503, {"error": {"message": "Loading model"}})
+            else:
+                self._json(200, {"status": "ok"})
         elif self.path == "/v1/models":
             self._json(200, {"data": [{"id": "gpt-oss-120b"}, {"id": "gpt-oss-20b"}]})
         elif self.path == "/moexa/status" and MockDevice.with_status:
@@ -65,6 +69,7 @@ class CliTests(unittest.TestCase):
 
     def setUp(self):
         MockDevice.with_status = True
+        MockDevice.loading = False
         MockDevice.requests = []
 
     def run_cli(self, *args, stdin=""):
@@ -115,6 +120,15 @@ class CliTests(unittest.TestCase):
         moexa_cli.safe_write(console, "mixture‑of‑experts")
         console.flush()
         self.assertEqual(raw.getvalue(), b"mixture?of?experts")
+
+    def test_loading_device_is_reported_as_found_not_missing(self):
+        # Seen live: llama-server answers 503 while the model loads after power-on.
+        MockDevice.loading = True
+        with mock.patch("sys.stderr", new_callable=io.StringIO) as err:
+            code = moexa_cli.main(["--host", self.host, "status"], out=io.StringIO())
+        self.assertEqual(code, 1)
+        self.assertIn("still loading", err.getvalue())
+        self.assertNotIn("no Moexa device found", err.getvalue())
 
     def test_no_device_found_is_a_clear_error(self):
         with mock.patch.object(moexa_cli, "CANDIDATES", ("127.0.0.1:1",)), \

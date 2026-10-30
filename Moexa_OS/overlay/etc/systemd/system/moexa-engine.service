@@ -1,17 +1,21 @@
 [Unit]
-Description=Moexa inference engine (OpenAI-compatible API)
-After=moexa-tune.service network-online.target
-Wants=network-online.target
+Description=Moexa inference engine (OpenAI-compatible API on 127.0.0.1:8081)
+After=moexa-tune.service
 Requires=moexa-tune.service
 
 [Service]
 Type=simple
-# The engine binary is built in Moexa_Engine/ and installed here (not yet available).
-ExecStart=/opt/moexa/bin/moexa-server --config /etc/moexa/engine.conf
+EnvironmentFile=/etc/moexa/engine.env
+# llama.cpp's server for the developer edition; the Moexa expert-streaming
+# engine replaces it behind the same API. Only the agent (port 8080) faces the laptop.
+# -t: answering threads; -tb: prompt-reading threads; --cache-reuse: reuse
+# saved work when a new prompt shares a long prefix with an earlier one.
+ExecStart=/opt/moexa/bin/llama-server -m ${MOEXA_MODEL} --host 127.0.0.1 --port 8081 \
+  -t ${MOEXA_THREADS} -tb ${MOEXA_THREADS_BATCH} -c ${MOEXA_CONTEXT} --jinja --cache-reuse 256
 User=moexa
 # The expert cache is locked in RAM so the kernel never pages it out.
 LimitMEMLOCK=infinity
-# O_DIRECT reads on the model partition need raw block access for the moexa group.
+# Direct reads on the model partition need raw block access for the moexa group.
 SupplementaryGroups=disk
 Restart=on-failure
 RestartSec=2

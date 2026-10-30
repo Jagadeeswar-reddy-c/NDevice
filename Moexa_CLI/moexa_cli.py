@@ -28,6 +28,10 @@ class DeviceError(RuntimeError):
     """The device could not be reached or answered with an error."""
 
 
+class DeviceLoading(DeviceError):
+    """The device answered, but its model is still loading (HTTP 503)."""
+
+
 def base_url(host: str, port: int = DEFAULT_PORT) -> str:
     """http://host:port, accepting a bare host, host:port or full URL."""
     if host.startswith(("http://", "https://")):
@@ -42,6 +46,8 @@ def _request(url: str, payload: dict | None = None, timeout: float = 10.0):
     try:
         return urllib.request.urlopen(req, timeout=timeout)
     except urllib.error.HTTPError as exc:
+        if exc.code == 503:
+            raise DeviceLoading(f"{url} is up but the model is still loading") from exc
         raise DeviceError(f"{url} answered {exc.code} {exc.reason}") from exc
     except (urllib.error.URLError, OSError) as exc:
         raise DeviceError(f"cannot reach {url}: {exc}") from exc
@@ -64,6 +70,9 @@ def discover(explicit: str | None = None, timeout: float = 1.5) -> str:
         try:
             get_json(f"{url}/health", timeout=timeout)
             return url
+        except DeviceLoading:
+            raise DeviceLoading(f"Moexa found at {url}, but the model is still loading. "
+                                "Try again in a minute.") from None
         except DeviceError as exc:
             tried.append(str(exc))
     raise DeviceError("no Moexa device found. Is the USB-C cable plugged in?\n  " + "\n  ".join(tried))
