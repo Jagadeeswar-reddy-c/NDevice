@@ -264,9 +264,12 @@ def p1_symbol_text(balls: dict, mem: dict) -> str:
     for sheet, src in SOC_POWER_UNITS:
         part = next(p for p in read_power_sheet(sheet)["parts"] if p["ref"] == src)
         pins = sorted(part["pins"], key=lambda q: natural(q["name"] or q["number"]))
+        # U160F repeats the PCIe reference-clock and CLK_REQ balls already in unit 1: keep those there only.
+        allowed = PCIE_DUPLICATES if src == "U160F" else set()
         clash = {q["number"] for q in pins} & seen
-        if clash or len({q["number"] for q in pins}) != len(pins):
-            raise ValueError(f"P1 {src}: duplicate balls {sorted(clash)[:5]}")
+        if clash - allowed or len({q["number"] for q in pins}) != len(pins):
+            raise ValueError(f"P1 {src}: duplicate balls {sorted(clash - allowed)[:5]}")
+        pins = [q for q in pins if q["number"] not in clash]
         seen |= {q["number"] for q in pins}
         entries = [(q["name"] or q["number"], q["number"], "passive") for q in pins]
         half = (len(entries) + 1) // 2
@@ -277,10 +280,13 @@ def p1_symbol_text(balls: dict, mem: dict) -> str:
                       "public: TBD.", units)
 
 
-# O6N SoC power units (sheet data file, source reference) -> CIX_P1 units 6, 7, ...
+PCIE_DUPLICATES = {"BC1", "BC2", "BD1", "BD2", "BE1", "BE2", "BG1", "BG2", "BL4", "BL5",
+                   "BJ4", "BK5", "BK4", "BG7", "BH7"}  # PCIE_REFCLK_P/M_0-4, CLK_REQ0-4 (sheet 08)
+# O6N SoC units (sheet data file, source reference) -> CIX_P1 units 6, 7, ...
 SOC_POWER_UNITS = [("o6n_sheet10", "U160H"), ("o6n_sheet11", "U160I"), ("o6n_sheet12", "U160J"),
                    ("o6n_sheet12", "U160K"), ("o6n_sheet12", "U160L"), ("o6n_sheet12", "U160M"),
-                   ("o6n_sheet12", "U160N"), ("o6n_sheet09", "U160G")]  # U160G: SoC USB (unit 13)
+                   ("o6n_sheet12", "U160N"), ("o6n_sheet09", "U160G"),  # U160G: SoC USB (unit 13)
+                   ("o6n_sheet07", "U160E"), ("o6n_sheet08", "U160F")]  # control, clocks, UART, QSPI
 
 
 def dram_symbol_text(ballout: dict) -> str:
@@ -762,13 +768,12 @@ def build_power_mem(d: Design, sh: Sheet):
 POWER_DIR = BOARD / "data" / "power"
 # Sheets drawn from data/power/*.json: Radxa Orion O6N power sheets recovered by tools/o6n_netlist.py, and the
 # Moexa USB-C PD input (option 1). The O6N 12 V DC jack (sheet 42) is replaced by the USB-C input.
-POWER_SHEETS = ["o6n_sheet10", "o6n_sheet11", "o6n_sheet12", "usb_pd_input", "usb_c_data", "o6n_sheet36", "o6n_sheet37", "o6n_sheet39", "o6n_sheet41", "o6n_sheet38",
+POWER_SHEETS = ["o6n_sheet10", "o6n_sheet11", "o6n_sheet12", "usb_pd_input", "usb_c_data", "soc_boot", "o6n_sheet36", "o6n_sheet37", "o6n_sheet39", "o6n_sheet41", "o6n_sheet38",
                 "o6n_sheet43", "o6n_sheet33", "o6n_sheet35", "o6n_sheet34"]
 # Signals that leave the drawn sheets for parts not drawn yet (SoC USB/PMIC/sleep pins, SoC-side
 # +3.3V_LDO loads). KiCad warns that their labels have one pin; the tests allow exactly these.
 EXTERNAL_NETS = {
-    "SOC_SLP_S5_L", "PMIC0_I2C_3V3_SCL", "PMIC0_I2C_3V3_SDA", "PMIC1_I2C_3V3_SCL", "PMIC1_I2C_3V3_SDA",
-    "+3.3V_LDO",
+    "+3.3V_LDO",  # fed the O6N RTC (sheet 08), which Moexa does not take; the regulator output is left as on the O6N
 }
 TWO_PIN = {"R": "Device:R_Small", "C": "Device:C_Small", "L": "Device:L_Small", "FB": "Device:FerriteBead_Small",
            "JP": "Device:R_Small", "D": "Device:D_Small"}
@@ -820,7 +825,7 @@ GROUND_ALIASES = {f"VSSA{i}_GND": "GND" for i in range(7)}
 
 
 def build_aliases(docs: list[dict]) -> None:
-    """A net drawn with two names (a rail with two power symbols, "+1.8V_RUN/VDDA_PLL") is one net:
+    """A net drawn with two names (a rail with two power symbols, "+1.8V_RUN||VDDA_PLL") is one net:
     union all its names and map each to one name, a "+" rail if it has one."""
     parent: dict[str, str] = {}
 
@@ -833,7 +838,7 @@ def build_aliases(docs: list[dict]) -> None:
     for doc in docs:
         for p in doc["parts"]:
             for pin in p["pins"]:
-                names = pin["net"].split("/") if not re.fullmatch(r"N\d{3}", pin["net"]) else []
+                names = pin["net"].split("||") if not re.fullmatch(r"N\d{3}", pin["net"]) else []
                 for a in names[1:]:
                     parent[find(a)] = find(names[0])
     for a, g in GROUND_ALIASES.items():
@@ -855,8 +860,9 @@ def power_net(sheet_key: str, net: str) -> str:
     """Anonymous nets stay local to their sheet; named ones go through the alias map."""
     if re.fullmatch(r"N\d{3}", net):
         return f"{sheet_key}_{net}"
-    first = net.split("/")[0]
-    return NET_ALIAS.get(first, first).replace(" ", "_")
+    first = net.split("||")[0]
+    # "/" is KiCad's sheet-path separator: O6N labels such as SOC_I2C3_SCL/I3C1_SCL become SOC_I2C3_SCL_I3C1_SCL
+    return NET_ALIAS.get(first, first).replace(" ", "_").replace("/", "_")
 
 
 def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):

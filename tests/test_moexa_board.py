@@ -248,12 +248,42 @@ class KicadTests(unittest.TestCase):
             self.assertEqual(len(choke), 1, pin)
             self.assertTrue(any(r == choke[0] for r, _ in self.nets[self.net_of("U1", ball[soc])]), pin)
 
+    def test_soc_boots_from_flash_with_clocks_and_straps(self):
+        def ball(src, name):
+            sheet = {"U160E": "o6n_sheet07", "U160F": "o6n_sheet08"}[src]
+            u = next(p for p in gen_kicad.read_power_sheet(sheet)["parts"] if p["ref"] == src)
+            return next(q["number"] for q in u["pins"] if q["name"] == name)
+        title = "Power: SoC boot: clocks, reset, straps, SPI flash, debug UART"
+        flash = self.by_source(title, "U61")
+        # QSPI: SoC ball -> 0R -> flash pin (O6N sheets 08 and 32).
+        for soc_pin, flash_pin in (("SE_QSPI_CLK/QSPI_CLK", "6"), ("SE_QSPI_DATA0/QSPI_DATA0", "5"),
+                                   ("SE_QSPI_DATA1/QSPI_DATA1", "2")):
+            soc_net = self.nets[self.net_of("U1", ball("U160F", soc_pin))]
+            (r,) = [x for x, _ in soc_net if x.startswith("R")]
+            far = {self.net_of(r, "1"), self.net_of(r, "2")}
+            self.assertIn(self.net_of(flash, flash_pin), far, soc_pin)
+        self.assertEqual(self.net_of(flash, "8"), "+1.8V_ALW")
+        # 24 MHz crystals on XTAL_IN/OUT with load capacitors to ground.
+        for name in ("XTAL_IN", "XTAL_OUT", "XTAL_IN_1", "XTAL_OUT_1"):
+            net = self.nets[self.net_of("U1", ball("U160F", name))]
+            self.assertTrue(any(r.startswith("X") for r, _ in net), name)
+            self.assertTrue(any(r.startswith("C") for r, _ in net), name)
+        # STRAP[1:0] = 00 (boot ROM) through 10K to ground, as the O6N.
+        for name in ("STRAP0", "STRAP1"):
+            net = self.nets[self.net_of("U1", ball("U160E", name))]
+            (r,) = [x for x, _ in net if x.startswith("R")]
+            self.assertIn("GND", (self.net_of(r, "1"), self.net_of(r, "2")))
+        # Debug header carries the UEFI console (UART2) after the 1.8 V -> 3.3 V shifter.
+        hdr = self.by_source(title, "J1")
+        self.assertEqual(self.net_of(hdr, "1"), "GND")
+        self.assertTrue(self.net_of(hdr, "2").endswith("UART2_UEFI_TXD_3V3"))
+
     def test_soc_power_and_ground_balls(self):
         # Every SoC ball from the O6N (PCIe, LPDDR5, power, ground) is on a net, each ball once.
         u1 = [p for n, nodes in self.nets.items() for r, p in nodes if r == "U1"]
         self.assertEqual(len(u1), len(set(u1)))
         expected = 83 + 284 + sum(len(next(q for q in gen_kicad.read_power_sheet(sh)["parts"] if q["ref"] == src)["pins"])
-                                  for sh, src in gen_kicad.SOC_POWER_UNITS)
+                                  for sh, src in gen_kicad.SOC_POWER_UNITS) - len(gen_kicad.PCIE_DUPLICATES)
         self.assertEqual(len(u1), expected)
         ground = [p for n, nodes in self.nets.items() if n == "GND" for r, p in nodes if r == "U1"]
         self.assertGreater(len(ground), 800)  # O6N sheet 12 plus the VSSA analog grounds

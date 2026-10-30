@@ -1,0 +1,951 @@
+{
+ "sheet": 7,
+ "title": "SoC control 1",
+ "source": "Radxa Orion O6N schematic v1.11 sheet 07",
+ "method": "Moexa_Board/tools/o6n_netlist.py (vector geometry + text positions); reviewed against the rendered sheet",
+ "parts": [
+  {
+   "ref": "C1936",
+   "value": "5PF 50V(NC)",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PLT_RST_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "D7",
+   "value": "RB751V40",
+   "pins": [
+    {
+     "number": "A",
+     "name": null,
+     "net": "SOC_JTAG_TRST_L"
+    },
+    {
+     "number": "K",
+     "name": null,
+     "net": "PWR_GD"
+    }
+   ]
+  },
+  {
+   "ref": "R9",
+   "value": "2.2K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_I2C0_SDA"
+    }
+   ]
+  },
+  {
+   "ref": "R10",
+   "value": "2.2K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_I2C0_SCL"
+    }
+   ]
+  },
+  {
+   "ref": "R11",
+   "value": "2.2K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_I2C1_SDA"
+    }
+   ]
+  },
+  {
+   "ref": "R12",
+   "value": "2.2K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_I2C1_SCL"
+    }
+   ]
+  },
+  {
+   "ref": "R13",
+   "value": "10K 1%(NC)",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_TRST_L"
+    }
+   ]
+  },
+  {
+   "ref": "R14",
+   "value": "0R 1%(NC)",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "BOOT_STRAP"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R15",
+   "value": "2.2K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_I2C3_SDA/I3C1_SDA"
+    }
+   ]
+  },
+  {
+   "ref": "R16",
+   "value": "2.2K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_I2C3_SCL/I3C1_SCL"
+    }
+   ]
+  },
+  {
+   "ref": "R17",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N007"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    }
+   ]
+  },
+  {
+   "ref": "R18",
+   "value": "",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GPIO153/PM_GPIO2"
+    }
+   ]
+  },
+  {
+   "ref": "R19",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N042"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    }
+   ]
+  },
+  {
+   "ref": "R20",
+   "value": "2.2K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_RST_IN_L_R"
+    }
+   ]
+  },
+  {
+   "ref": "R68",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N004"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PWRBTN_L"
+    }
+   ]
+  },
+  {
+   "ref": "R92",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "STRAP0"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R93",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "STRAP1"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R300",
+   "value": "2.2K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_I2C4_SDA"
+    }
+   ]
+  },
+  {
+   "ref": "R303",
+   "value": "2.2K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_I2C4_SCL"
+    }
+   ]
+  },
+  {
+   "ref": "R1468",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PWR_GD"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_PWR_GD_R"
+    }
+   ]
+  },
+  {
+   "ref": "R2186",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "RSM_RST_L"
+    }
+   ]
+  },
+  {
+   "ref": "R2187",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PWRBTN_L"
+    }
+   ]
+  },
+  {
+   "ref": "R2192",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_TMS"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "R2193",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_TCK"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "R2194",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_TDO"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "R2195",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_TDI"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "R2196",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_RESET_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "R2197",
+   "value": "33R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_TDO"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_TDO_R"
+    }
+   ]
+  },
+  {
+   "ref": "R2926",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "BOOT_STRAP"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    }
+   ]
+  },
+  {
+   "ref": "R96477",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_TRST_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "R96478",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_DBG_RST_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "TP5",
+   "value": "",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_TCK"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_TMS"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_TRST_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_DBG_RST_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_RESET_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_TDO"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_JTAG_TDI"
+    }
+   ]
+  },
+  {
+   "ref": "U160E",
+   "value": "",
+   "pins": [
+    {
+     "number": "AB4",
+     "name": "SFI_I2C1_SDA/SFI_I3C1_SDA/SFI_SPI_CS1",
+     "net": "N028"
+    },
+    {
+     "number": "AN7",
+     "name": "GPIO060/I3C1_PUR_EN_L",
+     "net": "N024"
+    },
+    {
+     "number": "BE4",
+     "name": "GPIO151/PM_GPIO0",
+     "net": "PMIC0_I2C_INT_L"
+    },
+    {
+     "number": "BE5",
+     "name": "GPIO152/PM_GPIO1",
+     "net": "PMIC1_I2C_INT_L"
+    },
+    {
+     "number": "BF4",
+     "name": "GPIO153/PM_GPIO2",
+     "net": "GPIO153/PM_GPIO2"
+    },
+    {
+     "number": "AL4",
+     "name": "I2C0_CLK/GPIO051",
+     "net": "SOC_I2C0_SCL"
+    },
+    {
+     "number": "AM4",
+     "name": "I2C0_SDA/GPIO052",
+     "net": "SOC_I2C0_SDA"
+    },
+    {
+     "number": "AL7",
+     "name": "I2C1_CLK/GPIO053",
+     "net": "SOC_I2C1_SCL"
+    },
+    {
+     "number": "AL6",
+     "name": "I2C1_SDA/GPIO054",
+     "net": "SOC_I2C1_SDA"
+    },
+    {
+     "number": "AM5",
+     "name": "I2C2_CLK/I3C0_CLK/GPIO055",
+     "net": "N016"
+    },
+    {
+     "number": "AN4",
+     "name": "I2C2_SDA/I3C0_SDA/GPIO056",
+     "net": "N009"
+    },
+    {
+     "number": "AM7",
+     "name": "I2C3_CLK/I3C1_CLK/GPIO058",
+     "net": "SOC_I2C3_SCL/I3C1_SCL"
+    },
+    {
+     "number": "AM8",
+     "name": "I2C3_SDA/I3C1_SDA/GPIO059",
+     "net": "SOC_I2C3_SDA/I3C1_SDA"
+    },
+    {
+     "number": "AP7",
+     "name": "I2C4_CLK/GPIO061",
+     "net": "SOC_I2C4_SCL"
+    },
+    {
+     "number": "AP8",
+     "name": "I2C4_SDA/GPIO062",
+     "net": "SOC_I2C4_SDA"
+    },
+    {
+     "number": "AP1",
+     "name": "I2C5_CLK/GPIO047",
+     "net": "N002"
+    },
+    {
+     "number": "AP2",
+     "name": "I2C5_SDA/GPIO048",
+     "net": "N013"
+    },
+    {
+     "number": "AP4",
+     "name": "I2C6_CLK/GPIO049",
+     "net": "N044"
+    },
+    {
+     "number": "AP5",
+     "name": "I2C6_SDA/GPIO050",
+     "net": "N022"
+    },
+    {
+     "number": "AR1",
+     "name": "I2C7_CLK",
+     "net": "N011"
+    },
+    {
+     "number": "AR2",
+     "name": "I2C7_SDA",
+     "net": "N036"
+    },
+    {
+     "number": "AB7",
+     "name": "JTAG_GPIO_L",
+     "net": "SOC_JTAG_DBG_RST_L"
+    },
+    {
+     "number": "AD8",
+     "name": "JTAG_TCK",
+     "net": "SOC_JTAG_TCK"
+    },
+    {
+     "number": "AA7",
+     "name": "JTAG_TDI",
+     "net": "SOC_JTAG_TDI"
+    },
+    {
+     "number": "AB8",
+     "name": "JTAG_TDO",
+     "net": "SOC_JTAG_TDO_R"
+    },
+    {
+     "number": "AD7",
+     "name": "JTAG_TMS",
+     "net": "SOC_JTAG_TMS"
+    },
+    {
+     "number": "AC7",
+     "name": "JTAG_TRST_L",
+     "net": "SOC_JTAG_TRST_L"
+    },
+    {
+     "number": "BH6",
+     "name": "PM_I2C0_CLK",
+     "net": "SOC_PMIC0_I2C_SCL"
+    },
+    {
+     "number": "BJ6",
+     "name": "PM_I2C0_DATA",
+     "net": "SOC_PMIC0_I2C_SDA"
+    },
+    {
+     "number": "BG4",
+     "name": "PM_I2C1_CLK",
+     "net": "SOC_PMIC1_I2C_SCL"
+    },
+    {
+     "number": "BH4",
+     "name": "PM_I2C1_DATA",
+     "net": "SOC_PMIC1_I2C_SDA"
+    },
+    {
+     "number": "BJ5",
+     "name": "PM_I2C2_CLK",
+     "net": "N038"
+    },
+    {
+     "number": "BH5",
+     "name": "PM_I2C2_DATA",
+     "net": "N030"
+    },
+    {
+     "number": "BF5",
+     "name": "PM_I2C3_CLK",
+     "net": "N003"
+    },
+    {
+     "number": "BG5",
+     "name": "PM_I2C3_DATA",
+     "net": "N040"
+    },
+    {
+     "number": "Y4",
+     "name": "SFI_I2C0_CLK/SFI_I3C0_CLK",
+     "net": "N039"
+    },
+    {
+     "number": "AA4",
+     "name": "SFI_I2C0_SDA/SFI_I3C0_SDA",
+     "net": "N034"
+    },
+    {
+     "number": "AB5",
+     "name": "SFI_I2C1_CLK/SFI_I3C1_CLK/SFI_SPI_CS0",
+     "net": "N005"
+    },
+    {
+     "number": "AN6",
+     "name": "GPIO057/I3C0_PUR_EN_L",
+     "net": "N031"
+    },
+    {
+     "number": "AA6",
+     "name": "SRST_L",
+     "net": "SOC_JTAG_RESET_L"
+    },
+    {
+     "number": "BE17",
+     "name": "STRAP0",
+     "net": "STRAP0"
+    },
+    {
+     "number": "BD17",
+     "name": "STRAP1",
+     "net": "STRAP1"
+    },
+    {
+     "number": "AC3",
+     "name": "SFI_GPIO2/SFI_SPI_MISO/GPIO017",
+     "net": "N041"
+    },
+    {
+     "number": "Y7",
+     "name": "GPIO001",
+     "net": "N001"
+    },
+    {
+     "number": "U8",
+     "name": "GPIO002",
+     "net": "SLT_X8_RST_L"
+    },
+    {
+     "number": "W7",
+     "name": "GPIO003",
+     "net": "N033"
+    },
+    {
+     "number": "T4",
+     "name": "GPIO004",
+     "net": "M2_NVME_RST_L"
+    },
+    {
+     "number": "W8",
+     "name": "GPIO005",
+     "net": "M2_WLAN_RST_L"
+    },
+    {
+     "number": "T5",
+     "name": "GPIO006",
+     "net": "LOM_RST_L"
+    },
+    {
+     "number": "Y8",
+     "name": "GPIO007",
+     "net": "N021"
+    },
+    {
+     "number": "AA9",
+     "name": "GPIO008",
+     "net": "N015"
+    },
+    {
+     "number": "U4",
+     "name": "GPIO009",
+     "net": "N035"
+    },
+    {
+     "number": "U5",
+     "name": "GPIO010",
+     "net": "N032"
+    },
+    {
+     "number": "V7",
+     "name": "GPIO011",
+     "net": "RTC_ALARM_L"
+    },
+    {
+     "number": "V6",
+     "name": "GPIO012",
+     "net": "N043"
+    },
+    {
+     "number": "Y5",
+     "name": "GPIO013",
+     "net": "WLAN_PWREN"
+    },
+    {
+     "number": "W5",
+     "name": "GPIO014",
+     "net": "N010"
+    },
+    {
+     "number": "W1",
+     "name": "GPIO018/SFI_GPIO3",
+     "net": "N019"
+    },
+    {
+     "number": "Y1",
+     "name": "GPIO019/SFI_GPIO4",
+     "net": "N014"
+    },
+    {
+     "number": "W2",
+     "name": "GPIO020/SFI_GPIO5",
+     "net": "N006"
+    },
+    {
+     "number": "Y2",
+     "name": "GPIO021/SFI_GPIO6",
+     "net": "N018"
+    },
+    {
+     "number": "AA1",
+     "name": "GPIO022/SFI_GPIO7",
+     "net": "N023"
+    },
+    {
+     "number": "AA2",
+     "name": "GPIO023/SFI_GPIO8/SFI_I3C0_PUR_EN_L",
+     "net": "N017"
+    },
+    {
+     "number": "AC1",
+     "name": "GPIO024/SFI_GPIO9/SFI_I3C1_PUR_EN_L",
+     "net": "N029"
+    },
+    {
+     "number": "BD11",
+     "name": "GPIO043",
+     "net": "BOOT_STRAP"
+    },
+    {
+     "number": "BD13",
+     "name": "GPIO044",
+     "net": "N027"
+    },
+    {
+     "number": "BE13",
+     "name": "GPIO045",
+     "net": "N020"
+    },
+    {
+     "number": "BE14",
+     "name": "GPIO046",
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": "BD14",
+     "name": "PLT_RESET_L",
+     "net": "PLT_RST_L"
+    },
+    {
+     "number": "BD15",
+     "name": "PROCHOT_L",
+     "net": "N007"
+    },
+    {
+     "number": "AG8",
+     "name": "PWRBTN_L",
+     "net": "PWRBTN_L"
+    },
+    {
+     "number": "AF7",
+     "name": "PWRGD",
+     "net": "SOC_PWR_GD_R"
+    },
+    {
+     "number": "AF6",
+     "name": "PWROK",
+     "net": "AF6"
+    },
+    {
+     "number": "BE15",
+     "name": "RESET_IN_L",
+     "net": "SOC_RST_IN_L_R"
+    },
+    {
+     "number": "AC2",
+     "name": "RSMRST_L",
+     "net": "RSM_RST_L"
+    },
+    {
+     "number": "AA3",
+     "name": "SFI_GPIO0/SFI_SPI_CLK/GPIO015",
+     "net": "N025"
+    },
+    {
+     "number": "AC6",
+     "name": "SFI_GPIO1/SFI_SPI_MOSI/GPIO016",
+     "net": "N004"
+    },
+    {
+     "number": "AE8",
+     "name": "SLP_S3_L",
+     "net": "SOC_SLP_S3_L"
+    },
+    {
+     "number": "AE7",
+     "name": "SLP_S5_L",
+     "net": "SOC_SLP_S5_L"
+    },
+    {
+     "number": "BD18",
+     "name": "THERMTRIP_L",
+     "net": "N042"
+    }
+   ]
+  }
+ ]
+}

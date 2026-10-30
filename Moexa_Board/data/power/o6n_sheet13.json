@@ -1,0 +1,370 @@
+{
+ "sheet": 13,
+ "title": "Debug UART",
+ "source": "Radxa Orion O6N schematic v1.11 sheet 13",
+ "method": "Moexa_Board/tools/o6n_netlist.py (vector geometry + text positions); reviewed against the rendered sheet",
+ "parts": [
+  {
+   "ref": "C1520",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    }
+   ]
+  },
+  {
+   "ref": "C1521",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_RUN"
+    }
+   ]
+  },
+  {
+   "ref": "C1522",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    }
+   ]
+  },
+  {
+   "ref": "C1523",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_RUN"
+    }
+   ]
+  },
+  {
+   "ref": "R492",
+   "value": "",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N001"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "UART3_RXD_3V3"
+    }
+   ]
+  },
+  {
+   "ref": "R493",
+   "value": "100R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N010"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "UART2_UEFI_TXD_3V3"
+    }
+   ]
+  },
+  {
+   "ref": "R494",
+   "value": "100R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N015"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "UART2_UEFI_RXD_3V3"
+    }
+   ]
+  },
+  {
+   "ref": "R495",
+   "value": "100R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N004"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "UART3_TXD_3V3"
+    }
+   ]
+  },
+  {
+   "ref": "R496",
+   "value": "100R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N005"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "UART5_CSU_SE_RXD_3V3"
+    }
+   ]
+  },
+  {
+   "ref": "R497",
+   "value": "100R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N017"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "UART5_CSU_SE_TXD_3V3"
+    }
+   ]
+  },
+  {
+   "ref": "R498",
+   "value": "100R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N018"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "UART4_CSU_PM_RXD_3V3"
+    }
+   ]
+  },
+  {
+   "ref": "R499",
+   "value": "100R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N007"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "UART4_CSU_PM_TXD_3V3"
+    }
+   ]
+  },
+  {
+   "ref": "R2534",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "UART_LF_EN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    }
+   ]
+  },
+  {
+   "ref": "TP12",
+   "value": "",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "UART4_CSU_PM_TXD_3V3"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N011"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "UART4_CSU_PM_RXD_3V3"
+    }
+   ]
+  },
+  {
+   "ref": "TP14",
+   "value": "",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "UART5_CSU_SE_RXD_3V3"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "UART5_CSU_SE_TXD_3V3"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N002"
+    }
+   ]
+  },
+  {
+   "ref": "U157",
+   "value": "PI4ULS3V304A",
+   "pins": [
+    {
+     "number": "10",
+     "name": "B1",
+     "net": "N010"
+    },
+    {
+     "number": "9",
+     "name": "B2",
+     "net": "N015"
+    },
+    {
+     "number": "8",
+     "name": "B3",
+     "net": "N001"
+    },
+    {
+     "number": "7",
+     "name": "B4",
+     "net": "N004"
+    },
+    {
+     "number": "11",
+     "name": "VCCB",
+     "net": "+3.3V_RUN"
+    },
+    {
+     "number": "6",
+     "name": "GND",
+     "net": "N014"
+    },
+    {
+     "number": "2",
+     "name": "A1",
+     "net": "UART2_UEFI_TXD"
+    },
+    {
+     "number": "3",
+     "name": "A2",
+     "net": "UART2_UEFI_RXD"
+    },
+    {
+     "number": "4",
+     "name": "A3",
+     "net": "UART3_RXD"
+    },
+    {
+     "number": "5",
+     "name": "A4",
+     "net": "UART3_TXD"
+    },
+    {
+     "number": "12",
+     "name": "EN",
+     "net": "UART_LF_EN"
+    },
+    {
+     "number": "1",
+     "name": "VCCA",
+     "net": "+1.8V_RUN"
+    }
+   ]
+  },
+  {
+   "ref": "U158",
+   "value": "PI4ULS3V304A",
+   "pins": [
+    {
+     "number": "10",
+     "name": "B1",
+     "net": "N005"
+    },
+    {
+     "number": "9",
+     "name": "B2",
+     "net": "N017"
+    },
+    {
+     "number": "8",
+     "name": "B3",
+     "net": "N018"
+    },
+    {
+     "number": "7",
+     "name": "B4",
+     "net": "N007"
+    },
+    {
+     "number": "11",
+     "name": "VCCB",
+     "net": "+3.3V_RUN"
+    },
+    {
+     "number": "6",
+     "name": "GND",
+     "net": "N008"
+    },
+    {
+     "number": "2",
+     "name": "A1",
+     "net": "UART5_CSU_SE_RXD"
+    },
+    {
+     "number": "3",
+     "name": "A2",
+     "net": "UART5_CSU_SE_TXD"
+    },
+    {
+     "number": "4",
+     "name": "A3",
+     "net": "UART4_CSU_PM_RXD"
+    },
+    {
+     "number": "5",
+     "name": "A4",
+     "net": "UART4_CSU_PM_TXD"
+    },
+    {
+     "number": "12",
+     "name": "EN",
+     "net": "UART_LF_EN"
+    },
+    {
+     "number": "1",
+     "name": "VCCA",
+     "net": "+1.8V_RUN"
+    }
+   ]
+  }
+ ]
+}

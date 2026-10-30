@@ -128,7 +128,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+VDDA_OSC_S5/VDDA_OSC_S5"
+     "net": "+VDDA_OSC_S5||VDDA_OSC_S5"
     }
    ]
   },
@@ -139,7 +139,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+VDDA_OSC_S5/VDDA_PVT"
+     "net": "+VDDA_OSC_S5||VDDA_PVT"
     },
     {
      "number": null,
@@ -155,7 +155,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+VDDA_OSC_S5/VDDA_PVT"
+     "net": "+VDDA_OSC_S5||VDDA_PVT"
     },
     {
      "number": null,
@@ -171,7 +171,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+1.8V_RUN/VDDA_GD"
+     "net": "+1.8V_RUN||VDDA_GD"
     },
     {
      "number": null,
@@ -187,7 +187,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+1.8V_RUN/VDDA_GD"
+     "net": "+1.8V_RUN||VDDA_GD"
     },
     {
      "number": null,
@@ -203,7 +203,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+1.8V_RUN/VDDA_PLL"
+     "net": "+1.8V_RUN||VDDA_PLL"
     },
     {
      "number": null,
@@ -224,7 +224,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+VDDA_OSC_S5/VDDA_OSC_S5"
+     "net": "+VDDA_OSC_S5||VDDA_OSC_S5"
     }
    ]
   },
@@ -235,7 +235,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+1.8V_RUN/VDDA_PLL"
+     "net": "+1.8V_RUN||VDDA_PLL"
     },
     {
      "number": null,
@@ -283,7 +283,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+0.75V_SOC/VDDA_DOD"
+     "net": "+0.75V_SOC||VDDA_DOD"
     },
     {
      "number": null,
@@ -299,7 +299,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+0.75V_SOC/VDDA_DOD"
+     "net": "+0.75V_SOC||VDDA_DOD"
     },
     {
      "number": null,
@@ -1291,7 +1291,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+VDDA_OSC/VDDA_OSC"
+     "net": "+VDDA_OSC||VDDA_OSC"
     },
     {
      "number": null,
@@ -1307,7 +1307,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+VDDA_OSC/VDDA_OSC"
+     "net": "+VDDA_OSC||VDDA_OSC"
     },
     {
      "number": null,
@@ -1328,7 +1328,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+1.8V_RUN/VDDA_PLL_PCIEREF"
+     "net": "+1.8V_RUN||VDDA_PLL_PCIEREF"
     }
    ]
   },
@@ -1344,7 +1344,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+1.8V_RUN/VDDA_PLL_PCIEREF"
+     "net": "+1.8V_RUN||VDDA_PLL_PCIEREF"
     }
    ]
   },
@@ -1648,7 +1648,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+0.75V_SOC/VDDA_DOD"
+     "net": "+0.75V_SOC||VDDA_DOD"
     }
    ]
   },
@@ -1664,7 +1664,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+1.8V_RUN/VDDA_PLL"
+     "net": "+1.8V_RUN||VDDA_PLL"
     }
    ]
   },
@@ -1680,7 +1680,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+1.8V_RUN/VDDA_GD"
+     "net": "+1.8V_RUN||VDDA_GD"
     }
    ]
   },
@@ -1707,7 +1707,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+VDDA_OSC_S5/VDDA_PVT"
+     "net": "+VDDA_OSC_S5||VDDA_PVT"
     },
     {
      "number": null,
@@ -1723,7 +1723,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+1.8V_RUN/VDDA_PLL_PCIEREF"
+     "net": "+1.8V_RUN||VDDA_PLL_PCIEREF"
     },
     {
      "number": null,
@@ -1739,7 +1739,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+VDDA_OSC_S5/VDDA_OSC_S5"
+     "net": "+VDDA_OSC_S5||VDDA_OSC_S5"
     },
     {
      "number": null,
@@ -1760,7 +1760,7 @@
     {
      "number": null,
      "name": null,
-     "net": "+VDDA_OSC/VDDA_OSC"
+     "net": "+VDDA_OSC||VDDA_OSC"
     }
    ]
   },

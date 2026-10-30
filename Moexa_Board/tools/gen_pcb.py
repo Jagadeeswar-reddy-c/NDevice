@@ -34,7 +34,7 @@ PCB = KICAD_DIR / "moexa_board.kicad_pcb"
 
 # Targets (not derived from any datasheet): outline, copper layers. 160 x 120 mm, parts on the top side
 # only (decided 2026-10-30: cheaper assembly and easier bring-up for the first board).
-BOARD_W, BOARD_H = 160.0, 120.0
+BOARD_W, BOARD_H = 160.0, 140.0  # grown from 120 mm when the SoC boot and support sheets were added
 COPPER_LAYERS = 10  # placeholder until the P1 package and LPDDR5 guidelines are known
 # Socket positions (socket footprint origin). Cards extend +Y about 80 mm.
 SOCKETS = {"J1": (112.0, 10.0), "J2": (140.0, 10.0)}
@@ -54,7 +54,8 @@ ZONES = {
     "memory": [(8, 9, 40, 74)],
     "input": [(12, 78, 40, 98), (12, 99, 21, 117)],
     "vcore": [(42, 96, 99, 117), (76, 76, 99, 95), (8, 78, 11.5, 112)],
-    "aux": [(101, 92, 151, 117), (152, 30, 158, 88), (152, 89, 158, 110)],
+    "aux": [(101, 92, 151, 117), (152, 30, 158, 88), (152, 89, 158, 130), (8, 119, 151, 136)],
+    "boot": [(8, 119, 151, 136)],  # crystals and flash: to move next to the SoC once its footprint exists
 }
 USB_C_Y = 105.0  # USB-C receptacle on the left edge, beside the input zone
 
@@ -121,10 +122,14 @@ def group_of(sheet: str) -> str:
         return "pcie"
     if sheet.startswith("Memory") or sheet == "Power memory rails":
         return "memory"
+    if "boot" in sheet:
+        return "boot"
     if sheet.startswith("Power: SoC"):
         return "socpwr"  # SoC supply decoupling: as close around the SoC as the keep-outs allow
     if "USB-C" in sheet:
         return "input"
+    if "boot" in sheet:
+        return "boot"
     if "VCORE" in sheet:
         return "vcore"
     return "aux"
@@ -175,7 +180,7 @@ def placement(comps: dict, boxes: dict) -> dict[str, tuple[float, float, float]]
         if c["footprint"] and ref not in pos and ref not in FIXED:
             groups.setdefault(group_of(c["sheetname"]), []).append(ref)
     CURSOR.clear()
-    for g in ("pcie", "memory", "socpwr", "input", "vcore", "aux"):  # the SoC ring fills before the overflow zones
+    for g in ("pcie", "memory", "socpwr", "input", "vcore", "boot", "aux"):  # the SoC ring fills before the overflow zones
         if g in groups:
             pos.update(pack(groups[g], ZONES[g], boxes))
     return pos

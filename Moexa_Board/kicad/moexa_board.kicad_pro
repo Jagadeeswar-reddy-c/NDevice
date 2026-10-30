@@ -75,6 +75,10 @@
       "Power: USB-C data (device mode)"
     ],
     [
+      "28e1806c-eab3-5f24-b638-2c260de1ec78",
+      "Power: SoC boot: clocks, reset, straps, SPI flash, debug UART"
+    ],
+    [
       "11e03047-3f65-5587-9492-3f08916f7514",
       "Power: +5V_ALW / +3.3V_DS5"
     ],

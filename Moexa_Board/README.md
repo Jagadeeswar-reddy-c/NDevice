@@ -21,7 +21,7 @@ and 934 nets on 19 sheets:
 
 - **ERC:** 0 errors. The 14 warnings are all signals that go to sheets not
   drawn yet; they are listed and enforced by the tests.
-- **PCB placement draft:** 160 × 120 mm, parts on the top side only, every
+- **PCB placement draft:** 160 × 140 mm, parts on the top side only, every
   footprinted part placed inside the outline. DRC shows 0 violations;
   nothing is routed.
 - **Readiness:** not fabrication-ready, and nothing is ordered.
@@ -420,6 +420,62 @@ sheets 09 and 25:
 - **Test:** traces every lane connector pin → capacitor or choke → SoC
   ball, and checks the ESD diode on each.
 
+### SoC boot: clocks, reset, straps, SPI flash, debug UART
+
+Built from O6N sheets 07, 08, 13, 32 and 46, and curated:
+
+- **Clocks:** both 24 MHz crystals (X1, X5), with 18 pF load capacitors and
+  1 MΩ positions that the O6N leaves unpopulated.
+- **Straps:** STRAP[1:0] pulled to 00 with 10 kΩ to ground, as the O6N. The
+  O6N table says 00/01 = boot ROM.
+- **Resets and control:**
+  - reset, power-good and power-button pull-ups and links;
+  - JTAG pull-ups and test pads;
+  - I2C pull-ups.
+- **SPI NOR flash** (W25Q64JW, 1.8 V) on the SoC QSPI through 0 Ω links,
+  with 10 kΩ pull-ups on CS#, WP# and HOLD#.
+- **Debug UARTs:** PI4ULS3V304A 1.8 → 3.3 V shifters with 100 Ω series
+  resistors.
+  - **Our addition:** a 5-pin header (GND, UART2 TX/RX for the UEFI console,
+    UART3 TX/RX).
+  - The CSU UARTs 4 and 5 go to test pads.
+- **PMIC I2C:** the O6N fits 0 Ω links from the SoC PM I2C to the VCORE
+  controllers, with 2.2 kΩ pull-ups to `+1.8V_RUN`. Its FDV301N level
+  shifters and 3.3 V pull-ups are not populated, so they are not taken.
+- **SoC units:**
+  - U160E is added as unit 14 and U160F as unit 15;
+  - the PCIe reference-clock and CLK_REQ balls that U160F repeats stay in
+    unit 1;
+  - SoC pins whose O6N net reaches nothing on Moexa stay unconnected: the
+    cameras, Wi-Fi, audio, TPM and RTC.
+- **Not taken:**
+  - the RTC (HYM8563), so `+3.3V_LDO` now has no load, which is the one ERC
+    warning left;
+  - the TPM;
+  - the CLK_REQ pull-ups and the duplicate PCIe clock network, which are
+    already on the SoC PCIe sheet;
+  - the board-ID EEPROM and ID straps.
+- **Transcription fixes made here:**
+  - crystal X1 was missing;
+  - X5 and C1504 values;
+  - the sheet-13 decoupling grounds;
+  - merged test pads;
+  - the SPI flash sheet, read by hand.
+- **Extractor fixes found here:** neither changed any earlier sheet.
+  - Only sideways text labels a vertical wire.
+  - Stacked off-page chevrons are split into separate symbols.
+  - Port names must sit on their own line.
+  - Multi-name nets are joined with `||`, because real O6N labels contain
+    `/`.
+- **Tests:**
+  - QSPI from SoC ball through 0 Ω to the flash pin;
+  - both crystals on the XTAL balls with their load capacitors;
+  - straps to ground;
+  - debug header pinout.
+- **Placement:** the board grew to 160 × 140 mm for these parts. Crystals
+  and flash wait in a bottom strip until the SoC footprint exists; crystals
+  must then sit next to the XTAL balls.
+
 ## PCB draft 0 (placement only)
 
 [`tools/gen_pcb.py`](tools/gen_pcb.py) runs with KiCad's own Python and builds
@@ -429,7 +485,8 @@ sheets 09 and 25:
 "C:/Program Files/KiCad/10.0/bin/python.exe" Moexa_Board/tools/gen_pcb.py
 ```
 
-- **Board:** 160 × 120 mm outline, parts on the top side only (chosen
+- **Board:** 160 × 140 mm outline (grown from 120 mm for the boot and
+  support sheets), parts on the top side only (chosen
   2026-10-30 for cheaper assembly and easier bring-up), 10 copper layers
   (target).
 - **Floorplan:**
@@ -486,7 +543,6 @@ sheets 09 and 25:
      these rails to U1;
    - memory decoupling (sheets 14–15 capacitor banks);
    - sideband level shifting for the M.2 slots;
-   - SoC I2C/PMIC, sleep and reset signals (sheets 07, 46);
    - 2.5 GbE, debug UART, SPI flash, fan.
 3. **Part choices** for parts without footprints:
    - inductors;

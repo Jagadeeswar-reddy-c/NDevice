@@ -346,6 +346,21 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
         attach(s["outer"], ("s", i))
         nodes.append(("s", i))
     conn_ends = {key(p) for _, a, b in wires for p in (a, b)} | {key(s["outer"]) for s in stubs}
+    # A drawing that touches two or more separate wire ends is several symbols drawn touching (stacked
+    # off-page chevrons of a bus): split it, each line going to the nearest of those ends.
+    split = []
+    for sym in symbols:
+        ends = sorted({key(p) for _, a, b in sym for p in (a, b) if key(p) in conn_ends})
+        if len(ends) < 2:
+            split.append(sym)
+            continue
+        pts = [(k[0] * EPS, k[1] * EPS) for k in ends]
+        groups_ = defaultdict(list)
+        for seg in sym:
+            mid = ((seg[1][0] + seg[2][0]) / 2, (seg[1][1] + seg[2][1]) / 2)
+            groups_[min(range(len(pts)), key=lambda k: math.dist(mid, pts[k]))].append(seg)
+        split.extend(groups_.values())
+    symbols = split
     for i, sym in enumerate(symbols):
         for _, a, b in sym:
             # symbol line ends join wire and stub ENDS only; a symbol drawn across a wire is not a connection,
@@ -387,7 +402,7 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
             cy = (box[1] + box[3]) / 2
             side = [w for w in words if w["color"] in ("#ff0000", "?") and id(w) not in used_words
                     and w["text"] not in ("IN", "OUT", "BI") and not REF.match(w["text"])
-                    and abs(w["cy"] - cy) < 3.0
+                    and abs(w["cy"] - cy) < 1.8
                     and (0 <= box[0] - (w["x"] + w["w"]) < 40 or 0 <= w["x"] - box[2] < 40)]
             if side:
                 w = min(side, key=lambda w: min(abs(box[0] - (w["x"] + w["w"])), abs(w["x"] - box[2])))
@@ -415,7 +430,8 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
             named = [w for w in words if re.fullmatch(r"[A-Z][A-Z0-9_]{2,}", w["text"]) and not REF.match(w["text"])
                      and w["color"] not in ("#0000ff", "#004080") and id(w) not in used_words
                      and box[0] - 25 <= w["cx"] <= box[2] + 25 and box[1] - 7 <= w["cy"] <= box[1] + 0.5]
-            if named and len(sym) <= 3:
+            straight = all(abs(a[0] - b[0]) < 0.05 or abs(a[1] - b[1]) < 0.05 for _, a, b in sym)
+            if named and len(sym) <= 3 and straight:  # a "T" power symbol, not an off-page chevron
                 w = min(named, key=lambda w: math.dist((w["cx"], w["cy"]), ((box[0] + box[2]) / 2, box[1])))
                 sym_name[i] = w["text"]
                 used_words.add(id(w))
@@ -447,12 +463,15 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
                     dy = a[1] - (w["y"] + w["h"])
                     if -1.5 <= dy <= 3.5 and (bd_ is None or abs(dy) < bd_):
                         best, bd_ = i, abs(dy)
-                if abs(a[0] - b[0]) < 0.05 and min(a[1], b[1]) - 2 <= w["cy"] <= max(a[1], b[1]) + 2:
+                if w.get("rot") and abs(a[0] - b[0]) < 0.05 and min(a[1], b[1]) - 2 <= w["cy"] <= max(a[1], b[1]) + 2:
+                    # only sideways text labels a vertical wire
                     dx = abs(a[0] - w["cx"])
                     if dx <= 4 and (bd_ is None or dx < bd_):
                         best, bd_ = i, dx
             if best is not None:
                 names[net.find(("w", best))].add(w["text"])
+                if DEBUG:
+                    print("LABEL", w["text"], "->", wires[best][1], wires[best][2])
                 used_words.add(id(w))
 
     # Parts: reference designator text nearest to the body, value text below/next to it.
@@ -640,7 +659,7 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
     for g in {p["net"] for part in parts for p in part["pins"]}:
         nm = sorted(names.get(g, []))
         if nm:
-            net_names[g] = "/".join(nm)
+            net_names[g] = "||".join(nm)  # a net with several names (labels can themselves contain "/")
         else:
             anon += 1
             net_names[g] = f"N{anon:03d}"

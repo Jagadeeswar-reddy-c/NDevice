@@ -27,7 +27,7 @@
     {
      "number": "2",
      "name": null,
-     "net": "N015"
+     "net": "N016"
     },
     {
      "number": "1",
@@ -37,7 +37,7 @@
     {
      "number": "3",
      "name": null,
-     "net": "N011"
+     "net": "N012"
     }
    ]
   },
@@ -352,7 +352,7 @@
     {
      "number": null,
      "name": null,
-     "net": "N011"
+     "net": "N012"
     },
     {
      "number": null,
@@ -384,7 +384,7 @@
     {
      "number": null,
      "name": null,
-     "net": "N011"
+     "net": "N012"
     },
     {
      "number": null,
@@ -400,7 +400,7 @@
     {
      "number": "T1",
      "name": "USB9_HS_DP",
-     "net": "N026"
+     "net": "N004"
     },
     {
      "number": "N7",
@@ -420,12 +420,12 @@
     {
      "number": "P8",
      "name": "GPIO034/USB_OC4_L",
-     "net": "N018"
+     "net": "N019"
     },
     {
      "number": "N8",
      "name": "GPIO035/USB_OC5_L",
-     "net": "N006"
+     "net": "N007"
     },
     {
      "number": "U7",
@@ -440,12 +440,12 @@
     {
      "number": "R8",
      "name": "GPIO038/USB_OC8_L",
-     "net": "N012"
+     "net": "N013"
     },
     {
      "number": "T8",
      "name": "GPIO039/USB_OC9_L",
-     "net": "N008"
+     "net": "N009"
     },
     {
      "number": "W4",
@@ -475,12 +475,12 @@
     {
      "number": "J10",
      "name": "USB0_ID",
-     "net": "N005"
+     "net": "N006"
     },
     {
      "number": "M15",
      "name": "TEST16",
-     "net": "N014"
+     "net": "N015"
     },
     {
      "number": "M16",
@@ -505,12 +505,12 @@
     {
      "number": "M18",
      "name": "TEST18",
-     "net": "N017"
+     "net": "N018"
     },
     {
      "number": "M19",
      "name": "TEST19",
-     "net": "N013"
+     "net": "N014"
     },
     {
      "number": "H12",
@@ -545,12 +545,12 @@
     {
      "number": "M24",
      "name": "TEST22",
-     "net": "N010"
+     "net": "N011"
     },
     {
      "number": "M25",
      "name": "TEST23",
-     "net": "N007"
+     "net": "N008"
     },
     {
      "number": "E2",
@@ -575,7 +575,7 @@
     {
      "number": "M13",
      "name": "TEST15",
-     "net": "N016"
+     "net": "N017"
     },
     {
      "number": "J9",
@@ -760,12 +760,12 @@
     {
      "number": "E14",
      "name": "USB2_RX1_N",
-     "net": "N004"
+     "net": "N005"
     },
     {
      "number": "D14",
      "name": "USB2_RX1_P",
-     "net": "N009"
+     "net": "N010"
     },
     {
      "number": "K14",
@@ -865,12 +865,12 @@
     {
      "number": "D2",
      "name": "USB4_SS_TX_N",
-     "net": "N019"
+     "net": "USB4_SS_TXN"
     },
     {
      "number": "D1",
      "name": "USB4_SS_TX_P",
-     "net": "USB4_SS_TXN/USB4_SS_TXP"
+     "net": "USB4_SS_TXP"
     },
     {
      "number": "L6",
