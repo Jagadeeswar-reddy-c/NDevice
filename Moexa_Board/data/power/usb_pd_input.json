@@ -1170,6 +1170,42 @@
     }
    ],
    "lib": "Connector:TestPoint"
+  },
+  {
+   "ref": "D1",
+   "value": "TVS2200 (TI-recommended VBUS TVS)",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "USBC_VBUS"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "GND"
+    }
+   ],
+   "footprint": "",
+   "note": "SLVSGP9 6.1 footnote 4: TVS with breakdown between recommended max and abs max, such as TVS2200"
+  },
+  {
+   "ref": "D2",
+   "value": "Schottky VBUS-GND (part TBD)",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "USBC_VBUS"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "GND"
+    }
+   ],
+   "footprint": "",
+   "note": "SLVSGP9 8.5: Schottky from VBUS to GND against ground current on sudden cable disconnect"
   }
  ]
 }

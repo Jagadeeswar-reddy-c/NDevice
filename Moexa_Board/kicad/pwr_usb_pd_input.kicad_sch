@@ -1735,6 +1735,196 @@
 		)
 		(embedded_fonts no)
 	)
+(symbol "Device:D_Small"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at -1.27 2.032 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "D_Small"
+			(at -3.81 -2.032 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Diode, small symbol"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "D_Small_0_1"
+			(polyline
+				(pts
+					(xy -0.762 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.762 -1.016) (xy -0.762 1.016)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.016) (xy -0.762 0) (xy 0.762 1.016) (xy 0.762 -1.016)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_Small_1_1"
+			(pin passive line
+				(at -2.54 0 0)
+				(length 1.778)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 0 180)
+				(length 1.778)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 )
 (symbol (lib_id "Moexa:X_TPS25730DREFR") (at 93.98 78.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9923ecb7-5ee3-514e-80e6-5b8054bb11a3")
   (property "Reference" "U7" (at 93.98 50.8 0) (effects (font (size 1.27 1.27))))
@@ -2595,6 +2785,38 @@
   (pin "1" (uuid "5b6e514c-078a-51ec-8d14-2699f84fb160"))
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/6e211336-41cf-5312-a692-5ab26f44e108" (reference "TP7") (unit 1)))))
 (global_label "BUCK_PG" (shape bidirectional) (at 205.74 220.98 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6e59c39f-b235-59a4-b007-9a2df05f4919") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 205.74 220.98 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(symbol (lib_id "Device:D_Small") (at 220.98 220.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "01880003-91bc-556e-8073-ff8521afd361")
+  (property "Reference" "D1" (at 223.52 219.71 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "TVS2200 (TI-recommended VBUS TVS)" (at 223.52 222.25 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "" (at 220.98 220.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 220.98 220.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Source_Ref" "D1" (at 220.98 220.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "22ef431c-56ca-5f52-84ea-34ae8db2f481"))(pin "2" (uuid "401dad12-542f-5312-a19e-a31f0b34ab94"))
+  (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/6e211336-41cf-5312-a692-5ab26f44e108" (reference "D1") (unit 1)))))
+(global_label "USBC_VBUS" (shape bidirectional) (at 218.44 220.98 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "8caa1c47-dd84-53bd-beaa-10109440a314") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 218.44 220.98 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(symbol (lib_id "power:GND") (at 223.52 220.98 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "badf5f59-5664-509d-bf9b-9e8fb17fae9c")
+  (property "Reference" "#PWR111" (at 226.06 219.71 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+  (property "Value" "GND" (at 226.06 222.25 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "" (at 223.52 220.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 223.52 220.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "67dff705-2f11-59ec-8154-18d35ff2648b"))
+  (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/6e211336-41cf-5312-a692-5ab26f44e108" (reference "#PWR111") (unit 1)))))
+(symbol (lib_id "Device:D_Small") (at 236.22 220.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0818a32c-03fb-50af-be71-e7d0e0d5f7b6")
+  (property "Reference" "D2" (at 238.76 219.71 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Value" "Schottky VBUS-GND (part TBD)" (at 238.76 222.25 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "" (at 236.22 220.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 236.22 220.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Source_Ref" "D2" (at 236.22 220.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "ab467d4c-6a05-5f88-beee-f00a5d649db7"))(pin "2" (uuid "8b0e0ce3-c9df-56ad-83d4-ed318c01eb96"))
+  (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/6e211336-41cf-5312-a692-5ab26f44e108" (reference "D2") (unit 1)))))
+(global_label "USBC_VBUS" (shape bidirectional) (at 233.68 220.98 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "024e2c41-7ff4-5943-add2-ae111c91bde3") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 233.68 220.98 0) (effects (font (size 1.27 1.27)) (hide yes))))
+(symbol (lib_id "power:GND") (at 238.76 220.98 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "8786556e-0899-5d3b-8867-2635729ab149")
+  (property "Reference" "#PWR112" (at 241.3 219.71 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+  (property "Value" "GND" (at 241.3 222.25 0) (effects (font (size 1.27 1.27)) (justify left)))
+  (property "Footprint" "" (at 238.76 220.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 238.76 220.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (pin "1" (uuid "bfa2fdc1-cb77-5e39-a57c-7ec325b4749c"))
+  (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/6e211336-41cf-5312-a692-5ab26f44e108" (reference "#PWR112") (unit 1)))))
 (text "USB-C PD input 20 V -> 12 V. Source: Moexa design (option 1, 2026-10-30) from TI TPS25730 datasheet SLVSGP9 (Oct 2023) and LM61495 datasheet SNVSBZ4A (Nov 2021).\nMethod: written by hand from the datasheet pin tables, reference circuits and design equations. Source_Ref on each part is its reference on the source schematic." (exclude_from_sim no) (at 38.1 25.4 0) (effects (font (size 1.524 1.524)) (justify left top)) (uuid "b7f43e59-9583-5386-befd-07d570befab0"))
 
 (embedded_fonts no)

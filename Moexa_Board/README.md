@@ -271,6 +271,15 @@ sheet:
 - **Choices still to check against the datasheet equations:** output
   capacitors (4 × 22 µF plus 100 µF polymer, a target) and the inductor
   part, which must have Isat ≥ the LM61495 current limit.
+- **Protection** (added after the audit below): a TVS on VBUS (TI suggests
+  TVS2200, SLVSGP9 6.1 note 4) and a Schottky diode from VBUS to GND (8.5).
+  The Schottky part is still to be chosen.
+- **Ratings checked:**
+  - **Bulk capacitance:** about 75 µF on the sink side, within the 100 µF
+    cSnkBulkPd limit;
+  - **LM61495 RESET:** the 12 V pull-up is within its 20 V absolute maximum;
+  - **LM61495 BIAS:** the 12 V output is within its 16 V absolute maximum,
+    and BIAS accepts 3.3–12 V.
 - **USB data** (D±, SuperSpeed) goes from the same connector to the SoC's
   USB controller, for device mode under ADR 0017. That path, with ESD
   protection, is a sheet still to draw.
@@ -322,6 +331,37 @@ its O6N reference as `Source_Ref`.
 Connectivity does not depend on either.
 
 **Electrolytic polarity:** not transcribed (C_Small is used).
+
+### Audit (2026-10-30)
+
+**Wiring:** every net was checked from KiCad's netlist.
+
+- **Two-pin parts:** none has both ends on one net, and none has an open end.
+- **Rails:** every rail has a source:
+  - a regulator, a switch, or a 0 Ω from another rail;
+  - `+3.3V_CORE` comes from `+3.3V_ALW` through a 0 Ω, as on the O6N.
+- **Nets made only of passive parts (53):** checked; all are legitimate:
+  - feedback dividers with remote-sense 0 Ω/10 Ω options;
+  - configuration straps;
+  - RC snubbers and filters;
+  - pull-ups to signals on sheets not drawn yet.
+- **Label `+0.75V_ALW_+VDDA_OSC_S5_PWRGD`:** confirmed as a real O6N label
+  on sheets 33 and 39.
+- **Open wiring:**
+  - the USB D± pins reach only the connector, because the SoC USB sheet is
+    not drawn;
+  - the SoC's own power pins are not drawn;
+  - the 14 single-pin signals in `EXTERNAL_NETS`.
+
+**Placement:** the USB-C connector, the PD controller and the whole power tree
+are staged off the board. The USB-C connector has to sit on a board edge, with
+the PD controller, TVS and buck next to it.
+
+- **Footprinted parts:** courtyards total about 2,900 mm².
+- **Still without footprints:** 17 core inductors (high current), 8 power
+  stages, the SoC and 4 LPDDR5 packages.
+- **Fit:** the 130 × 100 mm (13,000 mm²) single-sided outline is likely too
+  tight. Floorplan and board size are the next decision.
 
 ## PCB draft 0 (placement only)
 
