@@ -1,0 +1,94 @@
+# Moexa Board v2: parts selection (started 2026-10-30)
+
+About 140 parts of the schematic draft still have no footprint. This list says what
+each one needs before it can get a footprint, and what is already known.
+
+**Labels:**
+
+- **O6N**: value printed on the Radxa Orion O6N schematic v1.11.
+- **Datasheet**: from the manufacturer document linked in the row.
+- **Assumption**: our choice, still to be checked.
+- **Open**: not known yet.
+
+No part is ordered. Prices are not collected here; see the paper-plan rule in
+the project notes.
+
+## 1. Named ICs and discretes (package fixed by the part number)
+
+The O6N gives the exact part. We only need the package and the pad numbering
+from the datasheet, so the footprint matches the pin numbers in our data files.
+
+Sources were opened on 2026-10-30. "Pins match" means the datasheet pin table
+agrees with the pin numbers in our data files.
+
+| Part (refs) | Package (datasheet) | Pins match | KiCad footprint | Status |
+|---|---|---|---|---|
+| TPS51285BRUKR (U92) | RUK WQFN-20, 3 × 3 mm, 0.4 mm pitch, pad 21 = GND ([TI SLVSBX0](https://www.ti.com/lit/ds/symlink/tps51285b.pdf) p.8, p.30) | yes | `Texas_RUK0020B_WQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm` | **Done** |
+| TPS74601PBDRVR (U1621) | DRV WSON-6, 2 × 2 mm, 0.65 mm pitch, pad 7 = GND ([TI SBVS337A](https://www.ti.com/lit/ds/symlink/tps746.pdf) p.3, p.32) | yes | `WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm` | **Done** |
+| SY6282ACC / SY6282 (USB-C 2 VBUS, SSD1 power) | TSOT23-5; pin 3 = ISET, I_LIM = 6800 / R_SET ([Silergy SY6282 Rev 0.1, preliminary](https://file.elecfans.com/web2/M00/26/1C/pYYBAGG5gRWAL4zSAAufd6VbA5I658.pdf) p.1–3) | yes (pin 3 renamed ISET) | `TSOT-23-5` | **Done.** Limits: 3.4 kΩ → about 2.0 A (USB-C 2), 2.7 kΩ → about 2.5 A (SSD1). Calculated from the formula; the datasheet gives a tolerance only at 6.8 kΩ |
+| SY83088ARHC (U24, U25, U73, U75) | QFN 2.5 × 2.5-16 + EP (17), 0.45 mm pitch ([Silergy SY83088A Rev 1.0](https://uploadcdn.oneyac.com/upload/document/1761723670520_2608.pdf) p.2, p.6) | yes | none in KiCad | Custom footprint from the p.6 land pattern |
+| JW7107S (U4, U85) | DFN 3 × 2-14 + pad (15 = GND), 0.4 mm pitch ([Joulwatt Rev 0.22, LCSC C5121637](https://datasheet.lcsc.com/datasheet/pdf/fa250270f486c4c8a671798d1f2e589f.pdf?productCode=C5121637) p.8, p.12) | yes | none in KiCad | Custom footprint from p.12 |
+| ETA5060V0DBI (U26–U28) | DFN 1.2 × 1.6-8 + EP, 0.4 mm pitch, adjustable version ([ETA5060, LCSC C22362753](https://datasheet.lcsc.com/datasheet/pdf/08fa7826c2054d11851a3078abd98c72.pdf?productCode=C22362753) p.3, p.13) | yes | none in KiCad | Custom footprint from p.13 |
+| PI4ULS3V304A (U157, U158) | Only orderable variant: ZMA U-QFN1720-12, 1.7 × 2.0 mm, 0.4 mm pitch, no EP ([Diodes DS41826](https://www.diodes.com/assets/Datasheets/PI4ULS3V304A.pdf) p.2, p.11) | yes | none in KiCad | Custom footprint from p.11 |
+| FDPC5030SG (Q2, Q66) | Power Clip 56, PQFN-8 5 × 6 mm, 1.27 mm pitch, two pads: 9 = high-side drain, 10 = low-side source ([onsemi](https://www.onsemi.com/download/data-sheet/pdf/fdpc5030sg-d.pdf) p.1, p.12) | yes | none (the generic PQFN-8 has one pad) | Custom footprint from p.12 |
+| AONR21357 (Q7) | DFN 3 × 3 EP: 1–3 = S, 4 = G, 5–8 = D, plus the exposed pad ([AOS Rev 2.1](https://www.aosmd.com/res/datasheets/AONR21357.pdf) p.1) | **no:** our symbol has 5 pins (5 = D covers pads 5–8 and the pad) | Open | No mechanical drawing in the datasheet; the AOS package document is needed. Symbol to be expanded |
+| ESDL2012MX4T5G (16 on the USB-C ports) | X4DFN2 (0201), 0.6 × 0.3 mm, bidirectional ([onsemi](https://www.onsemi.com/download/data-sheet/pdf/esdl2012-d.pdf) p.1, p.6) | yes (no polarity) | `D_0201_0603Metric` is close but its pads differ from onsemi's | Assumption to check, or custom footprint |
+| MESD5V0UF06B (D9, D10 ×2) | DFN0603-2L ([Miller selection table](https://www.millersemi.com/products/1041.html)) | Open | Open | Datasheet on request from Miller |
+| BSS138BKS (Q3400B) | Dual N-FET, SOT-363 | Open | `SOT-363_SC-70-6` likely | Nexperia site refuses automated download: open it in a browser |
+| MCZ1210AH900L2 (L1 ×2) | Open | Open | none in KiCad | TDK site refuses automated download: open it in a browser |
+| JW5229 (U94, U95) | Not found | Open | Open | No datasheet found; ask Joulwatt or a distributor |
+| SC6301DFHR (U6) | FCQFN 3 × 3 mm ([Southchip](https://www.southchip.com/en/product/SC6301)); pin count and pad not public | Open | Open | Datasheet from Southchip |
+| AU4683BC201/202-QMR (U16, U19), AU4851 (U17–U23) | Aura Semiconductor: AU4683 is a 52-pin QFN, 6 × 6 mm; AU4851 is a 21-pin TQFN, 3 × 5 mm, 30 A TDC ([AU4683](https://www.aurasemi.com/product/power-detail-297.htm), [AU4851](https://www.aurasemi.com/product/power-detail-306.htm) short briefs) | Open | none in KiCad | Pinouts not public; the BC201/BC202 variants are not in the brief. Needs Aurasemi, likely under NDA |
+
+
+## 2. Parts to choose (the O6N gives only a value)
+
+### Power inductors
+
+Values and current ratings are the O6N's. We still have to choose a part,
+read its footprint from its datasheet, and check its saturation and heating
+current against the rating printed on the O6N.
+
+| O6N value | Qty | Rail (O6N sheet) | Status |
+|---|---|---|---|
+| 0.15 µH 38 A | 2 | +0.75V_SOC, +VDD_GPU (34) | Open |
+| 0.22 µH 9 A | 5 | +VDD_CPU_B0/B1/M0/M1, +VDD_DSU (34) | Open |
+| 0.68 µH 7.4 A | 1 | +VDD_CPU_L (34) | Open |
+| 0.47 µH 19.7 A | 1 | +0.75V_DDR (41) | Open |
+| 470 nH 4.1 A | 2 | +0.75V_ALW (39), +0.86V_RUN (41) | Open |
+| 1 µH 12 A | 1 | +3.3V_DS5 (36) | Open |
+| 2.2 µH 10 A | 1 | +5V_ALW (36) | Open |
+| 1 µH 5.0 A | 3 | +1.8V_ALW (37); SC6301 memory rails (2) | Open |
+
+### Bulk capacitors
+
+| O6N value | Qty | Where | Status |
+|---|---|---|---|
+| 330 µF 2.5 V | 12 | VCORE rail outputs (34) | Open: polymer, case size and ESR from the chosen part |
+| 47 µF 6.3 V | 45 + 2 NC | VCORE rail outputs (34), SoC analog rails (10) | Assumption to check: MLCC, case size from the chosen part |
+| 220 µF 6.3 V | 1 | +5V_ALW (36) | Open |
+
+### Other parts
+
+| Part | Qty | Need | Status |
+|---|---|---|---|
+| 24 MHz crystal, 15 pF, 10 ppm (X1, X5) | 2 | 4-pad SMD crystal: the O6N symbol has pins IN, OUT and two grounds | Open: package size |
+| Ferrite bead 60 Ω, 2 A (L41, L48, L60) | 3 | SoC PLL/DDR supply filters | Open: case size from the chosen part |
+| RGB LED, common anode (D28) | 1 | status LED, pins B, G, A, R | Open: depends on the case and light pipe |
+| Key TS-018B (SW1) | 1 | power key | Open: depends on the case |
+| LPDDR5 x32 16 GB (U2–U5) | 4 | 315-ball package, as the O6N | Open: part number, needs the DRAM vendor |
+| CIX P1 (U1) | 1 | SoC package drawing | Open: not public, needs CIX (contact only with the user's approval) |
+
+## 3. Decisions waiting on these
+
+- **SSD1 slot power:** the SY6282 allows about 2.5 A at 3.3 V (calculated).
+  Compare this with the peak 3.3 V current in the datasheet of the SSD we use.
+- **VCORE (AU4683 + AU4851):** the CPU, GPU and SoC core rails use parts
+  without public pinouts. Either ask Aurasemi for datasheets (needs the user's
+  approval to contact them), or redesign VCORE around a controller with a
+  public datasheet.
+- **Custom footprints:** five ICs (SY83088A, JW7107S, ETA5060, PI4ULS3V304A,
+  FDPC5030SG) need footprints drawn from their datasheet land patterns.
+- **Datasheets the user must download in a browser:** Nexperia BSS138BKS and
+  TDK MCZ1210AH900L2.
+

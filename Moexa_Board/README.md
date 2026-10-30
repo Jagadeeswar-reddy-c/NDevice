@@ -606,8 +606,15 @@ these parts with `value_source` or `gate_source`.
   - SOD-323: RB751V40;
   - SOT-23-5: SY6282.
 
-  Pin numbers come from the O6N symbols, and every netlist pin exists as a
-  pad on its footprint (checked on all 1,070 footprints).
+  Pin numbers come from the O6N symbols. The PCB test checks that every
+  schematic pin of a footprinted part exists as a pad. (A first version of
+  that check parsed nothing; once fixed, it found the DC jack's O6N ground
+  tabs 4–7, which have no pads on the Würth footprint. They were dropped,
+  and ground stays on pin 2.)
+- **Datasheet review:** see [`parts_selection.md`](parts_selection.md).
+  - TPS51285B, TPS74601 and SY6282 now have datasheet-checked footprints.
+  - The SY6282 pin 3 is ISET (current limit). Our USB-C 2 port had it open;
+    it now has the O6N's 3.4 kΩ (about 2.0 A, calculated).
 - **Still without a package:**
   - the SoC and LPDDR5;
   - power ICs with exposed pads;

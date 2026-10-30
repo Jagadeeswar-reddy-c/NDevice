@@ -798,7 +798,10 @@ PACKAGES = {
     "SI2333CDS": "Package_TO_SOT_SMD:SOT-23", "BSH111": "Package_TO_SOT_SMD:SOT-23",
     "BZX84": "Package_TO_SOT_SMD:SOT-23", "MMST3904": "Package_TO_SOT_SMD:SOT-323_SC-70",
     "NTK3043N": "Package_TO_SOT_SMD:SOT-723", "RB751V40": "Diode_SMD:D_SOD-323",
-    "SY6282": "Package_TO_SOT_SMD:SOT-23-5",
+    "SY6282": "Package_TO_SOT_SMD:TSOT-23-5",  # TSOT23-5 (Silergy SY6282 datasheet p.1)
+    # Exposed pad = last pin number, on GND in our data (TI SLVSBX0 p.8, p.30; TI SBVS337A p.3, p.32)
+    "TPS51285B": "Package_DFN_QFN:Texas_RUK0020B_WQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm",
+    "TPS74601PBDRV": "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
 }
 
 
@@ -955,7 +958,8 @@ def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):
         fp = p.get("footprint")
         if fp is None:
             fp = cap_footprint(p["value"]) if kind == "C" else \
-                "Resistor_SMD:R_0402_1005Metric" if kind in ("R", "JP", "FB") else package_footprint(p["value"])
+                "Resistor_SMD:R_0402_1005Metric" if kind in ("R", "JP", "FB") else ""
+        fp = fp or package_footprint(p["value"])  # also when the data leaves it empty
         value = p["value"] or ("SHORT_PIN" if kind == "JP" else "?")
         prefix = {"JP": "R", "FB": "FB"}.get(kind, kind)
         pins = sh.place(lib, px, py, d.next_ref(prefix), value, footprint=fp, fields={"Source_Ref": p["ref"]})

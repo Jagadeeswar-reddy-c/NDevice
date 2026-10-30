@@ -2,7 +2,7 @@
  "sheet": "usbc2",
  "title": "USB-C 2: spare host port",
  "source": "Moexa design: the O6N USB0 path (sheets 09, 25) applied to SoC USB1; VBUS switch as O6N sheet 25 (SY6282)",
- "method": "Rp 56K source advertisement; VBUS on whenever the board is on (attach detection TBD)",
+ "method": "Rp 56K source advertisement; VBUS on whenever the board is on (attach detection TBD); SY6282 ISET 3.4K to GND as the O6N USB-C port (sheet 25 R323)",
  "parts": [
   {
    "ref": "J1",
@@ -511,8 +511,8 @@
     },
     {
      "number": "3",
-     "name": "OCB",
-     "net": "NC"
+     "name": "ISET",
+     "net": "USBC1_VBUS_ISET"
     },
     {
      "number": "4",
@@ -621,6 +621,23 @@
      "net": "USBC1_CC2"
     }
    ]
+  },
+  {
+   "ref": "R6",
+   "value": "3.4K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "USBC1_VBUS_ISET"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ],
+   "note": "SY6282 current limit ILIM = 6800/RSET (Silergy SY6282 datasheet p.2): about 2.0 A, as O6N sheet 25 R323"
   }
  ]
 }

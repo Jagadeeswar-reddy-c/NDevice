@@ -394,6 +394,15 @@ class KicadTests(unittest.TestCase):
         r433 = self.by_source("Power: SSD sideband: reset, clock request, wake, slot power", "R433")
         self.assertEqual({self.net_of(r433, "1"), self.net_of(r433, "2")}, {self.net_of("U1", "Y7"), self.net_of(sw, "4")})
 
+    def test_every_sy6282_has_its_current_limit_resistor(self):
+        # SY6282 pin 3 is ISET: ILIM = 6800 / RSET (Silergy datasheet p.2). Left open, the limit is undefined.
+        switches = [r for r, v in self.values.items() if v.startswith("SY6282")]
+        self.assertEqual(len(switches), 2)  # USB-C 2 VBUS, SSD1 slot power
+        for u in switches:
+            (r,) = [x for x, _ in self.nets[self.net_of(u, "3")] if x != u]
+            self.assertIn("GND", (self.net_of(r, "1"), self.net_of(r, "2")), u)
+            self.assertIn(self.values[r], ("3.4K 1%", "2.7K 1%"), u)  # O6N sheets 25 and 24
+
     def test_ssd_sideband_is_level_shifted(self):
         # PERST# and CLKREQ#: SoC 1.8 V pin -> FDV301N (gate on 1.8 V) -> slot pin pulled up to the slot rail.
         title = "Power: SSD sideband: reset, clock request, wake, slot power"
@@ -435,11 +444,23 @@ class PcbTests(unittest.TestCase):
                       "out = [f.GetReference() for f in b.GetFootprints() if (lambda bb: pcbnew.ToMM(bb.GetLeft()) < -1.5 "
                       "or pcbnew.ToMM(bb.GetTop()) < 0 or pcbnew.ToMM(bb.GetRight()) > W or pcbnew.ToMM(bb.GetBottom()) > H)"
                       "(f.GetCourtyard(pcbnew.F_CrtYd).BBox())]; "
-                      "print(len(r['placed']), r['skipped'], '|', ' '.join(out))")
-            run = subprocess.run([str(KICAD_PY), "-c", script, str(ROOT / "Moexa_Board" / "tools"), str(pcb)],
+                      "import re; net = Path(sys.argv[3]).read_text(encoding='utf-8'); pins = {}; "
+                      "[pins.setdefault(m[0], set()).add(m[1]) for m in "
+                      "re.findall(r'\(node\s+\(ref \"([^\"]+)\"\)\s+\(pin \"([^\"]+)\"\)', net)]; "
+                      "nopad = [f'{f.GetReference()}.{n}' for f in b.GetFootprints() "
+                      "for n in sorted(pins.get(f.GetReference(), set()) - {p.GetNumber() for p in f.Pads()})]; "
+                      "print(len(pins), ' '.join(nopad), '|', len(r['placed']), r['skipped'], '|', ' '.join(out))")
+            netlist = Path(tmp) / "board.net"
+            subprocess.run([KICAD_CLI, "sch", "export", "netlist", "--format", "kicadsexpr", "-o", str(netlist),
+                            str(ROOT / "Moexa_Board" / "kicad" / "moexa_board.kicad_sch")], check=True, capture_output=True)
+            run = subprocess.run([str(KICAD_PY), "-c", script, str(ROOT / "Moexa_Board" / "tools"), str(pcb), str(netlist)],
                                  capture_output=True, text=True, check=True)
-            head, outside = run.stdout.rsplit("|", 1)
-            placed, skipped = head.split(" ", 1)
+            pads, head, outside = run.stdout.rsplit("|", 2)
+            # Every schematic pin of a footprinted part exists as a pad (a pin without a pad is silently unrouted).
+            n_refs, *nopad = pads.split()
+            self.assertGreater(int(n_refs), 1000)
+            self.assertEqual(nopad, [])
+            placed, skipped = head.strip().split(" ", 1)
             self.assertGreater(int(placed), 600)  # every footprinted part, power tree included
             # Floorplan: every courtyard inside the 160 x 120 mm outline (the USB-C shell may overhang the edge).
             self.assertEqual(outside.split(), [])

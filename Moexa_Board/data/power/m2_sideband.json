@@ -439,8 +439,8 @@
     },
     {
      "number": "3",
-     "name": "OCB",
-     "net": "SSD1_PWR_OCB"
+     "name": "ISET",
+     "net": "SSD1_PWR_ISET"
     },
     {
      "number": "4",
@@ -493,14 +493,15 @@
     {
      "number": null,
      "name": null,
-     "net": "SSD1_PWR_OCB"
+     "net": "SSD1_PWR_ISET"
     },
     {
      "number": null,
      "name": null,
      "net": "GND"
     }
-   ]
+   ],
+   "note": "SY6282 current limit ILIM = 6800/RSET (Silergy SY6282 datasheet p.2): about 2.5 A nominal (calculated)"
   },
   {
    "ref": "C294",

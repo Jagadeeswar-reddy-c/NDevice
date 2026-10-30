@@ -8,7 +8,7 @@
    "ref": "J1",
    "value": "DC_5525 (5.5 x 2.5 mm, 12 V)",
    "footprint": "Connector_BarrelJack:BarrelJack_Wuerth_694108106102_2.5x5.5mm",
-   "note": "pin map P=1, G=2 from the O6N symbol; check against the Wuerth pad numbering before layout",
+   "note": "pin map P=1, G=2 from the O6N symbol; check against the Wuerth pad numbering before layout; O6N pins 4-7 (extra ground tabs) dropped: the Wuerth footprint has no such pads, ground is pin 2",
    "pins": [
     {
      "number": "1",
@@ -24,26 +24,6 @@
      "number": "3",
      "name": "3",
      "net": "NC"
-    },
-    {
-     "number": "4",
-     "name": "4",
-     "net": "GND"
-    },
-    {
-     "number": "5",
-     "name": "5",
-     "net": "GND"
-    },
-    {
-     "number": "6",
-     "name": "6",
-     "net": "GND"
-    },
-    {
-     "number": "7",
-     "name": "7",
-     "net": "GND"
     }
    ]
   },
