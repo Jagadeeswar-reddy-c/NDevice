@@ -182,7 +182,7 @@
   },
   {
    "ref": "R18",
-   "value": "",
+   "value": "NC/10K 1%",
    "pins": [
     {
      "number": null,
@@ -194,7 +194,8 @@
      "name": null,
      "net": "GPIO153/PM_GPIO2"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "R19",

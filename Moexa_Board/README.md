@@ -577,6 +577,47 @@ Hand-transcribed from the rendered O6N sheets into
 
 ![PCB draft, top](kicad/moexa_board_top.png)
 
+### Data review: missed values, missed gates, first packages (2026-10-30)
+
+A review of parts without footprints found extraction gaps in the recovered
+O6N sheets. Each was read again from the rendered sheet. The JSON files mark
+these parts with `value_source` or `gate_source`.
+
+- **50 values were empty:**
+  - **23 "L" parts** on sheets 10 and 11 are 0 Ω links drawn as resistors,
+    not inductors. They now use a resistor symbol, an R reference and an
+    0603 footprint.
+    - The O6N writes a design current beside each link (60 mA to 1.5 A).
+    - 0603 is an assumption: check the jumper current rating once the
+      resistor is chosen.
+  - L41, L48 and L60 are 60 Ω / 2 A ferrite beads.
+  - L26 and L27 are 470 nH / 4.1 A inductors.
+  - On sheet 38, Q40 had taken a nearby capacitor's "100NF 25V"; it is an
+    MMST3904.
+- **7 FDV301N had lost their gate pin**, so the gate floated.
+  - Q1 and Q152 (sheet 08, I²C shifter): gate on +1.8V_RUN.
+  - Q39, Q194 and Q3317 (sheet 38): gate on the collector of the MMST3904
+    next to each, with a 100 kΩ pull-up.
+  - Q3303 and Q3305: gate on `+VDDA_OSC_EN` and `+VDDIO12_EN`.
+- **Packages fixed by the part number** (`PACKAGES` in `gen_kicad.py`):
+  - SOT-23: FDV301N, SI2301CDS, SI2333CDS, BSH111, BZX84;
+  - SOT-323: MMST3904;
+  - SOT-723: NTK3043N;
+  - SOD-323: RB751V40;
+  - SOT-23-5: SY6282.
+
+  Pin numbers come from the O6N symbols, and every netlist pin exists as a
+  pad on its footprint (checked on all 1,070 footprints).
+- **Still without a package:**
+  - the SoC and LPDDR5;
+  - power ICs with exposed pads;
+  - inductors and bulk capacitors;
+  - ESD arrays;
+  - the dual BSS138BKS;
+  - the key and the LED.
+- **Tests:** every transcribed part has a value; every transistor has three
+  pins.
+
 ## Open questions
 
 1. Does CIX sell the P1 to small OEMs, and is a reference design or a

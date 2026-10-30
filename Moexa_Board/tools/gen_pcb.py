@@ -51,10 +51,10 @@ ZONES = {
     "pcie": [(76, 8, 99, 28)],
     "socpwr": [(40, 29, 76, 35.5), (40, 68.5, 76, 75.5), (8, 9, 40, 74), (101, 92, 151, 117)],
     "memory": [(8, 9, 40, 74)],
-    "input": [(14, 78, 40, 117), (14, 119, 40, 136)],  # 12 V jack circuit and both USB-C ports
+    "input": [(14, 78, 40, 117), (18, 119, 40, 136)],  # 12 V jack circuit and both USB-C ports
     "vcore": [(42, 96, 99, 117), (76, 76, 99, 95), (8, 78, 11.5, 112)],
     "aux": [(101, 92, 151, 117), (152, 30, 158, 88), (152, 89, 158, 130), (42, 119, 151, 136),
-            (8, 138, 151, 146)],  # bottom strip: fan header, power key, status LED
+            (8, 138, 151, 146), (18, 119, 40, 136)],  # bottom strip (fan, key, LED), then beside the DC jack
     "boot": [(42, 119, 151, 136), (101, 92, 151, 117)],  # crystals and flash: to move next to the SoC once its footprint exists
 }
 EDGE_Y = {"usb": (88.0, 104.0), "dc": 122.0}  # left-edge connectors: USB-C 1 (laptop), USB-C 2, 12 V jack

@@ -38,7 +38,7 @@
   },
   {
    "ref": "C1504",
-   "value": "",
+   "value": "18PF 50V",
    "pins": [
     {
      "number": null,
@@ -50,7 +50,8 @@
      "name": null,
      "net": "XTAL1_IN_24MHZ"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "C1505",
@@ -142,6 +143,11 @@
    "value": "FDV301N",
    "pins": [
     {
+     "number": "1",
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
      "number": "3",
      "name": null,
      "net": "RTC_I2C_CLK"
@@ -151,12 +157,18 @@
      "name": null,
      "net": "SOC_I2C3_SCL/I3C1_SCL"
     }
-   ]
+   ],
+   "gate_source": "gate read from the rendered sheet (extractor missed pin 1)"
   },
   {
    "ref": "Q152",
    "value": "FDV301N",
    "pins": [
+    {
+     "number": "1",
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
     {
      "number": "2",
      "name": null,
@@ -167,7 +179,8 @@
      "name": null,
      "net": "RTC_I2C_SDA"
     }
-   ]
+   ],
+   "gate_source": "gate read from the rendered sheet (extractor missed pin 1)"
   },
   {
    "ref": "R36",

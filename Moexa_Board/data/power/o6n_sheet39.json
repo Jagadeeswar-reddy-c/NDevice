@@ -134,7 +134,7 @@
   },
   {
    "ref": "L26",
-   "value": "",
+   "value": "470nH 4.1A",
    "pins": [
     {
      "number": null,
@@ -146,7 +146,8 @@
      "name": null,
      "net": "N003"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "R147",

@@ -662,7 +662,7 @@
   },
   {
    "ref": "R230",
-   "value": "",
+   "value": "0R 1%",
    "pins": [
     {
      "number": null,
@@ -674,7 +674,8 @@
      "name": null,
      "net": "N076"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "R231",
@@ -1702,7 +1703,7 @@
   },
   {
    "ref": "R327",
-   "value": "",
+   "value": "0R 1%",
    "pins": [
     {
      "number": null,
@@ -1714,7 +1715,8 @@
      "name": null,
      "net": "N012"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "R333",

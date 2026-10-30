@@ -50,7 +50,7 @@
   },
   {
    "ref": "R492",
-   "value": "",
+   "value": "100R 1%",
    "pins": [
     {
      "number": null,
@@ -62,7 +62,8 @@
      "name": null,
      "net": "UART3_RXD_3V3"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "R493",

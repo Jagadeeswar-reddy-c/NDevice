@@ -134,7 +134,7 @@
   },
   {
    "ref": "C306",
-   "value": "",
+   "value": "100NF 25V",
    "pins": [
     {
      "number": null,
@@ -146,7 +146,8 @@
      "name": null,
      "net": "GND"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "C320",

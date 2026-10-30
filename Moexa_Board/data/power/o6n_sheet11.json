@@ -790,7 +790,7 @@
   },
   {
    "ref": "C1126",
-   "value": "",
+   "value": "22NF(NC)",
    "pins": [
     {
      "number": null,
@@ -802,7 +802,8 @@
      "name": null,
      "net": "+VDDPLL_DDR"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "C1127",
@@ -822,7 +823,7 @@
   },
   {
    "ref": "C1128",
-   "value": "",
+   "value": "22NF 25V",
    "pins": [
     {
      "number": null,
@@ -834,7 +835,8 @@
      "name": null,
      "net": "+VDDPLL_DDR"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "C1278",
@@ -966,7 +968,7 @@
   },
   {
    "ref": "C1374",
-   "value": "",
+   "value": "10UF 10V",
    "pins": [
     {
      "number": null,
@@ -978,7 +980,8 @@
      "name": null,
      "net": "VDDQCK_S3"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "C1375",
@@ -1382,7 +1385,7 @@
   },
   {
    "ref": "C1694",
-   "value": "",
+   "value": "1UF 10V",
    "pins": [
     {
      "number": null,
@@ -1394,7 +1397,8 @@
      "name": null,
      "net": "GND"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "C1695",
@@ -1574,195 +1578,228 @@
   },
   {
    "ref": "L34",
-   "value": "",
+   "value": "0R 1%",
    "pins": [
     {
-     "number": null,
+     "number": "1",
      "name": null,
      "net": "+SOC_VDD12_S5"
     },
     {
-     "number": null,
+     "number": "2",
      "name": null,
      "net": "+VDDIO12_S5"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)",
+   "lib": "Device:R_Small",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
   },
   {
    "ref": "L37",
-   "value": "",
+   "value": "0R 1%",
    "pins": [
     {
-     "number": null,
+     "number": "1",
      "name": null,
      "net": "VDDQCK_S3"
     },
     {
-     "number": null,
+     "number": "2",
      "name": null,
      "net": "+SOC_MEMQ_SUS"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)",
+   "lib": "Device:R_Small",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
   },
   {
    "ref": "L41",
-   "value": "",
+   "value": "60R 2A",
    "pins": [
     {
-     "number": null,
+     "number": "1",
      "name": null,
      "net": "+0.75V_DDR"
     },
     {
-     "number": null,
+     "number": "2",
      "name": null,
      "net": "+VDDPLL_DDR"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)",
+   "lib": "Device:FerriteBead_Small"
   },
   {
    "ref": "L46",
-   "value": "",
+   "value": "0R 1%",
    "pins": [
     {
-     "number": null,
+     "number": "1",
      "name": null,
      "net": "+1.8V_ALW"
     },
     {
-     "number": null,
+     "number": "2",
      "name": null,
      "net": "+SOC_VDDIO18_S5"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)",
+   "lib": "Device:R_Small",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
   },
   {
    "ref": "L47",
-   "value": "",
+   "value": "0R 1%",
    "pins": [
     {
-     "number": null,
+     "number": "1",
      "name": null,
      "net": "+0.75V_SOC"
     },
     {
-     "number": null,
+     "number": "2",
      "name": null,
      "net": "+0.75V_SOC||VDDA_DOD"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)",
+   "lib": "Device:R_Small",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
   },
   {
    "ref": "L48",
-   "value": "",
+   "value": "60R 2A",
    "pins": [
     {
-     "number": null,
+     "number": "1",
      "name": null,
      "net": "+1.8V_RUN"
     },
     {
-     "number": null,
+     "number": "2",
      "name": null,
      "net": "+1.8V_RUN||VDDA_PLL"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)",
+   "lib": "Device:FerriteBead_Small"
   },
   {
    "ref": "L49",
-   "value": "",
+   "value": "0R 1%",
    "pins": [
     {
-     "number": null,
+     "number": "1",
      "name": null,
      "net": "+1.8V_RUN"
     },
     {
-     "number": null,
+     "number": "2",
      "name": null,
      "net": "+1.8V_RUN||VDDA_GD"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)",
+   "lib": "Device:R_Small",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
   },
   {
    "ref": "L58",
-   "value": "",
+   "value": "0R 1%",
    "pins": [
     {
-     "number": null,
+     "number": "1",
      "name": null,
      "net": "VDD18_CML"
     },
     {
-     "number": null,
+     "number": "2",
      "name": null,
      "net": "+1.8V_RUN"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)",
+   "lib": "Device:R_Small",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
   },
   {
    "ref": "L59",
-   "value": "",
+   "value": "0R 1%",
    "pins": [
     {
-     "number": null,
+     "number": "1",
      "name": null,
      "net": "+VDDA_OSC_S5||VDDA_PVT"
     },
     {
-     "number": null,
+     "number": "2",
      "name": null,
      "net": "+1.8V_RUN"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)",
+   "lib": "Device:R_Small",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
   },
   {
    "ref": "L60",
-   "value": "",
+   "value": "60R 2A",
    "pins": [
     {
-     "number": null,
+     "number": "1",
      "name": null,
      "net": "+1.8V_RUN||VDDA_PLL_PCIEREF"
     },
     {
-     "number": null,
+     "number": "2",
      "name": null,
      "net": "+1.8V_RUN"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)",
+   "lib": "Device:FerriteBead_Small"
   },
   {
    "ref": "L61",
-   "value": "",
+   "value": "0R 1%",
    "pins": [
     {
-     "number": null,
+     "number": "1",
      "name": null,
      "net": "+VDDA_OSC_S5||VDDA_OSC_S5"
     },
     {
-     "number": null,
+     "number": "2",
      "name": null,
      "net": "+VDDA_OSC_S5"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)",
+   "lib": "Device:R_Small",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
   },
   {
    "ref": "L62",
-   "value": "",
+   "value": "0R 1%",
    "pins": [
     {
-     "number": null,
+     "number": "1",
      "name": null,
      "net": "+VDDA_OSC"
     },
     {
-     "number": null,
+     "number": "2",
      "name": null,
      "net": "+VDDA_OSC||VDDA_OSC"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)",
+   "lib": "Device:R_Small",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
   },
   {
    "ref": "U160I",

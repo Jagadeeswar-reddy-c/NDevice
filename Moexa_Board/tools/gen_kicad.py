@@ -790,6 +790,22 @@ def part_kind(ref: str) -> str:
     return re.match(r"[A-Z]+", ref).group(0)
 
 
+# Packages fixed by the part number itself (suffix or family), no datasheet numbers involved.
+# Parts whose package varies by variant (power ICs with exposed pads, ESD arrays, bulk polymer
+# capacitors, inductors) wait for a part choice.
+PACKAGES = {
+    "FDV301N": "Package_TO_SOT_SMD:SOT-23", "SI2301CDS": "Package_TO_SOT_SMD:SOT-23",
+    "SI2333CDS": "Package_TO_SOT_SMD:SOT-23", "BSH111": "Package_TO_SOT_SMD:SOT-23",
+    "BZX84": "Package_TO_SOT_SMD:SOT-23", "MMST3904": "Package_TO_SOT_SMD:SOT-323_SC-70",
+    "NTK3043N": "Package_TO_SOT_SMD:SOT-723", "RB751V40": "Diode_SMD:D_SOD-323",
+    "SY6282": "Package_TO_SOT_SMD:SOT-23-5",
+}
+
+
+def package_footprint(value: str) -> str:
+    return next((fp for part, fp in PACKAGES.items() if (value or "").startswith(part)), "")
+
+
 def cap_footprint(value: str) -> str:
     """Our default package by capacitance (not from the O6N): <1 uF 0402, 1-22 uF 0805, larger TBD."""
     m = re.match(r"([\d.]+)\s*(P|N|U)F", value.upper())
@@ -900,11 +916,13 @@ def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):
         cy = y_top + max(ys) + 5.08
         cx = x + w / 2
         cx, cy = round(cx / 2.54) * 2.54, round(cy / 2.54) * 2.54
-        fp = p.get("footprint", "")
+        fp = p.get("footprint") or package_footprint(p["value"])
         if p["ref"] in soc_units:  # the SoC itself: a unit of U1
             pins = sh.place(lib, cx, cy, "U1", "CIX_P1", footprint="", unit=unit)
         else:
             prefix = {"QB": "Q", "SW": "U"}.get(part_kind(p["ref"]), part_kind(p["ref"]))  # keep the part's kind
+            # O6N "L" parts drawn as a resistor (0R link) or a bead: name them by what they are
+            prefix = {"Device:R_Small": "R", "Device:FerriteBead_Small": "FB"}.get(p.get("lib"), prefix)
             pins = sh.place(lib, cx, cy, d.next_ref(prefix),
                             p["value"], footprint=fp, fields={"Source_Ref": p["ref"]})
         for q in p["pins"]:
@@ -937,7 +955,7 @@ def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):
         fp = p.get("footprint")
         if fp is None:
             fp = cap_footprint(p["value"]) if kind == "C" else \
-                "Resistor_SMD:R_0402_1005Metric" if kind in ("R", "JP", "FB") else ""
+                "Resistor_SMD:R_0402_1005Metric" if kind in ("R", "JP", "FB") else package_footprint(p["value"])
         value = p["value"] or ("SHORT_PIN" if kind == "JP" else "?")
         prefix = {"JP": "R", "FB": "FB"}.get(kind, kind)
         pins = sh.place(lib, px, py, d.next_ref(prefix), value, footprint=fp, fields={"Source_Ref": p["ref"]})

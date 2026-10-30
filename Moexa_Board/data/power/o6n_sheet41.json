@@ -438,7 +438,7 @@
   },
   {
    "ref": "L27",
-   "value": "",
+   "value": "470nH 4.1A",
    "pins": [
     {
      "number": null,
@@ -450,7 +450,8 @@
      "name": null,
      "net": "+0.86V_RUN"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "Q4",
@@ -720,7 +721,7 @@
   },
   {
    "ref": "R449",
-   "value": "",
+   "value": "0R 1%(NC)",
    "pins": [
     {
      "number": null,
@@ -732,7 +733,8 @@
      "name": null,
      "net": "N011"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "R450",

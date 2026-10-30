@@ -22,7 +22,7 @@
   },
   {
    "ref": "D176",
-   "value": "",
+   "value": "BZX84_B6V8",
    "pins": [
     {
      "number": "2",
@@ -39,7 +39,8 @@
      "name": null,
      "net": "N012"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "R429",

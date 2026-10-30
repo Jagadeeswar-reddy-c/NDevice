@@ -232,6 +232,20 @@ class KicadTests(unittest.TestCase):
             soc = {src for _, src in gen_kicad.SOC_POWER_UNITS}  # these become units of U1
             self.assertEqual(placed, sorted(p["ref"] for p in doc["parts"] if p["ref"] not in soc), name)
 
+    def test_every_transcribed_part_has_a_value(self):
+        # A part without a value cannot be bought. SoC units, test points and short pins carry none.
+        for name in gen_kicad.POWER_SHEETS:
+            for p in gen_kicad.read_power_sheet(name)["parts"]:
+                if not p["ref"].startswith(("U160", "TP", "JP")):
+                    self.assertTrue(p.get("value"), (name, p["ref"]))
+                if p["ref"].startswith("Q"):  # a transistor needs all three pins (gates the extractor missed)
+                    self.assertGreaterEqual(len(p["pins"]), 3, (name, p["ref"]))
+        title = "Power: " + gen_kicad.read_power_sheet("o6n_sheet38")["title"]
+        self.assertEqual(self.net_of(self.by_source(title, "Q3303"), "1"), "+VDDA_OSC_EN")
+        # O6N "L" parts drawn as resistors are 0R links, and get R references (sheet 10 L28 and others).
+        self.assertTrue(any(v == "0R 1%" and r.startswith("R") and self.sources[r][1].startswith("L")
+                            for r, v in self.values.items() if r in self.sources))
+
     def test_usb_c_data_reaches_the_soc(self):
         # Connector pin -> 220 nF (SuperSpeed) or common-mode choke (USB 2) -> SoC USB0 ball (O6N sheets 09, 25).
         u = next(p for p in gen_kicad.read_power_sheet("o6n_sheet09")["parts"] if p["ref"] == "U160G")

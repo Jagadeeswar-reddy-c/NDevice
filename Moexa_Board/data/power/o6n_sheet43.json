@@ -6,7 +6,7 @@
  "parts": [
   {
    "ref": "C400",
-   "value": "",
+   "value": "10UF 16V",
    "pins": [
     {
      "number": null,
@@ -18,7 +18,8 @@
      "name": null,
      "net": "GND"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "C401",

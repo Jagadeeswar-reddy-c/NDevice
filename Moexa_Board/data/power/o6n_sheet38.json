@@ -214,7 +214,7 @@
   },
   {
    "ref": "C691",
-   "value": "",
+   "value": "100NF 25V",
    "pins": [
     {
      "number": null,
@@ -226,7 +226,8 @@
      "name": null,
      "net": "N010"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "C781",
@@ -457,6 +458,11 @@
    "value": "FDV301N",
    "pins": [
     {
+     "number": "1",
+     "name": null,
+     "net": "N016"
+    },
+    {
      "number": "3",
      "name": null,
      "net": "PG_SOC_S0_RAIL"
@@ -466,11 +472,12 @@
      "name": null,
      "net": "GND"
     }
-   ]
+   ],
+   "gate_source": "gate read from the rendered sheet (extractor missed pin 1)"
   },
   {
    "ref": "Q40",
-   "value": "100NF 25V",
+   "value": "MMST3904_7_F",
    "pins": [
     {
      "number": "3",
@@ -487,11 +494,12 @@
      "name": null,
      "net": "GND"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "Q193",
-   "value": "",
+   "value": "MMST3904_7_F",
    "pins": [
     {
      "number": "2",
@@ -508,12 +516,18 @@
      "name": null,
      "net": "N006"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "Q194",
    "value": "FDV301N",
    "pins": [
+    {
+     "number": "1",
+     "name": null,
+     "net": "N006"
+    },
     {
      "number": "2",
      "name": null,
@@ -524,11 +538,12 @@
      "name": null,
      "net": "+1.2V_ALW_PWRGD"
     }
-   ]
+   ],
+   "gate_source": "gate read from the rendered sheet (extractor missed pin 1)"
   },
   {
    "ref": "Q197",
-   "value": "",
+   "value": "MMST3904_7_F",
    "pins": [
     {
      "number": "2",
@@ -545,11 +560,12 @@
      "name": null,
      "net": "+VDDIO15_PG_L"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "Q3302",
-   "value": "",
+   "value": "SI2301CDS_T1_GE3",
    "pins": [
     {
      "number": "2",
@@ -566,12 +582,18 @@
      "name": null,
      "net": "N002"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "Q3303",
    "value": "FDV301N",
    "pins": [
+    {
+     "number": "1",
+     "name": null,
+     "net": "+VDDA_OSC_EN"
+    },
     {
      "number": "2",
      "name": null,
@@ -582,11 +604,12 @@
      "name": null,
      "net": "VDDA_OSC_GATE_L"
     }
-   ]
+   ],
+   "gate_source": "gate read from the rendered sheet (extractor missed pin 1)"
   },
   {
    "ref": "Q3304",
-   "value": "",
+   "value": "SI2333CDS_T1_E3",
    "pins": [
     {
      "number": "3",
@@ -603,12 +626,18 @@
      "name": null,
      "net": "N009"
     }
-   ]
+   ],
+   "value_source": "read from the rendered sheet (extractor missed it)"
   },
   {
    "ref": "Q3305",
    "value": "FDV301N",
    "pins": [
+    {
+     "number": "1",
+     "name": null,
+     "net": "+VDDIO12_EN"
+    },
     {
      "number": "2",
      "name": null,
@@ -619,12 +648,18 @@
      "name": null,
      "net": "VDDIO12_GATE_L"
     }
-   ]
+   ],
+   "gate_source": "gate read from the rendered sheet (extractor missed pin 1)"
   },
   {
    "ref": "Q3317",
    "value": "FDV301N",
    "pins": [
+    {
+     "number": "1",
+     "name": null,
+     "net": "N011"
+    },
     {
      "number": "2",
      "name": null,
@@ -635,7 +670,8 @@
      "name": null,
      "net": "PG_SOC_S0_RAIL"
     }
-   ]
+   ],
+   "gate_source": "gate read from the rendered sheet (extractor missed pin 1)"
   },
   {
    "ref": "R374",
