@@ -71,7 +71,7 @@ code { font: .86em var(--mono); background: var(--bg); padding: 1px 5px; border-
   <header>
     <span class="eyebrow">P8S · Moexa One Developer Edition · checked 30 Oct 2026</span>
     <h1>Moexa One Build Kit</h1>
-    <p class="muted">Everything needed to build one Moexa One prototype: a Radxa Orion O6N 32 GB board, two striped PCIe 4.0 SSDs, cooling and power. Where to buy it in Europe or India, what it costs, and how to put it together. Prices move quickly; confirm before ordering. Nothing has been ordered.</p>
+    <p class="muted">Everything needed to build one Moexa One prototype: a Radxa Orion O6N 32 GB board, two striped PCIe 4.0 SSDs, cooling and power. Where to buy it in Europe or India, what it costs, and how to put it together. This is a paper plan: base part prices only, with taxes, duties and shipping left out until ordering in January. Parts can be bought anywhere. Nothing has been ordered.</p>
     <div class="switch" role="group" aria-label="Buying region">
       <button type="button" id="r-eu" aria-pressed="false">Europe</button>
       <button type="button" id="r-in" aria-pressed="true">India</button>
@@ -132,9 +132,8 @@ code { font: .86em var(--mono); background: var(--bg); padding: 1px 5px; border-
     <h2 id="before-h">Before you order</h2>
     <ul class="muted" style="margin:0;padding-left:18px;display:grid;gap:6px">
       <li>Confirm the 32 GB variant at 5000–5500 MT/s; it is the only one Arace has in stock.</li>
-      <li>India: ask Arace (support@arace.tech) for the shipping cost and time, and keep the invoice for customs. The IGST estimate is from a secondary source; customs may classify the board differently.</li>
       <li>Confirm which case fits two SSDs with heatsinks, especially the underside slot.</li>
-      <li>Buy drives from a seller that shows stock and gives a GST or VAT invoice, so warranty claims work.</li>
+      <li>Buy drives from a seller that shows stock, so delivery is not delayed.</li>
     </ul>
   </section>
 </div>
@@ -142,8 +141,7 @@ code { font: .86em var(--mono); background: var(--bg); padding: 1px 5px; border-
 <script>
 const PARTS = {
   in: [
-    ["Radxa Orion O6N 32 GB (5000–5500 MT/s)", 1, [["Import from Arace (Radxa partner)", "https://arace.tech/products/radxa-orion-o6n"]], "$649 (≈ ₹57,100*) + shipping", "ok", "Checked: in stock"],
-    ["Import tax on the board", "—", [["Customs at delivery (HSN 8473 30 20)", ""]], "≈ 18% IGST ≈ ₹10,300 + clearance fees", "seen", "Secondary source"],
+    ["Radxa Orion O6N 32 GB (5000–5500 MT/s)", 1, [["Arace (Radxa partner; no Indian seller found)", "https://arace.tech/products/radxa-orion-o6n"]], "$649 (≈ ₹57,100*)", "ok", "Checked: in stock"],
     ["Crucial P310 500 GB NVMe (CT500P310SSD8)", 2, [["OnlySSD", "https://onlyssd.com/buy/crucial-500gb-p310-pcie-4-0-x4-m-2-internal-ssd-ct500p310ssd8/"]], "₹13,143 each", "ok", "Checked: in stock"],
     ["Same drive, other stores", "—", [["Flipkart", "https://www.flipkart.com/crucial-p310-500-gb-all-one-pc-s-desktop-laptop-black-pcie-nvme-internal-solid-state-drive-ssd-ct500p310ssd8/p/itm29c59784a9b6a"], ["MD Computers (out of stock)", "https://mdcomputers.in/product/crucial-p310-500gb-nvme-ssd-ct500p310ssd8"], ["PrimeABGB", "https://www.primeabgb.com/online-price-reviews-india/crucial-500gb-p310-pcie-4-0-x4-m-2-internal-ssd-ct500p310ssd8/"], ["Amazon.in", "https://www.amazon.in/dp/B0DC8K6KQD"]], "₹9,408 · ₹9,730 · ₹12,499 · ₹14,919", "seen", "Seen in search"],
     ["Alternative: WD SN7100 500 GB (WDS500G4X0E)", "—", [["PrimeABGB", "https://www.primeabgb.com/online-price-reviews-india/western-digital-wd-black-sn7100-500gb-gen-4-nvme-m-2-internal-ssd-wds500g4x0e/"]], "₹11,899", "no", "Out of stock"],
@@ -154,7 +152,7 @@ const PARTS = {
     ["USB-C cable, USB 3.2 Gen 2 (10 Gbps), 1 m; Cat 6 Ethernet cable; USB stick ≥ 8 GB", 1, [["Amazon.in, Flipkart or local stores", ""]], "—", "nc", "Not checked"],
   ],
   eu: [
-    ["Radxa Orion O6N 32 GB (5000–5500 MT/s)", 1, [["Arace (Radxa partner)", "https://arace.tech/products/radxa-orion-o6n"]], "$649 + import duties", "ok", "Checked: in stock"],
+    ["Radxa Orion O6N 32 GB (5000–5500 MT/s)", 1, [["Arace (Radxa partner)", "https://arace.tech/products/radxa-orion-o6n"]], "$649", "ok", "Checked: in stock"],
     ["Crucial P310 500 GB NVMe (CT500P310SSD801)", 2, [["Amazon.de", "https://www.amazon.de/dp/B0DC8K6KQD"]], "€99.99 each", "ok", "Checked 30 Oct"],
     ["12 V ≥ 5 A adapter, 5.5 × 2.5 mm", 1, [["Any reputable brand", ""]], "—", "nc", "Not checked"],
     ["Radxa 8420B heatsink with fan", 1, [["Radxa approved partners", "https://radxa.com/products/accessories/heatsink-8420b/"]], "—", "nc", "Not checked"],
@@ -164,12 +162,12 @@ const PARTS = {
   ],
 };
 const TOTAL = {
-  in: [["Board + import tax", "≈ ₹67,400", "$649 at an assumed ₹88/$ + ≈18% IGST"], ["2 SSDs + adapter + M.2 heatsinks", "≈ ₹28,500", "OnlySSD and Robu prices"], ["One build", "≈ ₹1.0–1.1 lakh", "≈ ₹96,000 known, plus shipping, SoC cooler, case and cables"]],
-  eu: [["Board", "$649", "plus import duties and VAT, paid by the buyer"], ["2 SSDs", "≈ €200", "Crucial P310 at Amazon.de"], ["One build", "≈ $870 + extras", "plus supply, cooler, case, cables and duties"]],
+  in: [["Board", "≈ ₹57,100", "$649 at an assumed ₹88/$"], ["2 SSDs + adapter + M.2 heatsinks", "≈ ₹28,500", "OnlySSD and Robu prices"], ["One build, parts", "≈ ₹86,000", "plus SoC cooler, case and cables"]],
+  eu: [["Board", "$649", "Arace"], ["2 SSDs", "≈ €200", "Crucial P310 at Amazon.de"], ["One build, parts", "≈ $870 + extras", "plus supply, cooler, case and cables"]],
 };
 const NOTE = {
-  in: "* Assumed ₹88 per US$; check the day's rate. The board has to be imported: Evelta (Mumbai) lists only an out-of-stock 8 GB Orion O6, and no Indian seller of the O6N 32 GB was found. Indian SSD prices are higher than in Europe, so the Indian build costs more overall.",
-  eu: "The European figures were the original plan. Import duties and VAT on the board are paid on delivery and were not checked.",
+  in: "Base part prices only; taxes, duties and shipping are left out until ordering in January. * Assumed ₹88 per US$. No Indian seller of the O6N 32 GB was found, so the board comes from Arace. The P310 costs more in India than in Europe, so buy the drives wherever they are cheapest.",
+  eu: "Base part prices only; taxes, duties and shipping are left out until ordering in January.",
 };
 const CHECKS = [
   "Both NVMe drives appear in lsblk",

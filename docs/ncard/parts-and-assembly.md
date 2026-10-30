@@ -4,6 +4,10 @@
 
 - Prices and stock change quickly; confirm before ordering.
 - **Nothing has been ordered.** The user places all orders (AGENTS.md).
+
+**Scope (user, 2026-10-30):** this is a paper plan. Prices are base part
+prices only; taxes, import duties and shipping are left out and will be
+settled when ordering in January 2027. Parts can be bought anywhere.
 - Board facts come from the Radxa Orion O6N Product Brief v1.6 (2026-06-17,
   1P): https://dl.radxa.com/orion/o6n/docs/radxa_orion_o6n_product_brief_en.pdf
 
@@ -45,21 +49,20 @@
 
 | Part | Where | Price seen |
 |---|---|---|
-| Orion O6N 32 GB | Arace (Radxa partner store): https://arace.tech/products/radxa-orion-o6n | **$649, in stock** (only the 32 GB / 5000–5500 MT/s variant; all others sold out). Import duties are paid by the buyer |
+| Orion O6N 32 GB | Arace (Radxa partner store): https://arace.tech/products/radxa-orion-o6n | **$649, in stock** (only the 32 GB / 5000–5500 MT/s variant; all others sold out) |
 | Crucial P310 500 GB | Amazon.de: https://www.amazon.de/dp/B0DC8K6KQD | €99.99 |
 | 8420B heatsink, O6N Clear Case | Radxa approved partners: https://radxa.com/products/accessories/heatsink-8420b/ and https://radxa.com/products/accessories/o6n-clear-case | not checked |
 | 12 V ≥ 5 A supply, M.2 heatsinks, cables | any reputable brand | not checked |
 
 ## Buying in India
 
-**The board has to be imported.** Evelta (Mumbai) lists only the Orion O6
-with 8 GB, and it is out of stock: https://evelta.com/radxa-orion-o6-open-source-arm-v9-motherboard/
-No Indian seller of the O6N 32 GB was found.
+**The board comes from Arace.** No Indian seller of the O6N 32 GB was
+found. Evelta (Mumbai) lists only the Orion O6 with 8 GB, and it is out of
+stock: https://evelta.com/radxa-orion-o6-open-source-arm-v9-motherboard/
 
 | Part | Where (India) | Price seen 2026-10-30 | Status |
 |---|---|---|---|
-| Orion O6N 32 GB | Import from Arace: https://arace.tech/products/radxa-orion-o6n. Ask support@arace.tech for the shipping cost and time to India | $649 + shipping | Checked: in stock; buyer pays duties |
-| India import tax on the board | Customs at delivery | **About 18% IGST** on board + freight if classified as a motherboard (HSN 8473 30 20, basic duty 0%). Courier clearance fees are extra | Secondary source; customs may classify it differently |
+| Orion O6N 32 GB | Arace: https://arace.tech/products/radxa-orion-o6n | $649 | Checked: in stock |
 | Crucial P310 500 GB (CT500P310SSD8) | OnlySSD: https://onlyssd.com/buy/crucial-500gb-p310-pcie-4-0-x4-m-2-internal-ssd-ct500p310ssd8/ | **₹13,143** | Checked: in stock |
 | Same drive, other stores | Flipkart: https://www.flipkart.com/crucial-p310-500-gb-all-one-pc-s-desktop-laptop-black-pcie-nvme-internal-solid-state-drive-ssd-ct500p310ssd8/p/itm29c59784a9b6a · MD Computers: https://mdcomputers.in/product/crucial-p310-500gb-nvme-ssd-ct500p310ssd8 · PrimeABGB: https://www.primeabgb.com/online-price-reviews-india/crucial-500gb-p310-pcie-4-0-x4-m-2-internal-ssd-ct500p310ssd8/ · Amazon.in: https://www.amazon.in/dp/B0DC8K6KQD | ₹9,408 / ₹9,730 (out of stock) / ₹12,499 / ₹14,919 | Seen in search results only; not confirmed on the pages |
 | Alternative: WD SN7100 500 GB (WDS500G4X0E) | PrimeABGB: https://www.primeabgb.com/online-price-reviews-india/western-digital-wd-black-sn7100-500gb-gen-4-nvme-m-2-internal-ssd-wds500g4x0e/ | ₹11,899 | Checked: out of stock |
@@ -68,25 +71,18 @@ No Indian seller of the O6N 32 GB was found.
 | 8420B heatsink, O6N Clear Case | Order with the board from Arace, or ask Radxa for an Indian partner | not checked | — |
 | USB-C 10 Gbps cable, Ethernet cable, USB stick | Amazon.in, Flipkart, local stores | not checked | — |
 
-**Rough India total (estimate):**
+**Parts total with Indian prices (estimate, before taxes and shipping):**
 
-- board ≈ ₹57,100 (assumed rate ₹88 per US$; check the day's rate);
-- import IGST ≈ ₹10,300;
+- board ≈ ₹57,100 (assumed rate ₹88 per US$);
 - 2 SSDs ₹26,286 (OnlySSD price);
 - adapter ₹1,199;
 - M.2 heatsinks ≈ ₹1,000.
 
-That comes to **about ₹96,000**, plus shipping from Arace, clearance fees,
-the SoC cooler, the case and cables (not checked), so roughly **₹1.0–1.1
-lakh**.
+That comes to **about ₹86,000**, plus the SoC cooler, the case and cables
+(not checked).
 
-That is more than the European build (about $870), mainly because:
-
-- Indian prices for the P310 are higher (₹13,143 vs €99.99);
-- IGST is added to the imported board.
-
-If someone travels from Europe, buying the SSDs there (€99.99 each) may be
-cheaper; compare at the day's exchange rate.
+The European parts total is about $870. The P310 costs more in India
+(₹13,143 vs €99.99), so the drives can be bought wherever they are cheapest.
 
 ## Assembly
 
@@ -136,9 +132,7 @@ Follow Radxa's own guides where linked; this is the order that fits our build.
 
 ## Before ordering
 
-- Confirm the 32 GB variant (the only one Arace has in stock), the shipping
-  cost and time to India, and the duty estimate.
+- Confirm the 32 GB variant (the only one Arace has in stock).
 - Confirm which case fits two SSDs with heatsinks, especially the underside
   slot.
-- Prefer a drive seller that shows stock and a GST invoice, so warranty claims
-  are possible.
+- Prefer a drive seller that shows stock, so delivery is not delayed.
