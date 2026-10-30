@@ -62,6 +62,7 @@ Product work streams ([ADR 0016](docs/decisions/0016-hardware-strategy-own-board
 - `Moexa_OS/`: minimal headless Linux image tuned for inference.
 - `Moexa_Engine/`: the expert-streaming engine (C++; expert cache and SSD layout so far).
 - `Moexa_Kernels/`: memory-efficiency measurement and tuned kernels.
+- `Moexa_CLI/`: the `moexa` plug-and-use command for laptops ([ADR 0017](docs/decisions/0017-plug-and-use-cli.md)).
 - `Moexa_Board/`: v2 motherboard requirements (our own board around a bought SoC).
 - `Moexa_Chip/`: long-term accelerator silicon (not started, by decision).
 

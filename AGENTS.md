@@ -34,5 +34,5 @@ The P8S DRAM-free DIMM work below is retained as reference; its no-DRAM rule app
 Execute the Moexa One release plan (docs/ncard/release-plan-q1-2027.md) from the 15 November 2026 start:
 measure GPT-OSS-120B routing, build the expert-offload engine, then bring up the Orion O6N board.
 Product code lives in the Moexa_* folders (ADR 0016): Moexa_OS, Moexa_Engine, Moexa_Kernels,
-Moexa_Board (v2), Moexa_Chip (long term, not started).
+Moexa_Board (v2), Moexa_Chip (long term, not started), Moexa_CLI (plug-and-use laptop command, ADR 0017).
 (Earlier tasks, the chip survey and the P8S NVM-1 trace simulator, are complete.)

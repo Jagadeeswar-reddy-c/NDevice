@@ -33,6 +33,7 @@ Those move to v2.
 | **Developer Edition hardware (spec + build guide)** | Orion O6N 32 GB, 2 × 500 GB PCIe 4.0 NVMe (striped, 1 TB), case, cooling, 12 V supply. About $870 in parts at 2026-10-30 prices plus PSU and case |
 | **Moexa software 1.0** | Expert-offload engine (DRAM LRU cache, direct striped NVMe reads), router-based prefetch, EAGLE-3 speculative decoding, 8-bit KV cache, tuned Arm kernels |
 | **Moexa OS** | Minimal headless Debian 13 arm64 image: no desktop, no swap, inference tuning at boot, read-only root with A/B updates (phase 2). Target ≤ 400 MB idle RAM (`Moexa_OS/`, ADR 0016) |
+| **`moexa` command** | Plug and use, as on DGX Spark but over one USB-C cable with no setup: `moexa status`, `models`, `run`, `chat`, `url` (`Moexa_CLI/`, ADR 0017) |
 | **Laptop link** | USB-C device mode (USB network), so any laptop works without drivers; Ethernet fallback |
 | **API and apps** | OpenAI-compatible server (works with existing chat apps and coding tools), model manager, OS image with updates |
 | **Models** | GPT-OSS-120B (headline, offloaded) and GPT-OSS-20B (fits in DRAM) |
