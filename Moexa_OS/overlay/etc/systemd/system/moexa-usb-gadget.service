@@ -1,0 +1,12 @@
+[Unit]
+Description=Moexa USB-C network gadget (laptop link)
+After=sys-kernel-config.mount
+Before=systemd-networkd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/moexa-usb-gadget
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

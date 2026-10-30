@@ -7,10 +7,15 @@ systemd-sysv
 udev
 dbus
 
-# Networking for the laptop link (Ethernet now; USB gadget NCM later)
+# Networking for the laptop link: USB NCM gadget (configfs), networkd DHCP server, mDNS
 systemd-resolved
 iproute2
 ca-certificates
+kmod
+
+# Device agent (/moexa/status and API front door). The full python3 package: the
+# python3-minimal variant lacks http.server, json and urllib. Port to C++ if RAM matters.
+python3
 
 # Storage: NVMe management and the striped model partition
 nvme-cli

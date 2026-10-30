@@ -61,9 +61,32 @@ class MoexaOsTests(unittest.TestCase):
             self.skipTest("no POSIX shell on this host")
         for script in (OS_DIR / "build/mkrootfs.sh", OS_DIR / "build/boot-check.sh",
                        OS_DIR / "build/install-overlay.sh",
-                       OVERLAY / "usr/local/sbin/moexa-tune"):
+                       OVERLAY / "usr/local/sbin/moexa-tune", OVERLAY / "usr/local/sbin/moexa-usb-gadget"):
             self.assertTrue(script.read_text(encoding="utf-8").startswith("#!/bin/sh\n"))
             subprocess.run([sh, "-n", str(script)], check=True)
+
+    def test_every_overlay_service_runs_a_file_in_the_image(self):
+        # moexa-engine.service runs a binary built later in Moexa_Engine; all others ship here.
+        for unit in (OVERLAY / "etc/systemd/system").glob("moexa-*.service"):
+            if unit.name == "moexa-engine.service":
+                continue
+            (exec_line,) = unit_values(unit, "ExecStart")
+            files = [part for part in exec_line.split() if part.startswith("/usr/local/")]
+            self.assertTrue(files, unit.name)
+            for path in files:
+                self.assertTrue((OVERLAY / path.lstrip("/")).is_file(), f"{unit.name}: {path}")
+        build = (OS_DIR / "build/mkrootfs.sh").read_text(encoding="utf-8")
+        for name in ("moexa-tune", "moexa-usb-gadget", "moexa-agent"):
+            self.assertIn(f"{name}.service", build)
+
+    def test_usb_link_gives_fixed_address_and_dhcp_without_hijacking_the_laptop(self):
+        net = (OVERLAY / "etc/systemd/network/10-moexa-usb.network").read_text(encoding="utf-8")
+        self.assertIn("Address=10.77.0.1/24", net)
+        self.assertIn("DHCPServer=yes", net)
+        # No router or DNS offered: the laptop's internet connection is untouched.
+        self.assertIn("EmitRouter=no", net)
+        self.assertIn("EmitDNS=no", net)
+        self.assertEqual((OVERLAY / "etc/hostname").read_text(encoding="utf-8").strip(), "moexa")
 
     def test_image_files_use_unix_line_endings(self):
         # A carriage return breaks shell scripts and config files on Linux

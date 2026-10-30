@@ -12,7 +12,7 @@ cd "$src"
 find . -mindepth 1 -type d | while IFS= read -r d; do
   install -d -m 0755 -o 0 -g 0 "$dst/$d"
 done
-find . -type f | while IFS= read -r f; do
+find . -type f ! -path '*/__pycache__/*' | while IFS= read -r f; do
   install -m 0644 -o 0 -g 0 "$f" "$dst/$f"
 done
-chmod 0755 "$dst/usr/local/sbin/moexa-tune"
+chmod 0755 "$dst/usr/local/sbin/moexa-tune" "$dst/usr/local/sbin/moexa-usb-gadget"

@@ -81,7 +81,7 @@ class CliTests(unittest.TestCase):
         code, out = self.run_cli("status")
         self.assertEqual(code, 0)
         self.assertIn("health   ok", out)
-        self.assertIn("model    gpt-oss-120b", out)
+        self.assertRegex(out, r"model +gpt-oss-120b")
         MockDevice.with_status = False
         code, out = self.run_cli("status")
         self.assertEqual(code, 0)

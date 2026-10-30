@@ -1,0 +1,19 @@
+[Unit]
+Description=Moexa device agent (single API endpoint and /moexa/status)
+After=network-online.target moexa-engine.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# The engine listens on 127.0.0.1:8081 only; the agent is the laptop's front door on port 8080.
+ExecStart=/usr/bin/python3 /usr/local/lib/moexa/moexa_agent.py --listen 0.0.0.0:8080 --engine 127.0.0.1:8081
+User=moexa
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

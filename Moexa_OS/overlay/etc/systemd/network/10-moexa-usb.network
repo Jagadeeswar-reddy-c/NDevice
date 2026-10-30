@@ -1,0 +1,18 @@
+# USB-C laptop link (ADR 0017): the device is always 10.77.0.1 and hands the
+# laptop an address, so no setup is needed on either side.
+[Match]
+Name=usb0
+
+[Network]
+Address=10.77.0.1/24
+DHCPServer=yes
+MulticastDNS=yes
+LinkLocalAddressing=no
+
+[DHCPServer]
+PoolOffset=10
+PoolSize=20
+# The link is only for Moexa: no default route or DNS server is offered,
+# so the laptop keeps using its own internet connection.
+EmitRouter=no
+EmitDNS=no

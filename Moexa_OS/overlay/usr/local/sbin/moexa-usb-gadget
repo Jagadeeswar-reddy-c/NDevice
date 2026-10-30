@@ -1,0 +1,35 @@
+#!/bin/sh
+# Expose Moexa to the laptop as a USB network adapter (USB NCM gadget, ADR 0017).
+#
+# Uses the Linux USB gadget configfs interface. Needs a USB controller in
+# device mode: on the CIX P1 this depends on the device-mode patches posted in
+# Sept 2026 (untested). The resulting usb0 interface is configured by
+# systemd-networkd (10-moexa-usb.network): 10.77.0.1/24 with a DHCP server.
+set -eu
+
+g=/sys/kernel/config/usb_gadget/moexa
+modprobe libcomposite 2>/dev/null || true
+[ -d /sys/kernel/config/usb_gadget ] || { echo "moexa-usb-gadget: configfs gadget support missing"; exit 1; }
+
+udc=$(ls /sys/class/udc 2>/dev/null | head -n 1)
+[ -n "$udc" ] || { echo "moexa-usb-gadget: no USB device controller (UDC) found"; exit 1; }
+
+if [ ! -d "$g" ]; then
+  mkdir -p "$g"
+  # Linux Foundation test IDs (0x1d6b/0x0104, multifunction composite gadget).
+  # A product needs its own USB vendor ID (release plan: not needed for the developer edition).
+  echo 0x1d6b > "$g/idVendor"
+  echo 0x0104 > "$g/idProduct"
+  mkdir -p "$g/strings/0x409"
+  echo "P8S" > "$g/strings/0x409/manufacturer"
+  echo "Moexa One" > "$g/strings/0x409/product"
+  serial=$(cat /etc/machine-id 2>/dev/null | cut -c1-16)
+  echo "${serial:-0000000000000000}" > "$g/strings/0x409/serialnumber"
+  mkdir -p "$g/configs/c.1/strings/0x409"
+  echo "Moexa network" > "$g/configs/c.1/strings/0x409/configuration"
+  mkdir -p "$g/functions/ncm.usb0"
+  ln -s "$g/functions/ncm.usb0" "$g/configs/c.1/"
+fi
+
+echo "$udc" > "$g/UDC"
+echo "moexa-usb-gadget: NCM gadget bound to $udc"

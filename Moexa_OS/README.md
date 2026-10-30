@@ -42,9 +42,40 @@ Moexa_OS/
     etc/systemd/system/moexa-tune.service
     etc/systemd/system/moexa-engine.service
     etc/systemd/journald.conf.d/90-moexa.conf
+    etc/systemd/system/moexa-agent.service       API front door on port 8080
+    etc/systemd/system/moexa-usb-gadget.service  USB-C network gadget
+    etc/systemd/network/10-moexa-usb.network     10.77.0.1/24, DHCP server, mDNS
+    etc/systemd/resolved.conf.d/90-moexa.conf    moexa.local
+    etc/hostname                                 moexa
+    usr/local/lib/moexa/moexa_agent.py           /moexa/status + forwarding to the engine
+    usr/local/sbin/moexa-usb-gadget              configfs NCM gadget setup
     usr/local/sbin/moexa-tune
   tests/              host-side checks (run from the repo root with the test suite)
 ```
+
+## Plug and use (ADR 0017)
+
+- **`moexa-usb-gadget`:** at boot, the USB-C port becomes a USB network
+  adapter (NCM) through the Linux configfs gadget interface.
+- **`systemd-networkd`:** gives the device the fixed address `10.77.0.1`
+  and runs a DHCP server for the laptop. It offers no router or DNS, so the
+  laptop's own internet connection is untouched.
+- **mDNS:** systemd-resolved announces `moexa.local`.
+- **`moexa-agent` on port 8080:** the single address the laptop talks to.
+  It answers `/moexa/status` (model, memory, SSDs, temperature, uptime, read
+  from `/proc` and `/sys`) and forwards the OpenAI-compatible API to the
+  engine on `127.0.0.1:8081`, streaming unchanged.
+
+**Tested on the host PC (2026-10-30):**
+
+- **Live chain:** `moexa status` and `moexa run` ran through the agent to
+  llama-server with GPT-OSS-20B. The answer streamed, and status showed the
+  model and uptime.
+- **Unit tests:** 5 agent tests with a mock engine (streaming, error
+  forwarding, engine down → 502) and readers checked on Linux-format fixture
+  files.
+- **Not yet tested:** the USB gadget and networkd parts need the board, with
+  CIX USB device mode.
 
 ## Runtime tuning (applied by `moexa-tune` at boot)
 

@@ -111,9 +111,9 @@ def cmd_status(url: str, out) -> int:
     except DeviceError:
         out.write("details  not available (device status service not running)\n")
         return 0
-    for key in ("model", "memory_gb", "ssd", "temperature_c", "decode_tok_s"):
+    for key in ("model", "memory_gb", "memory_available_gb", "ssd", "temperature_c", "decode_tok_s", "uptime_s"):
         if key in status:
-            out.write(f"{key:<8} {status[key]}\n")
+            out.write(f"{key:<20} {status[key]}\n")
     return 0
 
 

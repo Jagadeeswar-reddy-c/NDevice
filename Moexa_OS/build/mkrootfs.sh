@@ -21,7 +21,7 @@ mmdebstrap \
   --customize-hook='chroot "$1" useradd --system --home-dir /var/lib/moexa --shell /usr/sbin/nologin moexa' \
   --customize-hook='install -d -o 0 -g 0 -m 0755 "$1/opt/moexa/bin" "$1/etc/moexa"' \
   --customize-hook='chroot "$1" install -d -o moexa -g moexa -m 0750 /var/lib/moexa' \
-  --customize-hook='chroot "$1" systemctl enable moexa-tune.service' \
+  --customize-hook='chroot "$1" systemctl enable moexa-tune.service moexa-usb-gadget.service moexa-agent.service systemd-networkd.service systemd-resolved.service' \
   --customize-hook='chroot "$1" systemctl disable ssh.service || true' \
   trixie "$out" http://deb.debian.org/debian
 
