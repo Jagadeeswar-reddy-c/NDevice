@@ -1,0 +1,1283 @@
+{
+ "sheet": 38,
+ "title": "+3.3V LDO / SoC LDOs",
+ "source": "Radxa Orion O6N schematic v1.11 sheet 38",
+ "method": "Moexa_Board/tools/o6n_netlist.py (vector geometry + text positions); reviewed against the rendered sheet",
+ "parts": [
+  {
+   "ref": "C582",
+   "value": "10NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDA_OSC_S5"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N007"
+    }
+   ]
+  },
+  {
+   "ref": "C583",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_DS5"
+    }
+   ]
+  },
+  {
+   "ref": "C584",
+   "value": "4.7UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDA_OSC_S5"
+    }
+   ]
+  },
+  {
+   "ref": "C585",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDA_OSC_S5"
+    }
+   ]
+  },
+  {
+   "ref": "C586",
+   "value": "NC",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N003"
+    }
+   ]
+  },
+  {
+   "ref": "C587",
+   "value": "10NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12_S5"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N013"
+    }
+   ]
+  },
+  {
+   "ref": "C588",
+   "value": "4.7UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12_S5"
+    }
+   ]
+  },
+  {
+   "ref": "C589",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12_S5"
+    }
+   ]
+  },
+  {
+   "ref": "C590",
+   "value": "10NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N001"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO15"
+    }
+   ]
+  },
+  {
+   "ref": "C591",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_DS5"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C592",
+   "value": "4.7UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO15"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C593",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO15"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C594",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N015"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C691",
+   "value": "",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N010"
+    }
+   ]
+  },
+  {
+   "ref": "C781",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_DS5"
+    }
+   ]
+  },
+  {
+   "ref": "C1499",
+   "value": "4.7UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDA_OSC"
+    }
+   ]
+  },
+  {
+   "ref": "C1500",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDA_OSC"
+    }
+   ]
+  },
+  {
+   "ref": "C1503",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N002"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDA_OSC_S5"
+    }
+   ]
+  },
+  {
+   "ref": "C1672",
+   "value": "NC",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N005"
+    }
+   ]
+  },
+  {
+   "ref": "C1678",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12_S5_PG_L"
+    }
+   ]
+  },
+  {
+   "ref": "C1679",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO15_PG_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C1681",
+   "value": "10NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N014"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+0.75V_AVDD_DP"
+    }
+   ]
+  },
+  {
+   "ref": "C1682",
+   "value": "4.7UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+0.75V_AVDD_DP"
+    }
+   ]
+  },
+  {
+   "ref": "C1683",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+0.75V_AVDD_DP"
+    }
+   ]
+  },
+  {
+   "ref": "C1684",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "C1701",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12_S5"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N009"
+    }
+   ]
+  },
+  {
+   "ref": "C1702",
+   "value": "4.7UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C1703",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "Q39",
+   "value": "FDV301N",
+   "pins": [
+    {
+     "number": "3",
+     "name": null,
+     "net": "PG_SOC_S0_RAIL"
+    },
+    {
+     "number": "2",
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "Q40",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": "3",
+     "name": null,
+     "net": "N016"
+    },
+    {
+     "number": "1",
+     "name": null,
+     "net": "N010"
+    },
+    {
+     "number": "2",
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "Q193",
+   "value": "",
+   "pins": [
+    {
+     "number": "2",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "1",
+     "name": null,
+     "net": "+VDDIO12_S5_PG_L"
+    },
+    {
+     "number": "3",
+     "name": null,
+     "net": "N006"
+    }
+   ]
+  },
+  {
+   "ref": "Q194",
+   "value": "FDV301N",
+   "pins": [
+    {
+     "number": "2",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": null,
+     "net": "+1.2V_ALW_PWRGD"
+    }
+   ]
+  },
+  {
+   "ref": "Q197",
+   "value": "",
+   "pins": [
+    {
+     "number": "2",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": null,
+     "net": "N011"
+    },
+    {
+     "number": "1",
+     "name": null,
+     "net": "+VDDIO15_PG_L"
+    }
+   ]
+  },
+  {
+   "ref": "Q3302",
+   "value": "",
+   "pins": [
+    {
+     "number": "2",
+     "name": null,
+     "net": "+VDDA_OSC_S5"
+    },
+    {
+     "number": "3",
+     "name": null,
+     "net": "+VDDA_OSC"
+    },
+    {
+     "number": "1",
+     "name": null,
+     "net": "N002"
+    }
+   ]
+  },
+  {
+   "ref": "Q3303",
+   "value": "FDV301N",
+   "pins": [
+    {
+     "number": "2",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": null,
+     "net": "VDDA_OSC_GATE_L"
+    }
+   ]
+  },
+  {
+   "ref": "Q3304",
+   "value": "",
+   "pins": [
+    {
+     "number": "3",
+     "name": null,
+     "net": "+VDDIO12"
+    },
+    {
+     "number": "2",
+     "name": null,
+     "net": "+VDDIO12_S5"
+    },
+    {
+     "number": "1",
+     "name": null,
+     "net": "N009"
+    }
+   ]
+  },
+  {
+   "ref": "Q3305",
+   "value": "FDV301N",
+   "pins": [
+    {
+     "number": "2",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": null,
+     "net": "VDDIO12_GATE_L"
+    }
+   ]
+  },
+  {
+   "ref": "Q3317",
+   "value": "FDV301N",
+   "pins": [
+    {
+     "number": "2",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": null,
+     "net": "PG_SOC_S0_RAIL"
+    }
+   ]
+  },
+  {
+   "ref": "R374",
+   "value": "24.9K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N007"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDA_OSC_S5"
+    }
+   ]
+  },
+  {
+   "ref": "R375",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N003"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SYS_ALW_PWR_EN"
+    }
+   ]
+  },
+  {
+   "ref": "R377",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12_S5"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N013"
+    }
+   ]
+  },
+  {
+   "ref": "R378",
+   "value": "20K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N013"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R379",
+   "value": "17.4K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N001"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO15"
+    }
+   ]
+  },
+  {
+   "ref": "R380",
+   "value": "20K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N007"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R381",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N015"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "R382",
+   "value": "20K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N001"
+    }
+   ]
+  },
+  {
+   "ref": "R446",
+   "value": "27K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N014"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R485",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N016"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "R486",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N010"
+    }
+   ]
+  },
+  {
+   "ref": "R487",
+   "value": "20K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N010"
+    }
+   ]
+  },
+  {
+   "ref": "R2419",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_DS5"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N006"
+    }
+   ]
+  },
+  {
+   "ref": "R2422",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12_S5_PG_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R2423",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12_S5"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12_S5_PG_L"
+    }
+   ]
+  },
+  {
+   "ref": "R2424",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N011"
+    }
+   ]
+  },
+  {
+   "ref": "R2427",
+   "value": "20K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO15_PG_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R2459",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO15"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO15_PG_L"
+    }
+   ]
+  },
+  {
+   "ref": "R2462",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N002"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDDA_OSC_GATE_L"
+    }
+   ]
+  },
+  {
+   "ref": "R2463",
+   "value": "1M 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDDA_OSC_GATE_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDA_OSC_S5"
+    }
+   ]
+  },
+  {
+   "ref": "R2812",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "S0_RAIL_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDA_OSC_EN"
+    }
+   ]
+  },
+  {
+   "ref": "R2853",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N014"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+0.75V_AVDD_DP"
+    }
+   ]
+  },
+  {
+   "ref": "R2858",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+0.75V_AVDD_DP_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N005"
+    }
+   ]
+  },
+  {
+   "ref": "R2937",
+   "value": "1M 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDA_OSC_EN"
+    }
+   ]
+  },
+  {
+   "ref": "R2939",
+   "value": "1M 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDDIO12_GATE_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12_S5"
+    }
+   ]
+  },
+  {
+   "ref": "R2940",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDDIO12_GATE_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N009"
+    }
+   ]
+  },
+  {
+   "ref": "R2942",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "S0_RAIL_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12_EN"
+    }
+   ]
+  },
+  {
+   "ref": "R2943",
+   "value": "1M 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+VDDIO12_EN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "U26",
+   "value": "ETA5060V0DBI",
+   "pins": [
+    {
+     "number": "7",
+     "name": "IN1",
+     "net": "+3.3V_DS5"
+    },
+    {
+     "number": "3",
+     "name": "NC",
+     "net": "N012"
+    },
+    {
+     "number": "6",
+     "name": "EN",
+     "net": "N003"
+    },
+    {
+     "number": "8",
+     "name": "IN2",
+     "net": "+3.3V_DS5"
+    },
+    {
+     "number": "4",
+     "name": "FB",
+     "net": "N007"
+    },
+    {
+     "number": "1",
+     "name": "OUT1",
+     "net": "+VDDA_OSC_S5"
+    },
+    {
+     "number": "5",
+     "name": "GND",
+     "net": "GND"
+    },
+    {
+     "number": "2",
+     "name": "OUT2",
+     "net": "+VDDA_OSC_S5"
+    },
+    {
+     "number": "9",
+     "name": "E",
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "U27",
+   "value": "ETA5060V0DBI",
+   "pins": [
+    {
+     "number": "7",
+     "name": "IN1",
+     "net": "+3.3V_DS5"
+    },
+    {
+     "number": "3",
+     "name": "NC",
+     "net": "N004"
+    },
+    {
+     "number": "6",
+     "name": "EN",
+     "net": "N015"
+    },
+    {
+     "number": "8",
+     "name": "IN2",
+     "net": "+3.3V_DS5"
+    },
+    {
+     "number": "4",
+     "name": "FB",
+     "net": "N013"
+    },
+    {
+     "number": "1",
+     "name": "OUT1",
+     "net": "+VDDIO12_S5"
+    },
+    {
+     "number": "5",
+     "name": "GND",
+     "net": "GND"
+    },
+    {
+     "number": "2",
+     "name": "OUT2",
+     "net": "+VDDIO12_S5"
+    },
+    {
+     "number": "9",
+     "name": "E",
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "U28",
+   "value": "ETA5060V0DBI",
+   "pins": [
+    {
+     "number": "9",
+     "name": "E",
+     "net": "GND"
+    },
+    {
+     "number": "7",
+     "name": "IN1",
+     "net": "+3.3V_DS5"
+    },
+    {
+     "number": "3",
+     "name": "NC",
+     "net": "N008"
+    },
+    {
+     "number": "6",
+     "name": "EN",
+     "net": "+1.5V_RUN_PWREN"
+    },
+    {
+     "number": "8",
+     "name": "IN2",
+     "net": "+3.3V_DS5"
+    },
+    {
+     "number": "4",
+     "name": "FB",
+     "net": "N001"
+    },
+    {
+     "number": "1",
+     "name": "OUT1",
+     "net": "+VDDIO15"
+    },
+    {
+     "number": "5",
+     "name": "GND",
+     "net": "GND"
+    },
+    {
+     "number": "2",
+     "name": "OUT2",
+     "net": "+VDDIO15"
+    }
+   ]
+  },
+  {
+   "ref": "U1621",
+   "value": "TPS74601PBDRVR",
+   "pins": [
+    {
+     "number": "1",
+     "name": "VOUT",
+     "net": "+0.75V_AVDD_DP"
+    },
+    {
+     "number": "5",
+     "name": "PG",
+     "net": "PG_SOC_S0_RAIL"
+    },
+    {
+     "number": "2",
+     "name": "FB",
+     "net": "N014"
+    },
+    {
+     "number": "6",
+     "name": "IN",
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": "3",
+     "name": "G",
+     "net": "GND"
+    },
+    {
+     "number": "4",
+     "name": "EN",
+     "net": "N005"
+    },
+    {
+     "number": "7",
+     "name": "P",
+     "net": "GND"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,674 @@
+{
+ "sheet": 33,
+ "title": "Power sequence",
+ "source": "Radxa Orion O6N schematic v1.11 sheet 33",
+ "method": "Moexa_Board/tools/o6n_netlist.py (vector geometry + text positions); reviewed against the rendered sheet",
+ "parts": [
+  {
+   "ref": "C25",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_DS5_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C271",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.5V_RUN_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C676",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "RSM_RST_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C677",
+   "value": "10NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PWR_GD"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C1196",
+   "value": "470NF 6.3V(NC)",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC_EN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C1199",
+   "value": "NC",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "S0_RAIL_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C1207",
+   "value": "10NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SYS_S0_PG"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C1537",
+   "value": "100NF 25V/NC",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N002"
+    }
+   ]
+  },
+  {
+   "ref": "D14",
+   "value": "RB751V40",
+   "pins": [
+    {
+     "number": "A",
+     "name": null,
+     "net": "PWR_GD"
+    },
+    {
+     "number": "K",
+     "name": null,
+     "net": "SOC_SLP_S3_L"
+    }
+   ]
+  },
+  {
+   "ref": "D127",
+   "value": "RB751V40",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "SYS_S3_PG"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "SYS_S0_PWREN"
+    }
+   ]
+  },
+  {
+   "ref": "D132",
+   "value": "RB751V40",
+   "pins": [
+    {
+     "number": "A",
+     "name": null,
+     "net": "S0_RAIL_PWREN"
+    },
+    {
+     "number": "K",
+     "name": null,
+     "net": "SYS_S0_PWREN"
+    }
+   ]
+  },
+  {
+   "ref": "D186",
+   "value": "NC",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "N003"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "PMIC_EN"
+    }
+   ]
+  },
+  {
+   "ref": "Q103",
+   "value": "",
+   "pins": [
+    {
+     "number": "1",
+     "name": null,
+     "net": "VDD_DDRPHY_GATE"
+    },
+    {
+     "number": "3",
+     "name": null,
+     "net": "DDR_S3_PWREN"
+    },
+    {
+     "number": "2",
+     "name": null,
+     "net": "N002"
+    }
+   ]
+  },
+  {
+   "ref": "Q3400B",
+   "value": "BSS138BKS",
+   "pins": [
+    {
+     "number": "6",
+     "name": null,
+     "net": "PWR_GD"
+    },
+    {
+     "number": "1",
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": "2",
+     "name": null,
+     "net": "N001"
+    }
+   ]
+  },
+  {
+   "ref": "R27",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.2V_ALW_PWRGD"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "RSM_RST_L"
+    }
+   ]
+  },
+  {
+   "ref": "R31",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PWR_GD"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "R184",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "P3V3_DS5_PG"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SYS_ALW_PWR_EN"
+    }
+   ]
+  },
+  {
+   "ref": "R197",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+0.75V_ALW_+VDDA_OSC_S5_PWRGD"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SYS_1.8V_S5_PWREN"
+    }
+   ]
+  },
+  {
+   "ref": "R198",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW_PWRGD"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_ALW_PWREN"
+    }
+   ]
+  },
+  {
+   "ref": "R199",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+0.75V_DDRPHY_S0_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_SLP_S3_L"
+    }
+   ]
+  },
+  {
+   "ref": "R253",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PNB705_PG"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SYS_S3_PG"
+    }
+   ]
+  },
+  {
+   "ref": "R451",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "DDR_S3_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_SLP_S5_L"
+    }
+   ]
+  },
+  {
+   "ref": "R452",
+   "value": "0R 1%(NC)",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+0.75V_DDRPHY_S0_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SYS_S0_PWREN"
+    }
+   ]
+  },
+  {
+   "ref": "R453",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+0.75V_DDR_PG"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SYS_S0_PG"
+    }
+   ]
+  },
+  {
+   "ref": "R1480",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PG_PMIC"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.5V_RUN_PWREN"
+    }
+   ]
+  },
+  {
+   "ref": "R1544",
+   "value": "300K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+12V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_DS5_PWREN"
+    }
+   ]
+  },
+  {
+   "ref": "R1545",
+   "value": "1K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SOC_SLP_S3_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SYS_S0_PWREN"
+    }
+   ]
+  },
+  {
+   "ref": "R1549",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_DS5_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R1553",
+   "value": "1M 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SYS_S0_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R1555",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+0.86V_RUN_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SYS_S0_PWREN"
+    }
+   ]
+  },
+  {
+   "ref": "R1565",
+   "value": "20K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SYS_S0_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "S0_RAIL_PWREN"
+    }
+   ]
+  },
+  {
+   "ref": "R1573",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SYS_S0_PG"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_RUN"
+    }
+   ]
+  },
+  {
+   "ref": "R1577",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC0_S0_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC_EN"
+    }
+   ]
+  },
+  {
+   "ref": "R1578",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC1_S0_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC_EN"
+    }
+   ]
+  },
+  {
+   "ref": "R2401",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+0.75V_AVDD_DP_PWREN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC_EN"
+    }
+   ]
+  },
+  {
+   "ref": "R2579",
+   "value": "10K 1%/NC",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "DDR_S3_PWREN"
+    }
+   ]
+  },
+  {
+   "ref": "R2580",
+   "value": "1K 1%/NC",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+0.75V_DDR_PG"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N002"
+    }
+   ]
+  },
+  {
+   "ref": "R3024",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PG_SOC_S0_RAIL"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SYS_S0_PG"
+    }
+   ]
+  },
+  {
+   "ref": "R3144",
+   "value": "200K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N001"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_DS5"
+    }
+   ]
+  },
+  {
+   "ref": "R4071",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC_EN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+0.86V_RUN_PWRGD"
+    }
+   ]
+  },
+  {
+   "ref": "R96424",
+   "value": "NC",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N003"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  }
+ ]
+}

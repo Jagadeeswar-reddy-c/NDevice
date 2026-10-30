@@ -1,0 +1,531 @@
+{
+ "sheet": 37,
+ "title": "+1.8V_ALW",
+ "source": "Radxa Orion O6N schematic v1.11 sheet 37",
+ "method": "Moexa_Board/tools/o6n_netlist.py (vector geometry + text positions); reviewed against the rendered sheet",
+ "parts": [
+  {
+   "ref": "C363",
+   "value": "220PF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N004"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N005"
+    }
+   ]
+  },
+  {
+   "ref": "C364",
+   "value": "2.2UF 10V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N001"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C710",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N002"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N008"
+    }
+   ]
+  },
+  {
+   "ref": "C712",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+12V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C713",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+12V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C714",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+12V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C715",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C716",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C717",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C718",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C719",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C720",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C721",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C722",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C724",
+   "value": "1UF 10V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N006"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "L16",
+   "value": "1UH 5.0A",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N002"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "R99",
+   "value": "NC/100K",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+12V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N003"
+    }
+   ]
+  },
+  {
+   "ref": "R101",
+   "value": "NC/100K",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N003"
+    }
+   ]
+  },
+  {
+   "ref": "R141",
+   "value": "1K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N005"
+    }
+   ]
+  },
+  {
+   "ref": "R146",
+   "value": "0R 1%/NC",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N009"
+    }
+   ]
+  },
+  {
+   "ref": "R200",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW_PWRGD"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "R454",
+   "value": "0R 1%(NC)",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_DS5"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N007"
+    }
+   ]
+  },
+  {
+   "ref": "R455",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N007"
+    }
+   ]
+  },
+  {
+   "ref": "R456",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N006"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_DS5"
+    }
+   ]
+  },
+  {
+   "ref": "R1047",
+   "value": "49.9K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N004"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    }
+   ]
+  },
+  {
+   "ref": "R1048",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N003"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SYS_1.8V_S5_PWREN"
+    }
+   ]
+  },
+  {
+   "ref": "R1055",
+   "value": "24.9K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N004"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "U73",
+   "value": "SY83088ARHC",
+   "pins": [
+    {
+     "number": "1",
+     "name": "T",
+     "net": "N008"
+    },
+    {
+     "number": "2",
+     "name": "VIN1",
+     "net": "+12V_RUN"
+    },
+    {
+     "number": "3",
+     "name": "VIN2",
+     "net": "+12V_RUN"
+    },
+    {
+     "number": "4",
+     "name": "VIN3",
+     "net": "+12V_RUN"
+    },
+    {
+     "number": "5",
+     "name": "SW1",
+     "net": "N002"
+    },
+    {
+     "number": "15",
+     "name": "SW2",
+     "net": "N002"
+    },
+    {
+     "number": "16",
+     "name": "SW",
+     "net": "N002"
+    },
+    {
+     "number": "11",
+     "name": "FB",
+     "net": "N004"
+    },
+    {
+     "number": "7",
+     "name": "PG",
+     "net": "+1.8V_ALW_PWRGD"
+    },
+    {
+     "number": "12",
+     "name": "BYP",
+     "net": "N006"
+    },
+    {
+     "number": "13",
+     "name": "VCC",
+     "net": "N001"
+    },
+    {
+     "number": "10",
+     "name": "ILMT",
+     "net": "N009"
+    },
+    {
+     "number": "9",
+     "name": "EN",
+     "net": "N003"
+    },
+    {
+     "number": "8",
+     "name": "NC",
+     "net": "N007"
+    },
+    {
+     "number": "6",
+     "name": "G",
+     "net": "GND"
+    },
+    {
+     "number": "14",
+     "name": "G",
+     "net": "GND"
+    },
+    {
+     "number": "17",
+     "name": "G",
+     "net": "GND"
+    }
+   ]
+  }
+ ]
+}

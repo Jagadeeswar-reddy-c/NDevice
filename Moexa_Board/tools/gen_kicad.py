@@ -36,6 +36,13 @@ MEM_BALLS_CSV = BOARD / "data" / "cix_p1_lpddr5_balls.csv"
 DRAM_BALLOUT_CSV = BOARD / "data" / "lpddr5_315_ballout.csv"
 DRAM_WIRING_CSV = BOARD / "data" / "o6n_lpddr5_wiring.csv"
 PROJECT = "moexa_board"
+# Board rules (targets for an HDI 10-layer board, to confirm with the PCB maker): the TPS25730D WQFN has
+# 0.4 mm pitch and 0.2 mm thermal vias; the LPDDR5 and P1 BGAs will need at least this.
+BOARD_RULES = {"min_clearance": 0.1, "min_track_width": 0.1, "min_through_hole_diameter": 0.2,
+               "min_via_diameter": 0.4, "min_hole_clearance": 0.2, "min_hole_to_hole": 0.2,
+               "min_copper_edge_clearance": 0.25}
+NETCLASS_DEFAULT = {"name": "Default", "clearance": 0.1, "track_width": 0.1, "via_diameter": 0.4,
+                    "via_drill": 0.2, "microvia_diameter": 0.3, "microvia_drill": 0.1}
 DEFAULT_SHARE = Path("C:/Program Files/KiCad/10.0/share/kicad")
 NS = uuid.UUID("6f1c2b1e-5a8e-4c1e-9d55-6d6f65786101")
 
@@ -319,8 +326,10 @@ class Sheet:
     def no_connect(self, x, y):
         self.items.append(f"(no_connect (at {num(x)} {num(y)}) (uuid {q(self.uid('nc', x, y))}))")
 
-    def place(self, lib_id, x, y, ref, value, footprint=None, unit=1, dnp=False):
+    def place(self, lib_id, x, y, ref, value, footprint=None, unit=1, dnp=False, fields=None):
         """Place one unit of a symbol (rotation 0); return {pin number: (x, y, label angle)}."""
+        extra = "".join(f"  (property {q(k)} {q(v)} (at {num(x)} {num(y)} 0) {FONT_HIDE})\n"
+                        for k, v in (fields or {}).items())
         sym = self.d.symbol(lib_id)
         self.used[lib_id] = sym
         footprint = footprint if footprint is not None else FOOTPRINTS.get(lib_id, "")
@@ -344,6 +353,7 @@ class Sheet:
             f"(effects (font (size 1.27 1.27)){just}))\n"
             f"  (property \"Footprint\" {q(footprint)} (at {num(x)} {num(y)} 0) {FONT_HIDE})\n"
             f"  (property \"Datasheet\" \"\" (at {num(x)} {num(y)} 0) {FONT_HIDE})\n"
+            f"{extra}"
             f"  {pins}\n"
             f"  (instances (project {q(PROJECT)} (path {q(self.path)} (reference {q(ref)}) (unit {unit})))))")
         out = {}
@@ -374,6 +384,8 @@ class Design:
         self.balls = balls
         self._symbols: dict[str, LibSymbol] = {}
         self._refs: dict[str, int] = {}
+        self.generic: dict[str, tuple[str, str]] = {}  # generated box symbols: name -> (pin signature, text)
+        self.global_nets: set[str] = set()  # named nets shared between data-driven sheets
         self.p1_lib = p1_symbol_text(balls, read_mem_balls())
         self.dram_lib = dram_symbol_text(read_dram_ballout())
         self._symbols["Moexa:CIX_P1"] = LibSymbol("Moexa:CIX_P1", self.p1_lib)
@@ -393,6 +405,10 @@ class Design:
         self._refs[prefix] = self._refs.get(prefix, 0) + 1
         width = 3 if prefix == "#PWR" else 0
         return f"{prefix}{self._refs[prefix]:0{width}d}"
+
+    @staticmethod
+    def paper_w(paper: str) -> float:
+        return {"A4": 297, "A3": 420, "A2": 594, "A1": 841, "A0": 1189}[paper]
 
 
 # ---------------------------------------------------------------- sheets
@@ -643,7 +659,7 @@ def connect(sh: Sheet, x: float, y: float, net: str, angle: int):
         sh.power("power:GND", x, y)
     elif net.startswith("+"):
         sh.label(x, y, net, angle, "passive")
-    elif net in GLOBAL_SIGNALS or net == "VDD_DDRPHY_GATE":
+    elif net in GLOBAL_SIGNALS or net == "VDD_DDRPHY_GATE" or net in sh.d.global_nets:
         sh.label(x, y, net, angle, "bidirectional")
     else:
         sh.label(x, y, net, angle)
@@ -723,6 +739,147 @@ def build_power_mem(d: Design, sh: Sheet):
             "Inductor footprints TBD (1 uH, 5 A rating as on the O6N).", size=1.524)
 
 
+# ---------------------------------------------------------------- transcribed / data-driven sheets
+POWER_DIR = BOARD / "data" / "power"
+# Sheets drawn from data/power/*.json: Radxa Orion O6N power sheets recovered by tools/o6n_netlist.py, and the
+# Moexa USB-C PD input (option 1). The O6N 12 V DC jack (sheet 42) is replaced by the USB-C input.
+POWER_SHEETS = ["usb_pd_input", "o6n_sheet36", "o6n_sheet37", "o6n_sheet39", "o6n_sheet41", "o6n_sheet38",
+                "o6n_sheet43", "o6n_sheet33", "o6n_sheet35", "o6n_sheet34"]
+# Signals that leave the drawn sheets for parts not drawn yet (SoC USB/PMIC/sleep pins, SoC-side
+# +3.3V_LDO loads). KiCad warns that their labels have one pin; the tests allow exactly these.
+EXTERNAL_NETS = {
+    "USBC0_TX1+_CONN", "USBC0_TX1-_CONN", "USBC0_RX1+_CONN", "USBC0_RX1-_CONN",
+    "USBC0_TX2+_CONN", "USBC0_TX2-_CONN", "USBC0_RX2+_CONN", "USBC0_RX2-_CONN",
+    "SOC_SLP_S5_L", "PMIC0_I2C_3V3_SCL", "PMIC0_I2C_3V3_SDA", "PMIC1_I2C_3V3_SCL", "PMIC1_I2C_3V3_SDA",
+    "+3.3V_LDO",
+}
+TWO_PIN = {"R": "Device:R_Small", "C": "Device:C_Small", "L": "Device:L_Small", "FB": "Device:FerriteBead_Small",
+           "JP": "Device:R_Small", "D": "Device:D_Small"}
+
+
+def read_power_sheet(name: str) -> dict:
+    return json.loads((POWER_DIR / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def part_kind(ref: str) -> str:
+    return re.match(r"[A-Z]+", ref).group(0)
+
+
+def cap_footprint(value: str) -> str:
+    """Our default package by capacitance (not from the O6N): <1 uF 0402, 1-22 uF 0805, larger TBD."""
+    m = re.match(r"([\d.]+)\s*(P|N|U)F", value.upper())
+    if not m or "POLYMER" in value.upper():
+        return ""
+    farads = float(m.group(1)) * {"P": 1e-12, "N": 1e-9, "U": 1e-6}[m.group(2)]
+    if farads < 1e-6:
+        return "Capacitor_SMD:C_0402_1005Metric"
+    return "Capacitor_SMD:C_0805_2012Metric" if farads <= 22e-6 else ""
+
+
+def generic_symbol(d: Design, part: dict) -> str:
+    """A box symbol for an IC or transistor, pins in number order, all passive (types not transcribed)."""
+    pins = sorted(part["pins"], key=lambda p: natural(p["number"] or ""))
+    sig = "|".join(f"{p['number']}:{p['name']}" for p in pins)
+    base = re.sub(r"[^A-Za-z0-9_]", "_", part["value"] or part["ref"])[:40] or "PART"
+    name = f"X_{base}"
+    while name in d.generic and d.generic[name][0] != sig:
+        name += "_b"
+    if name not in d.generic:
+        entries = [(p["name"] or p["number"], p["number"], "passive") for p in pins]
+        half = (len(entries) + 1) // 2
+        text = box_symbol(name, part["value"] or name,
+                          f"Transcribed from the Radxa Orion O6N schematic v1.11 ({part['ref']}); pin types not transcribed.",
+                          [(entries[:half], entries[half:])],
+                          half_w=max(15.24, 2.54 * round((max(len(e[0]) for e in entries) * 1.0 + 8) / 2.54)))
+        d.generic[name] = (sig, text)
+        d._symbols[f"Moexa:{name}"] = LibSymbol(f"Moexa:{name}", text)
+    return f"Moexa:{name}"
+
+
+def power_net(sheet_key: str, net: str) -> str:
+    """Anonymous nets stay local to their sheet; KiCad-unsafe characters are replaced."""
+    if re.fullmatch(r"N\d{3}", net):
+        return f"{sheet_key}_{net}"
+    return net.replace(" ", "_")
+
+
+def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):
+    parts = doc["parts"]
+    # An unnamed net on a single pin is an unconnected pin (marked X on the source sheet).
+    counts: dict[str, int] = {}
+    for p in parts:
+        for pin in p["pins"]:
+            counts[pin["net"]] = counts.get(pin["net"], 0) + 1
+    for p in parts:
+        for pin in p["pins"]:
+            if re.fullmatch(r"N\d{3}", pin["net"]) and counts[pin["net"]] == 1:
+                pin["net"] = "NC"
+    big = [p for p in parts if p.get("lib") is None and not (part_kind(p["ref"]) in TWO_PIN and len(p["pins"]) == 2)
+           and part_kind(p["ref"]) != "TP"]
+    small = [p for p in parts if p not in big]
+    x, y_top = 38.1, 50.8
+    row_h = 0.0
+    # ICs, transistors and connectors along the top.
+    for p in big + [p for p in small if p.get("lib") and p.get("lib") != "Connector:TestPoint"]:
+        lib = p.get("lib") or generic_symbol(d, p)
+        sym = d.symbol(lib)
+        ys = [q[3] for q in sym.pins] or [0]
+        xs = [q[2] for q in sym.pins] or [0]
+        h = max(ys) - min(ys) + 10.16
+        w = max(xs) - min(xs) + 76.2
+        if x + w > d.paper_w(sh.paper) - 30:
+            x, y_top = 38.1, y_top + row_h + 25.4
+            row_h = 0.0
+        cy = y_top + max(ys) + 5.08
+        cx = x + w / 2
+        cx, cy = round(cx / 2.54) * 2.54, round(cy / 2.54) * 2.54
+        fp = p.get("footprint", "")
+        pins = sh.place(lib, cx, cy, d.next_ref(part_kind(p["ref"]) if part_kind(p["ref"]) in ("U", "Q", "J") else "U"),
+                        p["value"], footprint=fp, fields={"Source_Ref": p["ref"]})
+        for q in p["pins"]:
+            if q["number"] in pins:
+                px, py, ang = pins[q["number"]]
+                net = power_net(key, q["net"])
+                if net == "NC":
+                    sh.no_connect(px, py)
+                else:
+                    connect(sh, px, py, net, ang)
+        x += w
+        row_h = max(row_h, h)
+    # Two-pin parts and test points in a grid below.
+    y0 = y_top + row_h + 38.1
+    cols = int((d.paper_w(sh.paper) - 60) // 15.24)
+    for i, p in enumerate([p for p in small if not p.get("lib") or p.get("lib") == "Connector:TestPoint"]):
+        r, c = divmod(i, cols)
+        px, py = 38.1 + 15.24 * c, y0 + 55.88 * r
+        kind = part_kind(p["ref"])
+        if kind == "TP" or p.get("lib") == "Connector:TestPoint":
+            tp = sh.place("Connector:TestPoint", px, py, d.next_ref("TP"), p["value"] or p["pins"][0]["net"],
+                          fields={"Source_Ref": p["ref"]})
+            connect(sh, *tp["1"][:2], power_net(key, p["pins"][0]["net"]), 90)
+            continue
+        lib = p.get("lib") or TWO_PIN[kind]
+        nets = [power_net(key, q["net"]) for q in p["pins"]]
+        numbers = ["1", "2"]
+        if kind == "D":  # cathode K = pin 1, anode A = pin 2 of Device:D_Small
+            numbers = ["1" if q["number"] == "K" else "2" for q in p["pins"]]
+        fp = p.get("footprint")
+        if fp is None:
+            fp = cap_footprint(p["value"]) if kind == "C" else \
+                "Resistor_SMD:R_0402_1005Metric" if kind in ("R", "JP", "FB") else ""
+        value = p["value"] or ("SHORT_PIN" if kind == "JP" else "?")
+        prefix = {"JP": "R", "FB": "FB"}.get(kind, kind)
+        pins = sh.place(lib, px, py, d.next_ref(prefix), value, footprint=fp, fields={"Source_Ref": p["ref"]})
+        for num_, net in zip(numbers, nets):
+            qx, qy, ang = pins[num_]
+            if net == "NC":
+                sh.no_connect(qx, qy)
+            else:
+                connect(sh, qx, qy, net, ang)
+    sh.text(38.1, 25.4, f"{doc['title']}. Source: {doc['source']}.\nMethod: {doc['method']}. "
+            "Source_Ref on each part is its reference on the source schematic.", size=1.524)
+
+
 def build_root(d: Design, sh: Sheet, subs: list[Sheet]) -> str:
     lines = ["Moexa Board v2.0 - lane plan (CIX P1: PCIE0 x8, PCIE1 x4, PCIE2 x2, PCIE3 x1, PCIE4 x1 = 16 lanes)", ""]
     for s in SLOTS:
@@ -732,12 +889,15 @@ def build_root(d: Design, sh: Sheet, subs: list[Sheet]) -> str:
               "Memory: 4 x32 LPDDR5 packages (U2-U5), 128-bit, one per P1 PHY; 64 GB = 4 x 16 GB (part TBD).", "",
               "Source of ball numbers and memory wiring: Radxa Orion O6N schematic v1.11 (public),",
               "sheets 04, 05, 08, 14, 15; Moexa_Board/data/*.csv.", "",
-              "Open before layout: P1 and LPDDR5 package footprints, DRAM part number, power tree",
-              "(USB-C PD in), sideband level shifting, USB-C device port, ethernet, debug UART."]
+              "Power: USB-C PD 20 V in (TPS25730D) -> LM61495 buck -> +12V_RUN, then the O6N power tree",
+              "(sheets 33-41, 43) recovered from its PDF; memory rails drawn by hand (sheet 40).", "",
+              "Open before layout: P1 and LPDDR5 package footprints, DRAM part number, inductor and",
+              "IC footprints, sideband level shifting, USB data path to the SoC, ethernet, debug UART."]
     sh.text(25.4, 25.4, "\n".join(lines), size=1.524)
     extra = []
     for i, sub in enumerate(subs):
-        x, y, w, h = 25.4 + 76.2 * i, 120.65, 63.5, 38.1
+        row, col = divmod(i, 5)
+        x, y, w, h = 25.4 + 76.2 * col, 120.65 + 50.8 * row, 63.5, 38.1
         extra.append(
             f"(sheet (at {num(x)} {num(y)}) (size {num(w)} {num(h)}) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) "
             f"(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid {q(sub.sheet_uuid)})\n"
@@ -764,6 +924,20 @@ def generate(share: Path = DEFAULT_SHARE, out: Path = OUT) -> list[Path]:
     pwr_mem = Sheet(d, "power_mem.kicad_sch", "Power memory rails", "A3", f"/{root.uuid}/{d.uid('sheet', 'power_mem')}")
     build_power_mem(d, pwr_mem)
     subs = [(soc, "soc"), (nvme, "nvme"), (mem_a, "memory_a"), (mem_b, "memory_b"), (pwr_mem, "power_mem")]
+    docs = [read_power_sheet(name) for name in POWER_SHEETS]
+    for doc in docs:  # named nets are shared between sheets; anonymous ones stay local
+        for p in doc["parts"]:
+            for pin in p["pins"]:
+                if not re.fullmatch(r"N\d{3}|NC|GND", pin["net"]) and not pin["net"].startswith("+"):
+                    d.global_nets.add(pin["net"].replace(" ", "_"))
+    # References fixed by hand above (U1 P1, U2-U5 DRAM, U6 SC6301, J1-J2 slots): continue after them.
+    d._refs["U"] = max(d._refs.get("U", 0), 6)
+    d._refs["J"] = max(d._refs.get("J", 0), 2)
+    for name, doc in zip(POWER_SHEETS, docs):
+        paper = "A2" if len(doc["parts"]) <= 60 else "A1" if len(doc["parts"]) <= 140 else "A0"
+        sh = Sheet(d, f"pwr_{name}.kicad_sch", f"Power: {doc['title']}", paper, f"/{root.uuid}/{d.uid('sheet', name)}")
+        build_transcribed(d, sh, doc, f"S{doc['sheet']}" if isinstance(doc["sheet"], int) else "IN")
+        subs.append((sh, name))
     # The sheet symbol UUID is the last element of each child's instance path.
     for sub, key in subs:
         sub.sheet_uuid = d.uid("sheet", key)
@@ -772,9 +946,12 @@ def generate(share: Path = DEFAULT_SHARE, out: Path = OUT) -> list[Path]:
         f"{PROJECT}.kicad_sch": root_text,
         **{sub.filename: sub.render() for sub, _ in subs},
         "moexa.kicad_sym": "(kicad_symbol_lib (version 20241209) (generator \"moexa_gen_kicad\") (generator_version \"10.0\")\n"
-                           f"{d.p1_lib}\n{d.dram_lib}\n{d.sc6301_lib}\n)\n",
+                           f"{d.p1_lib}\n{d.dram_lib}\n{d.sc6301_lib}\n"
+                           + "\n".join(t for _, t in d.generic.values()) + "\n)\n",
         "sym-lib-table": "(sym_lib_table\n  (version 7)\n  (lib (name \"Moexa\") (type \"KiCad\") (uri \"${KIPRJMOD}/moexa.kicad_sym\") (options \"\") (descr \"P8S Moexa board symbols\"))\n)\n",
         f"{PROJECT}.kicad_pro": json.dumps({"meta": {"filename": f"{PROJECT}.kicad_pro", "version": 3},
+                                           "board": {"design_settings": {"rules": BOARD_RULES}},
+                                           "net_settings": {"classes": [dict(NETCLASS_DEFAULT)]},
                                            "sheets": [[root.uuid, "Root"]] + [[s.uuid, s.title] for s, _ in subs]},
                                           indent=2) + "\n",
     }

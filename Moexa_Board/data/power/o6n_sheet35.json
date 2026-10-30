@@ -1,0 +1,2486 @@
+{
+ "sheet": 35,
+ "title": "VCORE controllers",
+ "source": "Radxa Orion O6N schematic v1.11 sheet 35",
+ "method": "Moexa_Board/tools/o6n_netlist.py (vector geometry + text positions); reviewed against the rendered sheet",
+ "parts": [
+  {
+   "ref": "C309",
+   "value": "1NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N040"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VR1_AGND"
+    }
+   ]
+  },
+  {
+   "ref": "C314",
+   "value": "1UF 10V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR1_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N009"
+    }
+   ]
+  },
+  {
+   "ref": "C466",
+   "value": "1UF 10V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR1_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N033"
+    }
+   ]
+  },
+  {
+   "ref": "C467",
+   "value": "1UF 10V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR1_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N090"
+    }
+   ]
+  },
+  {
+   "ref": "C468",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR1_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N090"
+    }
+   ]
+  },
+  {
+   "ref": "C469",
+   "value": "10NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR1_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N080"
+    }
+   ]
+  },
+  {
+   "ref": "C470",
+   "value": "10NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR1_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N006"
+    }
+   ]
+  },
+  {
+   "ref": "C471",
+   "value": "10NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N062"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VR1_AGND"
+    }
+   ]
+  },
+  {
+   "ref": "C472",
+   "value": "220PF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N028"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N052"
+    }
+   ]
+  },
+  {
+   "ref": "C474",
+   "value": "220PF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N029"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N015"
+    }
+   ]
+  },
+  {
+   "ref": "C475",
+   "value": "220PF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N046"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N063"
+    }
+   ]
+  },
+  {
+   "ref": "C476",
+   "value": "220PF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N002"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N102"
+    }
+   ]
+  },
+  {
+   "ref": "C478",
+   "value": "1NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N068"
+    }
+   ]
+  },
+  {
+   "ref": "C479",
+   "value": "1UF 10V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N069"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    }
+   ]
+  },
+  {
+   "ref": "C480",
+   "value": "220PF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N088"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N019"
+    }
+   ]
+  },
+  {
+   "ref": "C481",
+   "value": "1UF 10V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N077"
+    }
+   ]
+  },
+  {
+   "ref": "C482",
+   "value": "220PF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N018"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N005"
+    }
+   ]
+  },
+  {
+   "ref": "C483",
+   "value": "1UF 10V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N050"
+    }
+   ]
+  },
+  {
+   "ref": "C484",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N050"
+    }
+   ]
+  },
+  {
+   "ref": "C531",
+   "value": "10NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N095"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    }
+   ]
+  },
+  {
+   "ref": "C532",
+   "value": "10NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N106"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    }
+   ]
+  },
+  {
+   "ref": "C533",
+   "value": "10NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N001"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R29",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR1_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R182",
+   "value": "0R 1%(NC)",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_CORE"
+    }
+   ]
+  },
+  {
+   "ref": "R183",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_CORE"
+    }
+   ]
+  },
+  {
+   "ref": "R188",
+   "value": "75K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+12V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N040"
+    }
+   ]
+  },
+  {
+   "ref": "R189",
+   "value": "4.99K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N040"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VR1_AGND"
+    }
+   ]
+  },
+  {
+   "ref": "R203",
+   "value": "2.2R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_CORE"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N009"
+    }
+   ]
+  },
+  {
+   "ref": "R204",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC0_I2C_3V3_SCL"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N007"
+    }
+   ]
+  },
+  {
+   "ref": "R205",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC0_I2C_3V3_SDA"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N022"
+    }
+   ]
+  },
+  {
+   "ref": "R206",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N059"
+    }
+   ]
+  },
+  {
+   "ref": "R207",
+   "value": "NC/10K",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N041"
+    }
+   ]
+  },
+  {
+   "ref": "R208",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N053"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N057"
+    }
+   ]
+  },
+  {
+   "ref": "R216",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N053"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N037"
+    }
+   ]
+  },
+  {
+   "ref": "R217",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N053"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R218",
+   "value": "NC/0R",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N053"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    }
+   ]
+  },
+  {
+   "ref": "R219",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N090"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    }
+   ]
+  },
+  {
+   "ref": "R224",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N056"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_0.75V_SOC_PWM_10"
+    }
+   ]
+  },
+  {
+   "ref": "R225",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N079"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_M1_PWM_10"
+    }
+   ]
+  },
+  {
+   "ref": "R226",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N043"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_B0_PWM_10"
+    }
+   ]
+  },
+  {
+   "ref": "R228",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N025"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N078"
+    }
+   ]
+  },
+  {
+   "ref": "R230",
+   "value": "",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N039"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N078"
+    }
+   ]
+  },
+  {
+   "ref": "R231",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N064"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N078"
+    }
+   ]
+  },
+  {
+   "ref": "R232",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N078"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R233",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N078"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC0_S0_PWREN"
+    }
+   ]
+  },
+  {
+   "ref": "R234",
+   "value": "86.6K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR1_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N027"
+    }
+   ]
+  },
+  {
+   "ref": "R238",
+   "value": "NC/10K",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N097"
+    }
+   ]
+  },
+  {
+   "ref": "R239",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N108"
+    }
+   ]
+  },
+  {
+   "ref": "R240",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC0_I2C_INT_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N054"
+    }
+   ]
+  },
+  {
+   "ref": "R241",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC0_I2C_INT_L"
+    }
+   ]
+  },
+  {
+   "ref": "R242",
+   "value": "49.9K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR1_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N080"
+    }
+   ]
+  },
+  {
+   "ref": "R244",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N096"
+    }
+   ]
+  },
+  {
+   "ref": "R245",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_B0_TEMP_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N080"
+    }
+   ]
+  },
+  {
+   "ref": "R246",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_M1_TEMP_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N006"
+    }
+   ]
+  },
+  {
+   "ref": "R247",
+   "value": "49.9K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR1_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N006"
+    }
+   ]
+  },
+  {
+   "ref": "R248",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_0.75V_SOC_TEMP_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N062"
+    }
+   ]
+  },
+  {
+   "ref": "R249",
+   "value": "49.9K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR1_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N062"
+    }
+   ]
+  },
+  {
+   "ref": "R250",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N011"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PG_PMIC"
+    }
+   ]
+  },
+  {
+   "ref": "R251",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N016"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PG_PMIC"
+    }
+   ]
+  },
+  {
+   "ref": "R252",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N105"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PG_PMIC"
+    }
+   ]
+  },
+  {
+   "ref": "R254",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N038"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_M1_DRVEN_10"
+    }
+   ]
+  },
+  {
+   "ref": "R255",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N026"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_0.75V_SOC_DRVEN_10"
+    }
+   ]
+  },
+  {
+   "ref": "R256",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N024"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_B0_DRVEN_10"
+    }
+   ]
+  },
+  {
+   "ref": "R257",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N055"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_B0_ISEN_10"
+    }
+   ]
+  },
+  {
+   "ref": "R258",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N086"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_M1_ISEN_10"
+    }
+   ]
+  },
+  {
+   "ref": "R259",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N067"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_0.75V_SOC_ISEN_10"
+    }
+   ]
+  },
+  {
+   "ref": "R260",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N052"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_B0_FB_N_10"
+    }
+   ]
+  },
+  {
+   "ref": "R261",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N028"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_B0_FB_P_10"
+    }
+   ]
+  },
+  {
+   "ref": "R262",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N029"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_M1_FB_P_10"
+    }
+   ]
+  },
+  {
+   "ref": "R263",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N015"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_M1_FB_N_10"
+    }
+   ]
+  },
+  {
+   "ref": "R264",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N063"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_0.75V_SOC_FB_P_10"
+    }
+   ]
+  },
+  {
+   "ref": "R265",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N046"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_0.75V_SOC_FB_N_10"
+    }
+   ]
+  },
+  {
+   "ref": "R268",
+   "value": "75K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+12V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N068"
+    }
+   ]
+  },
+  {
+   "ref": "R269",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_GPU_FB_P_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N002"
+    }
+   ]
+  },
+  {
+   "ref": "R270",
+   "value": "4.99K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N068"
+    }
+   ]
+  },
+  {
+   "ref": "R271",
+   "value": "2.2R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N069"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_CORE"
+    }
+   ]
+  },
+  {
+   "ref": "R272",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_GPU_FB_N_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N102"
+    }
+   ]
+  },
+  {
+   "ref": "R273",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_M0_FB_P_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N088"
+    }
+   ]
+  },
+  {
+   "ref": "R274",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N103"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC1_I2C_3V3_SDA"
+    }
+   ]
+  },
+  {
+   "ref": "R275",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_M0_FB_N_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N019"
+    }
+   ]
+  },
+  {
+   "ref": "R277",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N091"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC1_I2C_3V3_SCL"
+    }
+   ]
+  },
+  {
+   "ref": "R278",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_B1_FB_P_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N005"
+    }
+   ]
+  },
+  {
+   "ref": "R279",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N074"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R280",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_B1_FB_N_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N018"
+    }
+   ]
+  },
+  {
+   "ref": "R281",
+   "value": "NC/10K",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N087"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R282",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_GPU_ISEN_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N003"
+    }
+   ]
+  },
+  {
+   "ref": "R283",
+   "value": "NC/0R",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N094"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    }
+   ]
+  },
+  {
+   "ref": "R284",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N071"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N094"
+    }
+   ]
+  },
+  {
+   "ref": "R285",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N094"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R286",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N004"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N094"
+    }
+   ]
+  },
+  {
+   "ref": "R287",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N050"
+    }
+   ]
+  },
+  {
+   "ref": "R288",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N042"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_GPU_PWM_10"
+    }
+   ]
+  },
+  {
+   "ref": "R289",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_M0_ISEN_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N020"
+    }
+   ]
+  },
+  {
+   "ref": "R290",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_B1_ISEN_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N058"
+    }
+   ]
+  },
+  {
+   "ref": "R291",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_GPU_DRVEN_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N107"
+    }
+   ]
+  },
+  {
+   "ref": "R292",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N061"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_M0_PWM_10"
+    }
+   ]
+  },
+  {
+   "ref": "R293",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_M0_DRVEN_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N098"
+    }
+   ]
+  },
+  {
+   "ref": "R294",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_B1_DRVEN_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N031"
+    }
+   ]
+  },
+  {
+   "ref": "R295",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N060"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_B1_PWM_10"
+    }
+   ]
+  },
+  {
+   "ref": "R296",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PG_PMIC"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N017"
+    }
+   ]
+  },
+  {
+   "ref": "R297",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N012"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC1_S0_PWREN"
+    }
+   ]
+  },
+  {
+   "ref": "R298",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N084"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N012"
+    }
+   ]
+  },
+  {
+   "ref": "R301",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_CORE"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PG_PMIC"
+    }
+   ]
+  },
+  {
+   "ref": "R302",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PG_PMIC"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N073"
+    }
+   ]
+  },
+  {
+   "ref": "R308",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N012"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    }
+   ]
+  },
+  {
+   "ref": "R311",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N100"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N012"
+    }
+   ]
+  },
+  {
+   "ref": "R327",
+   "value": "",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N082"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N012"
+    }
+   ]
+  },
+  {
+   "ref": "R333",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PG_PMIC"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N044"
+    }
+   ]
+  },
+  {
+   "ref": "R335",
+   "value": "86.6K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N014"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    }
+   ]
+  },
+  {
+   "ref": "R341",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N021"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC1_I2C_INT_L"
+    }
+   ]
+  },
+  {
+   "ref": "R348",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PMIC1_I2C_INT_L"
+    }
+   ]
+  },
+  {
+   "ref": "R349",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N083"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    }
+   ]
+  },
+  {
+   "ref": "R350",
+   "value": "NC/10K",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N010"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    }
+   ]
+  },
+  {
+   "ref": "R351",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N081"
+    }
+   ]
+  },
+  {
+   "ref": "R352",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_B1_TEMP_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N095"
+    }
+   ]
+  },
+  {
+   "ref": "R353",
+   "value": "49.9K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N095"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    }
+   ]
+  },
+  {
+   "ref": "R354",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_CPU_M0_TEMP_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N106"
+    }
+   ]
+  },
+  {
+   "ref": "R355",
+   "value": "49.9K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N106"
+    }
+   ]
+  },
+  {
+   "ref": "R356",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VDD_GPU_TEMP_10"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "N001"
+    }
+   ]
+  },
+  {
+   "ref": "R357",
+   "value": "49.9K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "N001"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R387",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "VR2_AGND"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "U16",
+   "value": "AU4683BC202-QMR",
+   "pins": [
+    {
+     "number": "41",
+     "name": "BVSN",
+     "net": "N015"
+    },
+    {
+     "number": "38",
+     "name": "CS6",
+     "net": "N086"
+    },
+    {
+     "number": "37",
+     "name": "CS5",
+     "net": "N075"
+    },
+    {
+     "number": "36",
+     "name": "CS4",
+     "net": "N048"
+    },
+    {
+     "number": "35",
+     "name": "CS3",
+     "net": "N032"
+    },
+    {
+     "number": "34",
+     "name": "CS2",
+     "net": "N049"
+    },
+    {
+     "number": "33",
+     "name": "CS1",
+     "net": "N067"
+    },
+    {
+     "number": "43",
+     "name": "CVSN",
+     "net": "N052"
+    },
+    {
+     "number": "44",
+     "name": "CVSP",
+     "net": "N028"
+    },
+    {
+     "number": "42",
+     "name": "BVSP",
+     "net": "N029"
+    },
+    {
+     "number": "32",
+     "name": "AVSN",
+     "net": "N046"
+    },
+    {
+     "number": "31",
+     "name": "AVSP",
+     "net": "N063"
+    },
+    {
+     "number": "40",
+     "name": "CS8",
+     "net": "N055"
+    },
+    {
+     "number": "39",
+     "name": "CS7",
+     "net": "N070"
+    },
+    {
+     "number": "20",
+     "name": "AULP",
+     "net": "N026"
+    },
+    {
+     "number": "21",
+     "name": "BULP",
+     "net": "N038"
+    },
+    {
+     "number": "22",
+     "name": "CULP",
+     "net": "N024"
+    },
+    {
+     "number": "25",
+     "name": "PGD_A",
+     "net": "N011"
+    },
+    {
+     "number": "15",
+     "name": "PGD_B",
+     "net": "N016"
+    },
+    {
+     "number": "13",
+     "name": "PGD_C",
+     "net": "N105"
+    },
+    {
+     "number": "53",
+     "name": "EP",
+     "net": "GND"
+    },
+    {
+     "number": "11",
+     "name": "ADDR",
+     "net": "N027"
+    },
+    {
+     "number": "9",
+     "name": "PMB_DIO",
+     "net": "N022"
+    },
+    {
+     "number": "28",
+     "name": "SVTO",
+     "net": "N041"
+    },
+    {
+     "number": "27",
+     "name": "SVC",
+     "net": "N057"
+    },
+    {
+     "number": "51",
+     "name": "VREF1P7",
+     "net": "N033"
+    },
+    {
+     "number": "10",
+     "name": "PMB_CLK",
+     "net": "N007"
+    },
+    {
+     "number": "14",
+     "name": "EN_B",
+     "net": "N039"
+    },
+    {
+     "number": "30",
+     "name": "EN_A",
+     "net": "N025"
+    },
+    {
+     "number": "26",
+     "name": "SVD",
+     "net": "N037"
+    },
+    {
+     "number": "12",
+     "name": "EN_C",
+     "net": "N064"
+    },
+    {
+     "number": "24",
+     "name": "VDDIO",
+     "net": "N090"
+    },
+    {
+     "number": "7",
+     "name": "PWM1",
+     "net": "N056"
+    },
+    {
+     "number": "6",
+     "name": "PWM2",
+     "net": "N065"
+    },
+    {
+     "number": "50",
+     "name": "VDD3P3",
+     "net": "N009"
+    },
+    {
+     "number": "49",
+     "name": "VINSNS",
+     "net": "N040"
+    },
+    {
+     "number": "5",
+     "name": "PWM3",
+     "net": "N047"
+    },
+    {
+     "number": "4",
+     "name": "PWM4",
+     "net": "N030"
+    },
+    {
+     "number": "3",
+     "name": "PWM5",
+     "net": "N045"
+    },
+    {
+     "number": "2",
+     "name": "PWM6",
+     "net": "N079"
+    },
+    {
+     "number": "1",
+     "name": "PWM7",
+     "net": "N085"
+    },
+    {
+     "number": "52",
+     "name": "PWM8",
+     "net": "N043"
+    },
+    {
+     "number": "29",
+     "name": "SVTI",
+     "net": "N059"
+    },
+    {
+     "number": "17",
+     "name": "N",
+     "net": "N089"
+    },
+    {
+     "number": "16",
+     "name": "N",
+     "net": "N097"
+    },
+    {
+     "number": "46",
+     "name": "B",
+     "net": "N006"
+    },
+    {
+     "number": "18",
+     "name": "N",
+     "net": "N013"
+    },
+    {
+     "number": "19",
+     "name": "N",
+     "net": "N076"
+    },
+    {
+     "number": "45",
+     "name": "C",
+     "net": "N080"
+    },
+    {
+     "number": "47",
+     "name": "A",
+     "net": "N062"
+    },
+    {
+     "number": "8",
+     "name": "O",
+     "net": "N054"
+    },
+    {
+     "number": "23",
+     "name": "R",
+     "net": "N096"
+    },
+    {
+     "number": "48",
+     "name": "P",
+     "net": "N108"
+    }
+   ]
+  },
+  {
+   "ref": "U19",
+   "value": "AU4683BC201-QMR",
+   "pins": [
+    {
+     "number": "41",
+     "name": "BVSN",
+     "net": "N019"
+    },
+    {
+     "number": "38",
+     "name": "CS6",
+     "net": "N020"
+    },
+    {
+     "number": "37",
+     "name": "CS5",
+     "net": "N035"
+    },
+    {
+     "number": "36",
+     "name": "CS4",
+     "net": "N023"
+    },
+    {
+     "number": "35",
+     "name": "CS3",
+     "net": "N036"
+    },
+    {
+     "number": "34",
+     "name": "CS2",
+     "net": "N104"
+    },
+    {
+     "number": "33",
+     "name": "CS1",
+     "net": "N003"
+    },
+    {
+     "number": "43",
+     "name": "CVSN",
+     "net": "N018"
+    },
+    {
+     "number": "44",
+     "name": "CVSP",
+     "net": "N005"
+    },
+    {
+     "number": "42",
+     "name": "BVSP",
+     "net": "N088"
+    },
+    {
+     "number": "32",
+     "name": "AVSN",
+     "net": "N102"
+    },
+    {
+     "number": "31",
+     "name": "AVSP",
+     "net": "N002"
+    },
+    {
+     "number": "40",
+     "name": "CS8",
+     "net": "N058"
+    },
+    {
+     "number": "39",
+     "name": "CS7",
+     "net": "N008"
+    },
+    {
+     "number": "20",
+     "name": "AULP",
+     "net": "N107"
+    },
+    {
+     "number": "21",
+     "name": "BULP",
+     "net": "N098"
+    },
+    {
+     "number": "22",
+     "name": "CULP",
+     "net": "N031"
+    },
+    {
+     "number": "25",
+     "name": "PGD_A",
+     "net": "N017"
+    },
+    {
+     "number": "15",
+     "name": "PGD_B",
+     "net": "N073"
+    },
+    {
+     "number": "13",
+     "name": "PGD_C",
+     "net": "N044"
+    },
+    {
+     "number": "53",
+     "name": "EP",
+     "net": "GND"
+    },
+    {
+     "number": "17",
+     "name": "N",
+     "net": "N034"
+    },
+    {
+     "number": "16",
+     "name": "N",
+     "net": "N083"
+    },
+    {
+     "number": "46",
+     "name": "B",
+     "net": "N106"
+    },
+    {
+     "number": "18",
+     "name": "N",
+     "net": "N099"
+    },
+    {
+     "number": "19",
+     "name": "N",
+     "net": "N093"
+    },
+    {
+     "number": "45",
+     "name": "C",
+     "net": "N095"
+    },
+    {
+     "number": "47",
+     "name": "A",
+     "net": "N001"
+    },
+    {
+     "number": "8",
+     "name": "O",
+     "net": "N021"
+    },
+    {
+     "number": "23",
+     "name": "R",
+     "net": "N081"
+    },
+    {
+     "number": "48",
+     "name": "P",
+     "net": "N010"
+    },
+    {
+     "number": "11",
+     "name": "ADDR",
+     "net": "N014"
+    },
+    {
+     "number": "9",
+     "name": "PMB_DIO",
+     "net": "N103"
+    },
+    {
+     "number": "28",
+     "name": "SVTO",
+     "net": "N087"
+    },
+    {
+     "number": "27",
+     "name": "SVC",
+     "net": "N071"
+    },
+    {
+     "number": "51",
+     "name": "VREF1P7",
+     "net": "N077"
+    },
+    {
+     "number": "10",
+     "name": "PMB_CLK",
+     "net": "N091"
+    },
+    {
+     "number": "14",
+     "name": "EN_B",
+     "net": "N100"
+    },
+    {
+     "number": "30",
+     "name": "EN_A",
+     "net": "N084"
+    },
+    {
+     "number": "26",
+     "name": "SVD",
+     "net": "N004"
+    },
+    {
+     "number": "12",
+     "name": "EN_C",
+     "net": "N082"
+    },
+    {
+     "number": "24",
+     "name": "VDDIO",
+     "net": "N050"
+    },
+    {
+     "number": "7",
+     "name": "PWM1",
+     "net": "N042"
+    },
+    {
+     "number": "6",
+     "name": "PWM2",
+     "net": "N051"
+    },
+    {
+     "number": "50",
+     "name": "VDD3P3",
+     "net": "N069"
+    },
+    {
+     "number": "49",
+     "name": "VINSNS",
+     "net": "N068"
+    },
+    {
+     "number": "5",
+     "name": "PWM3",
+     "net": "N066"
+    },
+    {
+     "number": "4",
+     "name": "PWM4",
+     "net": "N092"
+    },
+    {
+     "number": "3",
+     "name": "PWM5",
+     "net": "N101"
+    },
+    {
+     "number": "2",
+     "name": "PWM6",
+     "net": "N061"
+    },
+    {
+     "number": "1",
+     "name": "PWM7",
+     "net": "N072"
+    },
+    {
+     "number": "52",
+     "name": "PWM8",
+     "net": "N060"
+    },
+    {
+     "number": "29",
+     "name": "SVTI",
+     "net": "N074"
+    }
+   ]
+  }
+ ]
+}

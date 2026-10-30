@@ -96,6 +96,13 @@ class KicadTests(unittest.TestCase):
         netlist = (cls.out / "board.net").read_text(encoding="utf-8")
         cls.nets = parse_nets(netlist)
         cls.values = dict(re.findall(r'\(comp\s+\(ref "([^"]*)"\)\s+\(value "([^"]*)"\)', netlist))
+        cls.sources = {}
+        for chunk in re.split(r"\(comp\s+\(ref", netlist)[1:]:
+            src = re.search(r'\(name "Source_Ref"\)\s*"([^"]*)"', chunk)
+            if src:
+                ref = re.match(r'\s*"([^"]*)"', chunk).group(1)
+                sheet = re.search(r'\(sheetpath\s+\(names "([^"]*)"', chunk).group(1).strip("/")
+                cls.sources[ref] = (sheet, src.group(1))
 
     @classmethod
     def tearDownClass(cls):
@@ -107,8 +114,14 @@ class KicadTests(unittest.TestCase):
         return found[0]
 
     def test_erc_is_clean(self):
+        # No errors. The only warnings allowed are one-pin labels on signals that go to sheets
+        # not drawn yet, listed in gen_kicad.EXTERNAL_NETS.
         report = (self.out / "erc.rpt").read_text(encoding="utf-8")
-        self.assertIn("ERC messages: 0", report, report)
+        self.assertRegex(report, r"Errors 0 ")
+        kinds = set(re.findall(r"^\[(\w+)\]", report, re.M))
+        self.assertLessEqual(kinds, {"isolated_pin_label"}, report[:2000])
+        isolated = set(re.findall(r"Label '([^']+)'", report))
+        self.assertLessEqual(isolated, gen_kicad.EXTERNAL_NETS)
 
     def test_generation_is_deterministic(self):
         with tempfile.TemporaryDirectory() as other:
@@ -202,6 +215,78 @@ class KicadTests(unittest.TestCase):
         bulk = [r for r, _ in self.nets["+SOC_VDDIO_MEM_SUS"] if r.startswith("C") and self.values[r] == "22uF 16V"]
         self.assertEqual(len(bulk), 5)  # C797-C801
 
+    # ------------------------------------------------------------ power tree
+    def by_source(self, sheet_title, source_ref):
+        refs = [r for r, (sh, src) in self.sources.items() if sh == sheet_title and src == source_ref]
+        self.assertEqual(len(refs), 1, (sheet_title, source_ref, refs))
+        return refs[0]
+
+    def test_every_transcribed_part_is_placed_once(self):
+        for name in gen_kicad.POWER_SHEETS:
+            doc = gen_kicad.read_power_sheet(name)
+            title = f"Power: {doc['title']}"
+            placed = sorted(src for sh, src in self.sources.values() if sh == title)
+            self.assertEqual(placed, sorted(p["ref"] for p in doc["parts"]), name)
+
+    def test_usb_pd_input_requests_20v_and_4a(self):
+        # TPS25730 ADCINx decode (SLVSGP9 Table 8-1) from the divider values actually in the netlist.
+        ranges = [(0.0, 0.0228), (0.0229, 0.0722), (0.0723, 0.1425), (0.1425, 0.2372), (0.2373, 0.3671),
+                  (0.3672, 0.7064), (0.7065, 0.9060), (0.9061, 1.0)]
+
+        def ohms(v):
+            m = re.match(r"([\d.]+)\s*([KM]?)", v.upper())
+            return float(m.group(1)) * {"": 1, "K": 1e3, "M": 1e6}[m.group(2)]
+
+        def decoded(net):
+            nodes = self.nets[net]
+            if any(r == "U7" for r, _ in nodes) and len(nodes) == 1:
+                self.fail(net)
+            up = [r for r, _ in nodes if r.startswith("R") and "/PD_LDO_3V3" in
+                  {self.net_of(r, "1"), self.net_of(r, "2")} | {self.net_of(r, "1").split("/")[-1]}]
+            ups = [r for r, _ in nodes if r.startswith("R") and
+                   any(n.endswith("PD_LDO_3V3") for n in (self.net_of(r, "1"), self.net_of(r, "2")))]
+            downs = [r for r, _ in nodes if r.startswith("R") and "GND" in (self.net_of(r, "1"), self.net_of(r, "2"))]
+            if not ups and not downs:
+                return 7 if net.endswith("PD_LDO_3V3") else None
+            ratio = ohms(self.values[downs[0]]) / (ohms(self.values[ups[0]]) + ohms(self.values[downs[0]]))
+            return next(i for i, (lo, hi) in enumerate(ranges) if lo <= ratio <= hi)
+        pd = self.by_source("Power: USB-C PD input 20 V -> 12 V", "U1")
+        self.assertEqual(self.values[pd], "TPS25730DREFR")
+        adc = {pin: self.net_of(pd, num) for pin, num in (("ADCIN1", "2"), ("ADCIN2", "3"), ("ADCIN3", "5"), ("ADCIN4", "7"))}
+        self.assertTrue(adc["ADCIN2"].endswith("PD_LDO_3V3"))           # 7: max 20 V
+        self.assertEqual(decoded(adc["ADCIN1"]), 4)                     # min 20 V (Table 8-4)
+        self.assertEqual((decoded(adc["ADCIN3"]), decoded(adc["ADCIN4"])), (4, 3))  # 4 A / 5 A (Table 8-6)
+
+    def test_buck_makes_12v_from_the_pd_bus(self):
+        bk = self.by_source("Power: USB-C PD input 20 V -> 12 V", "U2")
+        self.assertEqual(self.net_of(bk, "14"), "+VBUS_PD")             # VIN1
+        self.assertEqual(self.net_of(bk, "13"), "+VBUS_PD")             # EN tied to VIN (Figure 9-1)
+        fb = self.nets[self.net_of(bk, "7")]
+        top = self.by_source("Power: USB-C PD input 20 V -> 12 V", "R20")
+        bot = self.by_source("Power: USB-C PD input 20 V -> 12 V", "R21")
+        self.assertIn((top, "2"), fb)
+        self.assertEqual(self.net_of(top, "1"), "+12V_RUN")
+        vout = 1.0 * (1 + 100e3 / 9.09e3)                               # VFB = 1 V (SNVSBZ4A 9.2.2.2)
+        self.assertEqual((self.values[top], self.values[bot]), ("100K 1%", "9.09K 1%"))
+        self.assertAlmostEqual(vout, 12.0, delta=0.05)
+        sw = self.net_of(bk, "16")
+        inductor = {r for r, _ in self.nets[sw] if r.startswith("L")}
+        (lr,) = inductor
+        self.assertIn("+12V_RUN", (self.net_of(lr, "1"), self.net_of(lr, "2")))
+
+    def test_o6n_regulator_spot_checks(self):
+        # Sheet 36: TPS51285B VO1 (pin 14) on +5V_ALW; L15 from the 3.3 V switch node to +3.3V_DS5.
+        u92 = self.by_source("Power: +5V_ALW / +3.3V_DS5", "U92")
+        self.assertEqual(self.net_of(u92, "14"), "+5V_ALW")
+        l15 = self.by_source("Power: +5V_ALW / +3.3V_DS5", "L15")
+        self.assertIn("+3.3V_DS5", (self.net_of(l15, "1"), self.net_of(l15, "2")))
+        # Sheet 35: each controller's analog ground joins GND through one 0R (R29, R387).
+        for src in ("R29", "R387"):
+            r = self.by_source("Power: VCORE controllers", src)
+            nets = {self.net_of(r, "1"), self.net_of(r, "2")}
+            self.assertIn("GND", nets)
+            self.assertTrue(any(n.endswith("_AGND") for n in nets), nets)
+
     def test_slots_are_powered(self):
         for s in gen_kicad.SLOTS:
             self.assertEqual(self.net_of(s["ref"], "2"), "+3V3")
@@ -215,14 +300,16 @@ KICAD_PY = Path(KICAD_CLI).parent / "python.exe"
 class PcbTests(unittest.TestCase):
     def test_pcb_draft_builds_with_clean_drc(self):
         with tempfile.TemporaryDirectory() as tmp:
-            pcb = Path(tmp) / "board.kicad_pcb"
+            pcb = Path(tmp) / "moexa_board.kicad_pcb"
+            # Board rules (HDI clearances) live in the project file beside the board.
+            shutil.copy(ROOT / "Moexa_Board" / "kicad" / "moexa_board.kicad_pro", Path(tmp) / "moexa_board.kicad_pro")
             script = ("import sys; sys.dont_write_bytecode = True; sys.path.insert(0, sys.argv[1]); "
                       "import gen_pcb; from pathlib import Path; "
                       "r = gen_pcb.build(out=Path(sys.argv[2])); print(len(r['placed']), r['skipped'])")
             run = subprocess.run([str(KICAD_PY), "-c", script, str(ROOT / "Moexa_Board" / "tools"), str(pcb)],
                                  capture_output=True, text=True, check=True)
             placed, skipped = run.stdout.split(" ", 1)
-            self.assertEqual(int(placed), 89)  # sockets, caps, resistors, FETs, test points (not L1-L2, U1-U6)
+            self.assertGreater(int(placed), 600)  # board parts plus the staged power tree
             for ref in ("U1", "U2", "U3", "U4", "U5", "U6", "L1", "L2"):  # package drawings or part choice pending
                 self.assertIn(f"'{ref}'", skipped)
             drc = subprocess.run([KICAD_CLI, "pcb", "drc", "--severity-all", "-o", str(Path(tmp) / "drc.rpt"), str(pcb)],

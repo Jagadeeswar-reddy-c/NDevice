@@ -3,15 +3,24 @@
 P8S's own motherboard for Moexa, built around a bought SoC or compute module
 ([ADR 0016](../docs/decisions/0016-hardware-strategy-own-board-and-os.md)).
 
-**Status (2026-10-30):** schematic draft 0 in KiCad 10, ERC clean:
+**Status (2026-10-30):** schematic draft 0 in KiCad 10. It has 765 parts and
+910 nets on 16 sheets:
 
 - the SoC PCIe interface;
 - two NVMe slots;
 - the full 128-bit LPDDR5 memory system (four packages);
-- the memory power rails.
+- **the complete power tree:**
+  - the USB-C PD 20 V input and the 20 V → 12 V buck (our design, from the TI
+    datasheets);
+  - every Orion O6N regulator sheet behind +12V_RUN, recovered from the
+    public PDF.
 
-The PCB placement draft has DRC clean and nothing routed. Not
-fabrication-ready, and nothing is ordered.
+**Checks:**
+
+- **ERC:** 0 errors. The 14 warnings are all signals that go to sheets not
+  drawn yet; they are listed and enforced by the tests.
+- **PCB placement draft:** DRC shows 0 violations; nothing is routed.
+- **Readiness:** not fabrication-ready, and nothing is ordered.
 
 **Design direction set by the user on 2026-10-30:** two SSDs, more RAM, and
 everything Moexa does not use removed.
@@ -222,30 +231,97 @@ sheet:
 - **Tests** check, through KiCad's netlist, every SC6301 pin's path to its
   rail: inductor, feedback resistor, bootstrap capacitor, input and ground.
 
-### Power tree (from the O6N sheet index; to confirm sheet by sheet when drawn)
+### Power tree: complete
 
-| O6N sheet | Regulator(s) seen on the sheet | Rails named on the sheet | v2 |
+| Sheet | Contents | Parts | Source |
 |---|---|---|---|
-| 42 | AONR21357 P-MOSFET | +12V_RUN (from the 12 V DC jack) | **Replace** with the USB-C PD input |
-| 36 | TPS51285B dual buck | +5V_ALW, +3.3V_DS5 | Keep |
-| 37 | SY83088 | +1.8V_ALW | Keep |
-| 43 | JW7107S load switches | +3.3V_ALW / +3.3V_RUN / +1.8V_RUN / +5V_RUN | Keep |
-| 39, 41 | JW5229, SY83088 | +0.75V_ALW, +0.86V_RUN, +0.75V_DDR | Keep |
-| 34, 35 | AU4683 controller with power stages | CPU, DSU and GPU core rails, +0.75V_SOC | Keep (largest block) |
-| 38 | TPS74601, ETA5060 LDOs | VDDIO12, VDDIO15, VDDA_OSC, +0.75V_AVDD_DP | Keep; drop the DP rail |
-| 40 | SC6301 | memory rails | **Drawn** |
-| 44 | discharge FETs | +3.3V_CAM, +5V_CAM, ... | Drop the camera rails |
+| USB-C PD input | TPS25730D PD sink (20 V only; 4 A operating, 5 A max) → **LM61495 buck 20 V → 12 V** → `+12V_RUN` | 50 | **Our design** (option 1, chosen 2026-10-30) from TI SLVSGP9 and SNVSBZ4A |
+| O6N 36 | TPS51285B dual buck: `+5V_ALW`, `+3.3V_DS5` | 65 | Recovered from the O6N PDF |
+| O6N 37 | SY83088: `+1.8V_ALW` | 28 | Recovered |
+| O6N 39 | JW5229: `+0.75V_ALW` | 15 | Recovered |
+| O6N 41 | `+0.86V_RUN`, `+0.75V_DDR` | 52 | Recovered |
+| O6N 38 | `+3.3V_LDO` and SoC LDOs (VDDIO12, VDDIO15, VDDA_OSC, AVDD_DP) | 70 | Recovered |
+| O6N 43 | Load switches: `+3.3V_ALW` / `RUN` rails | 32 | Recovered |
+| O6N 33 | Power sequencing | 41 | Recovered |
+| O6N 35 | Two AU4683 multiphase controllers (CPU, DSU, GPU, SoC core rails) | 123 | Recovered |
+| O6N 34 | Core power stages (AU4851 and others), inductors, output banks | 192 | Recovered |
+| O6N 40 | SC6301 memory rails | 33 | Drawn by hand (above) |
 
-**Design question for the USB-C input:** the O6N runs everything from a
-12 V DC jack. USB PD's fixed voltages are 5, 9, 15 and 20 V; 12 V is
-available only through PPS, which not every charger supports. So there are
-two options:
+**Left out on purpose:**
 
-- convert 20 V or 15 V down to a 12 V bus, which adds one buck converter;
-- or pick regulators rated for a 20 V input.
+- **O6N 42 (12 V DC jack):** replaced by the USB-C input.
+- **O6N 44 (rail discharge):** mostly camera rails; to revisit.
+- **O6N 25 (USB-C with a PD MCU):** its role moves to the TPS25730.
 
-The input ratings of the O6N's 12 V regulators need their datasheets before
-we choose.
+#### The USB-C input (our design)
+
+- **Settings, from TI's ADCIN tables:** resistor dividers on ADCIN1–4 set
+  min 20 V and max 20 V (Tables 8-4 and 8-5), with 4 A operating and 5 A
+  maximum current (Table 8-6). That gives 80 W, against about 75 W estimated
+  for the SoC plus 2 SSDs.
+  - **5 A needs** a 5 A e-marked cable and a 100 W charger.
+  - **A 60 W (3 A) charger will be refused,** because it cannot meet 4 A at
+    20 V. This is deliberate and still to be tested.
+- **Buck converter:**
+  - LM61495 at 400 kHz;
+  - RT, SPSP and SYNC/MODE tied to VCC and EN tied to VIN, as TI's Figure 9-1;
+  - feedback 100k/9.09k sets 12.0 V (VFB = 1 V);
+  - 4.7 µH inductor (TI Eq. 5 gives 4.0 µH at 30% ripple);
+  - CIN, CBOOT, CVCC, RFF and CFF from TI Table 9-2.
+- **Choices still to check against the datasheet equations:** output
+  capacitors (4 × 22 µF plus 100 µF polymer, a target) and the inductor
+  part, which must have Isat ≥ the LM61495 current limit.
+- **USB data** (D±, SuperSpeed) goes from the same connector to the SoC's
+  USB controller, for device mode under ADR 0017. That path, with ESD
+  protection, is a sheet still to draw.
+
+#### How the O6N power sheets were recovered
+
+Radxa's PDF stores the schematic as colored vector drawing, with each element
+in its own color:
+
+| Element | Color |
+|---|---|
+| Wires | Purple |
+| Pins and power symbols | Red |
+| Part bodies | Blue |
+| Junction dots | Magenta |
+
+[`tools/o6n_netlist.py`](tools/o6n_netlist.py) rebuilds connectivity from
+that geometry (`pdftocairo -svg`). It reads the text from Poppler
+(`pdftohtml -xml`, plus `pdftotext -bbox` for rotated text). Rules learned
+while checking against the rendered sheets:
+
+- **Ground symbols:** stacked bars, horizontal or rotated, connect where a
+  wire ends on them.
+- **Crossings:** a symbol drawn across a wire is **not** a connection.
+- **Named grounds stay separate:** `VR1_AGND` and `VR2_AGND` each join GND
+  through their own 0 Ω.
+- **Ports:** take their names from the text beside the arrow box.
+- **Diodes:** cathode is found from the triangle apex.
+- **MOSFET gates:** arrow-shaped leads count as one pin.
+
+**Spot checks against the rendered sheets:**
+
+| Sheet | Matched |
+|---|---|
+| 36 | TPS51285B, all 21 pins |
+| 37 | SY83088 |
+| 41 | MOSFET gate |
+| 34 | One power stage |
+| 35 | Controller PWM path through R224 |
+
+The resulting netlists are in `data/power/o6n_sheetNN.json`; each part keeps
+its O6N reference as `Source_Ref`.
+
+**Not fully read:**
+
+- about 10 part values (marked `?`);
+- some rotated pin names on large ICs.
+
+Connectivity does not depend on either.
+
+**Electrolytic polarity:** not transcribed (C_Small is used).
 
 ## PCB draft 0 (placement only)
 
@@ -261,8 +337,17 @@ we choose.
 - **SSDs:** two M.2 2280 sockets with card areas and M2 standoffs. The
   standoff position is approximate, to be checked against the TE socket
   drawing.
-- **Other parts:** 57 placed in groups by schematic sheet. Every footprint is
+- **Other parts:** placed in groups by schematic sheet. Every footprint is
   linked to its symbol, so KiCad's "Update PCB from schematic" keeps working.
+- **The power tree (about 560 footprints)** waits in a staging area to the
+  right of the outline until the floorplan is decided. About 140 parts have
+  no footprint yet: ICs, inductors and large capacitors, which need part
+  choices.
+- **HDI rules (targets),** set in the project file because the TPS25730D's
+  0.4 mm-pitch WQFN needs them:
+  - 0.1 mm clearance and track;
+  - 0.2 mm drill;
+  - 0.25 mm copper-to-edge.
 - **Placeholders:** keep-out outlines for the P1 and the four LPDDR5
   packages, whose package drawings are not public.
 - **Checks:** DRC shows 0 violations, and the only open items are the
@@ -289,17 +374,19 @@ we choose.
 
 1. Ask Radxa and CIX about a P1 module or reference design. Contact only with
    the user's approval.
-2. **Next sheets**, in the order of the keep list:
-   - the rails that feed the memory PMIC: +3.3V_DS5, +5V_ALW (sheet 36),
-     +1.8V_ALW (sheet 37), and the load switches (sheet 43);
-   - the power input (USB-C PD; see the 12 V question above);
-   - sequencing (sheet 33: DDR_S3_PWREN, PNB705_PG, VDD_DDRPHY_GATE);
-   - the CPU core regulators (sheets 34–35);
+2. **Next sheets** (the power tree is done):
+   - the SoC's own power and ground pins (O6N sheets 10–12), which connect
+     these rails to U1;
    - memory decoupling (sheets 14–15 capacitor banks);
-   - sideband level shifting;
-   - USB-C device port;
-   - 2.5 GbE;
-   - debug UART.
-3. **Choose the 16 GB x32 LPDDR5 part** and get its package drawing, then the
+   - the USB data path (connector → ESD → SoC USB0) for device mode;
+   - sideband level shifting for the M.2 slots;
+   - SoC I2C/PMIC, sleep and reset signals (sheets 07, 46);
+   - 2.5 GbE, debug UART, SPI flash, fan.
+3. **Part choices** for parts without footprints:
+   - inductors;
+   - large capacitors;
+   - the LM61495 VQFN-HR footprint;
+   - the AU4683 and AU4851 packages.
+4. **Choose the 16 GB x32 LPDDR5 part** and get its package drawing, then the
    P1 package drawing from CIX. Both are needed before routing.
-4. **Decide the SoC** after Gate 1 measurements (22 Jan 2027).
+5. **Decide the SoC** after Gate 1 measurements (22 Jan 2027).

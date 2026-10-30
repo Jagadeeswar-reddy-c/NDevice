@@ -3,6 +3,32 @@
     "filename": "moexa_board.kicad_pro",
     "version": 3
   },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.1,
+        "min_track_width": 0.1,
+        "min_through_hole_diameter": 0.2,
+        "min_via_diameter": 0.4,
+        "min_hole_clearance": 0.2,
+        "min_hole_to_hole": 0.2,
+        "min_copper_edge_clearance": 0.25
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.1,
+        "track_width": 0.1,
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1
+      }
+    ]
+  },
   "sheets": [
     [
       "9f837289-7551-5dd1-883b-a3108139c491",
@@ -27,6 +53,46 @@
     [
       "ba52fb89-aef8-5dbe-8f22-27defeedc6df",
       "Power memory rails"
+    ],
+    [
+      "3e2ade39-e9ee-5946-b791-8badff9045f1",
+      "Power: USB-C PD input 20 V -> 12 V"
+    ],
+    [
+      "11e03047-3f65-5587-9492-3f08916f7514",
+      "Power: +5V_ALW / +3.3V_DS5"
+    ],
+    [
+      "0b429c66-9eb8-5ce5-a885-43e2758f6b18",
+      "Power: +1.8V_ALW"
+    ],
+    [
+      "9a8fc572-65c5-5a9b-a496-ef75ed1dc477",
+      "Power: +0.75V_ALW"
+    ],
+    [
+      "10aa6df2-e7fb-5f1f-a67c-af486020f03a",
+      "Power: +0.86V_RUN / +0.75V_DDRPHY"
+    ],
+    [
+      "1849d7b4-7cbb-55bc-9fb7-744d7bbc656c",
+      "Power: +3.3V LDO / SoC LDOs"
+    ],
+    [
+      "dc278bce-0345-522c-8042-d58f39c8797d",
+      "Power: Load switches"
+    ],
+    [
+      "8cd7bc3e-3083-5d81-8633-8f200d1a0fdc",
+      "Power: Power sequence"
+    ],
+    [
+      "794557bb-df81-5143-b9f5-811a9fabd684",
+      "Power: VCORE controllers"
+    ],
+    [
+      "e4090768-8076-5017-bc07-1c9d0d595294",
+      "Power: VCORE power stages"
     ]
   ]
 }

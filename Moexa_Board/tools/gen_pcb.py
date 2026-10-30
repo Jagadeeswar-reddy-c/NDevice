@@ -39,6 +39,7 @@ COPPER_LAYERS = 10  # placeholder until the P1 package and LPDDR5 guidelines are
 SOCKETS = {"J1": (82.0, 10.0), "J2": (110.0, 10.0)}
 M2_CARD_LEN = 80.0  # M.2 type 2280 card length
 MOUNT_INSET = 4.0
+STAGING_X = BOARD_W + 30.0  # unplaced power parts wait to the right of the outline
 
 
 def mm(x: float, y: float) -> "pcbnew.VECTOR2I":
@@ -130,6 +131,20 @@ def placement(comps: dict) -> dict[str, tuple[float, float, float]]:
     for i, ref in enumerate(on("Power memory rails")):
         row, col = divmod(i, 5)
         pos[ref] = (52.0 + 4.0 * col, 74.0 + 3.6 * row, 0.0)
+    # Power-tree parts (USB-C input and the O6N regulators): a staging area beside the board, one
+    # block per sheet, until the floorplan is decided. They are not placed on the board yet.
+    y, big_x = 20.0, STAGING_X
+    for sheet in sorted({c["sheetname"] for c in comps.values() if c["sheetname"].startswith("Power:")}):
+        refs = on(sheet)
+        large = [r for r in refs if comps[r]["footprint"].startswith(("Connector_USB", "Package_DFN_QFN"))]
+        for ref in large:  # connectors and QFNs in their own row above the grid
+            pos[ref] = (big_x, 0.0, 0.0)
+            big_x += 20.0
+        small = [r for r in refs if r not in large]
+        for i, ref in enumerate(small):
+            row, col = divmod(i, 20)
+            pos[ref] = (STAGING_X + 5.0 * col, y + 5.0 * row, 0.0)
+        y += 5.0 * ((len(small) + 19) // 20) + 12.0
     missing = [r for r, c in comps.items() if c["footprint"] and r not in pos]
     if missing:
         raise ValueError(f"no placement rule for {missing}")
@@ -142,6 +157,8 @@ def build(sch: Path = KICAD_DIR / "moexa_board.kicad_sch", out: Path = PCB) -> d
 
     board = pcbnew.BOARD()
     board.SetCopperLayerCount(COPPER_LAYERS)
+    # HDI-class rules for a 10-layer board: TI's WQFN footprint uses 0.2 mm thermal vias.
+    board.GetDesignSettings().m_MinThroughDrill = pcbnew.FromMM(0.2)
     netinfo = {}
     for name in nets:
         n = pcbnew.NETINFO_ITEM(board, name)
