@@ -1303,7 +1303,7 @@
 (symbol (lib_id "Device:C_Small") (at 403.86 119.38 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9a4d1cb6-b785-50a3-aaf7-542e7321e95c")
   (property "Reference" "C424" (at 406.4 118.11 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "NC/330PF" (at 406.4 120.65 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "" (at 403.86 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 403.86 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "" (at 403.86 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Source_Ref" "C960" (at 403.86 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "e6e614cc-57c5-58d1-8a09-89cdf290c883"))(pin "2" (uuid "f7b96846-b581-55f9-b668-0751dcda4964"))

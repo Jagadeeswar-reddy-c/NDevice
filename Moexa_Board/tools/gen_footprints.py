@@ -160,6 +160,14 @@ def footprints() -> list[Footprint]:
     fp.rect("9", 0, 1.575, 4.20, 1.01)
     fp.poly("10", [(-1.08, -1.98), (2.28, -1.98), (2.28, 0.67), (-2.28, 0.67), (-2.28, -0.83), (-1.08, -0.83)], (0, 0))
     out.append(fp)
+    # onsemi ESDL2012, X4DFN-2 0.60 x 0.30 (CASE 152AX, 98AON06808G): recommended mounting footprint, two pads
+    # 0.26 x 0.27, 0.65 overall. Bidirectional; pin 1 is the hatched end.
+    fp = Footprint("onsemi_X4DFN-2_0.6x0.3mm_P0.36mm",
+                   "onsemi ESDL2012 X4DFN-2 CASE 152AX, recommended mounting footprint (98AON06808G, datasheet p.6)",
+                   (0.60, 0.30))
+    for n, x in (("1", -(0.65 / 2 - 0.13)), ("2", 0.65 / 2 - 0.13)):
+        fp.rect(n, x, 0, 0.26, 0.27)
+    out.append(fp)
     return out
 
 

@@ -734,7 +734,7 @@
 (symbol (lib_id "Device:C_Small") (at 129.54 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "243ad495-aeb6-5e96-b47c-8ad0af68b916")
   (property "Reference" "C398" (at 132.08 105.41 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "NC" (at 132.08 107.95 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "" (at 129.54 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 129.54 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "" (at 129.54 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Source_Ref" "C954" (at 129.54 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "7f8324fa-6b13-5bbf-932a-d0328f7a57f3"))(pin "2" (uuid "75769825-fe42-50fe-8716-62f99dbe02f9"))

@@ -1133,7 +1133,7 @@
 (symbol (lib_id "Device:C_Small") (at 281.94 187.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0f135eee-3764-5706-8981-fcf1a6fddce1")
   (property "Reference" "C334" (at 284.48 186.69 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "NC" (at 284.48 189.23 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "" (at 281.94 187.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 281.94 187.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "" (at 281.94 187.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Source_Ref" "C669" (at 281.94 187.96 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "a19a2948-c1f6-5bde-834d-a36e82603710"))(pin "2" (uuid "0cf678e6-95ad-53e0-a70e-61e715396619"))

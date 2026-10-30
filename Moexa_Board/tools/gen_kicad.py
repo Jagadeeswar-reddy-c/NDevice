@@ -815,6 +815,7 @@ PACKAGES = {
     "ETA5060V0DBI": "Moexa_FP:ETA_DFN-8-1EP_1.2x1.6mm_P0.4mm_EP0.35x1.4mm",
     "PI4ULS3V304A": "Moexa_FP:Diodes_UQFN-12_1.7x2mm_P0.4mm",
     "FDPC5030SG": "Moexa_FP:onsemi_PQFN-8-2EP_5x6mm_P1.27mm_PowerClip56",
+    "ESDL2012": "Moexa_FP:onsemi_X4DFN-2_0.6x0.3mm_P0.36mm",
 }
 
 
@@ -854,6 +855,9 @@ CHOICES = {
                   "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A476MQYNNN", False),
     "47UF 6.3V(NC)": ("Samsung CL21A476MQYNNN", "Capacitor_SMD:C_0805_2012Metric",
                       "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A476MQYNNN", False),
+    # 60 R at 100 MHz +-25 %, 5.1 A rated (40 K rise), 15 mOhm max, 0603 (Wurth datasheet; the O6N asks 2 A)
+    "60R 2A": ("Wurth 74279228600 (WE-MPSB)", "Inductor_SMD:L_0603_1608Metric",
+               "https://www.we-online.com/components/products/datasheet/74279228600.pdf", False),
     # pads 1, 3 = crystal, 2, 4 = GND as the KiCad footprint; order code from the ABM8 ordering table
     "24MHZ_15PF_10PPM": ("Abracon ABM8-24.000MHZ-15-B1U-T", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
                          "https://abracon.com/Resonators/abm8.pdf", False),
@@ -871,8 +875,11 @@ def choice_fields(value: str) -> dict:
 
 def cap_footprint(value: str) -> str:
     """Our default package by capacitance (not from the O6N): <1 uF 0402, 1-22 uF 0805, larger TBD."""
-    m = re.match(r"([\d.]+)\s*(P|N|U)F", value.upper())
-    if not m or "POLYMER" in value.upper():
+    v = value.upper()
+    if v == "NC":  # unfitted on the O6N, value not printed: our assumption, the smallest common case
+        return "Capacitor_SMD:C_0402_1005Metric"
+    m = re.match(r"(?:NC/)?([\d.]+)\s*(P|N|U)F", v)  # "NC/1NF": unfitted, footprint for 1 nF
+    if not m or "POLYMER" in v:
         return ""
     farads = float(m.group(1)) * {"P": 1e-12, "N": 1e-9, "U": 1e-6}[m.group(2)]
     if farads < 1e-6:
