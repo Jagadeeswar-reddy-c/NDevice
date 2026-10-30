@@ -614,6 +614,10 @@ these parts with `value_source` or `gate_source`.
   that check parsed nothing; once fixed, it found the DC jack's O6N ground
   tabs 4–7, which have no pads on the Würth footprint. They were dropped,
   and ground stays on pin 2.)
+- **Schematic pages:** each data-driven sheet now steps up to the next paper
+  size when its drawing would run past the title block. Before, O6N sheet 12
+  (SoC grounds) ran off its A2 page and the root sheet's boxes ran off A3.
+  A test checks that every placed item is on its paper.
 - **Datasheet review:** see [`parts_selection.md`](parts_selection.md).
   - Inductors, bulk capacitors and the crystal are chosen against the O6N
     ratings (Vishay IHLP, Panasonic POSCAP, Samsung MLCC, Abracon ABM8).

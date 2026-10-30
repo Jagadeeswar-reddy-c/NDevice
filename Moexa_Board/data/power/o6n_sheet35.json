@@ -2048,7 +2048,7 @@
     },
     {
      "number": "53",
-     "name": "EP",
+     "name": "GND",
      "net": "VR1_AGND"
     },
     {
@@ -2173,7 +2173,7 @@
     },
     {
      "number": "46",
-     "name": "B",
+     "name": "BTSNS",
      "net": "N006"
     },
     {
@@ -2188,30 +2188,31 @@
     },
     {
      "number": "45",
-     "name": "C",
+     "name": "CTSNS",
      "net": "N078"
     },
     {
      "number": "47",
-     "name": "A",
+     "name": "ATSNS",
      "net": "N061"
     },
     {
      "number": "8",
-     "name": "O",
+     "name": "OCP_L",
      "net": "N054"
     },
     {
      "number": "23",
-     "name": "R",
+     "name": "RESET_L",
      "net": "N094"
     },
     {
      "number": "48",
-     "name": "P",
+     "name": "PSYS/IIN",
      "net": "N106"
     }
-   ]
+   ],
+   "pin_names_source": "pins 8, 23, 45-48, 53 named from the Aurasemi AU4683 Datashort V1.0 p.2 (user-supplied PDF); numbers from the O6N symbol"
   },
   {
    "ref": "U19",
@@ -2319,7 +2320,7 @@
     },
     {
      "number": "53",
-     "name": "EP",
+     "name": "GND",
      "net": "VR2_AGND"
     },
     {
@@ -2334,7 +2335,7 @@
     },
     {
      "number": "46",
-     "name": "B",
+     "name": "BTSNS",
      "net": "N104"
     },
     {
@@ -2349,27 +2350,27 @@
     },
     {
      "number": "45",
-     "name": "C",
+     "name": "CTSNS",
      "net": "N093"
     },
     {
      "number": "47",
-     "name": "A",
+     "name": "ATSNS",
      "net": "N001"
     },
     {
      "number": "8",
-     "name": "O",
+     "name": "OCP_L",
      "net": "N021"
     },
     {
      "number": "23",
-     "name": "R",
+     "name": "RESET_L",
      "net": "N079"
     },
     {
      "number": "48",
-     "name": "P",
+     "name": "PSYS/IIN",
      "net": "N010"
     },
     {
@@ -2482,7 +2483,8 @@
      "name": "SVTI",
      "net": "N073"
     }
-   ]
+   ],
+   "pin_names_source": "pins 8, 23, 45-48, 53 named from the Aurasemi AU4683 Datashort V1.0 p.2 (user-supplied PDF); numbers from the O6N symbol"
   }
  ]
 }

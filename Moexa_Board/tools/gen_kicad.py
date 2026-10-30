@@ -436,6 +436,10 @@ class Design:
     def paper_w(paper: str) -> float:
         return {"A4": 297, "A3": 420, "A2": 594, "A1": 841, "A0": 1189}[paper]
 
+    @staticmethod
+    def paper_h(paper: str) -> float:
+        return {"A4": 210, "A3": 297, "A2": 420, "A1": 594, "A0": 841}[paper]
+
 
 # ---------------------------------------------------------------- sheets
 def slot_nets(slot: dict) -> dict:
@@ -943,7 +947,8 @@ def power_net(sheet_key: str, net: str) -> str:
     return NET_ALIAS.get(first, first).replace(" ", "_").replace("/", "_")
 
 
-def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):
+def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str) -> float:
+    """Draw a data-driven sheet; return the lowest y used (mm), so the caller can check it fits the paper."""
     parts = doc["parts"]
     # An unnamed net on a single pin is an unconnected pin (marked X on the source sheet).
     counts: dict[str, int] = {}
@@ -1034,6 +1039,8 @@ def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):
                 connect(sh, qx, qy, net, ang)
     sh.text(38.1, 25.4, f"{doc['title']}. Source: {doc['source']}.\nMethod: {doc['method']}. "
             "Source_Ref on each part is its reference on the source schematic.", size=1.524)
+    n_small = len([p for p in small if not p.get("lib") or p.get("lib") == "Connector:TestPoint"])
+    return max(y_top + row_h, y0 + 55.88 * ((n_small + cols - 1) // cols) - 25.4 if n_small else 0)
 
 
 def build_root(d: Design, sh: Sheet, subs: list[Sheet]) -> str:
@@ -1052,7 +1059,7 @@ def build_root(d: Design, sh: Sheet, subs: list[Sheet]) -> str:
     sh.text(25.4, 25.4, "\n".join(lines), size=1.524)
     extra = []
     for i, sub in enumerate(subs):
-        row, col = divmod(i, 5)
+        row, col = divmod(i, int((d.paper_w(sh.paper) - 25.4) // 76.2))
         x, y, w, h = 25.4 + 76.2 * col, 120.65 + 50.8 * row, 63.5, 38.1
         extra.append(
             f"(sheet (at {num(x)} {num(y)}) (size {num(w)} {num(h)}) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) "
@@ -1068,7 +1075,7 @@ def build_root(d: Design, sh: Sheet, subs: list[Sheet]) -> str:
 
 def generate(share: Path = DEFAULT_SHARE, out: Path = OUT) -> list[Path]:
     d = Design(share, read_balls())
-    root = Sheet(d, f"{PROJECT}.kicad_sch", "Moexa Board v2", "A3", "/")
+    root = Sheet(d, f"{PROJECT}.kicad_sch", "Moexa Board v2", "A2", "/")
     soc = Sheet(d, "soc_pcie.kicad_sch", "SoC PCIe", "A3", f"/{root.uuid}/{d.uid('sheet', 'soc')}")
     nvme = Sheet(d, "nvme.kicad_sch", "NVMe x2", "A3", f"/{root.uuid}/{d.uid('sheet', 'nvme')}")
     mem_a = Sheet(d, "memory_a.kicad_sch", "Memory PHY0-1", "A1", f"/{root.uuid}/{d.uid('sheet', 'memory_a')}")
@@ -1094,9 +1101,18 @@ def generate(share: Path = DEFAULT_SHARE, out: Path = OUT) -> list[Path]:
     d._refs["U"] = max(d._refs.get("U", 0), 6)
     d._refs["J"] = max(d._refs.get("J", 0), 2)
     for name, doc in zip(POWER_SHEETS, docs):
-        paper = "A2" if len(doc["parts"]) <= 60 else "A1" if len(doc["parts"]) <= 140 else "A0"
-        sh = Sheet(d, f"pwr_{name}.kicad_sch", f"Power: {doc['title']}", paper, f"/{root.uuid}/{d.uid('sheet', name)}")
-        build_transcribed(d, sh, doc, f"S{doc['sheet']}" if isinstance(doc["sheet"], int) else "IN")
+        first = "A2" if len(doc["parts"]) <= 60 else "A1" if len(doc["parts"]) <= 140 else "A0"
+        papers = ["A2", "A1", "A0"]
+        for paper in papers[papers.index(first):]:  # the next size up when the drawing runs off the page
+            refs = dict(d._refs)
+            sh = Sheet(d, f"pwr_{name}.kicad_sch", f"Power: {doc['title']}", paper,
+                       f"/{root.uuid}/{d.uid('sheet', name)}")
+            bottom = build_transcribed(d, sh, doc, f"S{doc['sheet']}" if isinstance(doc["sheet"], int) else "IN")
+            if bottom <= d.paper_h(paper) - 45:  # clear of the title block
+                break
+            d._refs = refs
+        else:
+            raise ValueError(f"{name}: does not fit on A0")
         subs.append((sh, name))
     # The sheet symbol UUID is the last element of each child's instance path.
     for sub, key in subs:

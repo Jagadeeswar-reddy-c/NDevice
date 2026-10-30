@@ -123,6 +123,22 @@ class KicadTests(unittest.TestCase):
         isolated = set(re.findall(r"Label '([^']+)'", report))
         self.assertLessEqual(isolated, gen_kicad.EXTERNAL_NETS)
 
+    def test_every_sheet_fits_its_paper(self):
+        # Placed items (outside the symbol library block) stay on the paper, clear of the edges.
+        size = {"A4": (297, 210), "A3": (420, 297), "A2": (594, 420), "A1": (841, 594), "A0": (1189, 841)}
+        for f in self.out.glob("*.kicad_sch"):
+            text = f.read_text(encoding="utf-8")
+            start = text.find("(lib_symbols")
+            depth, end = 0, start
+            for end in range(start, len(text)):
+                depth += {"(": 1, ")": -1}.get(text[end], 0)
+                if depth == 0:
+                    break
+            placed = text[:start] + text[end + 1:]
+            w, h = size[re.search(r'\(paper "([^"]+)"', text).group(1)]
+            for x, y in re.findall(r"\(at (-?[\d.]+) (-?[\d.]+)", placed):
+                self.assertTrue(5 <= float(x) <= w - 5 and 5 <= float(y) <= h - 5, (f.name, x, y))
+
     def test_generation_is_deterministic(self):
         with tempfile.TemporaryDirectory() as other:
             gen_kicad.generate(out=Path(other))
@@ -411,6 +427,27 @@ class KicadTests(unittest.TestCase):
             (r,) = [x for x, _ in self.nets[self.net_of(u, "3")] if x != u]
             self.assertIn("GND", (self.net_of(r, "1"), self.net_of(r, "2")), u)
             self.assertIn(self.values[r], ("3.4K 1%", "2.7K 1%"), u)  # O6N sheets 25 and 24
+
+    def test_vcore_controllers_drive_their_stages(self):
+        # Aurasemi AU4683 Datashort p.2: PWMn -> stage PWM, CSn <- stage CS. On the O6N each link has a 0R.
+        # Each controller uses phases 1, 6 and 8 (one stage per rail); PWM and CS of a phase meet the same stage.
+        def far(ref, pin):
+            nets = {self.net_of(ref, pin)}
+            for r, _ in self.nets[self.net_of(ref, pin)]:
+                if r.startswith("R") and self.values[r].startswith("0R"):
+                    nets |= {self.net_of(r, "1"), self.net_of(r, "2")}
+            return {r: p for n in nets for r, p in self.nets[n] if self.values.get(r, "").startswith("AU4851")}
+        controllers = [r for r, v in self.values.items() if v.startswith("AU4683")]
+        self.assertEqual(len(controllers), 2)
+        pwm = {1: "7", 6: "2", 8: "52"}  # PWMn pin numbers (O6N symbol, names checked against the Datashort)
+        stages = set()
+        for u in controllers:
+            for k, pin in pwm.items():
+                (stage, spin), = far(u, pin).items()
+                self.assertEqual(spin, "15", (u, k))  # AU4851 PWM
+                self.assertEqual(far(u, str(32 + k)), {stage: "18"}, (u, k))  # CSn -> AU4851 CS
+                stages.add(stage)
+        self.assertEqual(len(stages), 6)
 
     def test_ssd_sideband_is_level_shifted(self):
         # PERST# and CLKREQ#: SoC 1.8 V pin -> FDV301N (gate on 1.8 V) -> slot pin pulled up to the slot rail.
