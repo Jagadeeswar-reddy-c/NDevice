@@ -40,8 +40,11 @@ class BallMapTests(unittest.TestCase):
         self.assertEqual(len(mem), 284)  # 4 PHYs x (67 signals + ZQ + RESET_L + 2 CKE)
         self.assertFalse({b for b, _ in mem.values()} & {r["ball"] for r in rows})  # no ball used twice
         ballout = gen_kicad.read_dram_ballout()
-        self.assertEqual(len(ballout), 303)
-        self.assertEqual(len({b for b, _ in ballout.values()}), 303)
+        # The full 15 x 21 matrix: 303 balls from the O6N, 12 more from the Micron data sheet (Figure 12).
+        self.assertEqual(len(ballout), 315)
+        self.assertEqual(len({b for b, _ in ballout.values()}), 315)
+        for pin in ("VDD2H_54", "VDD2H_61", "VDDQ_41", "VDDQ_43"):
+            self.assertIn(pin, ballout)
         dup = [b for b, n in Counter(r["ball"] for r in rows).items() if n > 1]
         self.assertEqual(dup, [])
         self.assertTrue(all(r["source"].startswith("Radxa Orion O6N schematic v1.11") for r in rows))
@@ -261,6 +264,15 @@ class KicadTests(unittest.TestCase):
         # O6N "L" parts drawn as resistors are 0R links, and get R references (sheet 10 L28 and others).
         self.assertTrue(any(v == "0R 1%" and r.startswith("R") and self.sources[r][1].startswith("L")
                             for r, v in self.values.items() if r in self.sources))
+
+    def test_dram_balls_missing_from_the_o6n_symbol_are_powered(self):
+        # 8 VDD2H and 3 VDDQ balls were not on the O6N symbol (Micron Figure 12 has them): on their rails now.
+        for ref in ("U2", "U3", "U4", "U5"):
+            for ball in ("AA7", "AA8", "AA9", "V8", "W7", "W9", "Y7", "Y9"):
+                self.assertEqual(self.net_of(ref, ball), self.net_of(ref, "A7"), (ref, ball))  # A7 = VDD2H
+            for ball in ("F15", "G14", "G15"):
+                self.assertEqual(self.net_of(ref, ball), self.net_of(ref, "A3"), (ref, ball))  # A3 = VDDQ
+        self.assertEqual(self.values["U2"], gen_kicad.DRAM_VALUE)
 
     def test_power_good_inverter(self):
         # O6N sheet 33: SYS_S0_PG -> Q3400 half A (pins 3-5, missed by the extractor) -> gate of half B -> PWR_GD.
@@ -539,7 +551,7 @@ class PcbTests(unittest.TestCase):
             self.assertGreater(int(placed), 600)  # every footprinted part, power tree included
             # Floorplan: every courtyard inside the 160 x 120 mm outline (the USB-C shell may overhang the edge).
             self.assertEqual(outside.split(), [])
-            for ref in ("U1", "U2", "U3", "U4", "U5", "U6"):  # P1, LPDDR5, SC6301: package drawings pending
+            for ref in ("U1", "U6"):  # P1 and SC6301: package drawings pending (LPDDR5 now Micron DV)
                 self.assertIn(f"'{ref}'", skipped)
             drc = subprocess.run([KICAD_CLI, "pcb", "drc", "--severity-all", "-o", str(Path(tmp) / "drc.rpt"), str(pcb)],
                                  capture_output=True, text=True)

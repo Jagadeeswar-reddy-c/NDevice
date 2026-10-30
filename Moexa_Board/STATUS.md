@@ -9,7 +9,7 @@ What is finished, what is blocked and on what. Nothing is fabrication-ready and 
 | Schematic | 24 sheets, 1,225 parts, 1,244 nets; reference audit against the O6N pages done; 1,860 SoC balls on nets (PCIe, LPDDR5, power, ground, USB, boot, GPIO) | ERC **0 violations**, no exceptions |
 | Outside connectors | 12 V DC jack, USB-C 1 (laptop, device), USB-C 2 (spare, host); 5-pin debug header inside | tests |
 | Power tree | the O6N regulators behind +12V_RUN, recovered from the public PDF, with value and gate fixes | tests, ERC |
-| Memory | four x32 LPDDR5 packages, 128-bit, 64 GB target, wired as the O6N | tests |
+| Memory | four Micron MT62F4G32D8DV-026 (16 GB x32, 315-ball): 64 GB, 128-bit. Ball map checked against Micron (all 315); 12 power/RFU balls missing from the O6N symbol now wired; BGA footprint from Micron Figure 17. To confirm with CIX/Radxa: byte-mode (x8) dies | tests |
 | SSDs | two M.2 2280 slots with power and level-shifted PERST#/CLKREQ#/PEWAKE# | tests |
 | Fan, key, LED | as the O6N, SoC pins assigned | tests |
 | Parts chosen by us | coils (Vishay IHLP), polymer and ceramic bulk caps, crystal, beads: datasheet ratings ≥ O6N ratings | `parts_selection.md`, tests |
@@ -21,8 +21,7 @@ What is finished, what is blocked and on what. Nothing is fabrication-ready and 
 
 | Item | Parts | Waiting on | Who |
 |---|---|---|---|
-| SoC package and ball map drawing | CIX P1 (U1) | CIX package drawing | contact CIX (user's approval) |
-| LPDDR5 part and package | 4 | DRAM vendor and part number | user / vendor |
+| SoC package and ball map drawing | CIX P1 (U1) | CIX package drawing; also confirm LPDDR5 byte-mode support | contact CIX (user's approval) |
 | Core power (VCORE) | AU4683 ×2, AU4851 ×6 | full datasheets and package drawings; draft request in `vendor_requests/` | user sends the draft |
 | Memory PMIC | SC6301 | Southchip datasheet | vendor |
 | 0.75 V / 0.86 V bucks | JW5229 ×2 | Joulwatt datasheet (not public) | vendor |

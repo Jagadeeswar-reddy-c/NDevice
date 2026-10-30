@@ -41,6 +41,12 @@ class Footprint:
                          f'(roundrect_rratio 0){extra} (uuid "{self.uid("pad", number, x, y)}"))')
         self.grow(x - w / 2, y - h / 2, x + w / 2, y + h / 2)
 
+    def circle(self, number: str, x: float, y: float, d: float):
+        """Round SMD pad (BGA ball land)."""
+        self.pads.append(f'(pad "{number}" smd circle (at {num(x)} {num(y)}) (size {num(d)} {num(d)}) {SMD} '
+                         f'(uuid "{self.uid("pad", number)}"))')
+        self.grow(x - d / 2, y - d / 2, x + d / 2, y + d / 2)
+
     def poly(self, number: str, pts: list[tuple[float, float]], anchor: tuple[float, float]):
         """Custom-shape pad: polygon in board coordinates, a small anchor at `anchor` (inside the polygon)."""
         ax, ay = anchor
@@ -183,6 +189,17 @@ def footprints() -> list[Footprint]:
     fp.poly("5", [(-1.225, -1.35)] + top + [(1.225, -1.35), (1.225, -0.215), (1.605, -0.215), (1.605, 0.215),
                                              (1.225, 0.215), (1.225, 0.63), (-1.225, 0.63), (-1.225, 0.215),
                                              (-1.605, 0.215), (-1.605, -0.215), (-1.225, -0.215)], (0, 0))
+    out.append(fp)
+    # Micron 315-ball LFBGA, package code DV (Y52P data sheet Rev. H, Figure 17): 12.4 x 15.0 mm, 15 columns at
+    # 0.8 mm (11.2 CTR) x 21 rows A..AA at 0.7 mm (14.0 CTR), full matrix, balls 0.475 on 0.48 SMD package pads.
+    # PCB pad 0.40 mm: our assumption (not in the data sheet), to check against Micron's PCB design guidance.
+    rows = ["A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "P", "R", "T", "U", "V", "W", "Y", "AA"]
+    fp = Footprint("Micron_LFBGA-315_12.4x15mm_Layout15x21_P0.8x0.7mm",
+                   "Micron 315-ball LFBGA (package code DV), Y52P LPDDR5X data sheet Rev. H Figure 17; "
+                   "0.40 mm pads are an assumption", (12.4, 15.0))
+    for r, row in enumerate(rows):
+        for c in range(15):
+            fp.circle(f"{row}{c + 1}", -5.6 + 0.8 * c, -7.0 + 0.7 * r, 0.40)
     out.append(fp)
     return out
 

@@ -78,7 +78,12 @@ FOOTPRINTS = {
 # 64 GB target = 4 x 16 GB packages; the part number is open (vendor datasheet).
 DRAM_REFS = {0: "U2", 1: "U3", 2: "U4", 3: "U5"}
 DRAM_O6N_REFS = {0: "U1701", 1: "U1702", 2: "U1801", 3: "U1802"}
-DRAM_VALUE = "LPDDR5 x32 16GB (part TBD)"
+# Chosen 2026-10-31 ("fast enough, in budget"): 16 GB x32, 315-ball LFBGA, LPDDR5X/LPDDR5 interface, 7500 Mb/s bin
+# (the P1 runs LPDDR5 at 5000 or 6000 MT/s per the Radxa O6N product brief v1.4). Micron Y52P data sheet Rev. H.
+DRAM_VALUE = "MT62F4G32D8DV-026 WT:C"
+DRAM_FOOTPRINT = "Moexa_FP:Micron_LFBGA-315_12.4x15mm_Layout15x21_P0.8x0.7mm"
+DRAM_FIELDS = {"MPN": "Micron MT62F4G32D8DV-026 WT:C",
+               "Choice_Source": "https://www.farnell.com/datasheets/4530575.pdf"}
 # Rails as drawn on O6N v1.11 sheet 14 (checked on the rendered sheet); VSS is ground.
 DRAM_RAILS = {"VDD1": "+MEM_1.8V_SUS", "VDD2H": "+SOC_VDDIO_MEM_SUS", "VDD2L": "+SOC_VDDIO_MEM_SUS",
               "VDDQ": "+SOC_MEMQ_SUS"}
@@ -300,7 +305,7 @@ def dram_symbol_text(ballout: dict) -> str:
     left += [pin(f"WCK{i}_{p}_{c}") for c in "AB" for i in "01" for p in "TC"] + [""]
     left += [pin(f"RDQS{i}_{p}_{c}") for c in "AB" for i in "01" for p in "TC"] + [""]
     left += [pin(f"DMI{i}_{c}") for c in "AB" for i in "01"] + ["", pin("RESET_N"), pin("ZQ")]
-    right = [pin(f"DQ{i}_{c}") for c in "AB" for i in range(16)] + [""] + [pin(f"RFU_{i}") for i in (1, 2, 3)]
+    right = [pin(f"DQ{i}_{c}") for c in "AB" for i in range(16)] + [""] + [pin(f"RFU_{i}") for i in (1, 2, 3, 4)]
     groups: dict[str, list] = {}
     for n in sorted(ballout, key=natural):
         g = re.match(r"(VDD1|VDD2H|VDD2L|VDDQ|VSS)_\d+$", n)
@@ -313,8 +318,8 @@ def dram_symbol_text(ballout: dict) -> str:
         raise ValueError(f"LPDDR5 pins not placed: {sorted(set(ballout) - used)}")
     return box_symbol("LPDDR5_315", "LPDDR5_315",
                       "LPDDR5 315-ball x32 (two x16 channels). Ballout as drawn on the Radxa Orion O6N schematic "
-                      "v1.11 sheets 14-15 (303 of 315 balls shown). Part number and footprint TBD from the vendor "
-                      "datasheet.", [(left, right), (pleft, pright)], half_w=20.32)
+                      "v1.11 sheets 14-15 (303 balls); the other 12 (8 VDD2H, 3 VDDQ, 1 RFU) from the Micron Y52P "
+                      "data sheet Figure 12, which matches the O6N on all 303.", [(left, right), (pleft, pright)], half_w=20.32)
 
 
 # ---------------------------------------------------------------- sheet builder
@@ -601,7 +606,8 @@ def build_memory(d: Design, sh: Sheet, phys: tuple[int, int]):
         # DRAM signals (unit 1) and power (unit 2).
         ref = DRAM_REFS[phy]
         nets = {r["pin"]: r["net"] for r in wiring if r["package"] == DRAM_O6N_REFS[phy]}
-        pins = sh.place("Moexa:LPDDR5_315", px + 215.9, 231.14, ref, DRAM_VALUE, footprint="", unit=1)
+        pins = sh.place("Moexa:LPDDR5_315", px + 215.9, 231.14, ref, DRAM_VALUE, footprint=DRAM_FOOTPRINT, unit=1,
+                        fields=DRAM_FIELDS)
         dram = d.symbol("Moexa:LPDDR5_315")
         for n, pname, *_rest in [p for p in dram.pins if p[5] == 1]:
             x, y, ang = pins[n]
@@ -613,7 +619,8 @@ def build_memory(d: Design, sh: Sheet, phys: tuple[int, int]):
                 sh.label(x, y, m + "DRAM_ZQ", ang)
             else:
                 sh.no_connect(x, y)  # RFU
-        pins = sh.place("Moexa:LPDDR5_315", px + 215.9, 431.8, ref, DRAM_VALUE, footprint="", unit=2)
+        pins = sh.place("Moexa:LPDDR5_315", px + 215.9, 431.8, ref, DRAM_VALUE, footprint=DRAM_FOOTPRINT, unit=2,
+                        fields=DRAM_FIELDS)
         done = set()
         for n, pname, px_, py_, ang_, _u in [p for p in dram.pins if p[5] == 2]:
             x, y, ang = pins[n]

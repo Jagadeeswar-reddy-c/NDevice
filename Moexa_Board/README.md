@@ -202,8 +202,8 @@ The four P1 memory PHYs (U1 units 2–5) and the four x32 LPDDR5 packages
 (U2–U5) are wired **exactly as the O6N**, including Radxa's byte-lane order.
 
 - **Data files:**
-  - [`lpddr5_315_ballout.csv`](data/lpddr5_315_ballout.csv): 303 pins of the
-    package, as drawn on the O6N;
+  - [`lpddr5_315_ballout.csv`](data/lpddr5_315_ballout.csv): all 315 balls:
+    303 as drawn on the O6N, plus 12 from the Micron data sheet;
   - [`cix_p1_lpddr5_balls.csv`](data/cix_p1_lpddr5_balls.csv): 284 P1 memory
     pins;
   - [`o6n_lpddr5_wiring.csv`](data/o6n_lpddr5_wiring.csv): 296 package pin
@@ -226,9 +226,16 @@ The four P1 memory PHYs (U1 units 2–5) and the four x32 LPDDR5 packages
   - The P1's CKE pins are not connected, as on the O6N.
 - **Net names:** O6N `<n>` and `[n]` become `_n`, because KiCad reads the
   brackets as bus syntax.
-- **Not covered:** 12 of the 315 balls are not drawn on the O6N sheets. The
-  package footprint and part number must come from the memory vendor's
-  datasheet.
+- **Part (chosen 2026-10-31):** Micron MT62F4G32D8DV-026 WT:C, 16 GB per
+  package, so 64 GB in total. See [`parts_selection.md`](parts_selection.md)
+  for the sources and the byte-mode risk to confirm with CIX.
+  - **Ball map:** Micron's Figure 12 agrees with the O6N on all 303 balls.
+    The 12 balls the O6N does not draw (8 VDD2H, 3 VDDQ, 1 RFU) come from
+    Micron. Before this, the 11 power balls were on no net.
+  - **Footprint:** 315-ball LFBGA (package code DV), drawn from Micron's
+    Figure 17. The 0.40 mm pads are our assumption.
+  - **Placement:** the packages sit at the centres of their boxes beside the
+    SoC.
 - **Tests** check every one of the 268 signals, DRAM ball to P1 ball,
   through KiCad's netlist, along with the rails and ZQ resistors.
 

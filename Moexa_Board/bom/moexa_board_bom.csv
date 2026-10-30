@@ -139,7 +139,7 @@
 "TP21","PMIC1_I2C_3V3_SDA","TestPoint:TestPoint_Pad_D1.0mm","","","1"
 "TP23","PEWAKE#","TestPoint:TestPoint_Pad_D1.0mm","","","1"
 "U1","CIX_P1","","","","1"
-"U2,U3,U4,U5","LPDDR5 x32 16GB (part TBD)","","","","4"
+"U2,U3,U4,U5","MT62F4G32D8DV-026 WT:C","Moexa_FP:Micron_LFBGA-315_12.4x15mm_Layout15x21_P0.8x0.7mm","Micron MT62F4G32D8DV-026 WT:C","https://www.farnell.com/datasheets/4530575.pdf","4"
 "U6","SC6301DFHR","","","","1"
 "U7","SY6282ACC","Package_TO_SOT_SMD:TSOT-23-5","","","1"
 "U8,U9","PI4ULS3V304A","Moexa_FP:Diodes_UQFN-12_1.7x2mm_P0.4mm","","","2"

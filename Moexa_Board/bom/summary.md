@@ -3,8 +3,8 @@
 Part counts from the schematic draft; do-not-populate (O6N "NC") parts excluded. No prices, nothing ordered.
 
 - BOM lines: 158; parts: 1156
-- Parts with a part chosen by us (MPN field, datasheet in Source): 79
-- Parts still without a footprint: 24
+- Parts with a part chosen by us (MPN field, datasheet in Source): 83
+- Parts still without a footprint: 20
 
 | Qty | Value | Waiting on |
 |---|---|---|
@@ -12,7 +12,6 @@ Part counts from the schematic draft; do-not-populate (O6N "NC") parts excluded.
 | 1 | LED_3_COLOR | see parts_selection.md |
 | 2 | MCZ1210AH900L2 | see parts_selection.md |
 | 1 | CIX_P1 | see parts_selection.md |
-| 4 | LPDDR5 x32 16GB (part TBD) | see parts_selection.md |
 | 1 | SC6301DFHR | see parts_selection.md |
 | 1 | TS_018B | see parts_selection.md |
 | 2 | JW5229 | see parts_selection.md |

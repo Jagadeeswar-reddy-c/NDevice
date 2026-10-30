@@ -299,9 +299,15 @@ def build(sch: Path = KICAD_DIR / "moexa_board.kicad_sch", out: Path = PCB) -> d
         left = pcbnew.ToMM(fp.GetCourtyard(pcbnew.F_CrtYd).BBox().GetLeft())
         fp.SetPosition(mm(-left + 0.3, EDGE_Y["dc"]))  # courtyard just inside the edge
 
+    # LPDDR5 packages (Micron 315-ball LFBGA, 12.4 x 15 mm) at the centres of their boxes beside the SoC.
+    for ref, (x0, y0, x1, y1) in DRAM_BOXES.items():
+        if ref in fps:
+            FIXED.add(ref)
+            fps[ref].SetPosition(mm((x0 + x1) / 2, (y0 + y1) / 2))
+
     # Everything the packer must keep clear of (courtyards, holes, card areas, keep-out boxes).
     OBSTACLES.clear()
-    for ref in FIXED:
+    for ref in FIXED - set(DRAM_BOXES):  # DRAM boxes are added below as keep-outs
         bb = fps[ref].GetCourtyard(pcbnew.F_CrtYd).BBox()
         OBSTACLES.append((pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()),
                           pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom())))
@@ -357,7 +363,8 @@ def build(sch: Path = KICAD_DIR / "moexa_board.kicad_sch", out: Path = PCB) -> d
     add_text(board, SOC_BOX[0] + 1, SOC_BOX[1] + 1, "U1 CIX P1 (package drawing TBD;\nsize is a placeholder)")
     for ref, box in DRAM_BOXES.items():
         add_rect(board, *box, pcbnew.Cmts_User, 0.15)
-        add_text(board, box[0] + 0.5, box[1] + 1, f"{ref} LPDDR5\nx32 16 GB\nfootprint TBD", size=1.0)
+        add_text(board, box[0] + 0.5, box[1] + 1, f"{ref} LPDDR5 16 GB" if ref in fps
+                 else f"{ref} LPDDR5\nx32 16 GB\nfootprint TBD", size=1.0)
     add_rect(board, *VCORE_BOX, pcbnew.Cmts_User, 0.15)
     add_text(board, VCORE_BOX[0] + 0.5, VCORE_BOX[1] + 1, "Core inductors + bulk caps;\npower stages: footprints TBD", size=1.0)
     for name, zones in ZONES.items():

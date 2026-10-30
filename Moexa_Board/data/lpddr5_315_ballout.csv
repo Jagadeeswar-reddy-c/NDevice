@@ -302,3 +302,15 @@ WCK1_C_B,V5,input,Radxa Orion O6N schematic v1.11 sheet 14 (identical on all fou
 WCK1_T_A,E12,input,Radxa Orion O6N schematic v1.11 sheet 14 (identical on all four packages)
 WCK1_T_B,U4,input,Radxa Orion O6N schematic v1.11 sheet 14 (identical on all four packages)
 ZQ,H15,input,Radxa Orion O6N schematic v1.11 sheet 14 (rendered sheet; drawn outside the pin table)
+VDD2H_54,AA7,power_in,"Micron Y52P LPDDR5X data sheet Rev. H 03/2025, Figure 12 (315-ball dual-channel); not on the O6N symbol"
+VDD2H_55,AA8,power_in,"Micron Y52P LPDDR5X data sheet Rev. H 03/2025, Figure 12 (315-ball dual-channel); not on the O6N symbol"
+VDD2H_56,AA9,power_in,"Micron Y52P LPDDR5X data sheet Rev. H 03/2025, Figure 12 (315-ball dual-channel); not on the O6N symbol"
+VDD2H_57,V8,power_in,"Micron Y52P LPDDR5X data sheet Rev. H 03/2025, Figure 12 (315-ball dual-channel); not on the O6N symbol"
+VDD2H_58,W7,power_in,"Micron Y52P LPDDR5X data sheet Rev. H 03/2025, Figure 12 (315-ball dual-channel); not on the O6N symbol"
+VDD2H_59,W9,power_in,"Micron Y52P LPDDR5X data sheet Rev. H 03/2025, Figure 12 (315-ball dual-channel); not on the O6N symbol"
+VDD2H_60,Y7,power_in,"Micron Y52P LPDDR5X data sheet Rev. H 03/2025, Figure 12 (315-ball dual-channel); not on the O6N symbol"
+VDD2H_61,Y9,power_in,"Micron Y52P LPDDR5X data sheet Rev. H 03/2025, Figure 12 (315-ball dual-channel); not on the O6N symbol"
+VDDQ_41,F15,power_in,"Micron Y52P LPDDR5X data sheet Rev. H 03/2025, Figure 12 (315-ball dual-channel); not on the O6N symbol"
+VDDQ_42,G14,power_in,"Micron Y52P LPDDR5X data sheet Rev. H 03/2025, Figure 12 (315-ball dual-channel); not on the O6N symbol"
+VDDQ_43,G15,power_in,"Micron Y52P LPDDR5X data sheet Rev. H 03/2025, Figure 12 (315-ball dual-channel); not on the O6N symbol"
+RFU_4,P15,no_connect,"Micron Y52P LPDDR5X data sheet Rev. H 03/2025, Figure 12 (315-ball dual-channel); not on the O6N symbol"
