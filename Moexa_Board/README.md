@@ -392,6 +392,34 @@ added to U1 as units 6–12. The checks:
 **Check:** every SoC supply net has a source (a regulator, switch, inductor
 or filter).
 
+### USB-C data path (device mode)
+
+USB0 is the SoC port behind the USB-C connector. Its path is copied from O6N
+sheets 09 and 25:
+
+- **SuperSpeed lanes:** one 220 nF capacitor per lane:
+  - TX1± ↔ TXA, RX1± ↔ RXA;
+  - TX2± ↔ TXB, RX2± ↔ RXB;
+  - the SoC handles cable orientation.
+- **ESD protection:** ESDL2012MX4T5G on every SuperSpeed line, MESD5V0UF06B
+  on D±.
+- **USB 2:** an MCZ1210AH900L2 common-mode choke on D±.
+- **Calibration resistors:** 499 Ω (HS RTRIM) and 6.04 kΩ (SS REXT).
+- **SoC USB unit:** 104 balls added to U1 as unit 13. USB1–9 are unused on
+  Moexa.
+- **VBUS detect (adapted):** the O6N divider (3.4 kΩ, 6.8 V Zener clamp,
+  16.5 kΩ / 10 kΩ) is sized for a 5 V port. Moexa's VBUS is 20 V, so the
+  series resistor is 30.1 kΩ:
+  - at 20 V the clamped node gives 1.70 V on USB0_VBUS, about what the O6N
+    gives at 5 V;
+  - at 5 V, before the PD contract, it gives 1.15 V;
+  - the SoC's threshold is not public; confirm with CIX.
+- **Extractor fix found here:** two port arrows drawn touching (a
+  differential pair) had joined their wires. Symbols now connect only where
+  a wire or pin ends. All other sheets were re-checked and are unchanged.
+- **Test:** traces every lane connector pin → capacitor or choke → SoC
+  ball, and checks the ESD diode on each.
+
 ## PCB draft 0 (placement only)
 
 [`tools/gen_pcb.py`](tools/gen_pcb.py) runs with KiCad's own Python and builds
@@ -457,7 +485,6 @@ or filter).
    - the SoC's own power and ground pins (O6N sheets 10–12), which connect
      these rails to U1;
    - memory decoupling (sheets 14–15 capacitor banks);
-   - the USB data path (connector → ESD → SoC USB0) for device mode;
    - sideband level shifting for the M.2 slots;
    - SoC I2C/PMIC, sleep and reset signals (sheets 07, 46);
    - 2.5 GbE, debug UART, SPI flash, fan.

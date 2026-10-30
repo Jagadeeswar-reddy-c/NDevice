@@ -226,8 +226,27 @@ class KicadTests(unittest.TestCase):
             doc = gen_kicad.read_power_sheet(name)
             title = f"Power: {doc['title']}"
             placed = sorted(src for sh, src in self.sources.values() if sh == title)
-            soc = {src for sheet, src in gen_kicad.SOC_POWER_UNITS if sheet == name}  # these become units of U1
+            soc = {src for _, src in gen_kicad.SOC_POWER_UNITS}  # these become units of U1
             self.assertEqual(placed, sorted(p["ref"] for p in doc["parts"] if p["ref"] not in soc), name)
+
+    def test_usb_c_data_reaches_the_soc(self):
+        # Connector pin -> 220 nF (SuperSpeed) or common-mode choke (USB 2) -> SoC USB0 ball (O6N sheets 09, 25).
+        u = next(p for p in gen_kicad.read_power_sheet("o6n_sheet09")["parts"] if p["ref"] == "U160G")
+        ball = {q["name"]: q["number"] for q in u["pins"]}
+        conn = self.by_source("Power: USB-C PD input 20 V -> 12 V", "J1")
+        lanes = {"A2": "USB0_TX0_P", "A3": "USB0_TX0_N", "B11": "USB0_RX0_P", "B10": "USB0_RX0_N",
+                 "B2": "USB0_TX1_P", "B3": "USB0_TX1_N", "A11": "USB0_RX1_P", "A10": "USB0_RX1_N"}
+        for pin, soc in lanes.items():
+            near = self.nets[self.net_of(conn, pin)]
+            caps = [r for r, _ in near if r.startswith("C")]
+            self.assertEqual(len(caps), 1, pin)
+            far = {self.net_of(caps[0], "1"), self.net_of(caps[0], "2")} - {self.net_of(conn, pin)}
+            self.assertEqual(far, {self.net_of("U1", ball[soc])}, pin)
+            self.assertTrue(any(r.startswith("D") for r, _ in near), f"{pin} has no ESD diode")
+        for pin, soc in (("A6", "USB0_HS_DP"), ("A7", "USB0_HS_DN")):
+            choke = [r for r, _ in self.nets[self.net_of(conn, pin)] if r.startswith("L")]
+            self.assertEqual(len(choke), 1, pin)
+            self.assertTrue(any(r == choke[0] for r, _ in self.nets[self.net_of("U1", ball[soc])]), pin)
 
     def test_soc_power_and_ground_balls(self):
         # Every SoC ball from the O6N (PCIe, LPDDR5, power, ground) is on a net, each ball once.

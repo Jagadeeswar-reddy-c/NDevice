@@ -71,6 +71,10 @@
       "Power: USB-C PD input 20 V -> 12 V"
     ],
     [
+      "98273bcc-45d7-5c04-9cb6-085496b38150",
+      "Power: USB-C data (device mode)"
+    ],
+    [
       "11e03047-3f65-5587-9492-3f08916f7514",
       "Power: +5V_ALW / +3.3V_DS5"
     ],

@@ -280,7 +280,7 @@ def p1_symbol_text(balls: dict, mem: dict) -> str:
 # O6N SoC power units (sheet data file, source reference) -> CIX_P1 units 6, 7, ...
 SOC_POWER_UNITS = [("o6n_sheet10", "U160H"), ("o6n_sheet11", "U160I"), ("o6n_sheet12", "U160J"),
                    ("o6n_sheet12", "U160K"), ("o6n_sheet12", "U160L"), ("o6n_sheet12", "U160M"),
-                   ("o6n_sheet12", "U160N")]
+                   ("o6n_sheet12", "U160N"), ("o6n_sheet09", "U160G")]  # U160G: SoC USB (unit 13)
 
 
 def dram_symbol_text(ballout: dict) -> str:
@@ -762,13 +762,11 @@ def build_power_mem(d: Design, sh: Sheet):
 POWER_DIR = BOARD / "data" / "power"
 # Sheets drawn from data/power/*.json: Radxa Orion O6N power sheets recovered by tools/o6n_netlist.py, and the
 # Moexa USB-C PD input (option 1). The O6N 12 V DC jack (sheet 42) is replaced by the USB-C input.
-POWER_SHEETS = ["o6n_sheet10", "o6n_sheet11", "o6n_sheet12", "usb_pd_input", "o6n_sheet36", "o6n_sheet37", "o6n_sheet39", "o6n_sheet41", "o6n_sheet38",
+POWER_SHEETS = ["o6n_sheet10", "o6n_sheet11", "o6n_sheet12", "usb_pd_input", "usb_c_data", "o6n_sheet36", "o6n_sheet37", "o6n_sheet39", "o6n_sheet41", "o6n_sheet38",
                 "o6n_sheet43", "o6n_sheet33", "o6n_sheet35", "o6n_sheet34"]
 # Signals that leave the drawn sheets for parts not drawn yet (SoC USB/PMIC/sleep pins, SoC-side
 # +3.3V_LDO loads). KiCad warns that their labels have one pin; the tests allow exactly these.
 EXTERNAL_NETS = {
-    "USBC0_TX1+_CONN", "USBC0_TX1-_CONN", "USBC0_RX1+_CONN", "USBC0_RX1-_CONN",
-    "USBC0_TX2+_CONN", "USBC0_TX2-_CONN", "USBC0_RX2+_CONN", "USBC0_RX2-_CONN",
     "SOC_SLP_S5_L", "PMIC0_I2C_3V3_SCL", "PMIC0_I2C_3V3_SDA", "PMIC1_I2C_3V3_SCL", "PMIC1_I2C_3V3_SDA",
     "+3.3V_LDO",
 }
@@ -878,7 +876,7 @@ def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):
     x, y_top = 38.1, 50.8
     row_h = 0.0
     # ICs, transistors and connectors along the top.
-    soc_units = {src: 6 + i for i, (sheet, src) in enumerate(SOC_POWER_UNITS) if sheet == doc.get("name")}
+    soc_units = {src: 6 + i for i, (sheet, src) in enumerate(SOC_POWER_UNITS)}  # SoC units by source reference
     for p in big + [p for p in small if p.get("lib") and p.get("lib") != "Connector:TestPoint"]:
         unit = soc_units.get(p["ref"], 1)
         lib = "Moexa:CIX_P1" if p["ref"] in soc_units else (p.get("lib") or generic_symbol(d, p))
@@ -897,7 +895,8 @@ def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):
         if p["ref"] in soc_units:  # the SoC itself: a unit of U1
             pins = sh.place(lib, cx, cy, "U1", "CIX_P1", footprint="", unit=unit)
         else:
-            pins = sh.place(lib, cx, cy, d.next_ref(part_kind(p["ref"]) if part_kind(p["ref"]) in ("U", "Q", "J") else "U"),
+            prefix = {"QB": "Q", "SW": "U"}.get(part_kind(p["ref"]), part_kind(p["ref"]))  # keep the part's kind
+            pins = sh.place(lib, cx, cy, d.next_ref(prefix),
                             p["value"], footprint=fp, fields={"Source_Ref": p["ref"]})
         for q in p["pins"]:
             if q["number"] in pins:

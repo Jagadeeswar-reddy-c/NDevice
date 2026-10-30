@@ -27,7 +27,7 @@
     {
      "number": null,
      "name": null,
-     "net": "N010"
+     "net": "N009"
     },
     {
      "number": null,
@@ -59,7 +59,7 @@
     {
      "number": null,
      "name": null,
-     "net": "N009"
+     "net": "N010"
     },
     {
      "number": null,
@@ -622,7 +622,7 @@
     {
      "number": "12",
      "name": "SS1",
-     "net": "N010"
+     "net": "N009"
     },
     {
      "number": "11",
@@ -632,7 +632,7 @@
     {
      "number": "10",
      "name": "SS2",
-     "net": "N009"
+     "net": "N010"
     },
     {
      "number": "9",

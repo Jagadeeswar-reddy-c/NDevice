@@ -217,7 +217,19 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
             if (min(math.dist(p, q) for p in (a, b) for q in (c, d)) < EPS or on_segment(a, c, d)
                     or on_segment(b, c, d) or on_segment(c, a, b) or on_segment(d, a, b)):
                 dsu.union(i, j)
-            elif abs(a[1] - b[1]) < 0.05 and abs(c[1] - d[1]) < 0.05 and 0 < abs(a[1] - c[1]) < 1.6 \
+    # Ground bars are drawn apart: merge stacked parallel bars, but only between drawings made of straight
+    # axis-aligned lines. Port arrows have slanted edges; two ports stacked close are NOT one symbol.
+    diag = defaultdict(bool)
+    for i, (_, a, b) in enumerate(rest):
+        if abs(a[0] - b[0]) > 0.05 and abs(a[1] - b[1]) > 0.05:
+            diag[dsu.find(i)] = True
+    plain = [not diag[dsu.find(i)] for i in range(len(rest))]
+    for i, (_, a, b) in enumerate(rest):
+        for j in range(i + 1, len(rest)):
+            if not (plain[i] and plain[j]):
+                continue
+            _, c, d = rest[j]
+            if abs(a[1] - b[1]) < 0.05 and abs(c[1] - d[1]) < 0.05 and 0 < abs(a[1] - c[1]) < 1.6 \
                     and min(a[0], b[0]) - 1 < max(c[0], d[0]) and min(c[0], d[0]) - 1 < max(a[0], b[0]):
                 dsu.union(i, j)  # stacked horizontal bars of a ground symbol
             elif abs(a[0] - b[0]) < 0.05 and abs(c[0] - d[0]) < 0.05 and 0 < abs(a[0] - c[0]) < 1.6 \
@@ -226,7 +238,23 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
     grouped = defaultdict(list)
     for i in range(len(rest)):
         grouped[dsu.find(i)].append(rest[i])
-    symbols = list(grouped.values())
+    # Ports drawn touching each other (a stacked differential pair) form one drawing: split it so each
+    # line goes to its nearest IN/OUT/BI marker; otherwise both wires would be joined.
+    markers = [w for w in words if w["text"] in ("IN", "OUT", "BI")]
+    symbols = []
+    for segs_ in grouped.values():
+        xs = [p[0] for _, a, b in segs_ for p in (a, b)]
+        ys = [p[1] for _, a, b in segs_ for p in (a, b)]
+        inside = [w for w in markers if min(xs) - 1 <= w["cx"] <= max(xs) + 1 and min(ys) - 1 <= w["cy"] <= max(ys) + 1]
+        if len(inside) < 2:
+            symbols.append(segs_)
+            continue
+        parts_ = defaultdict(list)
+        for seg in segs_:
+            mid = ((seg[1][0] + seg[2][0]) / 2, (seg[1][1] + seg[2][1]) / 2)
+            k = min(range(len(inside)), key=lambda k: abs(inside[k]["cy"] - mid[1]) * 3 + abs(inside[k]["cx"] - mid[0]))
+            parts_[k].append(seg)
+        symbols.extend(parts_.values())
 
     # Part bodies: blue segments grouped by touch, then merged with near neighbours (capacitor plates).
     bd = DSU()
@@ -317,11 +345,14 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
     for i, s in enumerate(stubs):
         attach(s["outer"], ("s", i))
         nodes.append(("s", i))
+    conn_ends = {key(p) for _, a, b in wires for p in (a, b)} | {key(s["outer"]) for s in stubs}
     for i, sym in enumerate(symbols):
         for _, a, b in sym:
-            # symbol line ends join wire and stub ENDS only; a symbol drawn across a wire is not a connection
-            net.union(("y", i), key(a))
-            net.union(("y", i), key(b))
+            # symbol line ends join wire and stub ENDS only; a symbol drawn across a wire is not a connection,
+            # and two symbols whose outlines touch (stacked ports) are not joined through that corner
+            for p in (a, b):
+                if key(p) in conn_ends:
+                    net.union(("y", i), key(p))
             # wires and stubs that end on the middle of a symbol line (ground bars, power bars)
             for j, (_, c, d) in enumerate(wires):
                 if on_segment(c, a, b) or on_segment(d, a, b):
@@ -467,7 +498,7 @@ def recover(svg: str, xml: str, bbox: str | None = None) -> dict:
         horiz = abs(s["inner"][1] - s["outer"][1]) < 0.05
         for wi, w in enumerate(numwords):
             d = math.dist((w["cx"], w["cy"]), mid)
-            if d >= 6.5:
+            if d >= 8.0:
                 continue
             band = (s["inner"][1] - 4.5 <= w["cy"] <= s["inner"][1] + 0.3) if horiz else \
                    (s["inner"][0] - 4.5 <= w["cx"] <= s["inner"][0] + 0.3)

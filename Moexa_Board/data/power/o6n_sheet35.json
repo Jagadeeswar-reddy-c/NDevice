@@ -784,7 +784,7 @@
     {
      "number": null,
      "name": null,
-     "net": "N053"
+     "net": "N054"
     }
    ]
   },
@@ -1019,7 +1019,7 @@
     {
      "number": null,
      "name": null,
-     "net": "N054"
+     "net": "N053"
     },
     {
      "number": null,
@@ -1403,7 +1403,7 @@
     {
      "number": null,
      "name": null,
-     "net": "N070"
+     "net": "N069"
     },
     {
      "number": null,
@@ -2007,12 +2007,12 @@
     {
      "number": "40",
      "name": "CS8",
-     "net": "N054"
+     "net": "N053"
     },
     {
      "number": "39",
      "name": "CS7",
-     "net": "N069"
+     "net": "N071"
     },
     {
      "number": "20",
@@ -2197,7 +2197,7 @@
     {
      "number": "8",
      "name": "O",
-     "net": "N053"
+     "net": "N054"
     },
     {
      "number": "23",
@@ -2228,7 +2228,7 @@
     {
      "number": "37",
      "name": "CS5",
-     "net": "N034"
+     "net": "N033"
     },
     {
      "number": "36",
@@ -2323,7 +2323,7 @@
     {
      "number": "17",
      "name": "N",
-     "net": "N033"
+     "net": "N034"
     },
     {
      "number": "16",
@@ -2388,7 +2388,7 @@
     {
      "number": "27",
      "name": "SVC",
-     "net": "N070"
+     "net": "N069"
     },
     {
      "number": "51",
@@ -2468,7 +2468,7 @@
     {
      "number": "1",
      "name": "PWM7",
-     "net": "N071"
+     "net": "N070"
     },
     {
      "number": "52",
