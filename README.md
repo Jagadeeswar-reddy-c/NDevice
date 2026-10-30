@@ -57,6 +57,16 @@ illustrative estimates, not benchmarks.
 
 ## Layout
 
+Product work streams ([ADR 0016](docs/decisions/0016-hardware-strategy-own-board-and-os.md)):
+
+- `Moexa_OS/`: minimal headless Linux image tuned for inference.
+- `Moexa_Engine/`: the expert-streaming engine (C++; expert cache and SSD layout so far).
+- `Moexa_Kernels/`: memory-efficiency measurement and tuned kernels.
+- `Moexa_Board/`: v2 motherboard requirements (our own board around a bought SoC).
+- `Moexa_Chip/`: long-term accelerator silicon (not started, by decision).
+
+Research and estimation:
+
 - `simulator/ncard.py`: multi-card decode estimator (weight tier, KV tier,
   pipeline and tensor parallelism over a link).
 - `simulator/expert_cache.py`, `simulator/expert_prefetch.py`: replay MoE

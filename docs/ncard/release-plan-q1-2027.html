@@ -102,6 +102,7 @@ ol.risks { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
     <div class="cards">
       <div class="card"><h3>Developer Edition hardware</h3><p class="muted">Orion O6N 32 GB (CIX P1), 2 × 500 GB PCIe 4.0 NVMe striped to 1 TB, case, cooling, 12 V supply. Spec plus build guide.</p></div>
       <div class="card"><h3>Moexa software 1.0</h3><p class="muted">Expert offload with a DRAM cache and direct striped NVMe reads, router-based prefetch, EAGLE-3 speculative decoding, 8-bit KV cache, tuned Arm kernels.</p></div>
+      <div class="card"><h3>Moexa OS</h3><p class="muted">Our own minimal headless Linux image: no desktop, no swap, inference tuning at boot, read-only root with safe updates. Target: 400 MB or less of RAM at idle, so more of the 32 GB holds experts.</p></div>
       <div class="card"><h3>Laptop link and API</h3><p class="muted">USB-C device mode as a driverless network; OpenAI-compatible server that existing chat apps and coding tools can use; model manager; OS image with updates.</p></div>
       <div class="card"><h3>Models</h3><p class="muted">GPT-OSS-120B as the headline, streamed from SSD. GPT-OSS-20B fits fully in memory for faster replies.</p></div>
       <div class="card"><h3>Benchmark report</h3><p class="muted">Measured on the device against Tiiny's reported figures: same model, 256 and 64K tokens, published prompts, energy per token.</p></div>

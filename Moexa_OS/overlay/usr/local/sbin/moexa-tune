@@ -1,0 +1,38 @@
+#!/bin/sh
+# Apply Moexa OS runtime tuning at boot (ADR 0016). Each setting can be disabled
+# for A/B measurement by exporting MOEXA_TUNE_<NAME>=0 in /etc/default/moexa-tune.
+set -u
+
+[ -r /etc/default/moexa-tune ] && . /etc/default/moexa-tune
+
+enabled() { eval "v=\${MOEXA_TUNE_$1:-1}"; [ "$v" = 1 ]; }
+
+write() {  # write VALUE to FILE if the file exists; report what happened
+  if [ -w "$2" ]; then
+    echo "$1" > "$2" && echo "moexa-tune: $2 = $1"
+  else
+    echo "moexa-tune: skip $2 (not present)"
+  fi
+}
+
+# Answer speed is memory-bound; avoid clock ramp-up delays.
+if enabled GOVERNOR; then
+  for f in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do
+    write performance "$f"
+  done
+fi
+
+# The engine reads with O_DIRECT in >= 4 MB requests: no scheduler, little read-ahead.
+if enabled NVME; then
+  for q in /sys/block/nvme*n*/queue; do
+    write none "$q/scheduler"
+    write 128 "$q/read_ahead_kb"
+  done
+fi
+
+# Huge pages only where the engine asks for them (madvise). Compare with "always".
+if enabled THP; then
+  write "${MOEXA_THP_MODE:-madvise}" /sys/kernel/mm/transparent_hugepage/enabled
+fi
+
+exit 0

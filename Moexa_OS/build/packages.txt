@@ -1,0 +1,25 @@
+# Moexa OS package list (Debian 13 trixie, arm64), one package per line.
+# Keep it minimal: every package must justify its RAM and attack surface.
+
+# Boot and service management
+systemd
+systemd-sysv
+udev
+dbus
+
+# Networking for the laptop link (Ethernet now; USB gadget NCM later)
+systemd-resolved
+iproute2
+ca-certificates
+
+# Storage: NVMe management and the striped model partition
+nvme-cli
+mdadm
+e2fsprogs
+
+# Hardware sensors and clocks for thermal and power checks
+lm-sensors
+linux-cpupower
+
+# Maintenance access (key-only SSH, disabled by default)
+openssh-server

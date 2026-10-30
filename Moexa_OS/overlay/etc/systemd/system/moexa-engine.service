@@ -1,0 +1,25 @@
+[Unit]
+Description=Moexa inference engine (OpenAI-compatible API)
+After=moexa-tune.service network-online.target
+Wants=network-online.target
+Requires=moexa-tune.service
+
+[Service]
+Type=simple
+# The engine binary is built in Moexa_Engine/ and installed here (not yet available).
+ExecStart=/opt/moexa/bin/moexa-server --config /etc/moexa/engine.conf
+User=moexa
+# The expert cache is locked in RAM so the kernel never pages it out.
+LimitMEMLOCK=infinity
+# O_DIRECT reads on the model partition need raw block access for the moexa group.
+SupplementaryGroups=disk
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/moexa
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

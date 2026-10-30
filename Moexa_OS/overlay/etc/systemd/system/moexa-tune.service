@@ -1,0 +1,13 @@
+[Unit]
+Description=Moexa OS runtime tuning (CPU governor, NVMe queues, huge pages)
+DefaultDependencies=no
+After=systemd-modules-load.service local-fs.target
+Before=moexa-engine.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/moexa-tune
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
