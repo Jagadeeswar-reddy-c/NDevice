@@ -322,6 +322,184 @@
 		)
 		(embedded_fonts no)
 	)
+(symbol "Device:C_Polarized_Small"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.254 1.778 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C_Polarized_Small"
+			(at 0.254 -2.032 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Polarized capacitor, small symbol"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "CP_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_Polarized_Small_0_1"
+			(rectangle
+				(start -1.524 0.6858)
+				(end 1.524 0.3048)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.524 -0.3048)
+				(end 1.524 -0.6858)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 1.524) (xy -0.762 1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.016 1.27) (xy -1.016 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_Polarized_Small_1_1"
+			(pin passive line
+				(at 0 2.54 270)
+				(length 1.8542)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -2.54 90)
+				(length 1.8542)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 (symbol "Device:L_Small"
 		(pin_numbers
 			(hide yes)
@@ -858,12 +1036,14 @@
   (property "Datasheet" "" (at 144.78 121.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "165916ed-b0d9-5cb2-82a6-b44948539e9a"))
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/10dfc188-16ea-5bf1-b376-4bb6f0c2bc3b" (reference "#PWR1366") (unit 1)))))
-(symbol (lib_id "Device:C_Small") (at 160.02 119.38 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "aadd5651-ba10-5871-a714-907654d98050")
+(symbol (lib_id "Device:C_Polarized_Small") (at 160.02 119.38 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "aadd5651-ba10-5871-a714-907654d98050")
   (property "Reference" "C408" (at 162.56 118.11 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "330UF 2.5V" (at 162.56 120.65 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "" (at 160.02 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V" (at 160.02 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "" (at 160.02 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Source_Ref" "C688" (at 160.02 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "Panasonic 2R5TPE330M9" (at 160.02 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Choice_Source" "https://na.industrial.panasonic.com/products/capacitors/polymer-capacitors/lineup/poscap-tantalum-polymer/series/13064/model/13085" (at 160.02 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "09cd5a7a-72df-531a-8090-2470dc8aced9"))(pin "2" (uuid "acb50236-33d3-58ba-b5a8-05f5887e2583"))
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/10dfc188-16ea-5bf1-b376-4bb6f0c2bc3b" (reference "C408") (unit 1)))))
 (global_label "+0.75V_DDR" (shape passive) (at 160.02 116.84 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f28e0deb-83fc-53cb-a981-c56c9fbda05c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 160.02 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))))
@@ -877,9 +1057,11 @@
 (symbol (lib_id "Device:C_Small") (at 175.26 119.38 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cd672c74-df6b-5bf5-a844-cfa9e7bfe7c4")
   (property "Reference" "C409" (at 177.8 118.11 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "47UF 6.3V" (at 177.8 120.65 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "" (at 175.26 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 175.26 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "" (at 175.26 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Source_Ref" "C700" (at 175.26 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "Samsung CL21A476MQYNNN" (at 175.26 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Choice_Source" "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A476MQYNNN" (at 175.26 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "38d1b274-5ac4-5675-a49b-59eb16d7250d"))(pin "2" (uuid "533d41ab-722f-5aed-80c9-4ef384a57d1b"))
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/10dfc188-16ea-5bf1-b376-4bb6f0c2bc3b" (reference "C409") (unit 1)))))
 (global_label "+0.86V_RUN" (shape passive) (at 175.26 116.84 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "fe4fee7b-65d4-58a9-abc3-5ba68a6847b4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 175.26 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))))
@@ -1085,9 +1267,11 @@
 (symbol (lib_id "Device:C_Small") (at 373.38 119.38 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e67a551d-a18d-534e-9702-06bb76b31b3d")
   (property "Reference" "C422" (at 375.92 118.11 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "47UF 6.3V" (at 375.92 120.65 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "" (at 373.38 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 373.38 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "" (at 373.38 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Source_Ref" "C958" (at 373.38 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "Samsung CL21A476MQYNNN" (at 373.38 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Choice_Source" "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A476MQYNNN" (at 373.38 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "23e1912a-8d18-5a17-b47a-a0f4187ec747"))(pin "2" (uuid "06b92d62-c677-5ee7-8989-9c5b68b4d042"))
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/10dfc188-16ea-5bf1-b376-4bb6f0c2bc3b" (reference "C422") (unit 1)))))
 (global_label "+0.86V_RUN" (shape passive) (at 373.38 116.84 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0add25ed-873b-55ac-b7d5-7f644c3c7b3f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 373.38 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))))
@@ -1101,9 +1285,11 @@
 (symbol (lib_id "Device:C_Small") (at 388.62 119.38 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4a0e4e34-387e-50c4-87b4-09ddfde5b4bc")
   (property "Reference" "C423" (at 391.16 118.11 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "47UF 6.3V" (at 391.16 120.65 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "" (at 388.62 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 388.62 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "" (at 388.62 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Source_Ref" "C959" (at 388.62 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "Samsung CL21A476MQYNNN" (at 388.62 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Choice_Source" "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A476MQYNNN" (at 388.62 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "d118d30e-3ce4-54ac-a599-f33a8bf31e21"))(pin "2" (uuid "91c2e7b2-052e-5216-8f0a-f8fb355feb2a"))
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/10dfc188-16ea-5bf1-b376-4bb6f0c2bc3b" (reference "C423") (unit 1)))))
 (global_label "+0.86V_RUN" (shape passive) (at 388.62 116.84 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6da68f55-4dfb-5a7d-b75e-704e66db53c6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 388.62 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))))
@@ -1143,9 +1329,11 @@
 (symbol (lib_id "Device:L_Small") (at 434.34 119.38 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "50e646d4-d6fe-50f4-80db-bc9be109ed68")
   (property "Reference" "L9" (at 436.88 118.11 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "0.47UH 19.7A" (at 436.88 120.65 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "" (at 434.34 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "Inductor_SMD:L_Vishay_IHLP-3232" (at 434.34 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "" (at 434.34 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Source_Ref" "L18" (at 434.34 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "Vishay IHLP-3232DZ-01 0.47uH" (at 434.34 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Choice_Source" "https://www.vishay.com/docs/34316/ihlp3232dz-01.pdf" (at 434.34 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "378a0e52-c29b-5876-9ee0-3ee01a79bca2"))(pin "2" (uuid "ff72ee53-cb09-5c32-b01e-f24d0c99a149"))
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/10dfc188-16ea-5bf1-b376-4bb6f0c2bc3b" (reference "L9") (unit 1)))))
 (global_label "+0.75V_DDR" (shape passive) (at 434.34 116.84 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "af7eb624-0740-5689-a448-1821af394a3f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 434.34 116.84 0) (effects (font (size 1.27 1.27)) (hide yes))))
@@ -1153,9 +1341,11 @@
 (symbol (lib_id "Device:L_Small") (at 449.58 119.38 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "349c0c18-9cbd-5b57-b4aa-e36662e4aba9")
   (property "Reference" "L10" (at 452.12 118.11 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "470nH 4.1A" (at 452.12 120.65 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "" (at 449.58 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "Inductor_SMD:L_Vishay_IHLP-2020" (at 449.58 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "" (at 449.58 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Source_Ref" "L27" (at 449.58 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "Vishay IHLP-2020CZ-01 0.47uH" (at 449.58 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Choice_Source" "https://www.vishay.com/docs/34280/ihlp-2020cz-01.pdf" (at 449.58 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "648c224e-d4ad-5a9f-91bd-983725e6da53"))(pin "2" (uuid "8e7f9f0b-1c23-54e9-a49f-80593798e5ee"))
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/10dfc188-16ea-5bf1-b376-4bb6f0c2bc3b" (reference "L10") (unit 1)))))
 (label "S41_N012" (at 449.58 116.84 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d4e158a9-b2ee-50a9-83f1-1a9304842a49"))

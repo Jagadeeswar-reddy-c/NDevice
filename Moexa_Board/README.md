@@ -21,7 +21,7 @@ and 934 nets on 19 sheets:
 
 - **ERC:** 0 errors. The 14 warnings are all signals that go to sheets not
   drawn yet; they are listed and enforced by the tests.
-- **PCB placement draft:** 160 × 150 mm, parts on the top side only, every
+- **PCB placement draft:** 160 × 180 mm, parts on the top side only, every
   footprinted part placed inside the outline. DRC shows 0 violations;
   nothing is routed.
 - **Readiness:** not fabrication-ready, and nothing is ordered.
@@ -540,8 +540,11 @@ Hand-transcribed from the rendered O6N sheets into
 "C:/Program Files/KiCad/10.0/bin/python.exe" Moexa_Board/tools/gen_pcb.py
 ```
 
-- **Board:** 160 × 150 mm outline (grown from 120 mm for the boot and
-  support sheets, then to 150 mm for the fan, key and LED), parts on the top side only (chosen
+- **Board:** 160 × 180 mm outline. It grew from 120 mm in steps: 140 mm for
+  the boot and support sheets, 150 mm for the fan, key and LED, and 180 mm
+  once real inductors and bulk capacitors were chosen. The two 0.15 µH VCORE
+  coils alone are 13 mm square. The shelf packer wastes space, so a
+  hand-made floorplan should bring this back down., parts on the top side only (chosen
   2026-10-30 for cheaper assembly and easier bring-up), 10 copper layers
   (target).
 - **Floorplan:**
@@ -612,6 +615,12 @@ these parts with `value_source` or `gate_source`.
   tabs 4–7, which have no pads on the Würth footprint. They were dropped,
   and ground stays on pin 2.)
 - **Datasheet review:** see [`parts_selection.md`](parts_selection.md).
+  - Inductors, bulk capacitors and the crystal are chosen against the O6N
+    ratings (Vishay IHLP, Panasonic POSCAP, Samsung MLCC, Abracon ABM8).
+    Each carries `MPN` and `Choice_Source` fields.
+  - Board footprints now keep their library name. KiCad's `FootprintLoad`
+    had left it empty, which weakens "Update PCB from schematic". A test
+    guards this.
   - TPS51285B, TPS74601 and SY6282 now have datasheet-checked footprints.
   - The SY6282 pin 3 is ISET (current limit). Our USB-C 2 port had it open;
     it now has the O6N's 3.4 kΩ (about 2.0 A, calculated).

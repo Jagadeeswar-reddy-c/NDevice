@@ -696,7 +696,10 @@ def connect(sh: Sheet, x: float, y: float, net: str, angle: int):
 def two_pin(d: Design, sh: Sheet, lib_id: str, x: float, y: float, prefix: str, value: str, top: str, bottom: str,
             footprint=None, dnp=False):
     """A vertical two-pin part between nets `top` (pin 1) and `bottom` (pin 2)."""
-    p = sh.place(lib_id, x, y, d.next_ref(prefix), value, footprint=footprint, dnp=dnp)
+    if choice(value):
+        footprint = choice(value)[1]
+    p = sh.place(lib_id, x, y, d.next_ref(prefix), value, footprint=footprint, dnp=dnp,
+                 fields=choice_fields(value) or None)
     connect(sh, *p["1"][:2], top, 90)
     connect(sh, *p["2"][:2], bottom, 270)
 
@@ -815,6 +818,53 @@ def package_footprint(value: str) -> str:
     return next((fp for part, fp in PACKAGES.items() if (value or "").startswith(part)), "")
 
 
+VISHAY = "https://www.vishay.com/docs/"
+# Parts chosen for O6N values that give only a value and a current rating (parts_selection.md, section 2).
+# Each passes: datasheet saturation (20% drop) and heating (40 C rise) current >= the O6N rating.
+# value (upper case) -> (part, KiCad footprint, datasheet, polarized)
+CHOICES = {
+    "0.15UH 38A": ("Vishay IHLP-5050FD-01 0.15uH", "Inductor_SMD:L_Vishay_IHLP-5050",
+                   VISHAY + "34123/ihlp5050fd-01.pdf", False),        # 55 A heat, 118 A sat
+    "0.22UH 9A": ("Vishay IHLP-2020CZ-01 0.22uH", "Inductor_SMD:L_Vishay_IHLP-2020",
+                  VISHAY + "34280/ihlp-2020cz-01.pdf", False),        # 15.5 A heat, 21 A sat
+    "0.68UH 7.4A": ("Vishay IHLP-2020CZ-01 0.68uH", "Inductor_SMD:L_Vishay_IHLP-2020",
+                    VISHAY + "34280/ihlp-2020cz-01.pdf", False),      # 10.2 A heat, 13.5 A sat
+    "0.47UH 19.7A": ("Vishay IHLP-3232DZ-01 0.47uH", "Inductor_SMD:L_Vishay_IHLP-3232",
+                     VISHAY + "34316/ihlp3232dz-01.pdf", False),      # 25 A heat, 31.5 A sat
+    # 2020CZ rather than 1616BZ: the SY83088A current limit (8 A or more) is far above the O6N's 4.1 A
+    "470NH 4.1A": ("Vishay IHLP-2020CZ-01 0.47uH", "Inductor_SMD:L_Vishay_IHLP-2020",
+                   VISHAY + "34280/ihlp-2020cz-01.pdf", False),       # 12.2 A heat, 16 A sat
+    "1UH 12A": ("Vishay IHLP-3232DZ-01 1.0uH", "Inductor_SMD:L_Vishay_IHLP-3232",
+                VISHAY + "34316/ihlp3232dz-01.pdf", False),           # 18 A heat, 24 A sat
+    "2.2UH 10A": ("Vishay IHLP-4040DZ-01 2.2uH", "Inductor_SMD:L_Vishay_IHLP-4040",
+                  VISHAY + "34193/ihlp-4040dz-01.pdf", False),        # 12 A heat, 25.6 A sat
+    "1UH 5.0A": ("Vishay IHLP-2020CZ-01 1.0uH", "Inductor_SMD:L_Vishay_IHLP-2020",
+                 VISHAY + "34280/ihlp-2020cz-01.pdf", False),         # 9.2 A heat, 12 A sat
+    "330UF 2.5V": ("Panasonic 2R5TPE330M9", "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V",
+                   "https://na.industrial.panasonic.com/products/capacitors/polymer-capacitors/lineup/"
+                   "poscap-tantalum-polymer/series/13064/model/13085", True),   # 9 mOhm max ESR
+    "220UF 6.3V": ("Panasonic 6TPE220MI", "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V",
+                   "https://na.industrial.panasonic.com/products/capacitors/polymer-capacitors/lineup/"
+                   "poscap-tantalum-polymer/series/13064/model/13133", True),
+    "47UF 6.3V": ("Samsung CL21A476MQYNNN", "Capacitor_SMD:C_0805_2012Metric",
+                  "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A476MQYNNN", False),
+    "47UF 6.3V(NC)": ("Samsung CL21A476MQYNNN", "Capacitor_SMD:C_0805_2012Metric",
+                      "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A476MQYNNN", False),
+    # pads 1, 3 = crystal, 2, 4 = GND as the KiCad footprint; order code from the ABM8 ordering table
+    "24MHZ_15PF_10PPM": ("Abracon ABM8-24.000MHZ-15-B1U-T", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+                         "https://abracon.com/Resonators/abm8.pdf", False),
+}
+
+
+def choice(value: str):
+    return CHOICES.get((value or "").upper())
+
+
+def choice_fields(value: str) -> dict:
+    c = choice(value)
+    return {"MPN": c[0], "Choice_Source": c[2]} if c else {}
+
+
 def cap_footprint(value: str) -> str:
     """Our default package by capacitance (not from the O6N): <1 uF 0402, 1-22 uF 0805, larger TBD."""
     m = re.match(r"([\d.]+)\s*(P|N|U)F", value.upper())
@@ -925,7 +975,7 @@ def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):
         cy = y_top + max(ys) + 5.08
         cx = x + w / 2
         cx, cy = round(cx / 2.54) * 2.54, round(cy / 2.54) * 2.54
-        fp = p.get("footprint") or package_footprint(p["value"])
+        fp = p.get("footprint") or package_footprint(p["value"]) or (choice(p["value"]) or ("", ""))[1]
         if p["ref"] in soc_units:  # the SoC itself: a unit of U1
             pins = sh.place(lib, cx, cy, "U1", "CIX_P1", footprint="", unit=unit)
         else:
@@ -933,7 +983,7 @@ def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):
             # O6N "L" parts drawn as a resistor (0R link) or a bead: name them by what they are
             prefix = {"Device:R_Small": "R", "Device:FerriteBead_Small": "FB"}.get(p.get("lib"), prefix)
             pins = sh.place(lib, cx, cy, d.next_ref(prefix),
-                            p["value"], footprint=fp, fields={"Source_Ref": p["ref"]})
+                            p["value"], footprint=fp, fields={"Source_Ref": p["ref"], **choice_fields(p["value"])})
         for q in p["pins"]:
             if q["number"] in pins:
                 px, py, ang = pins[q["number"]]
@@ -966,9 +1016,16 @@ def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str):
             fp = cap_footprint(p["value"]) if kind == "C" else \
                 "Resistor_SMD:R_0402_1005Metric" if kind in ("R", "JP", "FB") else ""
         fp = fp or package_footprint(p["value"])  # also when the data leaves it empty
+        if choice(p["value"]):
+            fp = choice(p["value"])[1]
+            if choice(p["value"])[3]:  # polarized: + (pin 1) on the rail, - on ground
+                lib = "Device:C_Polarized_Small"
+                if nets[0] == "GND":
+                    nets = nets[::-1]
         value = p["value"] or ("SHORT_PIN" if kind == "JP" else "?")
         prefix = {"JP": "R", "FB": "FB"}.get(kind, kind)
-        pins = sh.place(lib, px, py, d.next_ref(prefix), value, footprint=fp, fields={"Source_Ref": p["ref"]})
+        pins = sh.place(lib, px, py, d.next_ref(prefix), value, footprint=fp,
+                        fields={"Source_Ref": p["ref"], **choice_fields(p["value"])})
         for num_, net in zip(numbers, nets):
             qx, qy, ang = pins[num_]
             if net == "NC":

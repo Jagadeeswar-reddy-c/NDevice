@@ -246,6 +246,15 @@ class KicadTests(unittest.TestCase):
         self.assertTrue(any(v == "0R 1%" and r.startswith("R") and self.sources[r][1].startswith("L")
                             for r, v in self.values.items() if r in self.sources))
 
+    def test_chosen_parts(self):
+        # O6N value-only parts get a chosen part (gen_kicad.CHOICES, datasheet cited); polymer caps: + on the rail.
+        chosen = [r for r, v in self.values.items() if gen_kicad.choice(v)]
+        self.assertGreater(len(chosen), 70)  # 13 inductors, 12 + 1 polymer, 47 MLCC, 2 crystals
+        for r in chosen:
+            if gen_kicad.choice(self.values[r])[3]:
+                self.assertNotEqual(self.net_of(r, "1"), "GND", r)
+                self.assertEqual(self.net_of(r, "2"), "GND", r)
+
     def test_usb_c_data_reaches_the_soc(self):
         # Connector pin -> 220 nF (SuperSpeed) or common-mode choke (USB 2) -> SoC USB0 ball (O6N sheets 09, 25).
         u = next(p for p in gen_kicad.read_power_sheet("o6n_sheet09")["parts"] if p["ref"] == "U160G")
@@ -437,6 +446,11 @@ class PcbTests(unittest.TestCase):
             pcb = Path(tmp) / "moexa_board.kicad_pcb"
             # Board rules (HDI clearances) live in the project file beside the board.
             shutil.copy(ROOT / "Moexa_Board" / "kicad" / "moexa_board.kicad_pro", Path(tmp) / "moexa_board.kicad_pro")
+            # Our footprint library, so DRC can compare the board's Moexa_FP footprints with it.
+            pretty = (ROOT / "Moexa_Board" / "kicad" / "moexa.pretty").as_posix()
+            (Path(tmp) / "fp-lib-table").write_text(
+                f'(fp_lib_table (version 7) (lib (name "Moexa_FP") (type "KiCad") (uri "{pretty}") (options "") (descr "")))\n',
+                encoding="utf-8")
             script = ("import sys; sys.dont_write_bytecode = True; sys.path.insert(0, sys.argv[1]); "
                       "import gen_pcb; from pathlib import Path; "
                       "r = gen_pcb.build(out=Path(sys.argv[2])); import pcbnew; "
@@ -464,12 +478,14 @@ class PcbTests(unittest.TestCase):
             self.assertGreater(int(placed), 600)  # every footprinted part, power tree included
             # Floorplan: every courtyard inside the 160 x 120 mm outline (the USB-C shell may overhang the edge).
             self.assertEqual(outside.split(), [])
-            for ref in ("U1", "U2", "U3", "U4", "U5", "U6", "L1", "L2"):  # package drawings or part choice pending
+            for ref in ("U1", "U2", "U3", "U4", "U5", "U6"):  # P1, LPDDR5, SC6301: package drawings pending
                 self.assertIn(f"'{ref}'", skipped)
             drc = subprocess.run([KICAD_CLI, "pcb", "drc", "--severity-all", "-o", str(Path(tmp) / "drc.rpt"), str(pcb)],
                                  capture_output=True, text=True)
             self.assertIn("Found 0 violations", drc.stdout, drc.stdout)
             board = pcb.read_text(encoding="utf-8")
+            # Footprints keep their library name, so "Update PCB from schematic" can match them.
+            self.assertEqual([n for n in re.findall(r'\(footprint "([^"]*)"', board) if ":" not in n], [])
             # Every slot lane pad carries a net (spot check: J1 lane 0 receive pair).
             pad43 = re.findall(r'\(pad "43" smd roundrect\s*\(at[^)]*\)\s*\(size[^)]*\)\s*\(layers[^)]*\)'
                                r'\s*\(roundrect_rratio[^)]*\)\s*\(net "([^"]*)"\)', board)

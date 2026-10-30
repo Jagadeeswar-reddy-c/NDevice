@@ -45,34 +45,38 @@ agrees with the pin numbers in our data files.
 
 ### Power inductors
 
-Values and current ratings are the O6N's. We still have to choose a part,
-read its footprint from its datasheet, and check its saturation and heating
-current against the rating printed on the O6N.
+Values and current ratings are the O6N's. **Rule:** a part is chosen only if
+its datasheet saturation current (Vishay: 20 % drop) and heating current
+(40 °C rise) are both at least the O6N rating. The Vishay figures were
+checked against the downloaded datasheets.
+
+In the schematic, each chosen part carries `MPN` and `Choice_Source` fields
+(`CHOICES` in `tools/gen_kicad.py`).
 
 | O6N value | Qty | Rail (O6N sheet) | Status |
 |---|---|---|---|
-| 0.15 µH 38 A | 2 | +0.75V_SOC, +VDD_GPU (34) | Open |
-| 0.22 µH 9 A | 5 | +VDD_CPU_B0/B1/M0/M1, +VDD_DSU (34) | Open |
-| 0.68 µH 7.4 A | 1 | +VDD_CPU_L (34) | Open |
-| 0.47 µH 19.7 A | 1 | +0.75V_DDR (41) | Open |
-| 470 nH 4.1 A | 2 | +0.75V_ALW (39), +0.86V_RUN (41) | Open |
-| 1 µH 12 A | 1 | +3.3V_DS5 (36) | Open |
-| 2.2 µH 10 A | 1 | +5V_ALW (36) | Open |
-| 1 µH 5.0 A | 3 | +1.8V_ALW (37); SC6301 memory rails (2) | Open |
+| 0.15 µH 38 A | 2 | +0.75V_SOC, +VDD_GPU (34) | **Chosen:** Vishay IHLP-5050FD-01 0.15 µH: 55 A heat, 118 A saturation, 0.53/0.60 mΩ, 12.9 × 13.2 mm ([datasheet](https://www.vishay.com/docs/34123/ihlp5050fd-01.pdf) p.1). No second source meets both ratings in IHLP/XAL |
+| 0.22 µH 9 A | 5 | +VDD_CPU_B0/B1/M0/M1, +VDD_DSU (34) | **Chosen:** IHLP-2020CZ-01 0.22 µH: 15.5 A heat, 21 A saturation ([datasheet](https://www.vishay.com/docs/34280/ihlp-2020cz-01.pdf) p.1) |
+| 0.68 µH 7.4 A | 1 | +VDD_CPU_L (34) | **Chosen:** IHLP-2020CZ-01 0.68 µH: 10.2 A heat, 13.5 A saturation (same datasheet) |
+| 0.47 µH 19.7 A | 1 | +0.75V_DDR (41) | **Chosen:** IHLP-3232DZ-01 0.47 µH: 25 A heat, 31.5 A saturation ([datasheet](https://www.vishay.com/docs/34316/ihlp3232dz-01.pdf) p.1) |
+| 470 nH 4.1 A | 2 | +0.75V_ALW (39), +0.86V_RUN (41) | **Chosen:** IHLP-2020CZ-01 0.47 µH: 12.2 A heat, 16 A saturation. The smaller 1616BZ (5.6 A / 11.5 A) also passes, but the SY83088A current limit is 8 A or more |
+| 1 µH 12 A | 1 | +3.3V_DS5 (36) | **Chosen:** IHLP-3232DZ-01 1.0 µH: 18 A heat, 24 A saturation |
+| 2.2 µH 10 A | 1 | +5V_ALW (36) | **Chosen:** IHLP-4040DZ-01 2.2 µH: 12 A heat, 25.6 A saturation ([datasheet](https://www.vishay.com/docs/34193/ihlp-4040dz-01.pdf) p.1) |
+| 1 µH 5.0 A | 3 | +1.8V_ALW (37); SC6301 memory rails (2) | **Chosen:** IHLP-2020CZ-01 1.0 µH: 9.2 A heat, 12 A saturation |
 
 ### Bulk capacitors
 
 | O6N value | Qty | Where | Status |
 |---|---|---|---|
-| 330 µF 2.5 V | 12 | VCORE rail outputs (34) | Open: polymer, case size and ESR from the chosen part |
-| 47 µF 6.3 V | 45 + 2 NC | VCORE rail outputs (34), SoC analog rails (10) | Assumption to check: MLCC, case size from the chosen part |
-| 220 µF 6.3 V | 1 | +5V_ALW (36) | Open |
+| 330 µF 2.5 V | 12 | VCORE rail outputs (34) | **Chosen:** Panasonic POSCAP 2R5TPE330M9: 9 mΩ max ESR, D2E 7.3 × 4.3 × 1.8 mm. Footprint CP_EIA-7343-20 (Kemet V) still to be compared with Panasonic's land pattern |
+| 47 µF 6.3 V | 45 + 2 NC | VCORE rail outputs (34), SoC analog rails (10) | **Chosen:** Samsung CL21A476MQYNNN, 0805 X5R. Samsung's typical bias curve: −5.2 % at 0.81 V. The 1206 CL31A476MQHNNN (−1.3 %) is the alternate if space allows |
+| 220 µF 6.3 V | 1 | +5V_ALW (36) | **Chosen:** Panasonic POSCAP 6TPE220MI: 18 mΩ max ESR, D2E case |
 
 ### Other parts
 
 | Part | Qty | Need | Status |
 |---|---|---|---|
-| 24 MHz crystal, 15 pF, 10 ppm (X1, X5) | 2 | 4-pad SMD crystal: the O6N symbol has pins IN, OUT and two grounds | Open: package size |
+| 24 MHz crystal, 15 pF, 10 ppm (X1, X5) | 2 | 4-pad SMD crystal: the O6N symbol has pins IN, OUT and two grounds | **Chosen:** Abracon ABM8-24.000MHZ-15-B1U-T, 3225: pads 1, 3 = crystal, 2, 4 = GND, as our pins; ESR max 50 Ω ([ABM8](https://abracon.com/Resonators/abm8.pdf)). The order code was built from Abracon's ordering table; stock not checked |
 | Ferrite bead 60 Ω, 2 A (L41, L48, L60) | 3 | SoC PLL/DDR supply filters | Open: case size from the chosen part |
 | RGB LED, common anode (D28) | 1 | status LED, pins B, G, A, R | Open: depends on the case and light pipe |
 | Key TS-018B (SW1) | 1 | power key | Open: depends on the case |
