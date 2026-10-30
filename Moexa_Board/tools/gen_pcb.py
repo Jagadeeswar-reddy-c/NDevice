@@ -113,7 +113,7 @@ def placement(comps: dict) -> dict[str, tuple[float, float, float]]:
     # AC-coupling caps: one column per slot, between the SoC area and the sockets.
     for i, ref in enumerate(on("NVMe x2", "C", value="220nF")):
         slot, k = divmod(i, 8)
-        pos[ref] = (58.0 + 7.0 * slot, 20.0 + 3.0 * k, 90.0)
+        pos[ref] = (56.0 + 7.0 * slot, 18.0 + 3.5 * k, 0.0)
     # Slot decoupling: beside each socket, outside the card area.
     for i, ref in enumerate(on("NVMe x2", "C", exclude_value="220nF")):
         slot, k = divmod(i, 3)
