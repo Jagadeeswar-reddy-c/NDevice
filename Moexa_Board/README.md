@@ -3,11 +3,20 @@
 P8S's own motherboard for Moexa, built around a bought SoC or compute module
 ([ADR 0016](../docs/decisions/0016-hardware-strategy-own-board-and-os.md)).
 
-**Status:** schematic draft 0 (2026-10-30): the SoC PCIe interface and two
-NVMe slots, in KiCad 10, ERC clean. Design direction set by the user on
-2026-10-30: two SSDs, more RAM, and everything Moexa does not use removed. Not fabrication-ready, and nothing is
-ordered. This is the v2 stream (late 2027). Moexa One (Q1 2027) uses the
-off-the-shelf Radxa Orion O6N.
+**Status (2026-10-30):** schematic draft 0 in KiCad 10, ERC clean:
+
+- the SoC PCIe interface;
+- two NVMe slots;
+- the full 128-bit LPDDR5 memory system (four packages).
+
+The PCB placement draft has DRC clean and nothing routed. Not
+fabrication-ready, and nothing is ordered.
+
+**Design direction set by the user on 2026-10-30:** two SSDs, more RAM, and
+everything Moexa does not use removed.
+
+This is the v2 stream (late 2027). Moexa One (Q1 2027) uses the off-the-shelf
+Radxa Orion O6N.
 
 ## Why our own board
 
@@ -31,14 +40,22 @@ memory bandwidth and compute are set by the chip. It can:
 | Power in | 12 V barrel, ≥ 60 W; ATX 4-pin | USB-C PD input (ADR 0012) | Common chargers |
 | Remove | HDMI, DP, MIPI CSI ×2, M.2 B-key and SIM, M.2 E-key, 40-pin GPIO, extra USB-A | See the keep/remove table below | Cost, area, power |
 | Cooling | 75 × 75 mm heatsink holes, PWM fan headers | Heatsink plus case airflow sized for SoC + 2 SSDs | Sustained reads heat the drives |
+| Later | — | Moexa Link peer connector (ADR 0013) | Multi-device |
 
 ### More RAM: what it takes
 
-- **Packages:** the O6N carries its memory in two 315-ball LPDDR5 packages
-  on a 128-bit bus (sheets 14–15). Going from 32 GB to 64 GB means two 32 GB
-  packages in the **same footprint and routing**, not more chips.
+- **Packages:** the O6N carries its memory in **four** 315-ball LPDDR5
+  packages, U1701, U1702, U1801 and U1802 (sheets 14–15). Each package is
+  x32 (two x16 channels) and serves one of the P1's four memory PHYs, which
+  makes the 128-bit bus.
+  - A 32 GB board is 4 × 8 GB. **64 GB is 4 × 16 GB** in the same footprint
+    and routing, not more chips.
+  - An earlier version of this file said two packages. That was wrong, and
+    the sheet image corrected it.
   - Radxa's product brief lists the board with up to 64 GB, so 64 GB is a
     configuration the P1 vendor ecosystem already supports.
+  - The 16 GB x32 315-ball part number is still to be chosen from a memory
+    vendor's datasheet.
 - **Bandwidth does not change:** 128 bits at the same speed. RAM size raises
   the cache hit rate, not the raw speed.
 - **Above 64 GB is unknown.** Radxa's brief stops at 64 GB. The P1's maximum
@@ -48,7 +65,7 @@ memory bandwidth and compute are set by the chip. It can:
 
 | O6N sheet | Block | v2 decision |
 |---|---|---|
-| 05, 14, 15 | LPDDR5 (2 packages) | **Keep, 64 GB** |
+| 05, 14, 15 | LPDDR5 (4 x32 packages) | **Keep, 64 GB** (drawn) |
 | 18 | M.2 NVMe slot (PCIE1 x4) | **Keep** (SSD0, drawn) |
 | 24 | M.2 M-key slot (PCIE0 lanes 0–3) | **Keep** (SSD1, drawn) |
 | 25 | USB-C with PD controller | **Keep and adapt:** power input plus device-mode data link to the laptop (ADR 0017) |
@@ -67,7 +84,6 @@ memory bandwidth and compute are set by the chip. It can:
 | 16 | USB-to-UFS storage | Remove; the OS boots from NVMe |
 | 20, 28 | 40-pin header, USB 2.0 header | Remove |
 | 31 | TPM | Remove (optional later) |
-| Later | — | Moexa Link peer connector (ADR 0013) | Multi-device |
 
 ## What the public Orion O6N schematic tells us
 
@@ -144,6 +160,67 @@ python -m unittest tests.test_moexa_board    # lane-to-ball connectivity from th
 The power rails carry PWR_FLAGs until the power sheet exists. The P1 package
 footprint is not public, so U1 has no footprint yet.
 
+### Memory sheets (memory_a, memory_b)
+
+The four P1 memory PHYs (U1 units 2–5) and the four x32 LPDDR5 packages
+(U2–U5) are wired **exactly as the O6N**, including Radxa's byte-lane order.
+
+- **Data files:**
+  - [`lpddr5_315_ballout.csv`](data/lpddr5_315_ballout.csv): 303 pins of the
+    package, as drawn on the O6N;
+  - [`cix_p1_lpddr5_balls.csv`](data/cix_p1_lpddr5_balls.csv): 284 P1 memory
+    pins;
+  - [`o6n_lpddr5_wiring.csv`](data/o6n_lpddr5_wiring.csv): 296 package pin
+    connections.
+- **How they were read:** [`tools/extract_o6n_memory.py`](tools/extract_o6n_memory.py)
+  takes word positions from the PDF (Poppler `pdftohtml -xml`) and
+  regenerates all three files byte for byte.
+- **Cross-checks** (the script refuses to write if any fails):
+  - all four packages give the same pin-to-ball map;
+  - every DRAM net appears exactly once on the P1;
+  - all 268 P1 pin names agree with their net names;
+  - **byte-lane swaps keep DQ, DMI, RDQS and WCK together:** on U1801 the
+    two bytes are swapped as a whole.
+- **Read from the rendered sheet** (pins drawn outside the pin tables):
+  - DRAM RESET (H1) and ZQ (H15);
+  - the 2SK3018 reset gate, with a 1 kΩ pull-up and 10 nF;
+  - ZQ resistors, 240 Ω: to VDDQ on the DRAM and to ground on the P1;
+  - the rail of each power group: VDD1 on `+MEM_1.8V_SUS`; VDD2H and VDD2L
+    on `+SOC_VDDIO_MEM_SUS`; VDDQ on `+SOC_MEMQ_SUS`.
+  - The P1's CKE pins are not connected, as on the O6N.
+- **Net names:** O6N `<n>` and `[n]` become `_n`, because KiCad reads the
+  brackets as bus syntax.
+- **Not covered:** 12 of the 315 balls are not drawn on the O6N sheets. The
+  package footprint and part number must come from the memory vendor's
+  datasheet.
+- **Tests** check every one of the 268 signals, DRAM ball to P1 ball,
+  through KiCad's netlist, along with the rails and ZQ resistors.
+
+## PCB draft 0 (placement only)
+
+[`tools/gen_pcb.py`](tools/gen_pcb.py) runs with KiCad's own Python and builds
+`kicad/moexa_board.kicad_pcb` from the schematic netlist.
+
+```
+"C:/Program Files/KiCad/10.0/bin/python.exe" Moexa_Board/tools/gen_pcb.py
+```
+
+- **Board:** 130 × 100 mm outline and 10 copper layers (targets).
+- **Mounting:** M3 corner holes.
+- **SSDs:** two M.2 2280 sockets with card areas and M2 standoffs. The
+  standoff position is approximate, to be checked against the TE socket
+  drawing.
+- **Other parts:** 57 placed in groups by schematic sheet. Every footprint is
+  linked to its symbol, so KiCad's "Update PCB from schematic" keeps working.
+- **Placeholders:** keep-out outlines for the P1 and the four LPDDR5
+  packages, whose package drawings are not public.
+- **Checks:** DRC shows 0 violations, and the only open items are the
+  unrouted connections.
+- **Routing waits on** the P1 and LPDDR5 footprints, the memory routing rules
+  and the stack-up.
+
+![PCB draft, top](kicad/moexa_board_top.png)
+
 ## Open questions
 
 1. Does CIX sell the P1 to small OEMs, and is a reference design or a
@@ -162,10 +239,13 @@ footprint is not public, so U1 has no footprint yet.
 1. Ask Radxa and CIX about a P1 module or reference design. Contact only with
    the user's approval.
 2. **Next sheets**, in the order of the keep list:
-   - LPDDR5 at 64 GB (sheets 14–15 as the reference);
-   - power input (USB-C PD, following the O6N's sheets 25 and 33–43);
+   - power input and memory rails (USB-C PD, following the O6N's sheets 25
+     and 33–43; VDD_DDRPHY_GATE from sheet 33);
+   - memory decoupling (sheets 14–15 capacitor banks);
    - sideband level shifting;
    - USB-C device port;
    - 2.5 GbE;
    - debug UART.
-3. **Decide the SoC** after Gate 1 measurements (22 Jan 2027).
+3. **Choose the 16 GB x32 LPDDR5 part** and get its package drawing, then the
+   P1 package drawing from CIX. Both are needed before routing.
+4. **Decide the SoC** after Gate 1 measurements (22 Jan 2027).

@@ -1,13 +1,15 @@
 """Generate the Moexa Board v2 KiCad schematic (ADR 0016).
 
-Writes Moexa_Board/kicad/: a project file, a symbol library with the CIX P1
-PCIe interface, and a hierarchical schematic:
+Writes Moexa_Board/kicad/: a project file, a symbol library (CIX P1, LPDDR5
+315-ball package), and a hierarchical schematic:
 
     moexa_board.kicad_sch   root: lane plan, notes, sheet symbols
     soc_pcie.kicad_sch      CIX P1 PCIe unit, reference clocks, REXT resistors
     nvme.kicad_sch          two M.2 M-key slots with AC-coupling and decoupling
+    memory_a.kicad_sch      LPDDR5 PHY0-1: two x32 packages, ZQ and reset
+    memory_b.kicad_sch      LPDDR5 PHY2-3: two x32 packages, ZQ and reset
 
-The P1 ball numbers come from data/cix_p1_pcie_balls.csv, read from the public
+Ball numbers and the memory wiring come from data/*.csv, read from the public
 Radxa Orion O6N schematic v1.11. Standard parts (M.2 socket, R, C, power) are
 copied from the KiCad library installed on this PC, so the files open without
 extra libraries. UUIDs are derived from names, so the output is deterministic.
@@ -30,6 +32,9 @@ HERE = Path(__file__).resolve().parent
 BOARD = HERE.parent
 OUT = BOARD / "kicad"
 BALLS_CSV = BOARD / "data" / "cix_p1_pcie_balls.csv"
+MEM_BALLS_CSV = BOARD / "data" / "cix_p1_lpddr5_balls.csv"
+DRAM_BALLOUT_CSV = BOARD / "data" / "lpddr5_315_ballout.csv"
+DRAM_WIRING_CSV = BOARD / "data" / "o6n_lpddr5_wiring.csv"
 PROJECT = "moexa_board"
 DEFAULT_SHARE = Path("C:/Program Files/KiCad/10.0/share/kicad")
 NS = uuid.UUID("6f1c2b1e-5a8e-4c1e-9d55-6d6f65786101")
@@ -57,7 +62,18 @@ FOOTPRINTS = {
     "Connector:Bus_M.2_Socket_M": "Connector_PCBEdge:TE_M.2_M_2x38-1MP_P0.5mm",
     "Device:C_Small": "Capacitor_SMD:C_0402_1005Metric",
     "Device:R_Small": "Resistor_SMD:R_0402_1005Metric",
+    "Transistor_FET:Q_NMOS_GSD": "Package_TO_SOT_SMD:SOT-323_SC-70",
+    "Connector:TestPoint": "TestPoint:TestPoint_Pad_D1.0mm",
 }
+
+# Memory: 4 x32 LPDDR5 packages, one per P1 PHY (O6N: U1701, U1702, U1801, U1802).
+# 64 GB target = 4 x 16 GB packages; the part number is open (vendor datasheet).
+DRAM_REFS = {0: "U2", 1: "U3", 2: "U4", 3: "U5"}
+DRAM_O6N_REFS = {0: "U1701", 1: "U1702", 2: "U1801", 3: "U1802"}
+DRAM_VALUE = "LPDDR5 x32 16GB (part TBD)"
+# Rails as drawn on O6N v1.11 sheet 14 (checked on the rendered sheet); VSS is ground.
+DRAM_RAILS = {"VDD1": "+MEM_1.8V_SUS", "VDD2H": "+SOC_VDDIO_MEM_SUS", "VDD2L": "+SOC_VDDIO_MEM_SUS",
+              "VDDQ": "+SOC_MEMQ_SUS"}
 
 
 # ---------------------------------------------------------------- s-expr utils
@@ -94,13 +110,16 @@ class LibSymbol:
         self.lib_id = lib_id
         name = lib_id.split(":", 1)[1]
         self.text = text.replace(f"(symbol {q(name)}", f"(symbol {q(lib_id)}", 1)
-        self.pins = []  # (number, name, x, y, angle)
-        for m in re.finditer(r"\(pin \w+ \w+", text):
-            p = block(text, m.start())
-            at = re.search(r"\(at ([-\d.]+) ([-\d.]+) (\d+)\)", p)
-            pname = re.search(r'\(name "([^"]*)"', p).group(1)
-            pnum = re.search(r'\(number "([^"]*)"', p).group(1)
-            self.pins.append((pnum, pname, float(at.group(1)), float(at.group(2)), int(at.group(3))))
+        self.pins = []  # (number, name, x, y, angle, unit); unit 0 = common to all units
+        for u in re.finditer(r'\(symbol "[^"]*_(\d+)_\d+"', text):
+            sub = block(text, u.start())
+            for m in re.finditer(r"\(pin \w+ \w+", sub):
+                p = block(sub, m.start())
+                at = re.search(r"\(at ([-\d.]+) ([-\d.]+) (\d+)\)", p)
+                pname = re.search(r'\(name "([^"]*)"', p).group(1)
+                pnum = re.search(r'\(number "([^"]*)"', p).group(1)
+                self.pins.append((pnum, pname, float(at.group(1)), float(at.group(2)), int(at.group(3)),
+                                  int(u.group(1))))
 
     def pin(self, number: str):
         for p in self.pins:
@@ -145,34 +164,124 @@ def p1_pin_order(balls: dict) -> tuple[list[str], list[str]]:
     return left[:-1], right
 
 
-def p1_symbol_text(balls: dict) -> str:
-    """Symbol for the P1 PCIe unit, pins named by signal and numbered by ball."""
-    left, right = p1_pin_order(balls)
-    rows = max(len(left), len(right))
-    half_h = (rows + 1) * 2.54 / 2
-    top = round(half_h / 2.54) * 2.54
-    pins = []
-    for side, names in ((-1, left), (1, right)):
-        for i, name in enumerate(names):
-            if not name:
-                continue
-            ball, kind = balls[name]
-            x = side * 25.4
-            y = top - 2.54 * (i + 1)
-            pins.append(
-                f"(pin {kind} line (at {num(x)} {num(y)} {0 if side < 0 else 180}) (length 2.54) "
-                f"(name {q(name)} {FONT}) (number {q(ball)} {FONT}))")
-    name = "CIX_P1_PCIe"
+def box_symbol(name: str, value: str, description: str, units: list, half_w: float = 25.4) -> str:
+    """Multi-unit box symbol. units: [(left, right)]; each entry is (pin name, number, type),
+    "" for a gap, or a list of such tuples drawn as one stacked pin (power rails)."""
+    parts = []
+    for u, (left, right) in enumerate(units, start=1):
+        top = round((max(len(left), len(right)) + 1) * 2.54 / 2 / 2.54) * 2.54
+        pins = []
+        for side, entries in ((-1, left), (1, right)):
+            for i, entry in enumerate(entries):
+                if not entry:
+                    continue
+                x, y = side * half_w, top - 2.54 * (i + 1)
+                for k, (pname, number, kind) in enumerate(entry if isinstance(entry, list) else [entry]):
+                    hide = ""
+                    if k > 0:  # stacked: one visible pin, the rest hidden passive (as KiCad's own library)
+                        kind, hide = "passive", " (hide yes)"
+                    pins.append(
+                        f"(pin {kind} line (at {num(x)} {num(y)} {0 if side < 0 else 180}) (length 2.54){hide} "
+                        f"(name {q(pname)} {FONT}) (number {q(number)} {FONT}))")
+        parts.append(
+            f"  (symbol \"{name}_{u}_1\" (rectangle (start {num(-half_w + 2.54)} {num(top)}) "
+            f"(end {num(half_w - 2.54)} {num(-top)}) (stroke (width 0.254) (type default)) (fill (type background)))\n    "
+            + "\n    ".join(pins) + ")")
     return (
         f"(symbol {q(name)} (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)\n"
-        f"  (property \"Reference\" \"U\" (at 0 {num(top + 2.54)} 0) {FONT})\n"
-        f"  (property \"Value\" \"CIX_P1_PCIe\" (at 0 {num(-top - 2.54)} 0) {FONT})\n"
+        f"  (property \"Reference\" \"U\" (at 0 2.54 0) {FONT})\n"
+        f"  (property \"Value\" {q(value)} (at 0 -2.54 0) {FONT})\n"
         f"  (property \"Footprint\" \"\" (at 0 0 0) {FONT_HIDE})\n"
         f"  (property \"Datasheet\" \"https://dl.radxa.com/orion/o6n/docs/hw/radxa_orion_o6n_schematic_v1.11.pdf\" (at 0 0 0) {FONT_HIDE})\n"
-        f"  (property \"Description\" \"CIX P1 (CD8180) PCIe unit; balls from Radxa Orion O6N schematic v1.11 sheets 04 and 08. Package footprint not public: TBD.\" (at 0 0 0) {FONT_HIDE})\n"
-        f"  (symbol \"{name}_0_1\" (rectangle (start -22.86 {num(top)}) (end 22.86 {num(-top)}) "
-        f"(stroke (width 0.254) (type default)) (fill (type background))))\n"
-        f"  (symbol \"{name}_1_1\"\n    " + "\n    ".join(pins) + "))")
+        f"  (property \"Description\" {q(description)} (at 0 0 0) {FONT_HIDE})\n"
+        + "\n".join(parts) + ")")
+
+
+def natural(s: str):
+    return [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", s)]
+
+
+def read_mem_balls(path: Path = MEM_BALLS_CSV) -> dict[str, tuple[str, str]]:
+    with path.open(newline="", encoding="utf-8") as f:
+        return {r["signal"]: (r["ball"], r["net"]) for r in csv.DictReader(f)}
+
+
+def read_dram_ballout(path: Path = DRAM_BALLOUT_CSV) -> dict[str, tuple[str, str]]:
+    with path.open(newline="", encoding="utf-8") as f:
+        return {r["pin"]: (r["ball"], r["type"]) for r in csv.DictReader(f)}
+
+
+def read_dram_wiring(path: Path = DRAM_WIRING_CSV) -> list[dict]:
+    with path.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def net_name(o6n_net: str) -> str:
+    """O6N nets use <n> and [n]; KiCad reads those as bus syntax, so write _n."""
+    return re.sub(r"[<\[](\d+)[>\]]", r"_\1", o6n_net)
+
+
+def mem_type(signal: str) -> str:
+    if re.search(r"_DQ\d+$|_DM\d$|RDQS|WCK", signal):
+        return "bidirectional"
+    return "passive" if signal.endswith("ZQ") else "output"
+
+
+def p1_phy_pin_order(phy: int) -> tuple[list[str], list[str]]:
+    """P1 LPDDR5 PHY unit: control on the left, data on the right."""
+    m = f"M{phy}_"
+    left = [m + f"CA{i}" for i in range(7)] + [""]
+    left += [m + f"CH{c}_CLK_{p}" for c in "AB" for p in "TC"] + [""]
+    left += [m + f"CH{c}_CS{k}_L" for c in "AB" for k in "01"] + [""]
+    left += [m + f"CH{c}_WCK{k}_{p}/{m}CH{c}_DQS{k}_{p}" for c in "AB" for k in "01" for p in "TC"] + [""]
+    left += [m + f"CH{c}_RDQS{k}_{p}" for c in "AB" for k in "01" for p in "TC"] + [""]
+    left += [m + f"CH{c}_DM{k}" for c in "AB" for k in "01"] + [""]
+    left += [m + "ZQ", m + "RESET_L", m + "CKE0", m + "CKE1"]
+    right = [m + f"CH{c}_DQ{k}" for c in "AB" for k in range(16)]
+    return left, right
+
+
+def p1_symbol_text(balls: dict, mem: dict) -> str:
+    """CIX P1: unit 1 PCIe, units 2-5 LPDDR5 PHY0-3. Pins named by signal, numbered by ball."""
+    left, right = p1_pin_order(balls)
+    units = [([(n, *balls[n]) if n else "" for n in left], [(n, *balls[n]) if n else "" for n in right])]
+    for phy in range(4):
+        l, r = p1_phy_pin_order(phy)
+        units.append(([(n, mem[n][0], mem_type(n)) if n else "" for n in l],
+                      [(n, mem[n][0], mem_type(n)) if n else "" for n in r]))
+    placed = {e[0] for lr in units[1:] for side in lr for e in side if e}
+    if placed != set(mem):
+        raise ValueError(f"P1 memory pins not placed: {sorted(set(mem) - placed)}")
+    return box_symbol("CIX_P1", "CIX_P1",
+                      "CIX P1 (CD8180). Unit 1 PCIe, units 2-5 LPDDR5 PHY0-3. Balls from the Radxa Orion O6N "
+                      "schematic v1.11 sheets 04, 05 and 08. Package footprint not public: TBD.", units)
+
+
+def dram_symbol_text(ballout: dict) -> str:
+    """LPDDR5 315-ball x32 package: unit 1 signals, unit 2 power (stacked per rail)."""
+    def pin(n):
+        return (n, *ballout[n])
+    left = [pin(f"CA{i}_{c}") for c in "AB" for i in range(7)] + [""]
+    left += [pin(f"CK_{p}_{c}") for c in "AB" for p in "TC"] + [""]
+    left += [pin(f"CS{i}_{c}") for c in "AB" for i in "01"] + [""]
+    left += [pin(f"WCK{i}_{p}_{c}") for c in "AB" for i in "01" for p in "TC"] + [""]
+    left += [pin(f"RDQS{i}_{p}_{c}") for c in "AB" for i in "01" for p in "TC"] + [""]
+    left += [pin(f"DMI{i}_{c}") for c in "AB" for i in "01"] + ["", pin("RESET_N"), pin("ZQ")]
+    right = [pin(f"DQ{i}_{c}") for c in "AB" for i in range(16)] + [""] + [pin(f"RFU_{i}") for i in (1, 2, 3)]
+    groups: dict[str, list] = {}
+    for n in sorted(ballout, key=natural):
+        g = re.match(r"(VDD1|VDD2H|VDD2L|VDDQ|VSS)_\d+$", n)
+        if g:
+            groups.setdefault(g.group(1), []).append(pin(n))
+    pleft = [groups["VDD1"], "", groups["VDD2H"], "", groups["VDD2L"], "", groups["VDDQ"]]
+    pright = [groups["VSS"], ""] + [pin(n) for n in sorted(ballout, key=natural) if re.match(r"NC_\d+$", n)]
+    used = {p[0] for e in left + right + pleft + pright if e for p in (e if isinstance(e, list) else [e])}
+    if used != set(ballout):
+        raise ValueError(f"LPDDR5 pins not placed: {sorted(set(ballout) - used)}")
+    return box_symbol("LPDDR5_315", "LPDDR5_315",
+                      "LPDDR5 315-ball x32 (two x16 channels). Ballout as drawn on the Radxa Orion O6N schematic "
+                      "v1.11 sheets 14-15 (303 of 315 balls shown). Part number and footprint TBD from the vendor "
+                      "datasheet.", [(left, right), (pleft, pright)], half_w=20.32)
 
 
 # ---------------------------------------------------------------- sheet builder
@@ -210,22 +319,23 @@ class Sheet:
     def no_connect(self, x, y):
         self.items.append(f"(no_connect (at {num(x)} {num(y)}) (uuid {q(self.uid('nc', x, y))}))")
 
-    def place(self, lib_id, x, y, ref, value, footprint=None):
-        """Place a symbol (rotation 0); return {pin number: (x, y, label angle)}."""
+    def place(self, lib_id, x, y, ref, value, footprint=None, unit=1):
+        """Place one unit of a symbol (rotation 0); return {pin number: (x, y, label angle)}."""
         sym = self.d.symbol(lib_id)
         self.used[lib_id] = sym
         footprint = footprint if footprint is not None else FOOTPRINTS.get(lib_id, "")
         hide_ref = ref.startswith("#")
-        uid = self.uid("sym", ref)
+        uid = self.uid("sym", ref) if unit == 1 else self.uid("sym", ref, unit)
+        upins = [p for p in sym.pins if p[5] in (0, unit)]
         # Reference and value beside small parts, above and below large ones.
         (rx, ry), (vx, vy), just = (x + 2.54, y - 1.27), (x + 2.54, y + 1.27), " (justify left)"
-        if len(sym.pins) > 10:
-            ys = [p[3] for p in sym.pins]
+        if len(upins) > 10:
+            ys = [p[3] for p in upins]
             (rx, ry), (vx, vy), just = (x, y - max(ys) - 5.08), (x, y - min(ys) + 5.08), ""
         pins = "".join(f"(pin {q(n)} (uuid {q(self.uid('pin', ref, n))}))"
-                       for n in sorted({p[0] for p in sym.pins}))
+                       for n in sorted({p[0] for p in upins}))
         self.items.append(
-            f"(symbol (lib_id {q(lib_id)}) (at {num(x)} {num(y)} 0) (unit 1) (exclude_from_sim no) "
+            f"(symbol (lib_id {q(lib_id)}) (at {num(x)} {num(y)} 0) (unit {unit}) (exclude_from_sim no) "
             f"(in_bom {'no' if hide_ref else 'yes'}) (on_board {'no' if hide_ref else 'yes'}) (dnp no) (uuid {q(uid)})\n"
             f"  (property \"Reference\" {q(ref)} (at {num(rx)} {num(ry)} 0) "
             f"(effects (font (size 1.27 1.27)){just}{' (hide yes)' if hide_ref else ''}))\n"
@@ -234,10 +344,10 @@ class Sheet:
             f"  (property \"Footprint\" {q(footprint)} (at {num(x)} {num(y)} 0) {FONT_HIDE})\n"
             f"  (property \"Datasheet\" \"\" (at {num(x)} {num(y)} 0) {FONT_HIDE})\n"
             f"  {pins}\n"
-            f"  (instances (project {q(PROJECT)} (path {q(self.path)} (reference {q(ref)}) (unit 1)))))")
+            f"  (instances (project {q(PROJECT)} (path {q(self.path)} (reference {q(ref)}) (unit {unit})))))")
         out = {}
         away = {0: 180, 180: 0, 90: 270, 270: 90}  # pin direction -> label direction
-        for n, _, px, py, ang in sym.pins:
+        for n, _, px, py, ang, _u in upins:
             out[n] = (x + px, y - py, away[ang])
         return out
 
@@ -263,8 +373,10 @@ class Design:
         self.balls = balls
         self._symbols: dict[str, LibSymbol] = {}
         self._refs: dict[str, int] = {}
-        self.p1_lib = p1_symbol_text(balls)
-        self._symbols["Moexa:CIX_P1_PCIe"] = LibSymbol("Moexa:CIX_P1_PCIe", self.p1_lib)
+        self.p1_lib = p1_symbol_text(balls, read_mem_balls())
+        self.dram_lib = dram_symbol_text(read_dram_ballout())
+        self._symbols["Moexa:CIX_P1"] = LibSymbol("Moexa:CIX_P1", self.p1_lib)
+        self._symbols["Moexa:LPDDR5_315"] = LibSymbol("Moexa:LPDDR5_315", self.dram_lib)
 
     def uid(self, *parts) -> str:
         return str(uuid.uuid5(NS, "/".join(str(p) for p in parts)))
@@ -292,8 +404,8 @@ def slot_nets(slot: dict) -> dict:
 
 
 def build_soc(d: Design, sh: Sheet):
-    pins = sh.place("Moexa:CIX_P1_PCIe", 160.02, 160.02, "U1", "CIX_P1_PCIe", footprint="")
-    by_name = {p[1]: p[0] for p in d.symbol("Moexa:CIX_P1_PCIe").pins}
+    pins = sh.place("Moexa:CIX_P1", 160.02, 160.02, "U1", "CIX_P1", footprint="")
+    by_name = {p[1]: p[0] for p in d.symbol("Moexa:CIX_P1").pins if p[5] == 1}
     used_ctrl = {s["ctrl"] for s in SLOTS}
     used_clk = {s["clk"] for s in SLOTS}
 
@@ -382,7 +494,7 @@ def build_nvme(d: Design, sh: Sheet):
             done.add(M2_REFCLK[j])
         # Power: stacked GND and 3.3V pins share one point each.
         seen_pts = set()
-        for n, name, px, py, ang in m2.pins:
+        for n, name, px, py, ang, _u in m2.pins:
             pt = (round(sx + px, 3), round(sy - py, 3))
             if n in done:
                 continue
@@ -415,20 +527,107 @@ def build_nvme(d: Design, sh: Sheet):
             "peak (target, check SSD datasheets).")
 
 
+def build_memory(d: Design, sh: Sheet, phys: tuple[int, int]):
+    """Two P1 PHYs and their x32 LPDDR5 packages, wired exactly as the O6N."""
+    mem = read_mem_balls()
+    wiring = read_dram_wiring()
+    p1 = d.symbol("Moexa:CIX_P1")
+    for col, phy in enumerate(phys):
+        px = 30.48 + 406.4 * col
+        m = f"M{phy}_"
+        # P1 PHY unit.
+        pins = sh.place("Moexa:CIX_P1", px + 50.8, 231.14, "U1", "CIX_P1", footprint="", unit=2 + phy)
+        for n, sig, *_rest in [p for p in p1.pins if p[5] == 2 + phy]:
+            x, y, ang = pins[n]
+            if re.search(r"CKE\d$", sig):
+                sh.no_connect(x, y)  # not used by LPDDR5; unconnected on the O6N
+            elif sig.endswith("ZQ"):
+                sh.label(x, y, m + "ZQ", ang)
+            elif sig.endswith("RESET_L"):
+                sh.label(x, y, m + "RESET_L", ang)
+            else:
+                sh.label(x, y, net_name(mem[sig][1]), ang)
+        # DRAM signals (unit 1) and power (unit 2).
+        ref = DRAM_REFS[phy]
+        nets = {r["pin"]: r["net"] for r in wiring if r["package"] == DRAM_O6N_REFS[phy]}
+        pins = sh.place("Moexa:LPDDR5_315", px + 215.9, 231.14, ref, DRAM_VALUE, footprint="", unit=1)
+        dram = d.symbol("Moexa:LPDDR5_315")
+        for n, pname, *_rest in [p for p in dram.pins if p[5] == 1]:
+            x, y, ang = pins[n]
+            if pname in nets:
+                sh.label(x, y, net_name(nets[pname]), ang)
+            elif pname == "RESET_N":
+                sh.label(x, y, m + "RESET_R_L", ang)
+            elif pname == "ZQ":
+                sh.label(x, y, m + "DRAM_ZQ", ang)
+            else:
+                sh.no_connect(x, y)  # RFU
+        pins = sh.place("Moexa:LPDDR5_315", px + 215.9, 431.8, ref, DRAM_VALUE, footprint="", unit=2)
+        done = set()
+        for n, pname, px_, py_, ang_, _u in [p for p in dram.pins if p[5] == 2]:
+            x, y, ang = pins[n]
+            if (x, y) in done:
+                continue
+            done.add((x, y))
+            g = re.match(r"(VDD1|VDD2H|VDD2L|VDDQ|VSS)_\d+$", pname)
+            if g and g.group(1) == "VSS":
+                sh.power("power:GND", x, y)
+            elif g:
+                sh.label(x, y, DRAM_RAILS[g.group(1)], ang, "passive")
+        # ZQ calibration and reset gating, as O6N sheets 05 and 14.
+        cx, cy = px + 299.72, 182.88
+        r = sh.place("Device:R_Small", cx, cy, d.next_ref("R"), "240R 1%")      # P1 ZQ to GND
+        sh.label(*r["1"][:2], m + "ZQ", 90)
+        sh.power("power:GND", *r["2"][:2])
+        r = sh.place("Device:R_Small", cx + 15.24, cy, d.next_ref("R"), "240R 1%")  # DRAM ZQ to VDDQ
+        sh.label(*r["1"][:2], m + "DRAM_ZQ", 90)
+        sh.label(*r["2"][:2], DRAM_RAILS["VDDQ"], 270, "passive")
+        q_ = sh.place("Transistor_FET:Q_NMOS_GSD", cx + 2.54, cy + 30.48, d.next_ref("Q"), "2SK3018")
+        sh.label(*q_["1"][:2], "VDD_DDRPHY_GATE", 180, "input")
+        sh.label(*q_["2"][:2], m + "RESET_L", 270)
+        sh.label(*q_["3"][:2], m + "RESET_R_L", 90)
+        r = sh.place("Device:R_Small", cx + 22.86, cy + 30.48, d.next_ref("R"), "1K 1%")
+        sh.label(*r["1"][:2], DRAM_RAILS["VDD2H"], 90, "passive")
+        sh.label(*r["2"][:2], m + "RESET_R_L", 270)
+        c = sh.place("Device:C_Small", cx + 35.56, cy + 30.48, d.next_ref("C"), "10nF 50V")
+        sh.label(*c["1"][:2], m + "RESET_R_L", 90)
+        sh.power("power:GND", *c["2"][:2])
+        sh.text(px, 152.4, f"PHY{phy}: P1 unit {2 + phy} <-> {ref} (O6N {DRAM_O6N_REFS[phy]}). "
+                f"Wiring copied from Orion O6N v1.11 sheets 05 and {14 + phy // 2}, including its byte-lane order.",
+                size=1.524)
+        sh.text(cx - 5.08, cy - 15.24, "ZQ: P1 240R to GND; DRAM 240R to VDDQ.\n"
+                "Reset: 2SK3018 isolates the DRAM reset while the PHY is unpowered,\n"
+                "1K pull-up to VDD2, 10nF filter (O6N sheet 14).")
+    if phys[0] == 0:
+        # Rails and the reset gate come from the power sheet (pending): flag them as driven here.
+        for i, rail in enumerate(sorted(set(DRAM_RAILS.values())) + ["VDD_DDRPHY_GATE"]):
+            x, y = 30.48 + 50.8 * i, 543.56
+            if rail == "VDD_DDRPHY_GATE":
+                tp = sh.place("Connector:TestPoint", x, y, d.next_ref("TP"), "VDD_DDRPHY_GATE")
+                sh.label(*tp["1"][:2], rail, 90, "output")
+                continue
+            sh.place("power:PWR_FLAG", x, y, d.next_ref("#FLG"), "PWR_FLAG", footprint="")
+            sh.label(x, y, rail, 270, "passive")
+        sh.text(30.48, 556.26, "Memory rails and VDD_DDRPHY_GATE come from the power sheet (pending; O6N sheets 33 and 40). "
+                "PWR_FLAGs mark them as driven until then. 64 GB = 4 x 16 GB x32 packages; part number open.",
+                size=1.524)
+
+
 def build_root(d: Design, sh: Sheet, subs: list[Sheet]) -> str:
     lines = ["Moexa Board v2.0 - lane plan (CIX P1: PCIE0 x8, PCIE1 x4, PCIE2 x2, PCIE3 x1, PCIE4 x1 = 16 lanes)", ""]
     for s in SLOTS:
         lines.append(f"{s['ref']} {s['name']}: {s['ctrl']} x{len(s['lanes'])} (lanes {s['lanes'][0]}-{s['lanes'][-1]}), "
                      f"REFCLK{s['clk']} - {s['basis']}")
     lines += ["PCIE3 x1: 2.5 GbE (sheet pending).  Unused: PCIE0 lanes 4-7, PCIE2 x2, PCIE4 x1.", "",
-              "Source of P1 ball numbers: Radxa Orion O6N schematic v1.11 (public), sheets 04 and 08;",
-              "Moexa_Board/data/cix_p1_pcie_balls.csv.", "",
-              "Open before layout: CIX P1 TRM (bifurcation, refclk mapping), package footprint, LPDDR5,",
-              "power tree (USB-C PD in), sideband level shifting, USB-C device port, ethernet, debug UART."]
+              "Memory: 4 x32 LPDDR5 packages (U2-U5), 128-bit, one per P1 PHY; 64 GB = 4 x 16 GB (part TBD).", "",
+              "Source of ball numbers and memory wiring: Radxa Orion O6N schematic v1.11 (public),",
+              "sheets 04, 05, 08, 14, 15; Moexa_Board/data/*.csv.", "",
+              "Open before layout: P1 and LPDDR5 package footprints, DRAM part number, power tree",
+              "(USB-C PD in), sideband level shifting, USB-C device port, ethernet, debug UART."]
     sh.text(25.4, 25.4, "\n".join(lines), size=1.524)
     extra = []
     for i, sub in enumerate(subs):
-        x, y, w, h = 50.8 + 101.6 * i, 120.65, 76.2, 38.1
+        x, y, w, h = 30.48 + 91.44 * i, 120.65, 76.2, 38.1
         extra.append(
             f"(sheet (at {num(x)} {num(y)}) (size {num(w)} {num(h)}) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) "
             f"(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid {q(sub.sheet_uuid)})\n"
@@ -446,19 +645,25 @@ def generate(share: Path = DEFAULT_SHARE, out: Path = OUT) -> list[Path]:
     root = Sheet(d, f"{PROJECT}.kicad_sch", "Moexa Board v2", "A3", "/")
     soc = Sheet(d, "soc_pcie.kicad_sch", "SoC PCIe", "A3", f"/{root.uuid}/{d.uid('sheet', 'soc')}")
     nvme = Sheet(d, "nvme.kicad_sch", "NVMe x2", "A3", f"/{root.uuid}/{d.uid('sheet', 'nvme')}")
+    mem_a = Sheet(d, "memory_a.kicad_sch", "Memory PHY0-1", "A1", f"/{root.uuid}/{d.uid('sheet', 'memory_a')}")
+    mem_b = Sheet(d, "memory_b.kicad_sch", "Memory PHY2-3", "A1", f"/{root.uuid}/{d.uid('sheet', 'memory_b')}")
     build_soc(d, soc)
     build_nvme(d, nvme)
+    build_memory(d, mem_a, (0, 1))
+    build_memory(d, mem_b, (2, 3))
+    subs = [(soc, "soc"), (nvme, "nvme"), (mem_a, "memory_a"), (mem_b, "memory_b")]
     # The sheet symbol UUID is the last element of each child's instance path.
-    soc.sheet_uuid, nvme.sheet_uuid = d.uid("sheet", "soc"), d.uid("sheet", "nvme")
-    root_text = build_root(d, root, [soc, nvme])
+    for sub, key in subs:
+        sub.sheet_uuid = d.uid("sheet", key)
+    root_text = build_root(d, root, [s for s, _ in subs])
     files = {
         f"{PROJECT}.kicad_sch": root_text,
-        "soc_pcie.kicad_sch": soc.render(),
-        "nvme.kicad_sch": nvme.render(),
-        "moexa.kicad_sym": f"(kicad_symbol_lib (version 20241209) (generator \"moexa_gen_kicad\") (generator_version \"10.0\")\n{d.p1_lib}\n)\n",
+        **{sub.filename: sub.render() for sub, _ in subs},
+        "moexa.kicad_sym": "(kicad_symbol_lib (version 20241209) (generator \"moexa_gen_kicad\") (generator_version \"10.0\")\n"
+                           f"{d.p1_lib}\n{d.dram_lib}\n)\n",
         "sym-lib-table": "(sym_lib_table\n  (version 7)\n  (lib (name \"Moexa\") (type \"KiCad\") (uri \"${KIPRJMOD}/moexa.kicad_sym\") (options \"\") (descr \"P8S Moexa board symbols\"))\n)\n",
         f"{PROJECT}.kicad_pro": json.dumps({"meta": {"filename": f"{PROJECT}.kicad_pro", "version": 3},
-                                           "sheets": [[root.uuid, "Root"], [soc.uuid, "SoC PCIe"], [nvme.uuid, "NVMe x2"]]},
+                                           "sheets": [[root.uuid, "Root"]] + [[s.uuid, s.title] for s, _ in subs]},
                                           indent=2) + "\n",
     }
     out.mkdir(parents=True, exist_ok=True)

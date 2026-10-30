@@ -36,6 +36,12 @@ class BallMapTests(unittest.TestCase):
         with gen_kicad.BALLS_CSV.open(newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
         self.assertEqual(len(rows), 83)  # 64 lane pins + 3 REXT + QR + 10 REFCLK + 5 CLK_REQ
+        mem = gen_kicad.read_mem_balls()
+        self.assertEqual(len(mem), 284)  # 4 PHYs x (67 signals + ZQ + RESET_L + 2 CKE)
+        self.assertFalse({b for b, _ in mem.values()} & {r["ball"] for r in rows})  # no ball used twice
+        ballout = gen_kicad.read_dram_ballout()
+        self.assertEqual(len(ballout), 303)
+        self.assertEqual(len({b for b, _ in ballout.values()}), 303)
         dup = [b for b, n in Counter(r["ball"] for r in rows).items() if n > 1]
         self.assertEqual(dup, [])
         self.assertTrue(all(r["source"].startswith("Radxa Orion O6N schematic v1.11") for r in rows))
@@ -139,6 +145,35 @@ class KicadTests(unittest.TestCase):
                 self.assertEqual(len(series), 1)
                 self.assertTrue(any(r in series for r, _ in self.nets[slot_net]))
 
+    def test_every_memory_wire_matches_the_o6n(self):
+        # Each of the 268 LPDDR5 signals: DRAM ball on U2-U5 and P1 ball on U1 share one net,
+        # exactly as wired on the Orion O6N (data/o6n_lpddr5_wiring.csv).
+        soc_ball = {net: ball for ball, net in gen_kicad.read_mem_balls().values() if net}
+        ballout = gen_kicad.read_dram_ballout()
+        rows = gen_kicad.read_dram_wiring()
+        self.assertEqual(len(rows), 296)  # 74 signal pins x 4 packages (CA pins shared by both channels)
+        for r in rows:
+            ref = gen_kicad.DRAM_REFS[int(r["phy"])]
+            self.assertEqual(self.net_of(ref, ballout[r["pin"]][0]), self.net_of("U1", soc_ball[r["net"]]),
+                             f"{ref}.{r['pin']} -> {r['net']}")
+
+    def test_memory_rails_and_calibration(self):
+        ballout = gen_kicad.read_dram_ballout()
+        for phy, ref in gen_kicad.DRAM_REFS.items():
+            for pin, (ball, _) in ballout.items():
+                rail = re.match(r"(VDD1|VDD2H|VDD2L|VDDQ|VSS)_", pin)
+                if rail:
+                    want = "GND" if rail.group(1) == "VSS" else gen_kicad.DRAM_RAILS[rail.group(1)]
+                    self.assertEqual(self.net_of(ref, ball), want, f"{ref}.{pin}")
+            # DRAM ZQ: 240R to VDDQ. P1 ZQ: 240R to GND.
+            zq = self.nets[self.net_of(ref, ballout["ZQ"][0])]
+            (res,) = {r for r, _ in zq if r.startswith("R")}
+            other = self.net_of(res, "2" if (res, "1") in zq else "1")
+            self.assertEqual(other, "+SOC_MEMQ_SUS")
+            p1_zq = self.nets[self.net_of("U1", gen_kicad.read_mem_balls()[f"M{phy}_ZQ"][0])]
+            (res,) = {r for r, _ in p1_zq if r.startswith("R")}
+            self.assertEqual(self.net_of(res, "2" if (res, "1") in p1_zq else "1"), "GND")
+
     def test_slots_are_powered(self):
         for s in gen_kicad.SLOTS:
             self.assertEqual(self.net_of(s["ref"], "2"), "+3V3")
@@ -159,8 +194,9 @@ class PcbTests(unittest.TestCase):
             run = subprocess.run([str(KICAD_PY), "-c", script, str(ROOT / "Moexa_Board" / "tools"), str(pcb)],
                                  capture_output=True, text=True, check=True)
             placed, skipped = run.stdout.split(" ", 1)
-            self.assertEqual(int(placed), 36)  # 2 sockets, 22 caps, 12 resistors
-            self.assertIn("'U1'", skipped)  # the CIX P1 has no public package drawing yet
+            self.assertEqual(int(placed), 57)  # 2 sockets, 26 caps, 24 resistors, 4 FETs, 1 test point
+            for ref in ("U1", "U2", "U3", "U4", "U5"):  # P1 and LPDDR5 package drawings not public yet
+                self.assertIn(f"'{ref}'", skipped)
             drc = subprocess.run([KICAD_CLI, "pcb", "drc", "--severity-all", "-o", str(Path(tmp) / "drc.rpt"), str(pcb)],
                                  capture_output=True, text=True)
             self.assertIn("Found 0 violations", drc.stdout, drc.stdout)
