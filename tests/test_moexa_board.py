@@ -521,6 +521,12 @@ class PcbTests(unittest.TestCase):
                                  capture_output=True, text=True)
             self.assertIn("Found 0 violations", drc.stdout, drc.stdout)
             board = pcb.read_text(encoding="utf-8")
+            # The 24 MHz crystals sit beside the SoC keep-out (within 10 mm of it), not in the overflow strips.
+            x0, y0, x1, y1 = 42, 36, 74, 68  # gen_pcb.SOC_BOX (gen_pcb needs KiCad's Python to import)
+            xtals = re.findall(r'\(footprint "Crystal:[^"]*"[^(]*\(layer "F\.Cu"\)[^(]*\(uuid "[^"]*"\)\s*\(at ([-\d.]+) ([-\d.]+)', board)
+            self.assertEqual(len(xtals), 2)
+            for x, y in xtals:
+                self.assertTrue(x0 - 10 <= float(x) <= x1 + 10 and y0 - 10 <= float(y) <= y1 + 10, (x, y))
             # Footprints keep their library name, so "Update PCB from schematic" can match them.
             self.assertEqual([n for n in re.findall(r'\(footprint "([^"]*)"', board) if ":" not in n], [])
             # Every slot lane pad carries a net (spot check: J1 lane 0 receive pair).

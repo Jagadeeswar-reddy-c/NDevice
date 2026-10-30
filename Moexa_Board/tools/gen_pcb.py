@@ -34,7 +34,7 @@ PCB = KICAD_DIR / "moexa_board.kicad_pcb"
 
 # Targets (not derived from any datasheet): outline, copper layers. 160 x 120 mm, parts on the top side
 # only (decided 2026-10-30: cheaper assembly and easier bring-up for the first board).
-BOARD_W, BOARD_H = 160.0, 180.0  # 120 -> 140 (boot sheet) -> 150 (fan, key, LED) -> 180 (real inductors, bulk caps)
+BOARD_W, BOARD_H = 160.0, 150.0  # 120 -> 140 (boot sheet) -> 150 (fan, key, LED); real inductors fit after the skyline packer
 COPPER_LAYERS = 10  # placeholder until the P1 package and LPDDR5 guidelines are known
 # Socket positions (socket footprint origin). Cards extend +Y about 80 mm.
 SOCKETS = {"J1": (112.0, 10.0), "J2": (140.0, 10.0)}
@@ -48,7 +48,8 @@ DRAM_BOXES = {"U2": (42, 10, 57, 28), "U3": (59, 10, 74, 28), "U4": (42, 76, 57,
 VCORE_BOX = (76, 30, 99, 74)       # core power stages and their inductors, beside the SoC
 # Packing zones per group of schematic sheets; a group overflows into its next zone.
 ZONES = {
-    "pcie": [(76, 8, 99, 28)],
+    "xtal": [(40, 29, 76, 35.5), (40, 68.5, 76, 75.5)],  # 24 MHz crystals and load caps: first on the SoC ring
+    "pcie": [(76, 8, 99, 28), (101, 92, 151, 117)],
     "socpwr": [(40, 29, 76, 35.5), (40, 68.5, 76, 75.5), (8, 9, 40, 74), (101, 92, 151, 117)],
     "memory": [(8, 9, 40, 74)],
     "input": [(14, 78, 40, 117), (18, 119, 40, 136)],  # 12 V jack circuit and both USB-C ports
@@ -58,7 +59,7 @@ ZONES = {
               (42, 119, 151, 136)],  # overflow: the real inductors and 7343 bulk caps are large
     "aux": [(101, 92, 151, 117), (152, 30, 158, 88), (152, 89, 158, 130), (42, 119, 151, 136),
             (8, 138, 151, 146), (18, 119, 40, 136),  # bottom strip (fan, key, LED), then beside the DC jack
-            (8, 148, 152, 175),  # strip added with the real inductors and bulk capacitors
+            (8, 148, 152, BOARD_H - 2),  # strip added with the real inductors and bulk capacitors
             (8, 9, 40, 74), (42, 96, 99, 117), (76, 76, 99, 95), (14, 78, 40, 117)],  # then what other groups left
     "boot": [(42, 119, 151, 136), (101, 92, 151, 117), (8, 138, 151, 146), (18, 119, 40, 136)],  # crystals and flash: to move next to the SoC once its footprint exists
 }
@@ -126,8 +127,8 @@ def add_text(board, x, y, text, layer=pcbnew.Cmts_User, size=1.2):
 
 
 def group_of(sheet: str) -> str:
-    if sheet in ("SoC PCIe", "NVMe x2"):
-        return "pcie"
+    if sheet in ("SoC PCIe", "NVMe x2") or sheet.startswith("Power: SSD sideband"):
+        return "pcie"  # slot sideband shifters and slot power next to the slots
     if sheet.startswith("Memory") or sheet == "Power memory rails":
         return "memory"
     if "boot" in sheet:
@@ -150,45 +151,91 @@ def fp_box(fp):
     return (pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom()))
 
 
-CURSOR: dict[tuple, tuple] = {}  # zone -> (x, y, row height): zones shared by several groups fill in turn
+SKY: dict[tuple, list] = {}  # zone -> skyline [(x0, x1, y)]: zones shared by several groups fill in turn
+OBSTACLES: list[tuple] = []  # boxes no packed part may touch: edge connectors, sockets, holes, keep-outs
+
+
+def hits(x0, y0, x1, y1):
+    return [o for o in OBSTACLES if x0 < o[2] and o[0] < x1 and y0 < o[3] and o[1] < y1]
+
+
+def sky_fit(zone: tuple, w: float, h: float):
+    """Lowest, then leftmost, (x, y) where a w x h box sits on the zone's skyline; None if it does not fit."""
+    zx0, zy0, zx1, zy1 = zone
+    segs = SKY.setdefault(zone, [(zx0, zx1, zy0)])
+    best = None
+    for x in sorted({s[0] for s in segs} | {s[1] - w for s in segs}):
+        if x < zx0 - 1e-9 or x + w > zx1 + 1e-9:
+            continue
+        y = max(s[2] for s in segs if s[0] < x + w - 1e-9 and s[1] > x + 1e-9)
+        while hits(x, y, x + w, y + h):  # step below whatever is in the way
+            y = max(o[3] for o in hits(x, y, x + w, y + h))
+        if y + h <= zy1 + 1e-9 and (best is None or (y + h, x) < (best[1] + h, best[0])):
+            best = (x, y)
+    return best
+
+
+def sky_add(zone: tuple, x: float, w: float, top: float):
+    """Raise the skyline to `top` over [x, x + w]."""
+    out = []
+    for s0, s1, y in SKY[zone]:
+        if s1 <= x or s0 >= x + w:
+            out.append((s0, s1, y))
+            continue
+        if s0 < x:
+            out.append((s0, x, y))
+        if s1 > x + w:
+            out.append((x + w, s1, y))
+    out.append((x, x + w, top))
+    out.sort()
+    merged = [out[0]]
+    for s in out[1:]:  # join neighbours at the same height
+        if abs(s[2] - merged[-1][2]) < 1e-9 and abs(s[0] - merged[-1][1]) < 1e-9:
+            merged[-1] = (merged[-1][0], s[1], s[2])
+        else:
+            merged.append(s)
+    SKY[zone] = merged
 
 
 def pack(refs: list[str], zones: list[tuple], boxes: dict) -> dict[str, tuple[float, float, float]]:
-    """Shelf-pack footprints into the zones, tallest first; raise if they do not fit."""
+    """Skyline-pack footprints, tallest first, each into the first of the zones where it fits; raise if not."""
     out = {}
-    order = sorted(refs, key=lambda r: (-(boxes[r][3] - boxes[r][1]), r))
-    zi = 0
-    x, y, row = CURSOR.get(zones[0], (zones[0][0], zones[0][1], 0.0))
+    order = sorted(refs, key=lambda r: (-(boxes[r][3] - boxes[r][1]), -(boxes[r][2] - boxes[r][0]), r))
     for ref in order:
         bx0, by0, bx1, by1 = boxes[ref]
         w, h = bx1 - bx0 + GAP, by1 - by0 + GAP
-        while True:
-            zx0, zy0, zx1, zy1 = zones[zi]
-            if x + w > zx1:
-                x, y, row = zx0, y + row, 0.0
-            if y + h <= zy1 and x + w <= zx1:
+        for zone in zones:
+            spot = sky_fit(zone, w, h)
+            if spot:
                 break
-            CURSOR[zones[zi]] = (zones[zi][2], zones[zi][3], 0.0)  # this zone is full
-            zi += 1
-            if zi == len(zones):
-                raise ValueError(f"zones full: {len(out)} of {len(refs)} placed")
-            x, y, row = CURSOR.get(zones[zi], (zones[zi][0], zones[zi][1], 0.0))
+        else:
+            raise ValueError(f"zones full: {len(out)} of {len(refs)} placed ({ref} {w:.1f} x {h:.1f} mm)")
+        x, y = spot
+        sky_add(zone, x, w, y + h)
         out[ref] = (x - bx0 + GAP / 2, y - by0 + GAP / 2, 0.0)
-        x += w
-        row = max(row, h)
-        CURSOR[zones[zi]] = (x, y, row)
     return out
 
 
-def placement(comps: dict, boxes: dict) -> dict[str, tuple[float, float, float]]:
+def crystal_parts(comps: dict, nets: dict) -> set[str]:
+    """The SoC crystals and the parts on their two crystal pins (load capacitors): they belong beside the SoC."""
+    xtal = {r for r, c in comps.items() if c["footprint"].startswith("Crystal:")}
+    near = set(xtal)
+    for nodes in nets.values():
+        if any(r in xtal and p in ("1", "3") for r, p in nodes):
+            near |= {r for r, _ in nodes if r.startswith("C")}
+    return near
+
+
+def placement(comps: dict, boxes: dict, nets: dict) -> dict[str, tuple[float, float, float]]:
     """(x, y, rotation) per reference, by floorplan zone."""
     pos = {ref: (*xy, 0.0) for ref, xy in SOCKETS.items()}
     groups: dict[str, list[str]] = {}
+    near_soc = crystal_parts(comps, nets)
     for ref, c in comps.items():
         if c["footprint"] and ref not in pos and ref not in FIXED:
-            groups.setdefault(group_of(c["sheetname"]), []).append(ref)
-    CURSOR.clear()
-    for g in ("pcie", "memory", "socpwr", "input", "vcore", "boot", "aux"):  # the SoC ring fills before the overflow zones
+            groups.setdefault("xtal" if ref in near_soc else group_of(c["sheetname"]), []).append(ref)
+    SKY.clear()
+    for g in ("xtal", "pcie", "memory", "socpwr", "input", "vcore", "boot", "aux"):  # the SoC ring fills before the overflow zones
         if g in groups:
             pos.update(pack(groups[g], ZONES[g], boxes))
     return pos
@@ -252,7 +299,24 @@ def build(sch: Path = KICAD_DIR / "moexa_board.kicad_sch", out: Path = PCB) -> d
         left = pcbnew.ToMM(fp.GetCourtyard(pcbnew.F_CrtYd).BBox().GetLeft())
         fp.SetPosition(mm(-left + 0.3, EDGE_Y["dc"]))  # courtyard just inside the edge
 
-    pos = placement(comps, boxes)
+    # Everything the packer must keep clear of (courtyards, holes, card areas, keep-out boxes).
+    OBSTACLES.clear()
+    for ref in FIXED:
+        bb = fps[ref].GetCourtyard(pcbnew.F_CrtYd).BBox()
+        OBSTACLES.append((pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()),
+                          pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom())))
+    for ref, (sx, sy) in SOCKETS.items():
+        bx0, by0, bx1, by1 = boxes[ref]
+        OBSTACLES.append((sx + bx0, sy + by0, sx + bx1, sy + by1))
+        OBSTACLES.append((sx - 11, sy, sx + 11, sy + M2_CARD_LEN))  # the SSD card itself
+    for x, y in ((MOUNT_INSET, MOUNT_INSET), (BOARD_W - MOUNT_INSET, MOUNT_INSET),
+                 (MOUNT_INSET, BOARD_H - MOUNT_INSET), (BOARD_W - MOUNT_INSET, BOARD_H - MOUNT_INSET)):
+        OBSTACLES.append((x - 3.6, y - 3.6, x + 3.6, y + 3.6))  # M3 hole courtyard
+    for sx, sy in SOCKETS.values():
+        y = sy + M2_CARD_LEN - 2.0
+        OBSTACLES.append((sx - 2.6, y - 2.6, sx + 2.6, y + 2.6))  # M2 standoff courtyard
+    OBSTACLES.extend([SOC_BOX, *DRAM_BOXES.values()])
+    pos = placement(comps, boxes, nets)
     placed = []
     for ref, fp in fps.items():
         if ref not in FIXED:

@@ -21,7 +21,7 @@ and 934 nets on 19 sheets:
 
 - **ERC:** 0 errors. The 14 warnings are all signals that go to sheets not
   drawn yet; they are listed and enforced by the tests.
-- **PCB placement draft:** 160 × 180 mm, parts on the top side only, every
+- **PCB placement draft:** 160 × 150 mm, parts on the top side only, every
   footprinted part placed inside the outline. DRC shows 0 violations;
   nothing is routed.
 - **Readiness:** not fabrication-ready, and nothing is ordered.
@@ -540,11 +540,10 @@ Hand-transcribed from the rendered O6N sheets into
 "C:/Program Files/KiCad/10.0/bin/python.exe" Moexa_Board/tools/gen_pcb.py
 ```
 
-- **Board:** 160 × 180 mm outline. It grew from 120 mm in steps: 140 mm for
-  the boot and support sheets, 150 mm for the fan, key and LED, and 180 mm
-  once real inductors and bulk capacitors were chosen. The two 0.15 µH VCORE
-  coils alone are 13 mm square. The shelf packer wastes space, so a
-  hand-made floorplan should bring this back down., parts on the top side only (chosen
+- **Board:** 160 × 150 mm outline. It grew from 120 mm in steps: 140 mm for
+  the boot and support sheets, then 150 mm for the fan, key and LED. The real
+  inductors and bulk capacitors briefly needed 180 mm. They fit in 150 mm
+  again since the skyline packer replaced the shelf packer., parts on the top side only (chosen
   2026-10-30 for cheaper assembly and easier bring-up), 10 copper layers
   (target).
 - **Floorplan:**
@@ -554,8 +553,17 @@ Hand-transcribed from the rendered O6N sheets into
   - USB-C ports and the 12 V jack on the left edge, with their input circuits beside them;
   - fan header, power key and status LED in a strip along the bottom edge;
   - standby power and sequencing along the bottom.
-- **Placement method:** parts are packed into these zones from their real
-  courtyard sizes. A test checks that every courtyard is inside the outline.
+- **Placement method:** parts are packed into their zones by a skyline packer,
+  using their real courtyard sizes. Each part goes at the lowest spot that
+  fits, so gaps under tall parts are used. The packer keeps clear of every
+  fixed object: the edge connectors, M.2 sockets and card areas, mounting
+  holes, M.2 standoffs, and the SoC and LPDDR5 keep-outs. A test checks that
+  every courtyard is inside the outline.
+- **Placed by role:**
+  - the 24 MHz crystals and their load capacitors go first on the SoC ring
+    (checked by a test: within 10 mm of the SoC keep-out);
+  - the SSD sideband shifters and slot power sit in the PCIe zone by the
+    slots.
 - **Mounting:** M3 corner holes.
 - **SSDs:** two M.2 2280 sockets with card areas and M2 standoffs. The
   standoff position is approximate, to be checked against the TE socket
