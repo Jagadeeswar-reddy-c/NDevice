@@ -1,0 +1,209 @@
+<title>Moexa One Build Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a workbench sheet; a region switch on top, then the parts list, where to buy, the cost, and numbered assembly steps with a bring-up checklist. */
+:root {
+  --bg: #f2f3f1; --panel: #fbfbfa; --ink: #1b2124; --muted: #5d676b; --line: #d4d8d5;
+  --accent: #0e6b66; --accent-soft: #d4ebe8; --warn: #a8561a; --warn-soft: #f6e4d6; --bad: #a83a2a; --bad-soft: #f5dcd7;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121618; --panel: #181e20; --ink: #e5e9e7; --muted: #9aa4a6; --line: #2b3336;
+  --accent: #41b9b0; --accent-soft: #173a38; --warn: #e39a57; --warn-soft: #3d2a1b; --bad: #ec7d6a; --bad-soft: #3f211c; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121618; --panel: #181e20; --ink: #e5e9e7; --muted: #9aa4a6; --line: #2b3336;
+  --accent: #41b9b0; --accent-soft: #173a38; --warn: #e39a57; --warn-soft: #3d2a1b; --bad: #ec7d6a; --bad-soft: #3f211c; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); margin: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; padding-block: 36px 64px; display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.3rem); } h2 { font-size: 1.7rem; } h3 { font-size: 1.15rem; }
+p { margin: 0; max-width: 70ch; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+.eyebrow { font: 500 .74rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+header, section { display: grid; gap: 16px; min-width: 0; }
+.note { border-left: 3px solid var(--line); padding: 2px 0 2px 14px; font-size: .88rem; color: var(--muted); max-width: 80ch; }
+
+.switch { display: inline-flex; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 3px; gap: 3px; width: max-content; }
+.switch button { font: 600 .95rem var(--body); color: var(--muted); background: transparent; border: 0; padding: 8px 18px; border-radius: 4px; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--accent); color: var(--panel); }
+.switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.total { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.total > div { background: var(--panel); padding: 14px 18px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.total .big { font: 600 1.9rem/1.05 var(--display); font-variant-numeric: tabular-nums; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: .9rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-top: 1px solid var(--line); }
+thead th { border-top: 0; font: 600 .74rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip { display: inline-block; font: 500 .7rem/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 4px 7px; border-radius: 3px; white-space: nowrap; }
+.chip.ok { background: var(--accent-soft); color: var(--accent); }
+.chip.seen { background: var(--warn-soft); color: var(--warn); }
+.chip.no { background: var(--bad-soft); color: var(--bad); }
+.chip.nc { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.links { display: grid; gap: 3px; }
+
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.spec { background: var(--panel); border: 1px solid var(--line); padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.spec strong { font: 600 1.05rem var(--display); }
+
+ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 0; }
+ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding-block: 14px; border-top: 1px solid var(--line); }
+ol.steps > li::before { content: counter(s); font: 600 1.7rem/1 var(--display); color: var(--accent); }
+ol.steps h3 { margin-bottom: 4px; }
+ol.steps .warn { color: var(--bad); font-weight: 600; }
+code { font: .86em var(--mono); background: var(--bg); padding: 1px 5px; border-radius: 3px; border: 1px solid var(--line); }
+
+.checklist { display: grid; gap: 8px; }
+.checklist label { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; background: var(--panel); border: 1px solid var(--line); padding: 10px 12px; cursor: pointer; }
+.checklist input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
+.checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
+@media (max-width: 640px) { .wrap { padding-inline: 16px; } ol.steps > li { grid-template-columns: 32px 1fr; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">P8S · Moexa One Developer Edition · checked 30 Oct 2026</span>
+    <h1>Moexa One Build Kit</h1>
+    <p class="muted">Everything needed to build one Moexa One prototype: a Radxa Orion O6N 32 GB board, two striped PCIe 4.0 SSDs, cooling and power. Where to buy it in Europe or India, what it costs, and how to put it together. Prices move quickly; confirm before ordering. Nothing has been ordered.</p>
+    <div class="switch" role="group" aria-label="Buying region">
+      <button type="button" id="r-eu" aria-pressed="false">Europe</button>
+      <button type="button" id="r-in" aria-pressed="true">India</button>
+    </div>
+  </header>
+
+  <section aria-labelledby="cost-h">
+    <h2 id="cost-h">Cost of one build</h2>
+    <div class="total" id="total"></div>
+    <p class="note" id="cost-note"></p>
+  </section>
+
+  <section aria-labelledby="buy-h">
+    <h2 id="buy-h">Parts and where to buy</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Part</th><th>Qty</th><th>Where</th><th>Price</th><th>Status</th></tr></thead>
+      <tbody id="buy"></tbody>
+    </table></div>
+    <p class="note"><span class="chip ok">Checked</span> price and stock read on the store page today · <span class="chip seen">Seen in search</span> price from search results, not confirmed on the page · <span class="chip no">Out of stock</span> · <span class="chip nc">Not checked</span></p>
+  </section>
+
+  <section aria-labelledby="spec-h">
+    <h2 id="spec-h">Board facts that shape the build</h2>
+    <div class="specs">
+      <div class="spec"><span class="eyebrow">Storage</span><strong>2 × M.2 M-key, PCIe Gen4 x4</strong><span class="muted">One slot on top, one on the underside. Plan cooling for both.</span></div>
+      <div class="spec"><span class="eyebrow">Power</span><strong>12 V, 5.5 × 2.5 mm, ≥ 60 W</strong><span class="muted">About 15 W idle, 55 W full load. Never use the barrel and the ATX 4-pin input together.</span></div>
+      <div class="spec"><span class="eyebrow">Cooling</span><strong>75 × 75 mm heatsink holes</strong><span class="muted">4-pin PWM fan headers: one on V1.11, two on V1.20. Radxa lists the 8420B heatsink with fan.</span></div>
+      <div class="spec"><span class="eyebrow">Laptop link</span><strong>USB-C 10 Gbps, 2 × 2.5 GbE</strong><span class="muted">USB-C device mode is still experimental on CIX; start on Ethernet.</span></div>
+      <div class="spec"><span class="eyebrow">Memory</span><strong>LPDDR5, 128-bit</strong><span class="muted">Order the 32 GB version. 80–88 GB/s computed at 5000–5500 MT/s.</span></div>
+      <div class="spec"><span class="eyebrow">Supply</span><strong>Available to Sept 2029</strong><span class="muted">Radxa's availability guarantee for the O6N.</span></div>
+    </div>
+    <p class="note">Source: <a href="https://dl.radxa.com/orion/o6n/docs/radxa_orion_o6n_product_brief_en.pdf">Radxa Orion O6N Product Brief v1.6</a> (17 June 2026).</p>
+  </section>
+
+  <section aria-labelledby="asm-h">
+    <h2 id="asm-h">Assembly</h2>
+    <ol class="steps">
+      <li><div><h3>Prepare</h3><p>Work on an anti-static mat or touch grounded metal first. Note the board revision printed on the PCB (V1.11 or V1.20). <span class="warn">Keep all power disconnected until step 7.</span></p></div></li>
+      <li><div><h3>Fit the underside SSD</h3><p>Turn the board over. Slide the first NVMe drive into the underside M.2 M-key slot at about 30°, press it flat and fix it with its screw. Add a thin heatsink or thermal pad only if the case leaves room.</p></div></li>
+      <li><div><h3>Fit the top SSD</h3><p>Turn the board back. Fit the second drive in the top (front-panel) M.2 slot. Add its heatsink if it clears the SoC cooler and the case.</p></div></li>
+      <li><div><h3>Mount the SoC cooler</h3><p>Fit the 8420B heatsink on the 75 × 75 mm holes and plug its fan into a 4-pin fan header. Radxa guide: <a href="https://docs.radxa.com/en/orion/o6n/accessory-use/heatsink-8240b">8420B heatsink</a>.</p></div></li>
+      <li><div><h3>Put it in the case</h3><p>Mount the board on the standoffs with M2.5 screws. Options: <a href="https://radxa.com/products/accessories/o6n-clear-case">O6N Clear Case</a> or a <a href="https://docs.radxa.com/en/orion/o6n/accessory-use/3d-case">3D-printed case</a>. Check that the underside SSD has clearance and airflow.</p></div></li>
+      <li><div><h3>Connect cables</h3><p>Monitor on HDMI or DP, a USB keyboard, and Ethernet.</p></div></li>
+      <li><div><h3>Power on</h3><p>Plug the 12 V ≥ 60 W adapter into the barrel jack, then press the power button. <span class="warn">Barrel jack only; never the ATX 4-pin input at the same time.</span></p></div></li>
+      <li><div><h3>Install the operating system</h3><p>Write the Debian 13 arm64 installer to a USB stick (Balena Etcher, Rufus or <code>dd</code>), choose USB boot in the BIOS boot menu, and install to the top NVMe drive. Leave space on both drives for the striped model partition. Guides: <a href="https://docs.radxa.com/en/orion/o6n/other-os/debian13">Debian 13 on O6N</a>, <a href="https://docs.radxa.com/en/orion/o6n/getting-started/install-system/nvme-system/no-nvme-reader">install to NVMe</a>.</p></div></li>
+      <li><div><h3>Run the bring-up checks</h3><p>Work through the checklist below. These numbers decide Gate 1 of the release plan on 22 January.</p></div></li>
+      <li><div><h3>Connect the laptop</h3><p>Use Ethernet first. USB-C device mode needs the new CIX Linux patches and is scheduled for December.</p></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="chk-h">
+    <h2 id="chk-h">Bring-up checklist</h2>
+    <div class="checklist" id="checklist"></div>
+    <p class="note">Ticks are saved only in this browser.</p>
+  </section>
+
+  <section aria-labelledby="before-h">
+    <h2 id="before-h">Before you order</h2>
+    <ul class="muted" style="margin:0;padding-left:18px;display:grid;gap:6px">
+      <li>Confirm the 32 GB variant at 5000–5500 MT/s; it is the only one Arace has in stock.</li>
+      <li>India: ask Arace (support@arace.tech) for the shipping cost and time, and keep the invoice for customs. The IGST estimate is from a secondary source; customs may classify the board differently.</li>
+      <li>Confirm which case fits two SSDs with heatsinks, especially the underside slot.</li>
+      <li>Buy drives from a seller that shows stock and gives a GST or VAT invoice, so warranty claims work.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const PARTS = {
+  in: [
+    ["Radxa Orion O6N 32 GB (5000–5500 MT/s)", 1, [["Import from Arace (Radxa partner)", "https://arace.tech/products/radxa-orion-o6n"]], "$649 (≈ ₹57,100*) + shipping", "ok", "Checked: in stock"],
+    ["Import tax on the board", "—", [["Customs at delivery (HSN 8473 30 20)", ""]], "≈ 18% IGST ≈ ₹10,300 + clearance fees", "seen", "Secondary source"],
+    ["Crucial P310 500 GB NVMe (CT500P310SSD8)", 2, [["OnlySSD", "https://onlyssd.com/buy/crucial-500gb-p310-pcie-4-0-x4-m-2-internal-ssd-ct500p310ssd8/"]], "₹13,143 each", "ok", "Checked: in stock"],
+    ["Same drive, other stores", "—", [["Flipkart", "https://www.flipkart.com/crucial-p310-500-gb-all-one-pc-s-desktop-laptop-black-pcie-nvme-internal-solid-state-drive-ssd-ct500p310ssd8/p/itm29c59784a9b6a"], ["MD Computers (out of stock)", "https://mdcomputers.in/product/crucial-p310-500gb-nvme-ssd-ct500p310ssd8"], ["PrimeABGB", "https://www.primeabgb.com/online-price-reviews-india/crucial-500gb-p310-pcie-4-0-x4-m-2-internal-ssd-ct500p310ssd8/"], ["Amazon.in", "https://www.amazon.in/dp/B0DC8K6KQD"]], "₹9,408 · ₹9,730 · ₹12,499 · ₹14,919", "seen", "Seen in search"],
+    ["Alternative: WD SN7100 500 GB (WDS500G4X0E)", "—", [["PrimeABGB", "https://www.primeabgb.com/online-price-reviews-india/western-digital-wd-black-sn7100-500gb-gen-4-nvme-m-2-internal-ssd-wds500g4x0e/"]], "₹11,899", "no", "Out of stock"],
+    ["12 V 5 A adapter, 5.5 × 2.5 mm", 1, [["Robu.in Pro-Range 12V 5A", "https://robu.in/?p=1164998"], ["Makers Electronics", "https://makerselectronics.com/product/adapter-12v-5a-with-single-jack-5-5x2-5mm/"]], "₹1,199 (Robu)", "seen", "Seen in search"],
+    ["Radxa 8420B heatsink with fan", 1, [["Order with the board from Arace, or ask Radxa for an Indian partner", "https://radxa.com/products/accessories/heatsink-8420b/"]], "—", "nc", "Not checked"],
+    ["Case: O6N Clear Case or 3D-printed", 1, [["Radxa O6N Clear Case", "https://radxa.com/products/accessories/o6n-clear-case"], ["3D-printed options (Radxa docs)", "https://docs.radxa.com/en/orion/o6n/accessory-use/3d-case"]], "—", "nc", "Not checked"],
+    ["M.2 2280 SSD heatsinks", 2, [["Amazon.in: search \"M.2 2280 SSD heatsink\"", "https://www.amazon.in/s?k=M.2+2280+SSD+heatsink"]], "≈ ₹500 each", "seen", "Seen in search"],
+    ["USB-C cable, USB 3.2 Gen 2 (10 Gbps), 1 m; Cat 6 Ethernet cable; USB stick ≥ 8 GB", 1, [["Amazon.in, Flipkart or local stores", ""]], "—", "nc", "Not checked"],
+  ],
+  eu: [
+    ["Radxa Orion O6N 32 GB (5000–5500 MT/s)", 1, [["Arace (Radxa partner)", "https://arace.tech/products/radxa-orion-o6n"]], "$649 + import duties", "ok", "Checked: in stock"],
+    ["Crucial P310 500 GB NVMe (CT500P310SSD801)", 2, [["Amazon.de", "https://www.amazon.de/dp/B0DC8K6KQD"]], "€99.99 each", "ok", "Checked 30 Oct"],
+    ["12 V ≥ 5 A adapter, 5.5 × 2.5 mm", 1, [["Any reputable brand", ""]], "—", "nc", "Not checked"],
+    ["Radxa 8420B heatsink with fan", 1, [["Radxa approved partners", "https://radxa.com/products/accessories/heatsink-8420b/"]], "—", "nc", "Not checked"],
+    ["Case: O6N Clear Case or 3D-printed", 1, [["Radxa O6N Clear Case", "https://radxa.com/products/accessories/o6n-clear-case"], ["3D-printed options (Radxa docs)", "https://docs.radxa.com/en/orion/o6n/accessory-use/3d-case"]], "—", "nc", "Not checked"],
+    ["M.2 2280 SSD heatsinks", 2, [["Any reputable brand", ""]], "—", "nc", "Not checked"],
+    ["USB-C cable, USB 3.2 Gen 2 (10 Gbps), 1 m; Cat 6 Ethernet cable; USB stick ≥ 8 GB", 1, [["Any reputable brand", ""]], "—", "nc", "Not checked"],
+  ],
+};
+const TOTAL = {
+  in: [["Board + import tax", "≈ ₹67,400", "$649 at an assumed ₹88/$ + ≈18% IGST"], ["2 SSDs + adapter + M.2 heatsinks", "≈ ₹28,500", "OnlySSD and Robu prices"], ["One build", "≈ ₹1.0–1.1 lakh", "≈ ₹96,000 known, plus shipping, SoC cooler, case and cables"]],
+  eu: [["Board", "$649", "plus import duties and VAT, paid by the buyer"], ["2 SSDs", "≈ €200", "Crucial P310 at Amazon.de"], ["One build", "≈ $870 + extras", "plus supply, cooler, case, cables and duties"]],
+};
+const NOTE = {
+  in: "* Assumed ₹88 per US$; check the day's rate. The board has to be imported: Evelta (Mumbai) lists only an out-of-stock 8 GB Orion O6, and no Indian seller of the O6N 32 GB was found. Indian SSD prices are higher than in Europe, so the Indian build costs more overall.",
+  eu: "The European figures were the original plan. Import duties and VAT on the board are paid on delivery and were not checked.",
+};
+const CHECKS = [
+  "Both NVMe drives appear in lsblk",
+  "Both drives link at PCIe Gen4 x4 (sudo lspci -vv: LnkSta 16GT/s, Width x4)",
+  "Memory bandwidth measured (computed figure: 80–88 GB/s)",
+  "Single-drive and striped 4–16 MB random reads measured (needs the Linux port of ssd_read_bench)",
+  "Temperatures stable under a 30-minute load (sensors), including the underside SSD",
+  "Idle and load power at the wall measured (Radxa: about 15 W and 55 W)",
+  "Laptop reaches the board over Ethernet",
+];
+
+function buyRow([part, qty, links, price, status, label]) {
+  const where = links.map(([t, u]) => u ? `<a href="${u}" target="_blank" rel="noopener">${t}</a>` : `<span>${t}</span>`).join("");
+  return `<tr><td>${part}</td><td class="num">${qty}</td><td><div class="links">${where}</div></td><td class="num">${price}</td><td><span class="chip ${status}">${label}</span></td></tr>`;
+}
+function setRegion(r) {
+  document.getElementById("r-in").setAttribute("aria-pressed", r === "in");
+  document.getElementById("r-eu").setAttribute("aria-pressed", r === "eu");
+  document.getElementById("buy").innerHTML = PARTS[r].map(buyRow).join("");
+  document.getElementById("total").innerHTML = TOTAL[r].map(([k, v, n]) => `<div><span class="eyebrow">${k}</span><span class="big">${v}</span><span class="muted" style="font-size:.85rem">${n}</span></div>`).join("");
+  document.getElementById("cost-note").textContent = NOTE[r];
+  try { localStorage.setItem("moexa-region", r); } catch (e) {}
+}
+document.getElementById("r-in").addEventListener("click", () => setRegion("in"));
+document.getElementById("r-eu").addEventListener("click", () => setRegion("eu"));
+let start = "in";
+try { const saved = localStorage.getItem("moexa-region"); if (saved === "eu" || saved === "in") start = saved; } catch (e) {}
+setRegion(start);
+
+let done = {};
+try { done = JSON.parse(localStorage.getItem("moexa-checks") || "{}"); } catch (e) {}
+document.getElementById("checklist").innerHTML = CHECKS.map((c, i) => `<label for="c${i}"><input type="checkbox" id="c${i}" ${done[i] ? "checked" : ""}><span>${c}</span></label>`).join("");
+document.getElementById("checklist").addEventListener("change", e => {
+  const i = e.target.id.slice(1); done[i] = e.target.checked;
+  try { localStorage.setItem("moexa-checks", JSON.stringify(done)); } catch (err) {}
+});
+</script>

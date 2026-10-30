@@ -84,15 +84,32 @@ moves to mid-April, or the beta shortens to three weeks.
 
 ## Budget needing authorization
 
-| Item | Cost | When |
-|---|---|---|
-| Orion O6N 32 GB | $649 + import duties | early Nov 2026, before the start |
-| 2 × Crucial P310 500 GB | about €200 (user ordering) | early Nov 2026 |
-| 12 V / 5 A PSU, heatsinks, fan, case | not checked | Nov 2026 – Feb 2027 |
-| Beta units (optional, 5 × about $870) | about $4,350 at today's prices | late Jan 2027, to arrive for the 22 Feb beta |
+Full parts list, Europe and India links, and assembly steps:
+[parts-and-assembly.md](parts-and-assembly.md).
+
+| Item | Europe | India | When |
+|---|---|---|---|
+| Orion O6N 32 GB | $649 + import duties (Arace) | Import from Arace: $649 (≈ ₹57,100 at an assumed ₹88/$) + shipping + about 18% IGST (≈ ₹10,300) | early Nov 2026, before the start |
+| 2 × 500 GB PCIe 4.0 SSD | about €200 (Crucial P310, user ordering) | ₹26,286 (2 × ₹13,143, Crucial P310 at OnlySSD, in stock) | early Nov 2026 |
+| 12 V ≥ 5 A supply | not checked | ₹1,199 (Robu.in, seen in search) | early Nov 2026 |
+| SoC heatsink with fan, case, M.2 heatsinks, cables | not checked | M.2 heatsinks ≈ ₹1,000; rest not checked | Nov 2026 |
+| **One build, total** | **about $870 + extras** | **about ₹96,000 + shipping, cooler, case; roughly ₹1.0–1.1 lakh** | — |
+| Beta units (optional, 5 builds) | about $4,350 | about ₹5–5.5 lakh | late Jan 2027, to arrive for the 22 Feb beta |
 
 The 120B model download is free (about 61 GB), and so is all software work on
 the existing PC.
+
+**Buying in India.**
+
+- **Board:** no Indian seller of the O6N 32 GB was found (Evelta lists only
+  an out-of-stock 8 GB O6), so the board is imported from Arace.
+  - Ask Arace for shipping time to India before the start; customs clearance
+    can add days.
+  - The import tax estimate (HSN 8473 30 20: 0% basic duty, 18% IGST) is from
+    a secondary source; customs may classify the board differently.
+- **SSDs and power supply:** buy in India.
+- **Beta units:** for beta testers in India, order their boards together to
+  share shipping and clearance.
 
 ## Not in the Q1 release (v2, second half of 2027 or later)
 

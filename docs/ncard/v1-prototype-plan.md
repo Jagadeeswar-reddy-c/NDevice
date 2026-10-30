@@ -75,6 +75,9 @@ fall to:
 
 ## Where to buy (links checked 2026-10-30)
 
+The current parts list with India sources, cost per build and assembly steps
+is in [parts-and-assembly.md](parts-and-assembly.md).
+
 - **Crucial P310 500 GB (CT500P310SSD801), Amazon.de, €99.99:**
   https://www.amazon.de/dp/B0DC8K6KQD
 - **Radxa Orion O6N, Arace (Radxa partner store), $649 for 32 GB:**
