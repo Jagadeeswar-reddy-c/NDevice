@@ -131,6 +131,18 @@ class FlashOffloadTests(unittest.TestCase):
         result = estimate(MODEL, card, LINK, 1, "tensor", 0)
         self.assertAlmostEqual(result["memory_s"], max(1.8e9 / 50e9, 0.2e9 / 5e9))
 
+    def test_imperfect_prefetch_reads_unpredicted_misses_afterwards(self):
+        # DRAM 36 ms, flash 40 ms. Half predicted plus 0.5 wasted: max(36, 40) + 20 ms.
+        card = Card(**{**self.offload(0.9).__dict__, "overlap_flash": True,
+                       "prefetch_coverage": 0.5, "prefetch_waste": 0.5})
+        result = estimate(MODEL, card, LINK, 1, "tensor", 0)
+        self.assertAlmostEqual(result["memory_s"], 0.040 + 0.020)
+        # No coverage and no waste is the same as no prefetch.
+        none = Card(**{**card.__dict__, "prefetch_coverage": 0.0, "prefetch_waste": 0.0})
+        self.assertAlmostEqual(estimate(MODEL, none, LINK, 1, "tensor", 0)["memory_s"], 0.036 + 0.040)
+        with self.assertRaises(ValueError):
+            estimate(MODEL, Card(**{**card.__dict__, "prefetch_coverage": 1.5}), LINK, 1, "tensor", 0)
+
     def test_speculative_pass_yields_several_tokens_but_reads_more_experts(self):
         # 3 tokens per pass, each pass reads 1.5x the single-token weights: 2x speed-up.
         card = Card(**{**CARD.__dict__, "tokens_per_pass": 3, "pass_read_factor": 1.5})

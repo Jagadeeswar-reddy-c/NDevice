@@ -1,0 +1,308 @@
+<title>NCARD v1 vs Tiiny</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an engineering comparison sheet; speed charts first, then the spec sheet, then the evidence behind every number. */
+:root {
+  --bg: #f2f3f1; --panel: #fbfbfa; --ink: #1b2124; --muted: #5d676b; --line: #d4d8d5;
+  --ncard: #0e6b66; --ncard-soft: #b9dcd8; --tiiny: #a8561a; --tiiny-soft: #f0d6c2;
+  --measured: #0e6b66; --estimated: #45607a; --reported: #a8561a; --target: #6d6a63;
+  --good: #2f7a3c; --bad: #a83a2a;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121618; --panel: #181e20; --ink: #e5e9e7; --muted: #9aa4a6; --line: #2b3336;
+  --ncard: #41b9b0; --ncard-soft: #1d4a47; --tiiny: #e39a57; --tiiny-soft: #4d3220;
+  --measured: #41b9b0; --estimated: #8fb0cf; --reported: #e39a57; --target: #b3ada2;
+  --good: #6cc47a; --bad: #ec7d6a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121618; --panel: #181e20; --ink: #e5e9e7; --muted: #9aa4a6; --line: #2b3336;
+  --ncard: #41b9b0; --ncard-soft: #1d4a47; --tiiny: #e39a57; --tiiny-soft: #4d3220;
+  --measured: #41b9b0; --estimated: #8fb0cf; --reported: #e39a57; --target: #b3ada2;
+  --good: #6cc47a; --bad: #ec7d6a; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); margin: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; padding-block: 36px 64px; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: .01em; margin: 0; text-wrap: balance; line-height: 1.08; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.2rem; }
+p { margin: 0; max-width: 68ch; }
+.muted { color: var(--muted); }
+.eyebrow { font: 500 .74rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+header { display: grid; gap: 14px; }
+.vs { color: var(--muted); font-weight: 500; }
+.ncard { color: var(--ncard); } .tiiny { color: var(--tiiny); }
+section { display: grid; gap: 18px; min-width: 0; }
+
+/* Evidence tags */
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font: 500 .7rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.tag::before { content: ""; width: 9px; height: 9px; border-radius: 2px; }
+.tag.m { color: var(--measured); } .tag.m::before { background: var(--measured); }
+.tag.e { color: var(--estimated); } .tag.e::before { border: 1.5px dashed var(--estimated); }
+.tag.r { color: var(--reported); } .tag.r::before { background: transparent; border: 1.5px solid var(--reported); }
+.tag.t { color: var(--target); } .tag.t::before { border: 1.5px dotted var(--target); }
+
+/* Verdict strip */
+.verdict { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.verdict > div { background: var(--panel); padding: 16px 18px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.verdict .big { font: 600 2.1rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.verdict .big small { font: 500 .95rem var(--body); color: var(--muted); }
+
+/* Range charts */
+.chart { background: var(--panel); border: 1px solid var(--line); padding: 18px 18px 12px; display: grid; gap: 10px; min-width: 0; }
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
+.rows { display: grid; gap: 0; }
+.row { display: grid; grid-template-columns: minmax(150px, 30%) 1fr 92px; gap: 12px; align-items: center; padding-block: 7px; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row .label { font-size: .88rem; line-height: 1.3; min-width: 0; }
+.row .label .tag { margin-top: 4px; }
+.track { position: relative; height: 22px; }
+.track .ref { position: absolute; top: -8px; bottom: -8px; width: 0; border-left: 2px solid var(--tiiny); opacity: .55; }
+.bar { position: absolute; top: 4px; height: 14px; border-radius: 2px; background: var(--ncard); }
+.bar.range { background: var(--ncard-soft); border: 1.5px solid var(--ncard); }
+.bar.est { background: repeating-linear-gradient(135deg, var(--ncard-soft) 0 5px, transparent 5px 9px); border: 1.5px dashed var(--ncard); }
+.bar.tiiny { background: var(--tiiny-soft); border: 1.5px solid var(--tiiny); }
+.val { font: 500 .86rem var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.axis { display: grid; grid-template-columns: minmax(150px, 30%) 1fr 92px; gap: 12px; }
+.ticks { position: relative; height: 18px; font: .7rem var(--mono); color: var(--muted); }
+.ticks span { position: absolute; transform: translateX(-50%); }
+.charts { display: grid; gap: 18px; }
+
+/* Spec sheet */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: .9rem; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-top: 1px solid var(--line); }
+thead th { border-top: 0; font: 600 .78rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tbody th { font-weight: 600; width: 15%; }
+td .tag { display: flex; margin-top: 5px; }
+td.edge { width: 14%; font-weight: 600; white-space: nowrap; }
+.edge.n { color: var(--ncard); } .edge.ti { color: var(--tiiny); } .edge.o { color: var(--muted); }
+
+/* Evidence list */
+.evidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.ev { border-top: 3px solid var(--measured); background: var(--panel); padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.ev.e { border-top-color: var(--estimated); }
+.ev .num { font: 600 1.6rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.risks { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.risks li { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 10px; }
+.sev { font: 500 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.sev.hi { color: var(--bad); } .sev.md { color: var(--tiiny); } .sev.lo { color: var(--muted); }
+footer { font-size: .82rem; color: var(--muted); display: grid; gap: 6px; }
+a { color: var(--ncard); }
+
+@media (max-width: 640px) {
+  .row, .axis { grid-template-columns: 1fr 64px; }
+  .row .label { grid-column: 1 / -1; }
+  .axis > :first-child { display: none; }
+  .wrap { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar { transition: width .5s ease; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">NCARD v1 option A · GPT-OSS-120B decode · 30 Oct 2026</span>
+    <h1><span class="ncard">NCARD v1</span> <span class="vs">vs</span> <span class="tiiny">Tiiny Pocket Lab</span></h1>
+    <p class="muted">Every number on this page carries its evidence level. Tiiny's figures are reported by others; NCARD's speeds are estimates built on our own measurements. No NCARD device exists yet, so nothing here is a head-to-head benchmark.</p>
+    <div class="legend">
+      <span class="tag m">Measured by us</span>
+      <span class="tag e">Estimated (simulator)</span>
+      <span class="tag r">Reported by others</span>
+      <span class="tag t">Target or plan</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="verdict-h">
+    <h2 id="verdict-h">Where it stands</h2>
+    <div class="verdict" id="verdict"></div>
+  </section>
+
+  <section aria-labelledby="speed-h">
+    <div style="display:grid;gap:6px">
+      <h2 id="speed-h">Decode speed, tokens per second</h2>
+      <p class="muted">Each NCARD bar spans the low and high cases: expert hit rate 0.80 to 0.84 and board memory 80 to 88 GB/s. The orange line is Tiiny's reported figure. Software levers are cumulative from top to bottom.</p>
+    </div>
+    <div class="charts" id="charts"></div>
+  </section>
+
+  <section aria-labelledby="spec-h">
+    <h2 id="spec-h">Spec sheet</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Area</th><th scope="col">Tiiny Pocket Lab</th><th scope="col">NCARD v1 (option A prototype)</th><th scope="col">Edge</th></tr></thead>
+        <tbody id="spec"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="ev-h">
+    <div style="display:grid;gap:6px">
+      <h2 id="ev-h">What the NCARD numbers rest on</h2>
+      <p class="muted">Measured on the host PC (i7-12700, existing drives) with GPT-OSS-20B as a stand-in for the 120B. Reports are in <code>docs/reports/</code>.</p>
+    </div>
+    <div class="evidence" id="evidence"></div>
+  </section>
+
+  <section aria-labelledby="risk-h">
+    <h2 id="risk-h">What could still break the comparison</h2>
+    <ul class="risks" id="risks"></ul>
+  </section>
+
+  <footer>
+    <span>Tiiny sources: bay41, "I Reverse-Engineered the TiinyAI Pocket Lab From Marketing Photos" (speeds and memory split); Notebookcheck (80 GB LPDDR5X); Kickstarter listing (price). Secondary sources; not verified by us.</span>
+    <span>NCARD sources: ADR 0014 and the reports gptoss20b-expert-cache, gptoss20b-speculative, gptoss20b-prefetch and ssd-read in the NDevice repository.</span>
+  </footer>
+</div>
+
+<script>
+const TIINY = { short: 16.85, long: 4.47 };
+
+// NCARD decode estimates [low, high], tok/s. kind: m = measured input, e = estimate.
+const SPEED = [
+  { name: "Tiiny Pocket Lab", note: "reported", tag: "r", tiiny: true, short: [16.85, 16.85], long: [4.47, 4.47] },
+  { name: "NCARD, plain offload", note: "no speculative decoding, no prefetch", tag: "e", short: [11.7, 13.4], long: [7.4, 8.3] },
+  { name: "+ speculative decoding", note: "measured acceptance, 2-token drafts", tag: "e", short: [13.2, 15.0], long: [10.0, 11.3] },
+  { name: "+ prefetch, measured accuracy", note: "router predicts the next layer; misses only", tag: "e", short: null, long: null, id: "pf" },
+  { name: "+ prefetch, perfect accuracy", note: "upper bound", tag: "e", dashed: true, short: [25.1, 27.6], long: [15.7, 17.2] },
+];
+
+const VERDICT = [
+  { k: "Short chat (256 tokens)", big: "pf-short", note: "" },
+  { k: "Long chat (64K tokens)", big: "pf-long", note: "" },
+  { k: "Parts cost", big: "≈$870", sub: "vs $1,299+", note: "Prototype parts plus PSU and duties. Not a retail price." },
+  { k: "Prompt processing", big: "Tiiny", sub: "≈160 vs 30 TOPS", note: "Tiiny's extra NPU gives a faster first token on long prompts." },
+];
+
+const SPEC = [
+  ["Price", "$1,299–1,499 (Kickstarter and listing)", "r", "≈$870 in parts: Orion O6N 32 GB $649 + 2 × Crucial P310 500 GB €99.99, plus PSU and import duties. Product goal: under $1,299", "e", "NCARD", "n"],
+  ["Memory", "80 GB LPDDR5X in two pools (32 + 48 GB) joined by a ≈6–8 GB/s link", "r", "32 GB in one pool. GPT-OSS-120B does not fit, so about 20% of expert reads stream from SSD", "e", "Tiiny", "ti"],
+  ["Memory bandwidth", "≈154 GB/s on the 48 GB NPU pool", "r", "80–88 GB/s (CD8160 at 5000–5500 MT/s, 128-bit bus; computed, not measured)", "e", "Tiiny", "ti"],
+  ["Bandwidth actually used", "≈28% of its ceiling (computed from its reported speed)", "r", "60% assumed with tuned kernels. Unproven", "t", "Open", "o"],
+  ["Flash tier", "1 TB SSD", "r", "2 × PCIe 4.0 500 GB striped (1 TB). 12 GB/s assumed; one PCIe 3.0 drive measured 3.4 GB/s on expert-sized reads", "e", "NCARD", "n"],
+  ["Prompt compute", "≈160 TOPS discrete NPU", "r", "30 TOPS NPU on the CIX P1", "r", "Tiiny", "ti"],
+  ["Model class", "GPT-OSS-120B class MoE", "r", "Same class on one device, through expert offload", "t", "Even", "o"],
+  ["Decode, 256 tokens", "16.85 tok/s", "r", "pf-short-spec", "e", "pf-short-edge", "n"],
+  ["Decode, 64K tokens", "4.47 tok/s", "r", "pf-long-spec", "e", "NCARD", "n"],
+  ["Laptop link", "USB-C", "r", "USB-C device mode. CIX Linux patches posted Sept 2026; Ethernet fallback", "t", "Open", "o"],
+  ["Power", "≈65 W", "r", "12 V / 5 A board supply on the prototype; product goal USB-C PD, 100 W charger", "t", "Open", "o"],
+  ["Software", "Not checked by us", "r", "Open stack on llama.cpp: OpenAI-compatible API, standard GGUF models", "t", "NCARD", "n"],
+  ["Expansion", "Not checked by us", "r", "Multi-card NCARD Link bridges planned for later versions", "t", "NCARD (later)", "n"],
+  ["Availability", "Crowdfunded; shipping not confirmed", "r", "Prototype parts in stock; no product yet", "r", "Neither ships", "o"],
+];
+
+const EVIDENCE = [
+  { k: "Expert cache hit rate", num: "0.889", tag: "m", text: "LRU keeps 89% of expert reads in DRAM with half the experts cached (GPT-OSS-20B, 20,000 tokens). About 0.84 at the 32 GB device's 45%." },
+  { k: "Speculative decoding", num: "2.10", tag: "m", text: "Tokens per verification pass with a 2-token EAGLE-3 draft, 8 prompts. A pass reads 1.87× a single token's weights, so the gain is about 1.1×." },
+  { k: "Prefetch prediction", num: "pf-ev", tag: "m", text: "pf-ev-text" },
+  { k: "SSD reads", num: "3.4 GB/s", tag: "m", text: "One PCIe 3.0 NVMe drive, 4–16 MB random reads at 1–4 in flight. Two PCIe 4.0 drives are still to be measured." },
+  { k: "Board memory", num: "80–88 GB/s", tag: "e", text: "Computed from the O6N's 5000–5500 MT/s memory on a 128-bit bus. To be measured on a board." },
+  { k: "Efficiency", num: "60%", tag: "e", text: "Assumed share of peak bandwidth with tuned kernels. Tiiny's reported speed implies about 28%." },
+];
+
+const RISKS = [
+  ["hi", "GPT-OSS-120B itself is unmeasured. It has 128 experts per layer against the 20B's 32, so reuse and prediction may be worse."],
+  ["hi", "Prefetch decides the short-chat result. The estimate overlaps reads over a whole token; one layer ahead leaves about 1.5 ms per layer to fetch a ≈13 MB expert, which is tight at 12 GB/s."],
+  ["md", "Two PCIe 4.0 SSDs must deliver about 12 GB/s together on the CIX P1. Only one PCIe 3.0 drive has been measured."],
+  ["md", "60% memory efficiency is assumed. At Tiiny's implied 28%, NCARD would be slower than Tiiny at short context."],
+  ["md", "USB device mode on the CIX P1 is unproven; without it, the laptop link needs Ethernet or a bridge chip."],
+  ["lo", "Prompt processing (time to first token) favors Tiiny's 160 TOPS NPU."],
+];
+
+/* ---------- prefetch-measured values are filled from PF ---------- */
+const PF = { short: [18.5, 21.4], long: [12.9, 14.6], evNum: "67%",
+  evText: "of DRAM misses fetched in time by applying the next layer's router to the current hidden state; about 40% of fetches wasted (GPT-OSS-20B at a 0.80 hit rate). Fetching more guesses always lowered speed." };
+
+function fmt(r) { return r[0] === r[1] ? r[0].toFixed(2) : `${r[0].toFixed(1)}–${r[1].toFixed(1)}`; }
+
+function chart(title, key, max, ticks) {
+  const el = document.createElement("div");
+  el.className = "chart";
+  const ref = TIINY[key] / max * 100;
+  el.innerHTML = `<div class="chart-head"><h3>${title}</h3><span class="eyebrow">Tiiny ${TIINY[key]} tok/s</span></div>`;
+  const rows = document.createElement("div");
+  rows.className = "rows";
+  for (const s of SPEED) {
+    const r = s[key];
+    const row = document.createElement("div");
+    row.className = "row";
+    const tagName = { r: "Reported", e: "Estimated", m: "Measured" }[s.tag];
+    let bar = "", val = "pending";
+    if (r) {
+      const left = r[0] / max * 100, width = Math.max((r[1] - r[0]) / max * 100, 0.6);
+      const cls = s.tiiny ? "bar tiiny" : s.dashed ? "bar est" : "bar range";
+      bar = s.tiiny ? `<div class="${cls}" style="left:0;width:${left}%"></div>`
+                    : `<div class="bar" style="left:0;width:${left}%;opacity:.35"></div><div class="${cls}" style="left:${left}%;width:${width}%"></div>`;
+      val = fmt(r);
+    }
+    row.innerHTML = `<div class="label"><strong>${s.name}</strong><br><span class="muted">${s.note}</span><br><span class="tag ${s.tag}">${tagName}</span></div>
+      <div class="track">${bar}<div class="ref" style="left:${ref}%"></div></div><div class="val">${val}</div>`;
+    rows.appendChild(row);
+  }
+  el.appendChild(rows);
+  const axis = document.createElement("div");
+  axis.className = "axis";
+  axis.innerHTML = `<div></div><div class="ticks">${ticks.map(t => `<span style="left:${t / max * 100}%">${t}</span>`).join("")}</div><div></div>`;
+  el.appendChild(axis);
+  return el;
+}
+
+function render() {
+  if (PF) {
+    const row = SPEED.find(s => s.id === "pf");
+    row.short = PF.short; row.long = PF.long;
+  }
+  const charts = document.getElementById("charts");
+  charts.replaceChildren(chart("Short chat, 256 tokens of context", "short", 30, [0, 5, 10, 15, 20, 25, 30]),
+                         chart("Long chat, 64K tokens of context", "long", 20, [0, 5, 10, 15, 20]));
+
+  const best = PF || { short: SPEED[4].short, long: SPEED[4].long };
+  const v = document.getElementById("verdict");
+  v.replaceChildren(...VERDICT.map(item => {
+    const d = document.createElement("div");
+    let big = item.big, sub = item.sub || "", note = item.note;
+    if (big === "pf-short") {
+      big = fmt(best.short); sub = "vs 16.85";
+      note = best.short[0] > TIINY.short ? "Ahead of Tiiny with prefetch and speculative decoding (estimate)." : best.short[1] < TIINY.short ? "Behind Tiiny at short context (estimate)." : "Level with Tiiny at short context (estimate).";
+    }
+    if (big === "pf-long") {
+      big = fmt(best.long); sub = "vs 4.47";
+      note = `About ${(best.long[0] / TIINY.long).toFixed(1)}× Tiiny or more (estimate). Long chats are where a unified pool wins.`;
+    }
+    d.innerHTML = `<span class="eyebrow">${item.k}</span><span class="big">${big} <small>${sub}</small></span><span class="muted" style="font-size:.86rem">${note}</span>`;
+    return d;
+  }));
+
+  const tagText = { m: "Measured", e: "Estimated", r: "Reported", t: "Target or plan" };
+  document.getElementById("spec").replaceChildren(...SPEC.map(([area, tv, tt, nv, nt, edge, ec]) => {
+    if (nv === "pf-short-spec") nv = `${fmt(best.short)} tok/s with speculative decoding and prefetch; ${fmt(SPEED[1].short)} without`;
+    if (nv === "pf-long-spec") nv = `${fmt(best.long)} tok/s with both; ${fmt(SPEED[1].long)} without`;
+    if (edge === "pf-short-edge") { const ahead = best.short[0] > TIINY.short; edge = ahead ? "NCARD" : best.short[1] < TIINY.short ? "Tiiny" : "Close"; ec = ahead ? "n" : best.short[1] < TIINY.short ? "ti" : "o"; }
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<th scope="row">${area}</th><td>${tv}<span class="tag ${tt}">${tagText[tt]}</span></td><td>${nv}<span class="tag ${nt}">${tagText[nt]}</span></td><td class="edge ${ec}">${edge}</td>`;
+    return tr;
+  }));
+
+  document.getElementById("evidence").replaceChildren(...EVIDENCE.map(item => {
+    const d = document.createElement("div");
+    d.className = "ev" + (item.tag === "e" ? " e" : "");
+    let num = item.num, text = item.text;
+    if (num === "pf-ev") { num = PF ? PF.evNum : "running"; text = PF ? PF.evText : "Router-based prediction test in progress."; }
+    d.innerHTML = `<span class="eyebrow">${item.k}</span><span class="num">${num}</span><span class="muted" style="font-size:.88rem">${text}</span>`;
+    return d;
+  }));
+
+  document.getElementById("risks").replaceChildren(...RISKS.map(([sev, text]) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="sev ${sev}">${{ hi: "High", md: "Medium", lo: "Low" }[sev]}</span><span>${text}</span>`;
+    return li;
+  }));
+}
+render();
+</script>

@@ -1,0 +1,202 @@
+{
+  "classification": "measured on the GPT-OSS-20B routing and router-prediction traces; not a device measurement",
+  "note": "router-gated: fetch the router's top-budget predictions for layer l+lookahead that are not cached; cache fractions chosen to give LRU hit rates near the device's 0.80 and 0.84",
+  "runs": {
+    "cache_fraction_0.375_lru_hit_0.796": [
+      {
+        "predictor": "router-gated",
+        "budget": 4,
+        "lookahead": 1,
+        "cache_fraction": 0.375,
+        "capacity_per_layer": 12,
+        "misses": 313546,
+        "covered": 208964,
+        "prefetched": 340559,
+        "coverage": 0.6664540450205073,
+        "waste": 0.38640881609354033
+      },
+      {
+        "predictor": "router-gated",
+        "budget": 5,
+        "lookahead": 1,
+        "cache_fraction": 0.375,
+        "capacity_per_layer": 12,
+        "misses": 313546,
+        "covered": 231399,
+        "prefetched": 479702,
+        "coverage": 0.7380065444942688,
+        "waste": 0.517619271964678
+      },
+      {
+        "predictor": "router-gated",
+        "budget": 6,
+        "lookahead": 1,
+        "cache_fraction": 0.375,
+        "capacity_per_layer": 12,
+        "misses": 313546,
+        "covered": 244495,
+        "prefetched": 645354,
+        "coverage": 0.7797739406658034,
+        "waste": 0.6211459137155732
+      },
+      {
+        "predictor": "router-gated",
+        "budget": 8,
+        "lookahead": 1,
+        "cache_fraction": 0.375,
+        "capacity_per_layer": 12,
+        "misses": 313546,
+        "covered": 259364,
+        "prefetched": 1033183,
+        "coverage": 0.8271960095169448,
+        "waste": 0.7489660592557176
+      },
+      {
+        "predictor": "router-gated",
+        "budget": 4,
+        "lookahead": 2,
+        "cache_fraction": 0.375,
+        "capacity_per_layer": 12,
+        "misses": 313546,
+        "covered": 176175,
+        "prefetched": 392503,
+        "coverage": 0.5618792776817436,
+        "waste": 0.5511499275164776
+      },
+      {
+        "predictor": "router-gated",
+        "budget": 5,
+        "lookahead": 2,
+        "cache_fraction": 0.375,
+        "capacity_per_layer": 12,
+        "misses": 313546,
+        "covered": 196563,
+        "prefetched": 541026,
+        "coverage": 0.6269032295101835,
+        "waste": 0.6366847434319238
+      },
+      {
+        "predictor": "router-gated",
+        "budget": 6,
+        "lookahead": 2,
+        "cache_fraction": 0.375,
+        "capacity_per_layer": 12,
+        "misses": 313546,
+        "covered": 210647,
+        "prefetched": 711478,
+        "coverage": 0.6718216784777991,
+        "waste": 0.703930409654269
+      },
+      {
+        "predictor": "router-gated",
+        "budget": 8,
+        "lookahead": 2,
+        "cache_fraction": 0.375,
+        "capacity_per_layer": 12,
+        "misses": 313546,
+        "covered": 230307,
+        "prefetched": 1105289,
+        "coverage": 0.7345238019301793,
+        "waste": 0.791631871845282
+      }
+    ],
+    "cache_fraction_0.4375_lru_hit_0.848": [
+      {
+        "predictor": "router-gated",
+        "budget": 4,
+        "lookahead": 1,
+        "cache_fraction": 0.4375,
+        "capacity_per_layer": 14,
+        "misses": 232974,
+        "covered": 152027,
+        "prefetched": 262685,
+        "coverage": 0.6525492114999957,
+        "waste": 0.42125739954698593
+      },
+      {
+        "predictor": "router-gated",
+        "budget": 5,
+        "lookahead": 1,
+        "cache_fraction": 0.4375,
+        "capacity_per_layer": 14,
+        "misses": 232974,
+        "covered": 169198,
+        "prefetched": 376066,
+        "coverage": 0.7262527148952244,
+        "waste": 0.5500842937144012
+      },
+      {
+        "predictor": "router-gated",
+        "budget": 6,
+        "lookahead": 1,
+        "cache_fraction": 0.4375,
+        "capacity_per_layer": 14,
+        "misses": 232974,
+        "covered": 179335,
+        "prefetched": 514018,
+        "coverage": 0.7697640080008928,
+        "waste": 0.6511114396772097
+      },
+      {
+        "predictor": "router-gated",
+        "budget": 8,
+        "lookahead": 1,
+        "cache_fraction": 0.4375,
+        "capacity_per_layer": 14,
+        "misses": 232974,
+        "covered": 191018,
+        "prefetched": 842114,
+        "coverage": 0.8199112347300557,
+        "waste": 0.7731684783770368
+      },
+      {
+        "predictor": "router-gated",
+        "budget": 4,
+        "lookahead": 2,
+        "cache_fraction": 0.4375,
+        "capacity_per_layer": 14,
+        "misses": 232974,
+        "covered": 126949,
+        "prefetched": 310085,
+        "coverage": 0.5449062985569205,
+        "waste": 0.590599351790638
+      },
+      {
+        "predictor": "router-gated",
+        "budget": 5,
+        "lookahead": 2,
+        "cache_fraction": 0.4375,
+        "capacity_per_layer": 14,
+        "misses": 232974,
+        "covered": 142259,
+        "prefetched": 432753,
+        "coverage": 0.6106217861220565,
+        "waste": 0.6712697543402356
+      },
+      {
+        "predictor": "router-gated",
+        "budget": 6,
+        "lookahead": 2,
+        "cache_fraction": 0.4375,
+        "capacity_per_layer": 14,
+        "misses": 232974,
+        "covered": 152986,
+        "prefetched": 576015,
+        "coverage": 0.6566655506623057,
+        "waste": 0.7344062220601894
+      },
+      {
+        "predictor": "router-gated",
+        "budget": 8,
+        "lookahead": 2,
+        "cache_fraction": 0.4375,
+        "capacity_per_layer": 14,
+        "misses": 232974,
+        "covered": 168026,
+        "prefetched": 910871,
+        "coverage": 0.7212221106217861,
+        "waste": 0.8155326056049649
+      }
+    ]
+  }
+}

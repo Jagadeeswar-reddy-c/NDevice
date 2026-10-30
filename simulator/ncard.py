@@ -64,6 +64,10 @@ class Card:
     # bytes one pass reads relative to a single token (MoE passes touch more experts).
     tokens_per_pass: float = 1.0
     pass_read_factor: float = 1.0
+    # Prefetch accuracy (used with overlap_flash): share of miss bytes predicted in
+    # time, and extra flash bytes read for wrong guesses, relative to miss bytes.
+    prefetch_coverage: float = 1.0
+    prefetch_waste: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -96,6 +100,8 @@ def validate(model: Model, card: Card, link: Link, cards: int, parallelism: str,
              "flash bandwidth must be positive when the DRAM hit rate is below 1")
     _require(card.tokens_per_pass >= 1, "tokens per pass must be >= 1")
     _require(card.pass_read_factor >= 1, "pass read factor must be >= 1")
+    _require(0 <= card.prefetch_coverage <= 1, "prefetch coverage must be in [0, 1]")
+    _require(card.prefetch_waste >= 0, "prefetch waste must be >= 0")
     _require(cards == 1 or link.gbs > 0, "link bandwidth must be positive for multiple cards")
     _require(link.latency_us >= 0, "link latency must be >= 0")
 
@@ -112,8 +118,14 @@ def estimate(model: Model, card: Card, link: Link, cards: int,
     dram_s = weight_read * card.dram_hit_rate / (card.weight_gbs * GB * card.efficiency)
     flash_s = (weight_read * (1 - card.dram_hit_rate) / (card.flash_gbs * GB)
                if card.dram_hit_rate < 1 else 0.0)
-    # Without prefetch, misses are read after the DRAM part (conservative).
-    weight_s = max(dram_s, flash_s) if card.overlap_flash else dram_s + flash_s
+    # Without prefetch, misses are read after the DRAM part (conservative). With
+    # prefetch, predicted misses (plus wasted reads) overlap the DRAM part; the
+    # unpredicted rest is read on demand afterwards.
+    if card.overlap_flash:
+        early_s = flash_s * (card.prefetch_coverage + card.prefetch_waste)
+        weight_s = max(dram_s, early_s) + flash_s * (1 - card.prefetch_coverage)
+    else:
+        weight_s = dram_s + flash_s
     kv_s = kv_read / (card.kv_gbs * GB * card.efficiency)
     per_card_memory_s = max(weight_s, kv_s) if card.overlap_tiers else weight_s + kv_s
 
@@ -227,6 +239,10 @@ def build_parser() -> argparse.ArgumentParser:
                    help="share of active-weight bytes found in DRAM; below 1 enables flash offload")
     c.add_argument("--flash-gbs", type=float, default=0.0, help="effective flash read GB/s for misses")
     c.add_argument("--overlap-flash", action="store_true", help="prefetch misses while DRAM reads run")
+    c.add_argument("--prefetch-coverage", type=float, default=1.0,
+                   help="with --overlap-flash: share of miss bytes predicted in time (1 = perfect)")
+    c.add_argument("--prefetch-waste", type=float, default=0.0,
+                   help="with --overlap-flash: wrongly prefetched flash bytes per miss byte")
     c.add_argument("--tokens-per-pass", type=float, default=1.0,
                    help="speculative decoding: accepted tokens per verification pass")
     c.add_argument("--pass-read-factor", type=float, default=1.0,
@@ -251,7 +267,8 @@ def run(args: argparse.Namespace) -> dict:
                   args.hidden, args.activation_bytes, args.kv_bytes_per_token)
     card = Card(args.weight_capacity_gb, args.weight_gbs, args.kv_capacity_gb, args.kv_gbs,
                 args.efficiency, args.overlap_tiers, args.dram_hit_rate, args.flash_gbs,
-                args.overlap_flash, args.tokens_per_pass, args.pass_read_factor)
+                args.overlap_flash, args.tokens_per_pass, args.pass_read_factor,
+                args.prefetch_coverage, args.prefetch_waste)
     link = Link(args.link_gbs, args.link_latency_us)
     results = [estimate(model, card, link, n, args.parallelism, ctx, args.topology)
                for n in args.card_counts for ctx in args.context_tokens]

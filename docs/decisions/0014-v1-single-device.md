@@ -486,3 +486,44 @@ Tiiny's reported figures: 16.85 / 4.47.
   1. prefetch;
   2. MoE-aware speculative decoding with short drafts (n = 2–3);
   3. and only then longer drafts.
+
+## Fifth measurement: prefetch prediction on GPT-OSS-20B (2026-10-30)
+
+The [prefetch measurement](../reports/gptoss20b-prefetch.md) applies the next
+layer's router to the current hidden state, recorded through llama.cpp. It
+predicts **84% of next-layer experts** (top-4 recall).
+
+The policy fetches only uncached top-4 predictions, one layer ahead. At
+device-like hit rates (0.80–0.85) it **fetches 65–67% of misses in time, and
+39–42% of its fetches are wasted** (measured). Two simpler predictors fail:
+
+- routing history alone covers about 15% of misses;
+- fixed fetch budgets waste so much SSD bandwidth that they are slower than
+  no prefetch.
+
+The estimator now takes `--prefetch-coverage` and `--prefetch-waste`.
+Re-estimate for option A on the O6N with measured prediction and measured
+speculative decoding, decode tok/s at 256 / 64K tokens of context:
+
+| Hit 0.80 | Hit 0.84 | Perfect prediction (upper bound) |
+|---|---|---|
+| 18.5 / 12.9–13.2 | 19.8–21.4 / 13.5–14.6 | 25.1–27.6 / 15.7–17.2 |
+
+Tiiny's reported figures: 16.85 / 4.47.
+
+**Status:** with every software lever now measured on the 20B stand-in,
+option A remains ahead of Tiiny in the estimate.
+
+- **Short context:** about 10–27% faster. That margin is thin.
+- **Long context:** about 3× faster.
+
+**Remaining risks**, all needing either the 120B or the board:
+
+1. GPT-OSS-120B's own hit rate, prediction accuracy and speculative cost
+   (128 experts per layer).
+2. Per-layer prefetch timing: about 1.4 ms per layer against about 1.1 ms per
+   13 MB expert at 12 GB/s.
+3. Two-drive striping at 12 GB/s.
+4. 60% memory efficiency on the CIX P1.
+
+A side-by-side comparison page is in `docs/reports/ncard-vs-tiiny.html`.
