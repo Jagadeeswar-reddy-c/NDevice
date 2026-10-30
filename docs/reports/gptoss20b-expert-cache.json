@@ -1,0 +1,137 @@
+{
+  "model": "openai/gpt-oss-20b (GGUF via llama.cpp)",
+  "experts_per_layer": 32,
+  "top_k": 4,
+  "layers": 24,
+  "tokens": 20000,
+  "results": [
+    {
+      "cache_fraction": 0.25,
+      "capacity_per_layer": 8,
+      "policy": "lru",
+      "hits": 983774,
+      "accesses": 1536000,
+      "hit_rate": 0.6404778645833333
+    },
+    {
+      "cache_fraction": 0.25,
+      "capacity_per_layer": 8,
+      "policy": "lfu",
+      "hits": 665016,
+      "accesses": 1536000,
+      "hit_rate": 0.432953125
+    },
+    {
+      "cache_fraction": 0.25,
+      "capacity_per_layer": 8,
+      "policy": "static",
+      "hits": 607117,
+      "accesses": 1536000,
+      "hit_rate": 0.39525846354166666
+    },
+    {
+      "cache_fraction": 0.25,
+      "capacity_per_layer": 8,
+      "policy": "optimal",
+      "hits": 1249164,
+      "accesses": 1536000,
+      "hit_rate": 0.8132578125
+    },
+    {
+      "cache_fraction": 0.5,
+      "capacity_per_layer": 16,
+      "policy": "lru",
+      "hits": 1365123,
+      "accesses": 1536000,
+      "hit_rate": 0.888751953125
+    },
+    {
+      "cache_fraction": 0.5,
+      "capacity_per_layer": 16,
+      "policy": "lfu",
+      "hits": 1143284,
+      "accesses": 1536000,
+      "hit_rate": 0.7443255208333334
+    },
+    {
+      "cache_fraction": 0.5,
+      "capacity_per_layer": 16,
+      "policy": "static",
+      "hits": 950841,
+      "accesses": 1536000,
+      "hit_rate": 0.619037109375
+    },
+    {
+      "cache_fraction": 0.5,
+      "capacity_per_layer": 16,
+      "policy": "optimal",
+      "hits": 1461602,
+      "accesses": 1536000,
+      "hit_rate": 0.9515638020833334
+    },
+    {
+      "cache_fraction": 0.75,
+      "capacity_per_layer": 24,
+      "policy": "lru",
+      "hits": 1498130,
+      "accesses": 1536000,
+      "hit_rate": 0.9753450520833333
+    },
+    {
+      "cache_fraction": 0.75,
+      "capacity_per_layer": 24,
+      "policy": "lfu",
+      "hits": 1433720,
+      "accesses": 1536000,
+      "hit_rate": 0.9334114583333334
+    },
+    {
+      "cache_fraction": 0.75,
+      "capacity_per_layer": 24,
+      "policy": "static",
+      "hits": 1225273,
+      "accesses": 1536000,
+      "hit_rate": 0.7977037760416666
+    },
+    {
+      "cache_fraction": 0.75,
+      "capacity_per_layer": 24,
+      "policy": "optimal",
+      "hits": 1521161,
+      "accesses": 1536000,
+      "hit_rate": 0.9903391927083334
+    },
+    {
+      "cache_fraction": 0.9,
+      "capacity_per_layer": 29,
+      "policy": "lru",
+      "hits": 1528680,
+      "accesses": 1536000,
+      "hit_rate": 0.995234375
+    },
+    {
+      "cache_fraction": 0.9,
+      "capacity_per_layer": 29,
+      "policy": "lfu",
+      "hits": 1517250,
+      "accesses": 1536000,
+      "hit_rate": 0.98779296875
+    },
+    {
+      "cache_fraction": 0.9,
+      "capacity_per_layer": 29,
+      "policy": "static",
+      "hits": 1375860,
+      "accesses": 1536000,
+      "hit_rate": 0.8957421875
+    },
+    {
+      "cache_fraction": 0.9,
+      "capacity_per_layer": 29,
+      "policy": "optimal",
+      "hits": 1533348,
+      "accesses": 1536000,
+      "hit_rate": 0.9982734375
+    }
+  ]
+}

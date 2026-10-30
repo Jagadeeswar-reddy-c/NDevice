@@ -424,3 +424,25 @@ Risks to retire before hardware selection:
 4. Expert-prediction accuracy for prefetch.
 5. Real memory efficiency and NVMe throughput on a CIX P1 board.
 6. The laptop USB device-mode link.
+
+## Third measurement: GPT-OSS-20B hit rates (2026-10-30)
+
+[GPT-OSS-20B routing](../reports/gptoss20b-expert-cache.md) gives LRU hit
+rates of 0.640 / 0.889 / 0.975 / 0.995 at 25 / 50 / 75 / 90% cached. That is
+higher than OLMoE at every size; the worst text type gives 0.868 at 50%.
+
+For the 120B shape on a 32 GB device (about 45% cached), interpolation gives
+a hit rate of about **0.84**. Using 0.80 to allow for the 120B's unmeasured
+locality:
+
+| | Without prefetch | With prefetch | No speculative, no prefetch |
+|---|---|---|---|
+| Hit 0.80 | 19.0–19.9 / 13.7–14.6 | about 37.8 / 21.5–22.4 | 11.7–12.3 / 7.4–7.9 |
+| Hit 0.84 | 20.5–21.6 / 14.5–15.5 | 36.0–39.7 / 20.9–23.0 | 12.7–13.4 / 7.8–8.3 |
+
+(Option A on the in-stock O6N, 80–88 GB/s, 12 GB/s flash; decode tok/s at
+256 / 64K tokens of context.) Reported Tiiny figures (2P): 16.85 / 4.47.
+
+With prefetch, DRAM and flash reads are nearly balanced at these hit rates,
+so a higher hit rate can slightly lower speed in the model. Speculative
+decoding remains necessary to beat Tiiny at short context.
