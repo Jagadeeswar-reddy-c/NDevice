@@ -121,6 +121,10 @@
     [
       "e4090768-8076-5017-bc07-1c9d0d595294",
       "Power: VCORE power stages"
+    ],
+    [
+      "a6b62d27-4feb-5a6c-b1ed-08482a23da26",
+      "Power: SSD sideband: reset, clock request, wake, slot power"
     ]
   ]
 }

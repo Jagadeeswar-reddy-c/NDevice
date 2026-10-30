@@ -163,17 +163,39 @@ python -m unittest tests.test_moexa_board    # lane-to-ball connectivity from th
 - reference clock networks;
 - REXT resistors;
 - two M.2 M-key 2280 slots (TE 2x38 socket footprint), each with 220 nF
-  coupling capacitors and 3.3 V decoupling.
+  coupling capacitors;
+- slot power and sideband (PERST#, CLKREQ#, PEWAKE#), wired to the SSD
+  sideband sheet below.
 
-**Marked not-connected in the draft, pending the next sheets:**
+**Marked not-connected:** PCIE3, PCIE4 and the free lanes (no ethernet on
+this board), plus SMBus, SUSCLK, LED, DEVSLP and PEDET on the slots.
 
-- PERST#, CLKREQ# and PEWAKE#, which need level shifting and a GPIO
-  assignment. The O6N's GPIO-to-ball mapping is not readable from the PDF
-  text, so no ball number is guessed;
-- PCIE3 (ethernet, sheet pending) and the free lanes.
+The slot rails carry PWR_FLAGs because their regulators are drawn as generic
+symbols. The P1 package footprint is not public, so U1 has no footprint yet.
 
-The power rails carry PWR_FLAGs until the power sheet exists. The P1 package
-footprint is not public, so U1 has no footprint yet.
+### SSD sideband and slot power (O6N sheets 18 and 24)
+
+Hand-transcribed into
+[`data/power/m2_sideband.json`](data/power/m2_sideband.json) (36 parts).
+Our J1 (SSD0, PCIE1) follows the O6N M.2 NVMe slot (sheet 18). Our J2 (SSD1,
+PCIE0 lanes 0–3) follows the O6N M-key slot on the x8 lanes (sheet 24).
+
+| Signal | SSD0 (J1) | SSD1 (J2) |
+|---|---|---|
+| Slot 3.3 V | +3.3V_RUN, 22 µF + 5 × 100 nF | +3.3V_MKEY: SY6282 switch from +3.3V_DS5, enabled by GPIO001 (ball Y7); 2 × 22 µF + 5 × 100 nF |
+| PERST# | GPIO004 (T4) → RB751V40 → FDV301N, 10 kΩ to 3.3 V | GPIO002 (U8) → 0 Ω → FDV301N, 10 kΩ to 3.3 V |
+| CLKREQ# | CLK_REQ1 (BK5) → FDV301N, 10 kΩ to 3.3 V | CLK_REQ0 (BJ4) → two FDV301N back to back, 10 kΩ to 3.3 V |
+| PEWAKE# | test point only | 0 Ω to GPIO031 (N7), 10 kΩ to 1.8 V (shifter FET not fitted on the O6N) |
+
+- The FET shifters are the usual NMOS type: gate on the 1.8 V rail, source
+  on the SoC side, drain on the slot side.
+- **Open:** the SY6282 current limit against the SSD's peak 3.3 V current,
+  to be checked in the SY6282 and SSD datasheets.
+- **Placement:** these parts are in the auxiliary zone for now; they belong
+  next to the slots.
+- **Tests:** slot rails; the switch input, output and enable GPIO; every
+  PERST#/CLKREQ# path from SoC ball to slot pin with its 3.3 V pull-up; the
+  SSD1 wake GPIO.
 
 ### Memory sheets (memory_a, memory_b)
 
@@ -576,7 +598,7 @@ Hand-transcribed from the rendered O6N sheets into
    - the SoC's own power and ground pins (O6N sheets 10–12), which connect
      these rails to U1;
    - memory decoupling (sheets 14–15 capacitor banks);
-   - sideband level shifting for the M.2 slots;
+   - ~~sideband level shifting for the M.2 slots~~ (done 2026-10-30);
    - ~~fan connector, power button and LED~~ (done 2026-10-30).
 3. **Part choices** for parts without footprints:
    - inductors;

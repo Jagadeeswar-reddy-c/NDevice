@@ -5,7 +5,7 @@
 (lib_symbols
 
 )
-(text "Moexa Board v2.0 - lane plan (CIX P1: PCIE0 x8, PCIE1 x4, PCIE2 x2, PCIE3 x1, PCIE4 x1 = 16 lanes)\n\nJ1 SSD0: PCIE1 x4 (lanes 0-3), REFCLK1 - as Orion O6N M.2 NVMe slot (PCIE1 x4)\nJ2 SSD1: PCIE0 x4 (lanes 0-3), REFCLK0 - as Orion O6N M-key slot (PCIE0 lanes 0-3)\nPCIE3 x1: 2.5 GbE (sheet pending).  Unused: PCIE0 lanes 4-7, PCIE2 x2, PCIE4 x1.\n\nMemory: 4 x32 LPDDR5 packages (U2-U5), 128-bit, one per P1 PHY; 64 GB = 4 x 16 GB (part TBD).\n\nSource of ball numbers and memory wiring: Radxa Orion O6N schematic v1.11 (public),\nsheets 04, 05, 08, 14, 15; Moexa_Board/data/*.csv.\n\nPower: USB-C PD 20 V in (TPS25730D) -> LM61495 buck -> +12V_RUN, then the O6N power tree\n(sheets 33-41, 43) recovered from its PDF; memory rails drawn by hand (sheet 40).\n\nOpen before layout: P1 and LPDDR5 package footprints, DRAM part number, inductor and\nIC footprints, sideband level shifting, USB data path to the SoC, ethernet, debug UART." (exclude_from_sim no) (at 25.4 25.4 0) (effects (font (size 1.524 1.524)) (justify left top)) (uuid "6916d329-ee30-5d91-b170-29141c6573e8"))
+(text "Moexa Board v2.0 - lane plan (CIX P1: PCIE0 x8, PCIE1 x4, PCIE2 x2, PCIE3 x1, PCIE4 x1 = 16 lanes)\n\nJ1 SSD0: PCIE1 x4 (lanes 0-3), REFCLK1 - as Orion O6N M.2 NVMe slot (PCIE1 x4)\nJ2 SSD1: PCIE0 x4 (lanes 0-3), REFCLK0 - as Orion O6N M-key slot (PCIE0 lanes 0-3)\nPCIE3 x1: 2.5 GbE (sheet pending).  Unused: PCIE0 lanes 4-7, PCIE2 x2, PCIE4 x1.\n\nMemory: 4 x32 LPDDR5 packages (U2-U5), 128-bit, one per P1 PHY; 64 GB = 4 x 16 GB (part TBD).\n\nSource of ball numbers and memory wiring: Radxa Orion O6N schematic v1.11 (public),\nsheets 04, 05, 08, 14, 15; Moexa_Board/data/*.csv.\n\nPower: 12 V DC jack -> soft-start P-FET -> +12V_RUN, then the O6N power tree\n(sheets 33-41, 43) recovered from its PDF; memory rails drawn by hand (sheet 40).\n\nOpen before layout: P1 and LPDDR5 package footprints, DRAM part number, inductor and\nIC footprints, routing rules and stack-up." (exclude_from_sim no) (at 25.4 25.4 0) (effects (font (size 1.524 1.524)) (justify left top)) (uuid "6916d329-ee30-5d91-b170-29141c6573e8"))
 (sheet (at 25.4 120.65) (size 63.5 38.1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "a5d0a6e1-f345-5af2-b39e-f49077421bf4")
   (property "Sheetname" "SoC PCIe" (at 25.4 119.95 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
   (property "Sheetfile" "soc_pcie.kicad_sch" (at 25.4 159.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
@@ -94,6 +94,10 @@
   (property "Sheetname" "Power: VCORE power stages" (at 101.6 323.15 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
   (property "Sheetfile" "pwr_o6n_sheet34.kicad_sch" (at 101.6 362.55 0) (effects (font (size 1.27 1.27)) (justify left top)))
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491" (page "23")))))
+(sheet (at 177.8 323.85) (size 63.5 38.1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "3186144d-ce5c-5b46-b04b-cd1e19c7bbbc")
+  (property "Sheetname" "Power: SSD sideband: reset, clock request, wake, slot power" (at 177.8 323.15 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+  (property "Sheetfile" "pwr_m2_sideband.kicad_sch" (at 177.8 362.55 0) (effects (font (size 1.27 1.27)) (justify left top)))
+  (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491" (page "24")))))
 (sheet_instances (path "/" (page "1")))
 (embedded_fonts no)
 )

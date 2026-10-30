@@ -131,8 +131,11 @@ class KicadTests(unittest.TestCase):
 
     def test_every_global_label_has_two_ends(self):
         text = "".join((self.out / f).read_text(encoding="utf-8") for f in ("soc_pcie.kicad_sch", "nvme.kicad_sch"))
-        counts = Counter(re.findall(r'\(global_label "([^"]*)"', text))
-        self.assertTrue(counts)
+        names = set(re.findall(r'\(global_label "([^"]*)"', text))
+        self.assertTrue(names)
+        # The other end may be on any sheet (the SSD sideband signals end on their level-shifter sheet).
+        every = "".join(f.read_text(encoding="utf-8") for f in self.out.glob("*.kicad_sch"))
+        counts = Counter(n for n in re.findall(r'\(global_label "([^"]*)"', every) if n in names)
         self.assertEqual({k: v for k, v in counts.items() if v < 2}, {})
 
     def test_every_slot_lane_reaches_the_right_p1_balls(self):
@@ -368,9 +371,37 @@ class KicadTests(unittest.TestCase):
             self.assertTrue(any(n.endswith("_AGND") for n in nets), nets)
 
     def test_slots_are_powered(self):
+        # As the O6N: SSD0 on +3.3V_RUN (sheet 18); SSD1 on +3.3V_MKEY from an SY6282 switch (sheet 24).
         for s in gen_kicad.SLOTS:
-            self.assertEqual(self.net_of(s["ref"], "2"), "+3V3")
+            self.assertEqual(self.net_of(s["ref"], "2"), s["rail"])
             self.assertEqual(self.net_of(s["ref"], "1"), "GND")
+        sw = self.by_source("Power: SSD sideband: reset, clock request, wake, slot power", "U36")
+        self.assertEqual((self.net_of(sw, "5"), self.net_of(sw, "1")), ("+3.3V_DS5", "+3.3V_MKEY"))
+        r433 = self.by_source("Power: SSD sideband: reset, clock request, wake, slot power", "R433")
+        self.assertEqual({self.net_of(r433, "1"), self.net_of(r433, "2")}, {self.net_of("U1", "Y7"), self.net_of(sw, "4")})
+
+    def test_ssd_sideband_is_level_shifted(self):
+        # PERST# and CLKREQ#: SoC 1.8 V pin -> FDV301N (gate on 1.8 V) -> slot pin pulled up to the slot rail.
+        title = "Power: SSD sideband: reset, clock request, wake, slot power"
+        cases = (("J1", "T4", "Q226", "50"), ("J2", "U8", "Q24", "50"),     # PERST#: GPIO004, GPIO002
+                 ("J1", "BK5", "Q265", "52"), ("J2", "BJ4", "Q38", "52"))   # CLKREQ#: CLK_REQ1, CLK_REQ0
+        rail = {s["ref"]: s["rail"] for s in gen_kicad.SLOTS}
+        for slot, ball, fet, pin in cases:
+            q = self.by_source(title, fet)
+            self.assertTrue(self.net_of(q, "1").startswith("+1.8V"), fet)
+            soc = self.net_of("U1", ball)
+            src = self.net_of(q, "2")
+            if src != soc:  # through a 0R or a series diode (RB751V40 on SSD0 reset)
+                self.assertTrue({r for r, _ in self.nets[soc]} & {r for r, _ in self.nets[src]}, fet)
+            slot_net = self.net_of(slot, pin)
+            pull = [r for r, _ in self.nets[slot_net] if r.startswith("R")
+                    and rail[slot] in (self.net_of(r, "1"), self.net_of(r, "2"))]
+            self.assertTrue(pull, (slot, pin))
+            if slot == "J1":
+                self.assertEqual(self.net_of(q, "3"), slot_net)
+        # SSD1 wake: slot PEWAKE# -> 0R -> SoC GPIO031 (U160G N7), pulled up to 1.8 V.
+        self.assertTrue(any(r.startswith("R") for r, _ in self.nets[self.net_of("J2", "54")]))
+        self.assertEqual(self.net_of("U1", "N7"), "MKEY_WAKE")
 
 
 KICAD_PY = Path(KICAD_CLI).parent / "python.exe"

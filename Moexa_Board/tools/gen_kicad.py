@@ -50,9 +50,9 @@ NS = uuid.UUID("6f1c2b1e-5a8e-4c1e-9d55-6d6f65786101")
 # reference clock output used for the slot. "basis" says why we believe it works.
 SLOTS = [
     dict(ref="J1", name="SSD0", ctrl="PCIE1", lanes=[0, 1, 2, 3], clk=1,
-         basis="as Orion O6N M.2 NVMe slot (PCIE1 x4)"),
+         basis="as Orion O6N M.2 NVMe slot (PCIE1 x4)", rail="+3.3V_RUN", clkreq="INT_M2_SSD0_CLKREQ_L"),
     dict(ref="J2", name="SSD1", ctrl="PCIE0", lanes=[0, 1, 2, 3], clk=0,
-         basis="as Orion O6N M-key slot (PCIE0 lanes 0-3)"),
+         basis="as Orion O6N M-key slot (PCIE0 lanes 0-3)", rail="+3.3V_MKEY", clkreq="INT_GXF_CLKREQ_L"),
 ]
 # Moexa One stripes two SSDs (ADR 0014); v2 keeps two. Extra slots can be added
 # later from PCIE0 lanes 4-7 (needs the x8 split, unconfirmed) or PCIE2 x2.
@@ -64,6 +64,7 @@ UNUSED_CLK = (2, 3, 4)
 M2_PER = {0: ("43", "41"), 1: ("31", "29"), 2: ("19", "17"), 3: ("7", "5")}  # (p, n)
 M2_PET = {0: ("49", "47"), 1: ("37", "35"), 2: ("25", "23"), 3: ("13", "11")}
 M2_REFCLK = ("55", "53")
+M2_SIDEBAND = {"50": "PERST_L", "52": "CLKREQ_L", "54": "PEWAKE_L"}  # 3.3 V slot side; shifters on m2_sideband
 
 FOOTPRINTS = {
     "Connector:Bus_M.2_Socket_M": "Connector_PCBEdge:TE_M.2_M_2x38-1MP_P0.5mm",
@@ -474,7 +475,12 @@ def build_soc(d: Design, sh: Sheet):
                 sh.no_connect(x, y)
             continue
         if sig.startswith("CLK_REQ"):
-            sh.no_connect(x, y)  # 1.8 V SoC side; level shifter sheet pending
+            k = int(re.search(r"\d", sig).group())
+            slot = next((s for s in SLOTS if s["clk"] == k), None)
+            if slot:  # 1.8 V SoC side; FET level shifter on the SSD sideband sheet (O6N sheets 18, 24)
+                sh.label(x, y, slot["clkreq"], ang, "bidirectional")
+            else:
+                sh.no_connect(x, y)
             continue
         sh.label(x, y, sig, ang)  # REXT / QR: local label to its resistor
 
@@ -536,6 +542,10 @@ def build_nvme(d: Design, sh: Sheet):
             x, y, ang = pins[M2_REFCLK[j]]
             sh.label(x, y, nets["clk"][j], ang, "input")
             done.add(M2_REFCLK[j])
+        for pnum, sig in M2_SIDEBAND.items():
+            x, y, ang = pins[pnum]
+            sh.label(x, y, f"{slot['name']}_{sig}", ang, "bidirectional")
+            done.add(pnum)
         # Power: stacked GND and 3.3V pins share one point each.
         seen_pts = set()
         for n, name, px, py, ang, _u in m2.pins:
@@ -547,28 +557,21 @@ def build_nvme(d: Design, sh: Sheet):
                     sh.power("power:GND", *pt)
             elif name == "3.3V":
                 if pt not in seen_pts:
-                    sh.power("power:+3V3", *pt)
+                    sh.label(*pt, slot["rail"], pins[n][2], "passive")
             elif pt not in seen_pts:
                 sh.no_connect(*pt)
             seen_pts.add(pt)
-        # Bulk and high-frequency decoupling per slot.
-        for k, val in enumerate(("22uF 10V", "22uF 10V", "100nF 16V")):
-            c = sh.place("Device:C_Small", bx + 213.36 + 12.7 * k, by + 12.7, d.next_ref("C"), val,
-                         footprint="Capacitor_SMD:C_0805_2012Metric" if "uF" in val else None)
-            sh.power("power:+3V3", *c["1"][:2])
-            sh.power("power:GND", *c["2"][:2])
         sh.text(bx, by - 10.16, f"{slot['ref']} {slot['name']}: {slot['ctrl']} lanes "
                 f"{','.join(map(str, slot['lanes']))} -> slot lanes 0-{len(slot['lanes']) - 1}, "
                 f"REFCLK{slot['clk']}. Basis: {slot['basis']}.", size=1.524)
-    # The power sheet (USB-C PD input, regulators) is pending; flag the rails as driven.
-    for i, rail in enumerate(("power:+3V3", "power:GND")):
+    # The slot rails come from regulators drawn as generic symbols (passive pins): flag them as driven.
+    for i, rail in enumerate(["GND"] + [s["rail"] for s in SLOTS]):
         x, y = 30.48 + 25.4 * i, 269.24
-        sh.power(rail, x, y)
         sh.place("power:PWR_FLAG", x, y, d.next_ref("#FLG"), "PWR_FLAG", footprint="")
+        connect(sh, x, y, rail, 270)
     sh.text(30.48, 276.86,
-            "Not connected on this revision (marked X): PERST#, CLKREQ#, PEWAKE# need 1.8 V <-> 3.3 V level shifting "
-            "and GPIO assignment;\nSMBus, SUSCLK, LED, DEVSLP, PEDET unused. 3.3 V rail sizing: 2 SSDs x ~2.5 A "
-            "peak (target, check SSD datasheets).")
+            "Slot power: SSD0 on +3.3V_RUN, SSD1 on +3.3V_MKEY (SY6282 switch), as the O6N. PERST#, CLKREQ# and "
+            "PEWAKE# go to\nthe level shifters on the SSD sideband sheet. SMBus, SUSCLK, LED, DEVSLP, PEDET unused.")
 
 
 def build_memory(d: Design, sh: Sheet, phys: tuple[int, int]):
@@ -769,7 +772,7 @@ POWER_DIR = BOARD / "data" / "power"
 # Sheets drawn from data/power/*.json: Radxa Orion O6N power sheets recovered by tools/o6n_netlist.py, and the
 # Moexa I/O: 12 V DC jack (O6N sheet 42), USB-C 1 laptop link (device), USB-C 2 spare host (decided 2026-10-30).
 POWER_SHEETS = ["o6n_sheet10", "o6n_sheet11", "o6n_sheet12", "dc_input", "usb_c_data", "usb_c2_host", "soc_boot", "fan_key_led", "o6n_sheet36", "o6n_sheet37", "o6n_sheet39", "o6n_sheet41", "o6n_sheet38",
-                "o6n_sheet43", "o6n_sheet33", "o6n_sheet35", "o6n_sheet34"]
+                "o6n_sheet43", "o6n_sheet33", "o6n_sheet35", "o6n_sheet34", "m2_sideband"]
 # Signals that leave the drawn sheets for parts not drawn yet (SoC USB/PMIC/sleep pins, SoC-side
 # +3.3V_LDO loads). KiCad warns that their labels have one pin; the tests allow exactly these.
 EXTERNAL_NETS = {
@@ -957,10 +960,10 @@ def build_root(d: Design, sh: Sheet, subs: list[Sheet]) -> str:
               "Memory: 4 x32 LPDDR5 packages (U2-U5), 128-bit, one per P1 PHY; 64 GB = 4 x 16 GB (part TBD).", "",
               "Source of ball numbers and memory wiring: Radxa Orion O6N schematic v1.11 (public),",
               "sheets 04, 05, 08, 14, 15; Moexa_Board/data/*.csv.", "",
-              "Power: USB-C PD 20 V in (TPS25730D) -> LM61495 buck -> +12V_RUN, then the O6N power tree",
+              "Power: 12 V DC jack -> soft-start P-FET -> +12V_RUN, then the O6N power tree",
               "(sheets 33-41, 43) recovered from its PDF; memory rails drawn by hand (sheet 40).", "",
               "Open before layout: P1 and LPDDR5 package footprints, DRAM part number, inductor and",
-              "IC footprints, sideband level shifting, USB data path to the SoC, ethernet, debug UART."]
+              "IC footprints, routing rules and stack-up."]
     sh.text(25.4, 25.4, "\n".join(lines), size=1.524)
     extra = []
     for i, sub in enumerate(subs):

@@ -149,7 +149,7 @@
     {
      "number": "N7",
      "name": "GPIO031/USB_OC1_L",
-     "net": "NC"
+     "net": "MKEY_WAKE"
     },
     {
      "number": "R7",

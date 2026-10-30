@@ -1596,12 +1596,12 @@
     {
      "number": "Y7",
      "name": "GPIO001",
-     "net": "NC"
+     "net": "GPIO001_MKEY_EN"
     },
     {
      "number": "U8",
      "name": "GPIO002",
-     "net": "NC"
+     "net": "SLT_X8_RST_L"
     },
     {
      "number": "W7",
@@ -1611,7 +1611,7 @@
     {
      "number": "T4",
      "name": "GPIO004",
-     "net": "NC"
+     "net": "M2_NVME_RST_L"
     },
     {
      "number": "W8",

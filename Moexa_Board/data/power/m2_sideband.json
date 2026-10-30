@@ -1,0 +1,637 @@
+{
+ "sheet": "m2side",
+ "title": "SSD sideband: reset, clock request, wake, slot power",
+ "source": "Radxa Orion O6N schematic v1.11 sheets 18 (M.2 NVMe) and 24 (M-key on PCIE0), R429 from sheet 09",
+ "method": "transcribed by hand from the rendered sheets; NC parts kept where the O6N draws a footprint",
+ "parts": [
+  {
+   "ref": "D37",
+   "value": "RB751V40",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "K",
+     "name": null,
+     "net": "M2_NVME_RST_L"
+    },
+    {
+     "number": "A",
+     "name": null,
+     "net": "SSD0_RST_S"
+    }
+   ]
+  },
+  {
+   "ref": "R474",
+   "value": "NC",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "M2_NVME_RST_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SSD0_RST_S"
+    }
+   ]
+  },
+  {
+   "ref": "Q226",
+   "value": "FDV301N",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "pins": [
+    {
+     "number": "1",
+     "name": "G",
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": "2",
+     "name": "S",
+     "net": "SSD0_RST_S"
+    },
+    {
+     "number": "3",
+     "name": "D",
+     "net": "SSD0_PERST_L"
+    }
+   ]
+  },
+  {
+   "ref": "R2623",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SSD0_PERST_L"
+    }
+   ]
+  },
+  {
+   "ref": "Q265",
+   "value": "FDV301N",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "pins": [
+    {
+     "number": "1",
+     "name": "G",
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": "2",
+     "name": "S",
+     "net": "INT_M2_SSD0_CLKREQ_L"
+    },
+    {
+     "number": "3",
+     "name": "D",
+     "net": "SSD0_CLKREQ_L"
+    }
+   ]
+  },
+  {
+   "ref": "R2709",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SSD0_CLKREQ_L"
+    }
+   ]
+  },
+  {
+   "ref": "TP2",
+   "value": "PEWAKE#",
+   "lib": "Connector:TestPoint",
+   "pins": [
+    {
+     "number": "1",
+     "name": null,
+     "net": "SSD0_PEWAKE_L"
+    }
+   ]
+  },
+  {
+   "ref": "C287",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ],
+   "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  {
+   "ref": "C288",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C289",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C290",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C291",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C292",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R476",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SLT_X8_RST_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SSD1_RST_S"
+    }
+   ]
+  },
+  {
+   "ref": "Q24",
+   "value": "FDV301N",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "pins": [
+    {
+     "number": "1",
+     "name": "G",
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": "2",
+     "name": "S",
+     "net": "SSD1_RST_S"
+    },
+    {
+     "number": "3",
+     "name": "D",
+     "net": "SSD1_PERST_L"
+    }
+   ]
+  },
+  {
+   "ref": "R98",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_MKEY"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SSD1_PERST_L"
+    }
+   ]
+  },
+  {
+   "ref": "Q38",
+   "value": "FDV301N",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "pins": [
+    {
+     "number": "1",
+     "name": "G",
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": "2",
+     "name": "S",
+     "net": "INT_GXF_CLKREQ_L"
+    },
+    {
+     "number": "3",
+     "name": "D",
+     "net": "SSD1_CLKREQ_MID"
+    }
+   ]
+  },
+  {
+   "ref": "Q29",
+   "value": "FDV301N",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "pins": [
+    {
+     "number": "1",
+     "name": "G",
+     "net": "+3.3V_MKEY"
+    },
+    {
+     "number": "2",
+     "name": "S",
+     "net": "SSD1_CLKREQ_L"
+    },
+    {
+     "number": "3",
+     "name": "D",
+     "net": "SSD1_CLKREQ_MID"
+    }
+   ]
+  },
+  {
+   "ref": "R139",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_MKEY"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SSD1_CLKREQ_L"
+    }
+   ]
+  },
+  {
+   "ref": "R484",
+   "value": "NC",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "INT_GXF_CLKREQ_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SSD1_CLKREQ_L"
+    }
+   ]
+  },
+  {
+   "ref": "Q17",
+   "value": "NC",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "pins": [
+    {
+     "number": "1",
+     "name": "G",
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": "2",
+     "name": "S",
+     "net": "MKEY_WAKE"
+    },
+    {
+     "number": "3",
+     "name": "D",
+     "net": "SSD1_PEWAKE_L"
+    }
+   ]
+  },
+  {
+   "ref": "R430",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "MKEY_WAKE"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SSD1_PEWAKE_L"
+    }
+   ]
+  },
+  {
+   "ref": "R431",
+   "value": "NC",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_MKEY"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SSD1_PEWAKE_L"
+    }
+   ]
+  },
+  {
+   "ref": "R429",
+   "value": "10K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_ALW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "MKEY_WAKE"
+    }
+   ]
+  },
+  {
+   "ref": "U36",
+   "value": "SY6282",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "1",
+     "name": "VOUT",
+     "net": "+3.3V_MKEY"
+    },
+    {
+     "number": "2",
+     "name": "GND",
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": "OCB",
+     "net": "SSD1_PWR_OCB"
+    },
+    {
+     "number": "4",
+     "name": "EN",
+     "net": "SSD1_PWR_EN"
+    },
+    {
+     "number": "5",
+     "name": "IN",
+     "net": "+3.3V_DS5"
+    }
+   ]
+  },
+  {
+   "ref": "R433",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "GPIO001_MKEY_EN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "SSD1_PWR_EN"
+    }
+   ]
+  },
+  {
+   "ref": "R461",
+   "value": "100K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SSD1_PWR_EN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R432",
+   "value": "2.7K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "SSD1_PWR_OCB"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C294",
+   "value": "22UF 6.3V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_DS5"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ],
+   "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  {
+   "ref": "C681",
+   "value": "22UF 6.3V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_MKEY"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ],
+   "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  {
+   "ref": "C378",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_MKEY"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C682",
+   "value": "22UF 6.3V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_MKEY"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ],
+   "footprint": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  {
+   "ref": "C324",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_MKEY"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C325",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_MKEY"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C329",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_MKEY"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C376",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_MKEY"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  }
+ ]
+}
