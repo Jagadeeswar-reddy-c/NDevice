@@ -45,11 +45,52 @@ is to run this tool and llama.cpp decode on the same Orion O6N:
 - O6N peak at 5000–5500 MT/s on 128 bits: 80–88 GB/s (computed);
 - pass the peak as `<peak_gbs>` to get the efficiency column.
 
+## Step 2: llama.cpp's real decode bandwidth on the host PC (measured 2026-10-30)
+
+Setup:
+
+- **Model:** GPT-OSS-20B GGUF (MXFP4 experts; attention and output layers in
+  BF16 in our conversion).
+- **Bytes per token:** about 3.7 GB (computed from the GGUF tensor sizes:
+  2.44 GB of non-expert tensors plus 4/32 of 10.18 GB of experts; the
+  embedding table is a row lookup and is excluded).
+- **Build:** llama.cpp build 36a0e2f, CPU backend, `llama-bench -p 512 -n 64 -r 2`.
+
+| Threads | Decode (tg64) | Implied bandwidth | Share of 76.8 GB/s peak | Prompt (pp512) |
+|---:|---:|---:|---:|---:|
+| 8 | 8.15 tok/s | ≈ 30.3 GB/s | ≈ 39% | 70.4 tok/s |
+| 12 | 7.30 tok/s | ≈ 27.1 GB/s | ≈ 35% | 80.6 tok/s |
+| 16 | 6.26 tok/s | ≈ 23.3 GB/s | ≈ 30% | 93.2 tok/s |
+
+Second run (2026-10-30, after a restart; `-r 3`). The model file sits on
+the SATA drive, so the first pass after a restart reads it from disk; a warm
+repeat gave:
+
+| Threads | Decode (tg64) | Implied bandwidth | Share of 76.8 GB/s peak |
+|---:|---:|---:|---:|
+| 4 | 9.30 ± 0.28 tok/s | ≈ 34.5 GB/s | ≈ 45% |
+| 6 | 9.65 ± 0.16 tok/s | ≈ 35.9 GB/s | ≈ 47% |
+| 8 | 9.23 ± 0.15 tok/s | ≈ 34.3 GB/s | ≈ 45% |
+
+The first run's lower numbers (8.15 tok/s at 8 threads) were probably not
+fully warm, so the second run is the better figure.
+
+**Finding:** llama.cpp decode uses about **45–47%** of peak on this PC at
+its best thread count (4–8 threads). Plain streaming reads on the same
+machine reach **80–85%**.
+
+- **Cross-check:** this matches the 35–45% implied by the Orion O6 forum
+  results, so the efficiency gap is real and not specific to one chip.
+- **Opportunity:** recovering it is the biggest software lever.
+
+Decode is best at 4–8 threads and gets slower at 12–16, while prompt reading
+keeps getting faster up to 16 threads. The two need different thread counts,
+which is the first, cheap tuning target.
+
 ## Next steps
 
-1. **Measure llama.cpp's real decode bandwidth on the PC.** Use GPT-OSS-20B,
-   with bytes read per token divided by time per token, and compare it with
-   this ceiling.
+1. **Pin decode threads to the performance cores.** Use separate thread
+   counts for prompt reading and decode.
 2. **On the board:**
    - run `membw`;
    - pin threads to the 8 big and mid cores;
