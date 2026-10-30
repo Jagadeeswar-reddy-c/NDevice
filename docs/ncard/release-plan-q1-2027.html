@@ -1,0 +1,166 @@
+<title>NCARD v1 Release Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a launch plan sheet; the release promise first, then a 21-week schedule drawn to scale, gates, deliverables, budget and risks. */
+:root {
+  --bg: #f2f3f1; --panel: #fbfbfa; --ink: #1b2124; --muted: #5d676b; --line: #d4d8d5;
+  --accent: #0e6b66; --accent-soft: #b9dcd8; --tiiny: #a8561a; --gate: #a8561a; --gate-soft: #f0d6c2;
+  --bad: #a83a2a; --target: #6d6a63;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121618; --panel: #181e20; --ink: #e5e9e7; --muted: #9aa4a6; --line: #2b3336;
+  --accent: #41b9b0; --accent-soft: #1d4a47; --tiiny: #e39a57; --gate: #e39a57; --gate-soft: #4d3220;
+  --bad: #ec7d6a; --target: #b3ada2; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121618; --panel: #181e20; --ink: #e5e9e7; --muted: #9aa4a6; --line: #2b3336;
+  --accent: #41b9b0; --accent-soft: #1d4a47; --tiiny: #e39a57; --gate: #e39a57; --gate-soft: #4d3220;
+  --bad: #ec7d6a; --target: #b3ada2; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); margin: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; padding-block: 36px 64px; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); } h2 { font-size: 1.75rem; } h3 { font-size: 1.15rem; }
+p { margin: 0; max-width: 68ch; }
+.muted { color: var(--muted); }
+.eyebrow { font: 500 .74rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+section, header { display: grid; gap: 16px; min-width: 0; }
+.accent { color: var(--accent); }
+.note { border-left: 3px solid var(--target); padding: 4px 0 4px 14px; font-size: .9rem; color: var(--muted); max-width: 80ch; }
+
+.promise { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.promise > div { background: var(--panel); padding: 16px 18px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.promise .big { font: 600 2rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.promise .big small { font: 500 .9rem var(--body); color: var(--muted); }
+
+/* Gantt */
+.gantt { background: var(--panel); border: 1px solid var(--line); padding: 16px 18px; overflow-x: auto; }
+.g-inner { min-width: 680px; display: grid; gap: 0; }
+.g-row { display: grid; grid-template-columns: 210px 1fr; gap: 12px; align-items: center; padding-block: 7px; border-top: 1px solid var(--line); }
+.g-row.head { border-top: 0; padding-block: 0 6px; }
+.g-label { font-size: .86rem; line-height: 1.3; }
+.g-track { position: relative; height: 22px; }
+.g-months span { position: absolute; top: 0; font: .72rem var(--mono); color: var(--muted); }
+.g-bar { position: absolute; top: 4px; height: 14px; border-radius: 2px; background: var(--accent-soft); border: 1.5px solid var(--accent); }
+.g-gate { position: absolute; top: -2px; width: 14px; height: 14px; transform: translateX(-50%) rotate(45deg); background: var(--gate); top: 4px; }
+.g-grid { position: absolute; top: -7px; bottom: -7px; border-left: 1px dashed var(--line); }
+.g-release { position: absolute; top: -7px; bottom: -7px; border-left: 2px solid var(--gate); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.gates { display: grid; gap: 12px; }
+.gate { display: grid; grid-template-columns: 130px 1fr; gap: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.gate .when { font: 600 1.15rem/1.1 var(--display); color: var(--gate); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .9rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-top: 1px solid var(--line); }
+thead th { border-top: 0; font: 600 .76rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+ol.risks { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+@media (max-width: 640px) { .gate { grid-template-columns: 1fr; gap: 4px; } .wrap { padding-inline: 16px; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Proposal · 30 Oct 2026 · targets, not results</span>
+    <h1>NCARD v1 Developer Edition, <span class="accent">31 March 2027</span></h1>
+    <p class="muted">A local GPT-OSS-120B box for laptops, built on the off-the-shelf Radxa Orion O6N with two striped NVMe drives and our open software. 21 weeks from today. A custom-PCB retail product needs board spins, FCC/CE certification and memory contracts, so it moves to v2.</p>
+  </header>
+
+  <section>
+    <h2>Release promise</h2>
+    <div class="promise">
+      <div><span class="eyebrow">Short chat, 120B</span><span class="big">≥ 17 <small>tok/s minimum</small></span><span class="muted" style="font-size:.86rem">Goal 18.5–21.4 (estimate). Tiiny reports 16.85.</span></div>
+      <div><span class="eyebrow">64K-token chat, 120B</span><span class="big">≥ 6 <small>tok/s minimum</small></span><span class="muted" style="font-size:.86rem">Goal 12.9–14.6 (estimate). Tiiny reports 4.47.</span></div>
+      <div><span class="eyebrow">Parts cost</span><span class="big">≈ $870 <small>under $1,000</small></span><span class="muted" style="font-size:.86rem">Board $649 + 2 SSDs, plus PSU, case and duties. Tiiny lists $1,299–1,499.</span></div>
+      <div><span class="eyebrow">Laptop link</span><span class="big">USB-C</span><span class="muted" style="font-size:.86rem">Driverless USB network on Windows, macOS and Linux; Ethernet fallback.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Schedule</h2>
+    <div class="gantt"><div class="g-inner" id="gantt"></div></div>
+    <p class="muted" style="font-size:.86rem">Diamonds are go/no-go gates. The orange line is the release date.</p>
+  </section>
+
+  <section>
+    <h2>Gates and fallbacks</h2>
+    <div class="gates">
+      <div class="gate"><span class="when">15 Jan 2027<br><span class="eyebrow">Gate 1</span></span><div><strong>Measured on the board: ≥17 tok/s at 256 tokens, ≥6 at 64K, laptop link working.</strong><p class="muted">If speed falls short: release as the long-context device (about 3× Tiiny) or switch to a 64 GB board if one can be bought. If USB device mode fails: ship on Ethernet and add USB-C in 1.1.</p></div></div>
+      <div class="gate"><span class="when">12 Feb 2027<br><span class="eyebrow">Gate 2</span></span><div><strong>Feature freeze.</strong><p class="muted">API server, model manager, setup flow, OS image, case and thermals complete; beta starts.</p></div></div>
+      <div class="gate"><span class="when">31 Mar 2027<br><span class="eyebrow">Release</span></span><div><strong>Software 1.0, image downloads, build guide, measured benchmark report.</strong><p class="muted">Optional sign-up for a small hand-assembled batch.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What we get at release</h2>
+    <div class="cards">
+      <div class="card"><h3>Developer Edition hardware</h3><p class="muted">Orion O6N 32 GB (CIX P1), 2 × 500 GB PCIe 4.0 NVMe striped to 1 TB, case, cooling, 12 V supply. Spec plus build guide.</p></div>
+      <div class="card"><h3>NCARD software 1.0</h3><p class="muted">Expert offload with a DRAM cache and direct striped NVMe reads, router-based prefetch, EAGLE-3 speculative decoding, 8-bit KV cache, tuned Arm kernels.</p></div>
+      <div class="card"><h3>Laptop link and API</h3><p class="muted">USB-C device mode as a driverless network; OpenAI-compatible server that existing chat apps and coding tools can use; model manager; OS image with updates.</p></div>
+      <div class="card"><h3>Models</h3><p class="muted">GPT-OSS-120B as the headline, streamed from SSD. GPT-OSS-20B fits fully in memory for faster replies.</p></div>
+      <div class="card"><h3>Benchmark report</h3><p class="muted">Measured on the device against Tiiny's reported figures: same model, 256 and 64K tokens, published prompts, energy per token.</p></div>
+      <div class="card"><h3>Open repository</h3><p class="muted">Source, design records, simulators and the measurement tools behind every number.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Budget needing your approval</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Item</th><th>Cost</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Radxa Orion O6N 32 GB</td><td class="num">$649 + duties</td><td>Nov 2026</td></tr>
+        <tr><td>2 × Crucial P310 500 GB (you are ordering)</td><td class="num">≈ €200</td><td>Nov 2026</td></tr>
+        <tr><td>12 V / 5 A supply, heatsinks, fan, case</td><td class="num">not checked</td><td>Nov 2026 – Feb 2027</td></tr>
+        <tr><td>Beta units, optional (5 × ≈ $870)</td><td class="num">≈ $4,350</td><td>Feb 2027</td></tr>
+        <tr><td>GPT-OSS-120B download and all PC software work</td><td class="num">free</td><td>Nov – Dec 2026</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Not in this release</h2>
+    <ul class="plain muted">
+      <li>Custom PCB, enclosure tooling, FCC/CE certification and retail sales</li>
+      <li>64 GB memory and a faster-memory chip (v2: about +$520–670; memory speed becomes the limit)</li>
+      <li>Multi-card NCARD Link bridges, USB4 fast path, nonvolatile weight tier</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Top risks</h2>
+    <ol class="risks">
+      <li>GPT-OSS-120B is unmeasured: 128 experts per layer against the 20B's 32 may lower hit rates and prediction accuracy. Recording it on the PC is the first task.</li>
+      <li>Prefetch timing is tight: about 1.4 ms per layer against about 1.1 ms to read one 13 MB expert.</li>
+      <li>60% memory efficiency is assumed; Tiiny's reported speed implies 28%.</li>
+      <li>CIX USB device-mode Linux support is new (patches posted Sept 2026).</li>
+      <li>Memory and NAND prices are still rising (Q4 2026 forecasts +10–20%).</li>
+    </ol>
+    <p class="note">Speed goals are simulator estimates built on GPT-OSS-20B measurements. Tiiny figures are reported by others. Nothing has been ordered.</p>
+  </section>
+</div>
+
+<script>
+// Schedule, drawn to scale from 2 Nov 2026 to 31 Mar 2027.
+const START = Date.UTC(2026, 10, 2), END = Date.UTC(2027, 2, 31);
+const pct = d => ((d - START) / (END - START)) * 100;
+const D = (y, m, d) => Date.UTC(y, m - 1, d);
+const TASKS = [
+  ["Order board; SSD striping test; record 120B routing", D(2026,11,2), D(2026,11,15)],
+  ["Offload engine on the PC; 120B measurements", D(2026,11,16), D(2026,12,18)],
+  ["Board bring-up: bandwidth, NVMe, USB link", D(2026,12,1), D(2026,12,23)],
+  ["Tuning on the board", D(2027,1,4), D(2027,1,15), D(2027,1,15)],
+  ["Product software, case, thermals, energy", D(2027,1,18), D(2027,2,12), D(2027,2,12)],
+  ["Beta with 5–10 testers; report and docs", D(2027,2,15), D(2027,3,19)],
+  ["Release", D(2027,3,20), D(2027,3,31)],
+];
+const months = [["Nov", D(2026,11,2)], ["Dec", D(2026,12,1)], ["Jan", D(2027,1,1)], ["Feb", D(2027,2,1)], ["Mar", D(2027,3,1)]];
+const g = document.getElementById("gantt");
+const grid = months.map(([, d]) => `<div class="g-grid" style="left:${pct(d)}%"></div>`).join("") + `<div class="g-release" style="left:100%"></div>`;
+g.innerHTML = `<div class="g-row head"><div></div><div class="g-track g-months">${months.map(([m, d]) => `<span style="left:${pct(d)}%">${m}</span>`).join("")}</div></div>` +
+  TASKS.map(([name, a, b, gate]) => `<div class="g-row"><div class="g-label">${name}</div><div class="g-track">${grid}<div class="g-bar" style="left:${pct(a)}%;width:${Math.max(pct(b) - pct(a), 1)}%"></div>${gate ? `<div class="g-gate" style="left:${pct(gate)}%" title="Gate"></div>` : ""}</div></div>`).join("");
+</script>
