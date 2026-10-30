@@ -2160,7 +2160,7 @@
   (pin "1" (uuid "ae6c6984-5d1c-5ac2-8d19-b05876615dbf"))
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/f429221a-39a6-5473-910d-0c61f745d17d" (reference "TP1") (unit 1)))))
 (global_label "VDD_DDRPHY_GATE" (shape output) (at 182.88 543.56 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "71231a52-a780-5f47-a9a1-c573870b8d61") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 182.88 543.56 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(text "Memory rails and VDD_DDRPHY_GATE come from the power sheet (pending; O6N sheets 33 and 40). PWR_FLAGs mark them as driven until then. 64 GB = 4 x 16 GB x32 packages; part number open." (exclude_from_sim no) (at 30.48 556.26 0) (effects (font (size 1.524 1.524)) (justify left top)) (uuid "4fcf7c7d-7a94-5b92-ad1c-2eca3772cda5"))
+(text "Memory rails are made by U6 SC6301 (sheet 'Power memory rails'); PWR_FLAGs mark the inductor outputs as driven. VDD_DDRPHY_GATE comes from sequencing (O6N sheet 33, pending). 64 GB = 4 x 16 GB x32 packages; part number open." (exclude_from_sim no) (at 30.48 556.26 0) (effects (font (size 1.524 1.524)) (justify left top)) (uuid "4fcf7c7d-7a94-5b92-ad1c-2eca3772cda5"))
 
 (embedded_fonts no)
 )

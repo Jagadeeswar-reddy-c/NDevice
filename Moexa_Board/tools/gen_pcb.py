@@ -126,6 +126,10 @@ def placement(comps: dict) -> dict[str, tuple[float, float, float]]:
     for col, sheet in enumerate(("Memory PHY0-1", "Memory PHY2-3")):
         for i, ref in enumerate(on(sheet)):
             pos[ref] = (5.0 + 6.0 * col, 28.0 + 5.0 * i, 0.0)
+    # Memory PMIC passives: a block below the clock resistors (the SC6301 footprint is TBD).
+    for i, ref in enumerate(on("Power memory rails")):
+        row, col = divmod(i, 5)
+        pos[ref] = (52.0 + 4.0 * col, 74.0 + 3.6 * row, 0.0)
     missing = [r for r, c in comps.items() if c["footprint"] and r not in pos]
     if missing:
         raise ValueError(f"no placement rule for {missing}")

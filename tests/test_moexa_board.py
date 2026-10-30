@@ -93,7 +93,9 @@ class KicadTests(unittest.TestCase):
                                  capture_output=True, text=True)
         subprocess.run([KICAD_CLI, "sch", "export", "netlist", "--format", "kicadsexpr",
                         "-o", str(cls.out / "board.net"), sch], check=True, capture_output=True)
-        cls.nets = parse_nets((cls.out / "board.net").read_text(encoding="utf-8"))
+        netlist = (cls.out / "board.net").read_text(encoding="utf-8")
+        cls.nets = parse_nets(netlist)
+        cls.values = dict(re.findall(r'\(comp\s+\(ref "([^"]*)"\)\s+\(value "([^"]*)"\)', netlist))
 
     @classmethod
     def tearDownClass(cls):
@@ -174,6 +176,32 @@ class KicadTests(unittest.TestCase):
             (res,) = {r for r, _ in p1_zq if r.startswith("R")}
             self.assertEqual(self.net_of(res, "2" if (res, "1") in p1_zq else "1"), "GND")
 
+    def test_memory_pmic_matches_the_o6n(self):
+        # SC6301 (U6) as O6N sheet 40: which rail each output feeds, through which part.
+        def via(pin, kind, value=None):
+            """Net on the far side of the single `kind` part on the net of U6.pin."""
+            net = self.net_of("U6", pin)
+            parts = {r for r, _ in self.nets[net] if r.startswith(kind) and r != "U6"}
+            if value:
+                parts = {r for r in parts if self.values[r] == value}
+            self.assertEqual(len(parts), 1, (pin, kind, parts))
+            (part,) = parts
+            return self.net_of(part, "2" if (part, "1") in self.nets[net] else "1")
+        self.assertEqual(self.net_of("U6", "1"), "+12V_RUN")                              # VIN
+        self.assertEqual(self.net_of("U6", "15"), "+3.3V_ALW")                            # VDDQIN
+        self.assertEqual(via("10", "L"), "+SOC_VDDIO_MEM_SUS")                            # SW -> L20
+        self.assertEqual(via("6", "R"), "+SOC_VDDIO_MEM_SUS")                             # VDD2 feedback
+        self.assertEqual(via("16", "L"), "+SOC_MEMQ_SUS")                                 # VDDQSW -> L19
+        self.assertEqual(via("14", "R"), "+SOC_MEMQ_SUS")                                 # VDDQ feedback
+        self.assertEqual(via("7", "R"), "+MEM_1.8V_SUS")                                  # VDD1 -> FB4
+        self.assertEqual(via("8", "R"), "+1.8V_ALW")                                      # 1V8IN <- FB3
+        self.assertEqual(via("3", "R"), "+3.3V_DS5")                                      # 3V3 <- 5.1R
+        self.assertEqual(via("11", "C"), self.net_of("U6", "10"))                         # bootstrap BST-SW
+        for pin in ("2", "4", "17"):
+            self.assertEqual(self.net_of("U6", pin), "GND")
+        bulk = [r for r, _ in self.nets["+SOC_VDDIO_MEM_SUS"] if r.startswith("C") and self.values[r] == "22uF 16V"]
+        self.assertEqual(len(bulk), 5)  # C797-C801
+
     def test_slots_are_powered(self):
         for s in gen_kicad.SLOTS:
             self.assertEqual(self.net_of(s["ref"], "2"), "+3V3")
@@ -194,8 +222,8 @@ class PcbTests(unittest.TestCase):
             run = subprocess.run([str(KICAD_PY), "-c", script, str(ROOT / "Moexa_Board" / "tools"), str(pcb)],
                                  capture_output=True, text=True, check=True)
             placed, skipped = run.stdout.split(" ", 1)
-            self.assertEqual(int(placed), 57)  # 2 sockets, 26 caps, 24 resistors, 4 FETs, 1 test point
-            for ref in ("U1", "U2", "U3", "U4", "U5"):  # P1 and LPDDR5 package drawings not public yet
+            self.assertEqual(int(placed), 89)  # sockets, caps, resistors, FETs, test points (not L1-L2, U1-U6)
+            for ref in ("U1", "U2", "U3", "U4", "U5", "U6", "L1", "L2"):  # package drawings or part choice pending
                 self.assertIn(f"'{ref}'", skipped)
             drc = subprocess.run([KICAD_CLI, "pcb", "drc", "--severity-all", "-o", str(Path(tmp) / "drc.rpt"), str(pcb)],
                                  capture_output=True, text=True)

@@ -7,7 +7,8 @@ P8S's own motherboard for Moexa, built around a bought SoC or compute module
 
 - the SoC PCIe interface;
 - two NVMe slots;
-- the full 128-bit LPDDR5 memory system (four packages).
+- the full 128-bit LPDDR5 memory system (four packages);
+- the memory power rails.
 
 The PCB placement draft has DRC clean and nothing routed. Not
 fabrication-ready, and nothing is ordered.
@@ -196,6 +197,56 @@ The four P1 memory PHYs (U1 units 2–5) and the four x32 LPDDR5 packages
 - **Tests** check every one of the 268 signals, DRAM ball to P1 ball,
   through KiCad's netlist, along with the rails and ZQ resistors.
 
+### Power: memory rails (power_mem)
+
+All three LPDDR5 rails come from one **SC6301DFHR**, transcribed part by
+part from the O6N's sheet 40 (U119 there, U6 here). Read from the rendered
+sheet:
+
+| Output | From | Path | Rail |
+|---|---|---|---|
+| VDD2 buck | +12V_RUN (5 input capacitors) | SW → 1 µH 5 A → 5 × 22 µF + 100 nF; 0 Ω feedback to VDD2 | `+SOC_VDDIO_MEM_SUS` (VDD2H and VDD2L) |
+| VDDQ buck | +3.3V_ALW (22 µF) | VDDQSW → 1 µH 5 A → 3 × 22 µF; 0 Ω feedback to VDDQ | `+SOC_MEMQ_SUS` |
+| VDD1 | +1.8V_ALW (0 Ω, 22 µF) | VDD1 → 2 × 22 µF → 0 Ω | `+MEM_1.8V_SUS` |
+
+- **Supporting parts:**
+  - enable from `DDR_S3_PWREN` through 0 Ω, with a 1 MΩ pull-down, and tied
+    to VDDQEN;
+  - the 3V3 bias pin fed through 5.1 Ω with 2.2 µF;
+  - power-good `PNB705_PG` pulled up with 100 kΩ;
+  - MODE pull-down footprint left unpopulated, as on the O6N.
+- **Output voltages** are set inside the SC6301. They need its datasheet,
+  and none are claimed here.
+- **Still to choose:** inductor part numbers and footprints, and the 22 µF
+  capacitor size (0805 is our placeholder).
+- **Tests** check, through KiCad's netlist, every SC6301 pin's path to its
+  rail: inductor, feedback resistor, bootstrap capacitor, input and ground.
+
+### Power tree (from the O6N sheet index; to confirm sheet by sheet when drawn)
+
+| O6N sheet | Regulator(s) seen on the sheet | Rails named on the sheet | v2 |
+|---|---|---|---|
+| 42 | AONR21357 P-MOSFET | +12V_RUN (from the 12 V DC jack) | **Replace** with the USB-C PD input |
+| 36 | TPS51285B dual buck | +5V_ALW, +3.3V_DS5 | Keep |
+| 37 | SY83088 | +1.8V_ALW | Keep |
+| 43 | JW7107S load switches | +3.3V_ALW / +3.3V_RUN / +1.8V_RUN / +5V_RUN | Keep |
+| 39, 41 | JW5229, SY83088 | +0.75V_ALW, +0.86V_RUN, +0.75V_DDR | Keep |
+| 34, 35 | AU4683 controller with power stages | CPU, DSU and GPU core rails, +0.75V_SOC | Keep (largest block) |
+| 38 | TPS74601, ETA5060 LDOs | VDDIO12, VDDIO15, VDDA_OSC, +0.75V_AVDD_DP | Keep; drop the DP rail |
+| 40 | SC6301 | memory rails | **Drawn** |
+| 44 | discharge FETs | +3.3V_CAM, +5V_CAM, ... | Drop the camera rails |
+
+**Design question for the USB-C input:** the O6N runs everything from a
+12 V DC jack. USB PD's fixed voltages are 5, 9, 15 and 20 V; 12 V is
+available only through PPS, which not every charger supports. So there are
+two options:
+
+- convert 20 V or 15 V down to a 12 V bus, which adds one buck converter;
+- or pick regulators rated for a 20 V input.
+
+The input ratings of the O6N's 12 V regulators need their datasheets before
+we choose.
+
 ## PCB draft 0 (placement only)
 
 [`tools/gen_pcb.py`](tools/gen_pcb.py) runs with KiCad's own Python and builds
@@ -239,8 +290,11 @@ The four P1 memory PHYs (U1 units 2–5) and the four x32 LPDDR5 packages
 1. Ask Radxa and CIX about a P1 module or reference design. Contact only with
    the user's approval.
 2. **Next sheets**, in the order of the keep list:
-   - power input and memory rails (USB-C PD, following the O6N's sheets 25
-     and 33–43; VDD_DDRPHY_GATE from sheet 33);
+   - the rails that feed the memory PMIC: +3.3V_DS5, +5V_ALW (sheet 36),
+     +1.8V_ALW (sheet 37), and the load switches (sheet 43);
+   - the power input (USB-C PD; see the 12 V question above);
+   - sequencing (sheet 33: DDR_S3_PWREN, PNB705_PG, VDD_DDRPHY_GATE);
+   - the CPU core regulators (sheets 34–35);
    - memory decoupling (sheets 14–15 capacitor banks);
    - sideband level shifting;
    - USB-C device port;

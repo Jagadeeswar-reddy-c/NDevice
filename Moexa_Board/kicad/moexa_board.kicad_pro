@@ -23,6 +23,10 @@
     [
       "5ac4f180-8cd3-5550-898a-23195861ba92",
       "Memory PHY2-3"
+    ],
+    [
+      "ba52fb89-aef8-5dbe-8f22-27defeedc6df",
+      "Power memory rails"
     ]
   ]
 }

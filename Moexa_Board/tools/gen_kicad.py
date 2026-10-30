@@ -319,7 +319,7 @@ class Sheet:
     def no_connect(self, x, y):
         self.items.append(f"(no_connect (at {num(x)} {num(y)}) (uuid {q(self.uid('nc', x, y))}))")
 
-    def place(self, lib_id, x, y, ref, value, footprint=None, unit=1):
+    def place(self, lib_id, x, y, ref, value, footprint=None, unit=1, dnp=False):
         """Place one unit of a symbol (rotation 0); return {pin number: (x, y, label angle)}."""
         sym = self.d.symbol(lib_id)
         self.used[lib_id] = sym
@@ -336,7 +336,8 @@ class Sheet:
                        for n in sorted({p[0] for p in upins}))
         self.items.append(
             f"(symbol (lib_id {q(lib_id)}) (at {num(x)} {num(y)} 0) (unit {unit}) (exclude_from_sim no) "
-            f"(in_bom {'no' if hide_ref else 'yes'}) (on_board {'no' if hide_ref else 'yes'}) (dnp no) (uuid {q(uid)})\n"
+            f"(in_bom {'no' if hide_ref else 'yes'}) (on_board {'no' if hide_ref else 'yes'}) "
+            f"(dnp {'yes' if dnp else 'no'}) (uuid {q(uid)})\n"
             f"  (property \"Reference\" {q(ref)} (at {num(rx)} {num(ry)} 0) "
             f"(effects (font (size 1.27 1.27)){just}{' (hide yes)' if hide_ref else ''}))\n"
             f"  (property \"Value\" {q(value)} (at {num(vx)} {num(vy)} 0) "
@@ -377,6 +378,8 @@ class Design:
         self.dram_lib = dram_symbol_text(read_dram_ballout())
         self._symbols["Moexa:CIX_P1"] = LibSymbol("Moexa:CIX_P1", self.p1_lib)
         self._symbols["Moexa:LPDDR5_315"] = LibSymbol("Moexa:LPDDR5_315", self.dram_lib)
+        self.sc6301_lib = sc6301_symbol_text()
+        self._symbols["Moexa:SC6301"] = LibSymbol("Moexa:SC6301", self.sc6301_lib)
 
     def uid(self, *parts) -> str:
         return str(uuid.uuid5(NS, "/".join(str(p) for p in parts)))
@@ -608,9 +611,116 @@ def build_memory(d: Design, sh: Sheet, phys: tuple[int, int]):
                 continue
             sh.place("power:PWR_FLAG", x, y, d.next_ref("#FLG"), "PWR_FLAG", footprint="")
             sh.label(x, y, rail, 270, "passive")
-        sh.text(30.48, 556.26, "Memory rails and VDD_DDRPHY_GATE come from the power sheet (pending; O6N sheets 33 and 40). "
-                "PWR_FLAGs mark them as driven until then. 64 GB = 4 x 16 GB x32 packages; part number open.",
+        sh.text(30.48, 556.26, "Memory rails are made by U6 SC6301 (sheet 'Power memory rails'); PWR_FLAGs mark the "
+                "inductor outputs as driven. VDD_DDRPHY_GATE comes from sequencing (O6N sheet 33, pending). "
+                "64 GB = 4 x 16 GB x32 packages; part number open.",
                 size=1.524)
+
+
+# SC6301DFHR LPDDR5 memory PMIC, pin numbers and names as drawn on O6N v1.11
+# sheet 40 (U119, read from the rendered sheet). Package footprint TBD (datasheet).
+SC6301_PINS = {
+    "left": [("VIN", "1", "power_in"), ("EN", "12", "input"), ("VDDQEN", "13", "input"), ("3V3", "3", "power_in"),
+             ("MODE", "9", "input"), "", ("AGND", "4", "power_in"), ("PGND", "2", "power_in"),
+             ("VDDQGND", "17", "power_in")],
+    "right": [("SW", "10", "output"), ("BST", "11", "passive"), ("VDD2", "6", "input"), "",
+              ("VDD1", "7", "power_out"), ("1V8IN", "8", "power_in"), ("PG", "5", "open_collector"), "",
+              ("VDDQSW", "16", "output"), ("VDDQ", "14", "input"), ("VDDQIN", "15", "power_in")],
+}
+GLOBAL_SIGNALS = ("DDR_S3_PWREN", "PNB705_PG")  # to and from power sequencing (O6N sheet 33)
+
+
+def sc6301_symbol_text() -> str:
+    return box_symbol("SC6301", "SC6301DFHR",
+                      "LPDDR5 memory PMIC (VDD2 buck, VDDQ buck, VDD1 path). Pins as drawn on the Radxa Orion O6N "
+                      "schematic v1.11 sheet 40 (U119). Footprint TBD from the datasheet.",
+                      [(SC6301_PINS["left"], SC6301_PINS["right"])], half_w=15.24)
+
+
+def connect(sh: Sheet, x: float, y: float, net: str, angle: int):
+    """Attach a pin end to a net: GND symbol, global label for rails and shared signals, else local label."""
+    if net == "GND":
+        sh.power("power:GND", x, y)
+    elif net.startswith("+"):
+        sh.label(x, y, net, angle, "passive")
+    elif net in GLOBAL_SIGNALS or net == "VDD_DDRPHY_GATE":
+        sh.label(x, y, net, angle, "bidirectional")
+    else:
+        sh.label(x, y, net, angle)
+
+
+def two_pin(d: Design, sh: Sheet, lib_id: str, x: float, y: float, prefix: str, value: str, top: str, bottom: str,
+            footprint=None, dnp=False):
+    """A vertical two-pin part between nets `top` (pin 1) and `bottom` (pin 2)."""
+    p = sh.place(lib_id, x, y, d.next_ref(prefix), value, footprint=footprint, dnp=dnp)
+    connect(sh, *p["1"][:2], top, 90)
+    connect(sh, *p["2"][:2], bottom, 270)
+
+
+def build_power_mem(d: Design, sh: Sheet):
+    """Memory rails from one SC6301, transcribed from O6N v1.11 sheet 40."""
+    big = "Capacitor_SMD:C_0805_2012Metric"  # 22 uF 16 V: 0805 is our choice, not from the O6N
+    u = sh.place("Moexa:SC6301", 200.66, 152.4, "U6", "SC6301DFHR", footprint="")
+    nets = {"VIN": "+12V_RUN", "EN": "SC6301_PWREN", "VDDQEN": "SC6301_VDDQEN", "3V3": "SC6301_3V3",
+            "MODE": "SC6301_MODE", "AGND": "GND", "PGND": "GND", "VDDQGND": "GND", "SW": "SC6301_SW",
+            "BST": "SC6301_BST", "VDD2": "SC6301_VDD2_FB", "VDD1": "SC6301_VDD1", "1V8IN": "SC6301_1V8IN",
+            "PG": "PNB705_PG", "VDDQSW": "SC6301_VDDQSW", "VDDQ": "SC6301_VDDQ_FB", "VDDQIN": "+3.3V_ALW"}
+    for entry in SC6301_PINS["left"] + SC6301_PINS["right"]:
+        if entry:
+            name, number, _ = entry
+            x, y, ang = u[number]
+            connect(sh, x, y, nets[name], ang)
+    C, R, L = "Device:C_Small", "Device:R_Small", "Device:L_Small"
+    # VIN: 12 V input bank (C804-C808).
+    two_pin(d, sh, C, 38.1, 50.8, "C", "100nF 25V", "+12V_RUN", "GND")
+    for i in range(4):
+        two_pin(d, sh, C, 50.8 + 12.7 * i, 50.8, "C", "22uF 16V", "+12V_RUN", "GND", big)
+    # Enable: DDR_S3_PWREN -> 0R -> EN, 1M pull-down, 0R to VDDQEN (R177, R2902, R447).
+    two_pin(d, sh, R, 38.1, 88.9, "R", "0R 1%", "DDR_S3_PWREN", "SC6301_PWREN")
+    two_pin(d, sh, R, 50.8, 88.9, "R", "1M 1%", "SC6301_PWREN", "GND")
+    two_pin(d, sh, R, 63.5, 88.9, "R", "0R 1%", "SC6301_PWREN", "SC6301_VDDQEN")
+    # 3V3 bias: 5.1R from +3.3V_DS5, 2.2 uF (R153, C366).
+    two_pin(d, sh, R, 38.1, 127.0, "R", "5.1R 1%", "+3.3V_DS5", "SC6301_3V3")
+    two_pin(d, sh, C, 50.8, 127.0, "C", "2.2uF 10V", "SC6301_3V3", "GND")
+    # MODE: footprint for a pull-down, not populated on the O6N (R152 NC).
+    two_pin(d, sh, R, 63.5, 127.0, "R", "DNP", "SC6301_MODE", "GND", dnp=True)
+    # Power good: 100K pull-up to +3.3V_ALW (R1139).
+    two_pin(d, sh, R, 76.2, 127.0, "R", "100K 1%", "+3.3V_ALW", "PNB705_PG")
+    # VDD2 buck (12 V in): bootstrap 220 nF, L20 1 uH 5 A, 5 x 22 uF + 100 nF, 0R feedback (C796, L20, C797-C802, R155).
+    two_pin(d, sh, C, 279.4, 50.8, "C", "220nF 25V", "SC6301_BST", "SC6301_SW")
+    two_pin(d, sh, L, 292.1, 50.8, "L", "1uH 5.0A", "SC6301_SW", "+SOC_VDDIO_MEM_SUS", footprint="")
+    for i in range(5):
+        two_pin(d, sh, C, 304.8 + 12.7 * i, 50.8, "C", "22uF 16V", "+SOC_VDDIO_MEM_SUS", "GND", big)
+    two_pin(d, sh, C, 368.3, 50.8, "C", "100nF 25V", "+SOC_VDDIO_MEM_SUS", "GND")
+    two_pin(d, sh, R, 381.0, 50.8, "R", "0R 1%", "+SOC_VDDIO_MEM_SUS", "SC6301_VDD2_FB")
+    # VDD1: 1V8IN from +1.8V_ALW through 0R with 22 uF; VDD1 out with 2 x 22 uF, 0R to the rail (FB3, C369, C371, C373, FB4).
+    two_pin(d, sh, R, 279.4, 101.6, "R", "0R 1%", "+1.8V_ALW", "SC6301_1V8IN")
+    two_pin(d, sh, C, 292.1, 101.6, "C", "22uF 16V", "SC6301_1V8IN", "GND", big)
+    two_pin(d, sh, C, 304.8, 101.6, "C", "22uF 16V", "SC6301_VDD1", "GND", big)
+    two_pin(d, sh, C, 317.5, 101.6, "C", "22uF 16V", "SC6301_VDD1", "GND", big)
+    two_pin(d, sh, R, 330.2, 101.6, "R", "0R 1%", "SC6301_VDD1", "+MEM_1.8V_SUS")
+    # VDDQ buck (3.3 V in): VDDQIN 22 uF, L19 1 uH 5 A, 3 x 22 uF, 0R feedback (C795, L19, C1286, C791, C792, R154).
+    two_pin(d, sh, C, 279.4, 152.4, "C", "22uF 16V", "+3.3V_ALW", "GND", big)
+    two_pin(d, sh, L, 292.1, 152.4, "L", "1uH 5.0A", "SC6301_VDDQSW", "+SOC_MEMQ_SUS", footprint="")
+    for i in range(3):
+        two_pin(d, sh, C, 304.8 + 12.7 * i, 152.4, "C", "22uF 16V", "+SOC_MEMQ_SUS", "GND", big)
+    two_pin(d, sh, R, 342.9, 152.4, "R", "0R 1%", "+SOC_MEMQ_SUS", "SC6301_VDDQ_FB")
+    # Inputs from the not-yet-drawn regulators and sequencing: flag them as driven, test points on the signals.
+    flags = ["+12V_RUN", "+3.3V_DS5", "+3.3V_ALW", "+1.8V_ALW", "SC6301_3V3", "SC6301_1V8IN"]
+    for i, net in enumerate(flags):
+        x, y = 38.1 + 30.48 * i, 228.6
+        sh.place("power:PWR_FLAG", x, y, d.next_ref("#FLG"), "PWR_FLAG", footprint="")
+        connect(sh, x, y, net, 270)
+    for i, net in enumerate(GLOBAL_SIGNALS):
+        tp = sh.place("Connector:TestPoint", 228.6 + 30.48 * i, 228.6, d.next_ref("TP"), net)
+        connect(sh, *tp["1"][:2], net, 90)
+    sh.text(38.1, 25.4, "LPDDR5 rails from one SC6301 (O6N v1.11 sheet 40, U119): VDD2 buck from +12V_RUN -> "
+            "+SOC_VDDIO_MEM_SUS (also feeds VDD2L);\nVDDQ buck from +3.3V_ALW -> +SOC_MEMQ_SUS; VDD1 from +1.8V_ALW -> "
+            "+MEM_1.8V_SUS. Values copied from the O6N; output voltages are set inside the SC6301 (datasheet).",
+            size=1.524)
+    sh.text(38.1, 241.3, "Pending sheets: +12V_RUN (input), +3.3V_DS5 / +3.3V_ALW / +1.8V_ALW regulators (O6N sheets 36, "
+            "37, 43), and sequencing (sheet 33: DDR_S3_PWREN, PNB705_PG).\nPWR_FLAGs mark these as driven until then. "
+            "Inductor footprints TBD (1 uH, 5 A rating as on the O6N).", size=1.524)
 
 
 def build_root(d: Design, sh: Sheet, subs: list[Sheet]) -> str:
@@ -627,7 +737,7 @@ def build_root(d: Design, sh: Sheet, subs: list[Sheet]) -> str:
     sh.text(25.4, 25.4, "\n".join(lines), size=1.524)
     extra = []
     for i, sub in enumerate(subs):
-        x, y, w, h = 30.48 + 91.44 * i, 120.65, 76.2, 38.1
+        x, y, w, h = 25.4 + 76.2 * i, 120.65, 63.5, 38.1
         extra.append(
             f"(sheet (at {num(x)} {num(y)}) (size {num(w)} {num(h)}) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) "
             f"(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid {q(sub.sheet_uuid)})\n"
@@ -651,7 +761,9 @@ def generate(share: Path = DEFAULT_SHARE, out: Path = OUT) -> list[Path]:
     build_nvme(d, nvme)
     build_memory(d, mem_a, (0, 1))
     build_memory(d, mem_b, (2, 3))
-    subs = [(soc, "soc"), (nvme, "nvme"), (mem_a, "memory_a"), (mem_b, "memory_b")]
+    pwr_mem = Sheet(d, "power_mem.kicad_sch", "Power memory rails", "A3", f"/{root.uuid}/{d.uid('sheet', 'power_mem')}")
+    build_power_mem(d, pwr_mem)
+    subs = [(soc, "soc"), (nvme, "nvme"), (mem_a, "memory_a"), (mem_b, "memory_b"), (pwr_mem, "power_mem")]
     # The sheet symbol UUID is the last element of each child's instance path.
     for sub, key in subs:
         sub.sheet_uuid = d.uid("sheet", key)
@@ -660,7 +772,7 @@ def generate(share: Path = DEFAULT_SHARE, out: Path = OUT) -> list[Path]:
         f"{PROJECT}.kicad_sch": root_text,
         **{sub.filename: sub.render() for sub, _ in subs},
         "moexa.kicad_sym": "(kicad_symbol_lib (version 20241209) (generator \"moexa_gen_kicad\") (generator_version \"10.0\")\n"
-                           f"{d.p1_lib}\n{d.dram_lib}\n)\n",
+                           f"{d.p1_lib}\n{d.dram_lib}\n{d.sc6301_lib}\n)\n",
         "sym-lib-table": "(sym_lib_table\n  (version 7)\n  (lib (name \"Moexa\") (type \"KiCad\") (uri \"${KIPRJMOD}/moexa.kicad_sym\") (options \"\") (descr \"P8S Moexa board symbols\"))\n)\n",
         f"{PROJECT}.kicad_pro": json.dumps({"meta": {"filename": f"{PROJECT}.kicad_pro", "version": 3},
                                            "sheets": [[root.uuid, "Root"]] + [[s.uuid, s.title] for s, _ in subs]},
