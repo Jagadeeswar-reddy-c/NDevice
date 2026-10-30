@@ -3614,7 +3614,7 @@
   (property "Datasheet" "" (at 769.62 383.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "91305623-582f-5ef3-be5a-a50b27b0d90e"))
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/ae71d18d-26c6-581c-83eb-9228923f2f59" (reference "#PWR246") (unit 1)))))
-(symbol (lib_id "Device:C_Small") (at 784.86 381 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e6799a13-1a3e-558f-917c-d89a0fad0964")
+(symbol (lib_id "Device:C_Small") (at 784.86 381 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "e6799a13-1a3e-558f-917c-d89a0fad0964")
   (property "Reference" "C233" (at 787.4 379.73 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "22NF(NC)" (at 787.4 382.27 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 784.86 381 0) (effects (font (size 1.27 1.27)) (hide yes)))

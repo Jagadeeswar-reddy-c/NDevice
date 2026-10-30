@@ -262,6 +262,14 @@ class KicadTests(unittest.TestCase):
         self.assertTrue(any(v == "0R 1%" and r.startswith("R") and self.sources[r][1].startswith("L")
                             for r, v in self.values.items() if r in self.sources))
 
+    def test_unfitted_parts_are_dnp(self):
+        # O6N "NC" parts keep their pads but are marked do-not-populate, so the BOM leaves them out.
+        text = "".join(f.read_text(encoding="utf-8") for f in self.out.glob("pwr_*.kicad_sch"))
+        symbols = re.findall(r'\(dnp (yes|no)\)[^\n]*\n\s*\(property "Reference"[^\n]*\n\s*\(property "Value" "([^"]*)"', text)
+        self.assertGreater(len(symbols), 500)
+        for dnp, value in symbols:
+            self.assertEqual(dnp == "yes", gen_kicad.unfitted(value), value)
+
     def test_chosen_parts(self):
         # O6N value-only parts get a chosen part (gen_kicad.CHOICES, datasheet cited); polymer caps: + on the rail.
         chosen = [r for r, v in self.values.items() if gen_kicad.choice(v)]

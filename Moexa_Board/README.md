@@ -3,27 +3,26 @@
 P8S's own motherboard for Moexa, built around a bought SoC or compute module
 ([ADR 0016](../docs/decisions/0016-hardware-strategy-own-board-and-os.md)).
 
-**Status (2026-10-30):** schematic draft 0 in KiCad 10. It has 1,035 parts
-and 934 nets on 19 sheets:
+**Status (2026-10-31):** schematic draft 0 in KiCad 10, with a placed (not
+routed) PCB. See [`STATUS.md`](STATUS.md) for what is done and what is blocked.
 
-- the SoC PCIe interface;
-- two NVMe slots;
-- the full 128-bit LPDDR5 memory system (four packages);
-- **all 1,598 SoC balls on nets:** PCIe, LPDDR5, and every power and ground
-  ball (O6N sheets 10–12), with their decoupling;
-- **the complete power tree:**
-  - the USB-C PD 20 V input and the 20 V → 12 V buck (our design, from the TI
-    datasheets);
-  - every Orion O6N regulator sheet behind +12V_RUN, recovered from the
-    public PDF.
+- **Schematic:** 24 sheets, 1,219 parts and 1,244 nets. 1,860 SoC balls are
+  on nets: PCIe, LPDDR5, power, ground, USB, boot and GPIO.
+- **Outside connectors:** a 12 V DC jack, USB-C 1 (laptop link, device mode)
+  and USB-C 2 (spare host). A 5-pin debug header sits inside.
+- **Power tree:** every Orion O6N regulator sheet behind +12V_RUN, recovered
+  from the public PDF.
+- **Peripherals:** two NVMe slots, the full 128-bit LPDDR5 memory (four
+  packages), fan, key and status LED.
 
 **Checks:**
 
-- **ERC:** 0 errors. The 14 warnings are all signals that go to sheets not
-  drawn yet; they are listed and enforced by the tests.
+- **ERC:** 0 violations, with no exceptions left.
 - **PCB placement draft:** 160 × 150 mm, parts on the top side only, every
   footprinted part placed inside the outline. DRC shows 0 violations;
   nothing is routed.
+- **BOM:** [`bom/`](bom/), made by `tools/export_bom.py`. Unfitted O6N parts
+  are marked DNP.
 - **Readiness:** not fabrication-ready, and nothing is ordered.
 
 **Design direction set by the user on 2026-10-30:** two SSDs, more RAM, and

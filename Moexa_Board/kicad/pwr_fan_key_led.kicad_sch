@@ -1130,7 +1130,7 @@
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/0852d76a-bc4a-553b-b90b-dff88c920056" (reference "R144") (unit 1)))))
 (global_label "RSM_RST_L" (shape bidirectional) (at 266.7 185.42 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "163efb45-757b-5ed2-8b09-224c554dde09") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 266.7 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))))
 (global_label "AUTOON_Q15_G" (shape bidirectional) (at 266.7 190.5 270) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4bb02bd6-3304-5db1-871d-23dad95826d4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 266.7 190.5 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "Device:C_Small") (at 281.94 187.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0f135eee-3764-5706-8981-fcf1a6fddce1")
+(symbol (lib_id "Device:C_Small") (at 281.94 187.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "0f135eee-3764-5706-8981-fcf1a6fddce1")
   (property "Reference" "C334" (at 284.48 186.69 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "NC" (at 284.48 189.23 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 281.94 187.96 0) (effects (font (size 1.27 1.27)) (hide yes)))

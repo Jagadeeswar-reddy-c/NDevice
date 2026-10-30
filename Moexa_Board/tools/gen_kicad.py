@@ -782,15 +782,20 @@ POWER_SHEETS = ["o6n_sheet10", "o6n_sheet11", "o6n_sheet12", "dc_input", "usb_c_
                 "o6n_sheet43", "o6n_sheet33", "o6n_sheet35", "o6n_sheet34", "m2_sideband"]
 # Signals that leave the drawn sheets for parts not drawn yet (SoC USB/PMIC/sleep pins, SoC-side
 # +3.3V_LDO loads). KiCad warns that their labels have one pin; the tests allow exactly these.
-EXTERNAL_NETS = {
-    "+3.3V_LDO",  # fed the O6N RTC (sheet 08), which Moexa does not take; the regulator output is left as on the O6N
+EXTERNAL_NETS: set[str] = set()  # none left: every label reaches a second pin
+# O6N parts Moexa leaves out, with the reason (design decisions, not transcription changes).
+REMOVED = {
+    ("o6n_sheet36", "R1218"): "0R from the TPS51285B VREG3 LDO to +3.3V_LDO, which only fed the O6N RTC "
+                              "(sheet 08, not taken); VREG3 keeps its own 10 uF (C884)",
 }
 TWO_PIN = {"R": "Device:R_Small", "C": "Device:C_Small", "L": "Device:L_Small", "FB": "Device:FerriteBead_Small",
            "JP": "Device:R_Small", "D": "Device:D_Small"}
 
 
 def read_power_sheet(name: str) -> dict:
-    return json.loads((POWER_DIR / f"{name}.json").read_text(encoding="utf-8"))
+    doc = json.loads((POWER_DIR / f"{name}.json").read_text(encoding="utf-8"))
+    doc["parts"] = [p for p in doc["parts"] if (name, p["ref"]) not in REMOVED]
+    return doc
 
 
 def part_kind(ref: str) -> str:
@@ -863,6 +868,11 @@ CHOICES = {
     "24MHZ_15PF_10PPM": ("Abracon ABM8-24.000MHZ-15-B1U-T", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
                          "https://abracon.com/Resonators/abm8.pdf", False),
 }
+
+
+def unfitted(value: str) -> bool:
+    """O6N marks a part not fitted as "NC", "NC/10K", "22NF(NC)" or "BSH111_215/NC": pads stay, part not bought."""
+    return bool(re.search(r"(^|[/(])NC($|[/)])", (value or "").upper()))
 
 
 def choice(value: str):
@@ -995,8 +1005,8 @@ def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str) -> float:
             prefix = {"QB": "Q", "SW": "U"}.get(part_kind(p["ref"]), part_kind(p["ref"]))  # keep the part's kind
             # O6N "L" parts drawn as a resistor (0R link) or a bead: name them by what they are
             prefix = {"Device:R_Small": "R", "Device:FerriteBead_Small": "FB"}.get(p.get("lib"), prefix)
-            pins = sh.place(lib, cx, cy, d.next_ref(prefix),
-                            p["value"], footprint=fp, fields={"Source_Ref": p["ref"], **choice_fields(p["value"])})
+            pins = sh.place(lib, cx, cy, d.next_ref(prefix), p["value"], footprint=fp, dnp=unfitted(p["value"]),
+                            fields={"Source_Ref": p["ref"], **choice_fields(p["value"])})
         for q in p["pins"]:
             if q["number"] in pins:
                 px, py, ang = pins[q["number"]]
@@ -1037,7 +1047,7 @@ def build_transcribed(d: Design, sh: Sheet, doc: dict, key: str) -> float:
                     nets = nets[::-1]
         value = p["value"] or ("SHORT_PIN" if kind == "JP" else "?")
         prefix = {"JP": "R", "FB": "FB"}.get(kind, kind)
-        pins = sh.place(lib, px, py, d.next_ref(prefix), value, footprint=fp,
+        pins = sh.place(lib, px, py, d.next_ref(prefix), value, footprint=fp, dnp=unfitted(p["value"]),
                         fields={"Source_Ref": p["ref"], **choice_fields(p["value"])})
         for num_, net in zip(numbers, nets):
             qx, qy, ang = pins[num_]

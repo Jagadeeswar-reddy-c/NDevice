@@ -579,7 +579,7 @@
   (instances (project "moexa_board" (path "/9f837289-7551-5dd1-883b-a3108139c491/b3d4d7ab-d924-5463-9f30-e3f2b023a24f" (reference "R61") (unit 1)))))
 (global_label "DCIN_Q18_D" (shape bidirectional) (at 114.3 101.6 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "73c959c3-8550-532a-9dad-aaaf2c0b2203") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 114.3 101.6 0) (effects (font (size 1.27 1.27)) (hide yes))))
 (global_label "DCIN_PGATE" (shape bidirectional) (at 114.3 106.68 270) (effects (font (size 1.27 1.27)) (justify left)) (uuid "55648840-d8ca-5cf4-b03e-d2c2bb343f20") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 114.3 106.68 0) (effects (font (size 1.27 1.27)) (hide yes))))
-(symbol (lib_id "Device:R_Small") (at 129.54 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2c5fdd1e-f78a-5ae7-882a-1499b5d42630")
+(symbol (lib_id "Device:R_Small") (at 129.54 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "2c5fdd1e-f78a-5ae7-882a-1499b5d42630")
   (property "Reference" "R62" (at 132.08 102.87 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "NC" (at 132.08 105.41 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 129.54 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))

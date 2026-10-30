@@ -663,7 +663,7 @@
   },
   {
    "ref": "JP13",
-   "value": "100NF 25V",
+   "value": "",
    "pins": [
     {
      "number": null,
@@ -675,7 +675,8 @@
      "name": null,
      "net": "N010"
     }
-   ]
+   ],
+   "value_source": "SHORT_PIN on the rendered sheet; \"100NF 25V\" belonged to C306"
   },
   {
    "ref": "JP57",
