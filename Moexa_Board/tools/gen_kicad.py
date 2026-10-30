@@ -816,6 +816,7 @@ PACKAGES = {
     "PI4ULS3V304A": "Moexa_FP:Diodes_UQFN-12_1.7x2mm_P0.4mm",
     "FDPC5030SG": "Moexa_FP:onsemi_PQFN-8-2EP_5x6mm_P1.27mm_PowerClip56",
     "ESDL2012": "Moexa_FP:onsemi_X4DFN-2_0.6x0.3mm_P0.36mm",
+    "AONR21357": "Moexa_FP:AOS_DFN-8-1EP_3x3mm_P0.65mm_DFN3x3A",
 }
 
 

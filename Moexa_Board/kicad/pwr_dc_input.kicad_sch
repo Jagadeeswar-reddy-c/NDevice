@@ -485,7 +485,7 @@
 (symbol (lib_id "Moexa:X_AONR21357") (at 304.8 58.42 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fbdaf020-dda5-574b-b779-7459ac988404")
   (property "Reference" "Q6" (at 307.34 57.15 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "AONR21357" (at 307.34 59.69 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "" (at 304.8 58.42 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "Moexa_FP:AOS_DFN-8-1EP_3x3mm_P0.65mm_DFN3x3A" (at 304.8 58.42 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "" (at 304.8 58.42 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Source_Ref" "Q7" (at 304.8 58.42 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (pin "1" (uuid "66b7d78e-f523-5ca0-9205-a1b5295fd327"))(pin "2" (uuid "a2ebdd24-bf3c-55a3-b4a6-8ea2b80dd969"))(pin "3" (uuid "a94201e5-8381-531b-83e8-18cdcb93bf2c"))(pin "4" (uuid "b3e1e5f0-916d-58f3-9273-33433479575b"))(pin "5" (uuid "cb1e5c28-8794-5abc-893e-1a78d46ad8d3"))

@@ -168,6 +168,22 @@ def footprints() -> list[Footprint]:
     for n, x in (("1", -(0.65 / 2 - 0.13)), ("2", 0.65 / 2 - 0.13)):
         fp.rect(n, x, 0, 0.26, 0.27)
     out.append(fp)
+    # AOS AONR21357, DFN3x3A_8L_EP1_P (PO-00047 rev G) recommended land pattern, drawn as printed (top view,
+    # drain at the top): pads 1-3 = S, 4 = G (0.35 x 0.50 at 0.65 pitch, 1.40 below the centre); the drain leads
+    # 5-8 and the exposed pad are one copper shape (2.45 wide, 0.40 fingers, 0.43 x 0.38 side tabs), numbered 5
+    # as our symbol's single drain pin. Pin order from the AONR21357 datasheet top view (p.1).
+    fp = Footprint("AOS_DFN-8-1EP_3x3mm_P0.65mm_DFN3x3A",
+                   "AOS AONR21357 DFN 3x3 EP, DFN3x3A_8L_EP1_P recommended land pattern (AOS PO-00047 rev G); "
+                   "drain leads 5-8 and EP merged into pad 5", (3.0, 3.0))
+    for n, x in (("1", -0.975), ("2", -0.325), ("3", 0.325), ("4", 0.975)):
+        fp.rect(n, x, 1.40, 0.35, 0.50)
+    top = []
+    for c in (-0.975, -0.325, 0.325, 0.975):  # fingers 0.40 wide, notches 0.25 wide and 0.30 deep
+        top += [(c - 0.20, -1.35), (c - 0.20, -1.65), (c + 0.20, -1.65), (c + 0.20, -1.35)]
+    fp.poly("5", [(-1.225, -1.35)] + top + [(1.225, -1.35), (1.225, -0.215), (1.605, -0.215), (1.605, 0.215),
+                                             (1.225, 0.215), (1.225, 0.63), (-1.225, 0.63), (-1.225, 0.215),
+                                             (-1.605, 0.215), (-1.605, -0.215), (-1.225, -0.215)], (0, 0))
+    out.append(fp)
     return out
 
 
