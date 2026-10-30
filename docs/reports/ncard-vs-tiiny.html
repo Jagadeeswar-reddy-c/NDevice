@@ -1,4 +1,4 @@
-<title>NCARD v1 vs Tiiny</title>
+<title>Moexa One vs Tiiny</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -108,9 +108,9 @@ a { color: var(--ncard); }
 
 <div class="wrap">
   <header>
-    <span class="eyebrow">NCARD v1 option A · GPT-OSS-120B decode · 30 Oct 2026</span>
-    <h1><span class="ncard">NCARD v1</span> <span class="vs">vs</span> <span class="tiiny">Tiiny Pocket Lab</span></h1>
-    <p class="muted">Every number on this page carries its evidence level. Tiiny's figures are reported by others; NCARD's speeds are estimates built on our own measurements. No NCARD device exists yet, so nothing here is a head-to-head benchmark.</p>
+    <span class="eyebrow">P8S · Moexa One, option A · GPT-OSS-120B decode · 30 Oct 2026</span>
+    <h1><span class="ncard">Moexa One</span> <span class="vs">vs</span> <span class="tiiny">Tiiny Pocket Lab</span></h1>
+    <p class="muted">Every number on this page carries its evidence level. Tiiny's figures are reported by others; Moexa's speeds are estimates built on our own measurements. No Moexa device exists yet, so nothing here is a head-to-head benchmark.</p>
     <div class="legend">
       <span class="tag m">Measured by us</span>
       <span class="tag e">Estimated (simulator)</span>
@@ -127,7 +127,7 @@ a { color: var(--ncard); }
   <section aria-labelledby="speed-h">
     <div style="display:grid;gap:6px">
       <h2 id="speed-h">Decode speed, tokens per second</h2>
-      <p class="muted">Each NCARD bar spans the low and high cases: expert hit rate 0.80 to 0.84 and board memory 80 to 88 GB/s. The orange line is Tiiny's reported figure. Software levers are cumulative from top to bottom.</p>
+      <p class="muted">Each Moexa bar spans the low and high cases: expert hit rate 0.80 to 0.84 and board memory 80 to 88 GB/s. The orange line is Tiiny's reported figure. Software levers are cumulative from top to bottom.</p>
     </div>
     <div class="charts" id="charts"></div>
   </section>
@@ -136,7 +136,7 @@ a { color: var(--ncard); }
     <h2 id="spec-h">Spec sheet</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th scope="col">Area</th><th scope="col">Tiiny Pocket Lab</th><th scope="col">NCARD v1 (option A prototype)</th><th scope="col">Edge</th></tr></thead>
+        <thead><tr><th scope="col">Area</th><th scope="col">Tiiny Pocket Lab</th><th scope="col">Moexa One (option A prototype)</th><th scope="col">Edge</th></tr></thead>
         <tbody id="spec"></tbody>
       </table>
     </div>
@@ -144,7 +144,7 @@ a { color: var(--ncard); }
 
   <section aria-labelledby="ev-h">
     <div style="display:grid;gap:6px">
-      <h2 id="ev-h">What the NCARD numbers rest on</h2>
+      <h2 id="ev-h">What the Moexa numbers rest on</h2>
       <p class="muted">Measured on the host PC (i7-12700, existing drives) with GPT-OSS-20B as a stand-in for the 120B. Reports are in <code>docs/reports/</code>.</p>
     </div>
     <div class="evidence" id="evidence"></div>
@@ -157,17 +157,17 @@ a { color: var(--ncard); }
 
   <footer>
     <span>Tiiny sources: bay41, "I Reverse-Engineered the TiinyAI Pocket Lab From Marketing Photos" (speeds and memory split); Notebookcheck (80 GB LPDDR5X); Kickstarter listing (price). Secondary sources; not verified by us.</span>
-    <span>NCARD sources: ADR 0014 and the reports gptoss20b-expert-cache, gptoss20b-speculative, gptoss20b-prefetch and ssd-read in the NDevice repository.</span>
+    <span>Moexa sources: ADR 0014 and the reports gptoss20b-expert-cache, gptoss20b-speculative, gptoss20b-prefetch and ssd-read in the P8S Moexa repository.</span>
   </footer>
 </div>
 
 <script>
 const TIINY = { short: 16.85, long: 4.47 };
 
-// NCARD decode estimates [low, high], tok/s. kind: m = measured input, e = estimate.
+// Moexa decode estimates [low, high], tok/s. kind: m = measured input, e = estimate.
 const SPEED = [
   { name: "Tiiny Pocket Lab", note: "reported", tag: "r", tiiny: true, short: [16.85, 16.85], long: [4.47, 4.47] },
-  { name: "NCARD, plain offload", note: "no speculative decoding, no prefetch", tag: "e", short: [11.7, 13.4], long: [7.4, 8.3] },
+  { name: "Moexa, plain offload", note: "no speculative decoding, no prefetch", tag: "e", short: [11.7, 13.4], long: [7.4, 8.3] },
   { name: "+ speculative decoding", note: "measured acceptance, 2-token drafts", tag: "e", short: [13.2, 15.0], long: [10.0, 11.3] },
   { name: "+ prefetch, measured accuracy", note: "router predicts the next layer; misses only", tag: "e", short: null, long: null, id: "pf" },
   { name: "+ prefetch, perfect accuracy", note: "upper bound", tag: "e", dashed: true, short: [25.1, 27.6], long: [15.7, 17.2] },
@@ -181,19 +181,19 @@ const VERDICT = [
 ];
 
 const SPEC = [
-  ["Price", "$1,299–1,499 (Kickstarter and listing)", "r", "≈$870 in parts: Orion O6N 32 GB $649 + 2 × Crucial P310 500 GB €99.99, plus PSU and import duties. Product goal: under $1,299", "e", "NCARD", "n"],
+  ["Price", "$1,299–1,499 (Kickstarter and listing)", "r", "≈$870 in parts: Orion O6N 32 GB $649 + 2 × Crucial P310 500 GB €99.99, plus PSU and import duties. Product goal: under $1,299", "e", "Moexa", "n"],
   ["Memory", "80 GB LPDDR5X in two pools (32 + 48 GB) joined by a ≈6–8 GB/s link", "r", "32 GB in one pool. GPT-OSS-120B does not fit, so about 20% of expert reads stream from SSD", "e", "Tiiny", "ti"],
   ["Memory bandwidth", "≈154 GB/s on the 48 GB NPU pool", "r", "80–88 GB/s (CD8160 at 5000–5500 MT/s, 128-bit bus; computed, not measured)", "e", "Tiiny", "ti"],
   ["Bandwidth actually used", "≈28% of its ceiling (computed from its reported speed)", "r", "60% assumed with tuned kernels. Unproven", "t", "Open", "o"],
-  ["Flash tier", "1 TB SSD", "r", "2 × PCIe 4.0 500 GB striped (1 TB). 12 GB/s assumed; one PCIe 3.0 drive measured 3.4 GB/s on expert-sized reads", "e", "NCARD", "n"],
+  ["Flash tier", "1 TB SSD", "r", "2 × PCIe 4.0 500 GB striped (1 TB). 12 GB/s assumed; one PCIe 3.0 drive measured 3.4 GB/s on expert-sized reads", "e", "Moexa", "n"],
   ["Prompt compute", "≈160 TOPS discrete NPU", "r", "30 TOPS NPU on the CIX P1", "r", "Tiiny", "ti"],
   ["Model class", "GPT-OSS-120B class MoE", "r", "Same class on one device, through expert offload", "t", "Even", "o"],
   ["Decode, 256 tokens", "16.85 tok/s", "r", "pf-short-spec", "e", "pf-short-edge", "n"],
-  ["Decode, 64K tokens", "4.47 tok/s", "r", "pf-long-spec", "e", "NCARD", "n"],
+  ["Decode, 64K tokens", "4.47 tok/s", "r", "pf-long-spec", "e", "Moexa", "n"],
   ["Laptop link", "USB-C", "r", "USB-C device mode. CIX Linux patches posted Sept 2026; Ethernet fallback", "t", "Open", "o"],
   ["Power", "≈65 W", "r", "12 V / 5 A board supply on the prototype; product goal USB-C PD, 100 W charger", "t", "Open", "o"],
-  ["Software", "Not checked by us", "r", "Open stack on llama.cpp: OpenAI-compatible API, standard GGUF models", "t", "NCARD", "n"],
-  ["Expansion", "Not checked by us", "r", "Multi-card NCARD Link bridges planned for later versions", "t", "NCARD (later)", "n"],
+  ["Software", "Not checked by us", "r", "Open stack on llama.cpp: OpenAI-compatible API, standard GGUF models", "t", "Moexa", "n"],
+  ["Expansion", "Not checked by us", "r", "Multi-card Moexa Link bridges planned for later versions", "t", "Moexa (later)", "n"],
   ["Availability", "Crowdfunded; shipping not confirmed", "r", "Prototype parts in stock; no product yet", "r", "Neither ships", "o"],
 ];
 
@@ -210,7 +210,7 @@ const RISKS = [
   ["hi", "GPT-OSS-120B itself is unmeasured. It has 128 experts per layer against the 20B's 32, so reuse and prediction may be worse."],
   ["hi", "Prefetch decides the short-chat result. The estimate overlaps reads over a whole token; one layer ahead leaves about 1.5 ms per layer to fetch a ≈13 MB expert, which is tight at 12 GB/s."],
   ["md", "Two PCIe 4.0 SSDs must deliver about 12 GB/s together on the CIX P1. Only one PCIe 3.0 drive has been measured."],
-  ["md", "60% memory efficiency is assumed. At Tiiny's implied 28%, NCARD would be slower than Tiiny at short context."],
+  ["md", "60% memory efficiency is assumed. At Tiiny's implied 28%, Moexa would be slower than Tiiny at short context."],
   ["md", "USB device mode on the CIX P1 is unproven; without it, the laptop link needs Ethernet or a bridge chip."],
   ["lo", "Prompt processing (time to first token) favors Tiiny's 160 TOPS NPU."],
 ];
@@ -283,7 +283,7 @@ function render() {
   document.getElementById("spec").replaceChildren(...SPEC.map(([area, tv, tt, nv, nt, edge, ec]) => {
     if (nv === "pf-short-spec") nv = `${fmt(best.short)} tok/s with speculative decoding and prefetch; ${fmt(SPEED[1].short)} without`;
     if (nv === "pf-long-spec") nv = `${fmt(best.long)} tok/s with both; ${fmt(SPEED[1].long)} without`;
-    if (edge === "pf-short-edge") { const ahead = best.short[0] > TIINY.short; edge = ahead ? "NCARD" : best.short[1] < TIINY.short ? "Tiiny" : "Close"; ec = ahead ? "n" : best.short[1] < TIINY.short ? "ti" : "o"; }
+    if (edge === "pf-short-edge") { const ahead = best.short[0] > TIINY.short; edge = ahead ? "Moexa" : best.short[1] < TIINY.short ? "Tiiny" : "Close"; ec = ahead ? "n" : best.short[1] < TIINY.short ? "ti" : "o"; }
     const tr = document.createElement("tr");
     tr.innerHTML = `<th scope="row">${area}</th><td>${tv}<span class="tag ${tt}">${tagText[tt]}</span></td><td>${nv}<span class="tag ${nt}">${tagText[nt]}</span></td><td class="edge ${ec}">${edge}</td>`;
     return tr;

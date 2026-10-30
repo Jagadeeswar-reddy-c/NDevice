@@ -1,6 +1,6 @@
 # Roadmap
 
-> **Active direction (2026-10-29):** the project now targets **NCARD**, a networked local-inference card. See [ADR 0011](decisions/0011-ncard-pivot.md) and [the scaling estimate](reports/ncard-scaling.md). The P8S material below is retained as reference.
+> **Active direction (2026-10-29):** the project now targets **NCARD**, a networked local-inference card, named **P8S Moexa** since 2026-10-30 ([ADR 0015](decisions/0015-product-name-p8s-moexa.md)). See [ADR 0011](decisions/0011-ncard-pivot.md) and [the scaling estimate](reports/ncard-scaling.md). The P8S material below is retained as reference.
 
 Active scope: [hardware replacement with unchanged host software](decisions/0005-hardware-only-product.md).
 The user delegated selection of the motherboard, CPU and supporting components.

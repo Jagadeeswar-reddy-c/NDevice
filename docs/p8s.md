@@ -1,6 +1,6 @@
 # P8S NVM-1 (legacy sub-project): nonvolatile main memory research
 
-> Superseded as the active product by NCARD ([ADR 0011](decisions/0011-ncard-pivot.md)) on 2026-10-29. Retained as reference; its simulator, RTL and proofs remain valid within their scope.
+> Superseded as the active product by NCARD, now named P8S Moexa ([ADR 0011](decisions/0011-ncard-pivot.md), [ADR 0015](decisions/0015-product-name-p8s-moexa.md)), on 2026-10-29. P8S is the company; this NVM-1 work remains its legacy research line. Retained as reference; its simulator, RTL and proofs remain valid within their scope.
 
 ## Vision
 Research and prototype a **DRAM-free external main-memory module** using nonvolatile memory cells, beginning with DDR3-class latency/bandwidth as stretch goals and ultimately investigating DDR5-class behavior. The host CPU may retain its existing SRAM caches. The module must not quietly use DRAM or a hidden SSD swap layer.

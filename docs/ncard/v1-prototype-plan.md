@@ -1,4 +1,4 @@
-# NCARD v1 prototype plan: what to buy and what to build
+# Moexa One prototype plan: what to buy and what to build
 
 **Nothing has been ordered.** Purchases need the user's explicit
 authorization (AGENTS.md). Prices are retail or launch prices seen
@@ -97,7 +97,7 @@ Prices and stock change quickly; confirm before ordering.
 
 - custom PCB;
 - enclosure;
-- NCARD Link bridges;
+- Moexa Link bridges;
 - a USB vendor ID;
 - FCC/CE certification;
 - volume memory contracts.
@@ -112,7 +112,7 @@ Start from llama.cpp, which already runs GPT-OSS on Arm and x86 and provides:
 - a quantized (q8_0) KV cache;
 - speculative decoding with a draft model.
 
-New NCARD work:
+New Moexa work:
 
 1. **Expert offload engine:**
    - keep an LRU expert cache in DRAM;
