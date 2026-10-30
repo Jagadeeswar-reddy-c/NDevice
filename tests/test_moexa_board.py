@@ -326,6 +326,34 @@ class KicadTests(unittest.TestCase):
             far = {self.net_of(c, "1"), self.net_of(c, "2")} - {self.net_of(conn, pin)}
             self.assertEqual(far, {self.net_of("U1", ball[soc])}, pin)
 
+    def test_fan_key_and_led(self):
+        title = "Power: Fan, power key and status LED"
+        f08 = next(p for p in gen_kicad.read_power_sheet("o6n_sheet08")["parts"] if p["ref"] == "U160F")
+        fan_pwm = next(q["number"] for q in f08["pins"] if q["net"] == "FAN_PWM")
+        fan_tach = next(q["number"] for q in f08["pins"] if q["net"] == "FAN_TACH")
+        # Fan PWM: SoC 1.8 V -> SN74LVC1T45 B -> A (5 V side) -> 120R -> header pin 1 (O6N sheet 30).
+        shifter, fan = self.by_source(title, "U38"), self.by_source(title, "CON21")
+        self.assertEqual(self.net_of(shifter, "4"), self.net_of("U1", fan_pwm))
+        r475 = self.by_source(title, "R475")
+        self.assertEqual({self.net_of(r475, "1"), self.net_of(r475, "2")},
+                         {self.net_of(shifter, "3"), self.net_of(fan, "1")})
+        self.assertEqual(self.net_of(shifter, "5"), "GND")  # DIR low: B -> A
+        self.assertEqual(self.net_of(fan, "3"), "+12V_RUN")
+        # Tach: header pin 2 -> 0R -> SoC, pulled up to 1.8 V.
+        r21 = self.by_source(title, "R21")
+        self.assertEqual({self.net_of(r21, "1"), self.net_of(r21, "2")},
+                         {self.net_of(fan, "2"), self.net_of("U1", fan_tach)})
+        # Power key and auto power-on both pull PWRBTN_L low (O6N sheet 45).
+        key, q14 = self.by_source(title, "SW1"), self.by_source(title, "Q14")
+        r927 = self.by_source(title, "R927")
+        self.assertEqual({self.net_of(r927, "1"), self.net_of(r927, "2")}, {self.net_of(key, "2"), "PWRBTN_L"})
+        self.assertEqual((self.net_of(q14, "3"), self.net_of(q14, "2")), ("PWRBTN_L", "GND"))
+        # Status LED: common anode on +3.3V_ALW; each cathode switched by a SoC GPIO (sheet 07 balls).
+        led = self.by_source(title, "D28")
+        self.assertEqual(self.net_of(led, "3"), "+3.3V_ALW")
+        for ball, net in (("AA3", "PWR_LED_EN"), ("AA9", "GPIO008_STATE_LED"), ("Y2", "GPIO6_USER_LED")):
+            self.assertEqual(self.net_of("U1", ball), net)
+
     def test_o6n_regulator_spot_checks(self):
         # Sheet 36: TPS51285B VO1 (pin 14) on +5V_ALW; L15 from the 3.3 V switch node to +3.3V_DS5.
         u92 = self.by_source("Power: +5V_ALW / +3.3V_DS5", "U92")

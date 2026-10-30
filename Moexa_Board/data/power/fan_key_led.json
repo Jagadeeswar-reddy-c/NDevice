@@ -1,0 +1,696 @@
+{
+ "sheet": "fanled",
+ "title": "Fan, power key and status LED",
+ "source": "Radxa Orion O6N schematic v1.11 sheets 30 and 45, read from the rendered sheets",
+ "method": "transcribed by hand; NC parts kept only where the O6N draws a footprint",
+ "parts": [
+  {
+   "ref": "CON21",
+   "value": "FAN_4P_2D54",
+   "lib": "Connector_Generic:Conn_01x04",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+   "pins": [
+    {
+     "number": "1",
+     "name": "PWM",
+     "net": "FAN_PWM_5V"
+    },
+    {
+     "number": "2",
+     "name": "TACH",
+     "net": "FAN_TACH_CONN"
+    },
+    {
+     "number": "3",
+     "name": "12V",
+     "net": "+12V_RUN"
+    },
+    {
+     "number": "4",
+     "name": "GND",
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C552",
+   "value": "22UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+12V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C679",
+   "value": "1UF 16V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+12V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C557",
+   "value": "470PF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "FAN_TACH_CONN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C558",
+   "value": "470PF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "FAN_PWM_5V"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R21",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "FAN_TACH"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "FAN_TACH_CONN"
+    }
+   ]
+  },
+  {
+   "ref": "R96518",
+   "value": "4.7K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "FAN_TACH"
+    }
+   ]
+  },
+  {
+   "ref": "U38",
+   "value": "SN74LVC1T45DCKR",
+   "footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+   "pins": [
+    {
+     "number": "1",
+     "name": "VCCA",
+     "net": "FAN_VCCA"
+    },
+    {
+     "number": "2",
+     "name": "GND",
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": "A",
+     "net": "FAN_PWM_A"
+    },
+    {
+     "number": "4",
+     "name": "B",
+     "net": "FAN_PWM"
+    },
+    {
+     "number": "5",
+     "name": "DIR",
+     "net": "GND"
+    },
+    {
+     "number": "6",
+     "name": "VCCB",
+     "net": "FAN_VCCB"
+    }
+   ]
+  },
+  {
+   "ref": "R28",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+5V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "FAN_VCCA"
+    }
+   ]
+  },
+  {
+   "ref": "R480",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+1.8V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "FAN_VCCB"
+    }
+   ]
+  },
+  {
+   "ref": "C685",
+   "value": "100NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "FAN_VCCA"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "C686",
+   "value": "100NF 50V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "FAN_VCCB"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R479",
+   "value": "1M 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "FAN_PWM"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R687",
+   "value": "4.7K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "FAN_PWM_A"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R475",
+   "value": "120R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "FAN_PWM_A"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "FAN_PWM_5V"
+    }
+   ]
+  },
+  {
+   "ref": "SW1",
+   "value": "TS_018B",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "1",
+     "name": "1",
+     "net": "GND"
+    },
+    {
+     "number": "2",
+     "name": "2",
+     "net": "PWR_SW"
+    },
+    {
+     "number": "3",
+     "name": "3",
+     "net": "GND"
+    },
+    {
+     "number": "4",
+     "name": "4",
+     "net": "GND"
+    },
+    {
+     "number": "5",
+     "name": "5",
+     "net": "GND"
+    },
+    {
+     "number": "6",
+     "name": "6",
+     "net": "GND"
+    },
+    {
+     "number": "7",
+     "name": "7",
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R927",
+   "value": "10R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PWR_SW"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "PWRBTN_L"
+    }
+   ]
+  },
+  {
+   "ref": "C612",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "PWRBTN_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "R419",
+   "value": "0R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "RSM_RST_L"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "AUTOON_Q15_G"
+    }
+   ]
+  },
+  {
+   "ref": "C669",
+   "value": "NC",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "AUTOON_Q15_G"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "Q15",
+   "value": "FDV301N",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "pins": [
+    {
+     "number": "1",
+     "name": "G",
+     "net": "AUTOON_Q15_G"
+    },
+    {
+     "number": "2",
+     "name": "S",
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": "D",
+     "net": "AUTOON_NODE"
+    }
+   ]
+  },
+  {
+   "ref": "R423",
+   "value": "24.3K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_DS5"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "AUTOON_NODE"
+    }
+   ]
+  },
+  {
+   "ref": "R445",
+   "value": "24.3K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "AUTOON_NODE"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "AUTOON_Q14_G"
+    }
+   ]
+  },
+  {
+   "ref": "C670",
+   "value": "100NF 25V",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "AUTOON_Q14_G"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "GND"
+    }
+   ]
+  },
+  {
+   "ref": "Q14",
+   "value": "FDV301N",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "pins": [
+    {
+     "number": "1",
+     "name": "G",
+     "net": "AUTOON_Q14_G"
+    },
+    {
+     "number": "2",
+     "name": "S",
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": "D",
+     "net": "PWRBTN_L"
+    }
+   ]
+  },
+  {
+   "ref": "D28",
+   "value": "LED_3_COLOR",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "1",
+     "name": "B",
+     "net": "LED_B_K"
+    },
+    {
+     "number": "2",
+     "name": "G",
+     "net": "LED_G_K"
+    },
+    {
+     "number": "3",
+     "name": "A",
+     "net": "+3.3V_ALW"
+    },
+    {
+     "number": "4",
+     "name": "R",
+     "net": "LED_R_K"
+    }
+   ]
+  },
+  {
+   "ref": "R221",
+   "value": "510R 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "LED_B_K"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "LED_B_SW"
+    }
+   ]
+  },
+  {
+   "ref": "R220",
+   "value": "4.7K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "LED_G_K"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "LED_G_SW"
+    }
+   ]
+  },
+  {
+   "ref": "R222",
+   "value": "4.7K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "LED_R_K"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "LED_R_SW"
+    }
+   ]
+  },
+  {
+   "ref": "Q26",
+   "value": "NTK3043NT1G",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "1",
+     "name": "G",
+     "net": "PWR_LED_EN"
+    },
+    {
+     "number": "2",
+     "name": "S",
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": "D",
+     "net": "LED_G_SW"
+    }
+   ]
+  },
+  {
+   "ref": "Q22",
+   "value": "NTK3043NT1G",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "1",
+     "name": "G",
+     "net": "GPIO008_STATE_LED"
+    },
+    {
+     "number": "2",
+     "name": "S",
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": "D",
+     "net": "LED_B_INV"
+    }
+   ]
+  },
+  {
+   "ref": "R214",
+   "value": "47K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "LED_B_INV"
+    }
+   ]
+  },
+  {
+   "ref": "Q25",
+   "value": "NTK3043NT1G",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "1",
+     "name": "G",
+     "net": "LED_B_INV"
+    },
+    {
+     "number": "2",
+     "name": "S",
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": "D",
+     "net": "LED_B_SW"
+    }
+   ]
+  },
+  {
+   "ref": "Q28",
+   "value": "NTK3043NT1G",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "1",
+     "name": "G",
+     "net": "GPIO6_USER_LED"
+    },
+    {
+     "number": "2",
+     "name": "S",
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": "D",
+     "net": "LED_R_INV"
+    }
+   ]
+  },
+  {
+   "ref": "R223",
+   "value": "47K 1%",
+   "pins": [
+    {
+     "number": null,
+     "name": null,
+     "net": "+3.3V_RUN"
+    },
+    {
+     "number": null,
+     "name": null,
+     "net": "LED_R_INV"
+    }
+   ]
+  },
+  {
+   "ref": "Q27",
+   "value": "NTK3043NT1G",
+   "footprint": "",
+   "pins": [
+    {
+     "number": "1",
+     "name": "G",
+     "net": "LED_R_INV"
+    },
+    {
+     "number": "2",
+     "name": "S",
+     "net": "GND"
+    },
+    {
+     "number": "3",
+     "name": "D",
+     "net": "LED_R_SW"
+    }
+   ]
+  }
+ ]
+}

@@ -34,7 +34,7 @@ PCB = KICAD_DIR / "moexa_board.kicad_pcb"
 
 # Targets (not derived from any datasheet): outline, copper layers. 160 x 120 mm, parts on the top side
 # only (decided 2026-10-30: cheaper assembly and easier bring-up for the first board).
-BOARD_W, BOARD_H = 160.0, 140.0  # grown from 120 mm when the SoC boot and support sheets were added
+BOARD_W, BOARD_H = 160.0, 150.0  # grown from 120 mm for the SoC boot sheet, then 140 -> 150 for fan, key and LED
 COPPER_LAYERS = 10  # placeholder until the P1 package and LPDDR5 guidelines are known
 # Socket positions (socket footprint origin). Cards extend +Y about 80 mm.
 SOCKETS = {"J1": (112.0, 10.0), "J2": (140.0, 10.0)}
@@ -53,7 +53,8 @@ ZONES = {
     "memory": [(8, 9, 40, 74)],
     "input": [(14, 78, 40, 117), (14, 119, 40, 136)],  # 12 V jack circuit and both USB-C ports
     "vcore": [(42, 96, 99, 117), (76, 76, 99, 95), (8, 78, 11.5, 112)],
-    "aux": [(101, 92, 151, 117), (152, 30, 158, 88), (152, 89, 158, 130), (42, 119, 151, 136)],
+    "aux": [(101, 92, 151, 117), (152, 30, 158, 88), (152, 89, 158, 130), (42, 119, 151, 136),
+            (8, 138, 151, 146)],  # bottom strip: fan header, power key, status LED
     "boot": [(42, 119, 151, 136), (101, 92, 151, 117)],  # crystals and flash: to move next to the SoC once its footprint exists
 }
 EDGE_Y = {"usb": (88.0, 104.0), "dc": 122.0}  # left-edge connectors: USB-C 1 (laptop), USB-C 2, 12 V jack
@@ -127,8 +128,6 @@ def group_of(sheet: str) -> str:
         return "socpwr"  # SoC supply decoupling: as close around the SoC as the keep-outs allow
     if "USB-C" in sheet or "DC input" in sheet:
         return "input"
-    if "boot" in sheet:
-        return "boot"
     if "VCORE" in sheet:
         return "vcore"
     return "aux"

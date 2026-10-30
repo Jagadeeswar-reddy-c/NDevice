@@ -768,7 +768,7 @@ def build_power_mem(d: Design, sh: Sheet):
 POWER_DIR = BOARD / "data" / "power"
 # Sheets drawn from data/power/*.json: Radxa Orion O6N power sheets recovered by tools/o6n_netlist.py, and the
 # Moexa I/O: 12 V DC jack (O6N sheet 42), USB-C 1 laptop link (device), USB-C 2 spare host (decided 2026-10-30).
-POWER_SHEETS = ["o6n_sheet10", "o6n_sheet11", "o6n_sheet12", "dc_input", "usb_c_data", "usb_c2_host", "soc_boot", "o6n_sheet36", "o6n_sheet37", "o6n_sheet39", "o6n_sheet41", "o6n_sheet38",
+POWER_SHEETS = ["o6n_sheet10", "o6n_sheet11", "o6n_sheet12", "dc_input", "usb_c_data", "usb_c2_host", "soc_boot", "fan_key_led", "o6n_sheet36", "o6n_sheet37", "o6n_sheet39", "o6n_sheet41", "o6n_sheet38",
                 "o6n_sheet43", "o6n_sheet33", "o6n_sheet35", "o6n_sheet34"]
 # Signals that leave the drawn sheets for parts not drawn yet (SoC USB/PMIC/sleep pins, SoC-side
 # +3.3V_LDO loads). KiCad warns that their labels have one pin; the tests allow exactly these.

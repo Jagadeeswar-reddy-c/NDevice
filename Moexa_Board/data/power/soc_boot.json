@@ -1631,7 +1631,7 @@
     {
      "number": "AA9",
      "name": "GPIO008",
-     "net": "NC"
+     "net": "GPIO008_STATE_LED"
     },
     {
      "number": "U4",
@@ -1681,7 +1681,7 @@
     {
      "number": "Y2",
      "name": "GPIO021/SFI_GPIO6",
-     "net": "NC"
+     "net": "GPIO6_USER_LED"
     },
     {
      "number": "AA1",
@@ -1756,7 +1756,7 @@
     {
      "number": "AA3",
      "name": "SFI_GPIO0/SFI_SPI_CLK/GPIO015",
-     "net": "NC"
+     "net": "PWR_LED_EN"
     },
     {
      "number": "AC6",
@@ -1922,12 +1922,12 @@
     {
      "number": "BA6",
      "name": "UART1_RXD/FAN_TACH0/GPIO100",
-     "net": "NC"
+     "net": "FAN_TACH"
     },
     {
      "number": "BA7",
      "name": "UART1_TXD/FAN_OUT0/GPIO099",
-     "net": "NC"
+     "net": "FAN_PWM"
     },
     {
      "number": "BB4",

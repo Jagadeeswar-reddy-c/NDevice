@@ -21,7 +21,7 @@ and 934 nets on 19 sheets:
 
 - **ERC:** 0 errors. The 14 warnings are all signals that go to sheets not
   drawn yet; they are listed and enforced by the tests.
-- **PCB placement draft:** 160 × 140 mm, parts on the top side only, every
+- **PCB placement draft:** 160 × 150 mm, parts on the top side only, every
   footprinted part placed inside the outline. DRC shows 0 violations;
   nothing is routed.
 - **Readiness:** not fabrication-ready, and nothing is ordered.
@@ -474,6 +474,41 @@ Built from O6N sheets 07, 08, 13, 32 and 46, and curated:
   and flash wait in a bottom strip until the SoC footprint exists; crystals
   must then sit next to the XTAL balls.
 
+### Fan, power key and status LED (O6N sheets 30 and 45)
+
+Hand-transcribed from the rendered O6N sheets into
+[`data/power/fan_key_led.json`](data/power/fan_key_led.json) (36 parts).
+
+- **Fan:** a 4-pin 2.54 mm header (CON21) on +12V_RUN.
+  - PWM: SoC `FAN_OUT0` (U160F, 1.8 V) → SN74LVC1T45 level shifter
+    (DIR to ground, B → A) → 120 Ω → header pin 1.
+  - Tach: header pin 2 → 0 Ω → SoC `FAN_TACH0`, pulled up to 1.8 V by 4.7 kΩ.
+  - The O6N's unfitted 2SK3018 tach shifter is not taken.
+- **Power key:** SW1 (TS-018B) → 10 Ω → `PWRBTN_L`, with 100 nF to ground.
+- **Auto power-on:** while `RSM_RST_L` is low, Q15 is off. Q14's gate then
+  charges through 24.3 kΩ + 24.3 kΩ / 100 nF from +3.3V_DS5, and Q14 pulls
+  `PWRBTN_L` low, as if the key were pressed. So the board turns on when
+  12 V is applied (O6N behaviour).
+- **Status LED:** a common-anode RGB LED (D28) on +3.3V_ALW. Each cathode is
+  switched by an NTK3043N driven from a SoC GPIO (U160E balls, positions read
+  from O6N sheet 07):
+
+  | Colour | Resistor | SoC signal | Ball |
+  |---|---|---|---|
+  | Green | 4.7 kΩ | `PWR_LED_EN` | AA3 |
+  | Blue | 510 Ω | `GPIO008_STATE_LED` | AA9 |
+  | Red | 4.7 kΩ | `GPIO6_USER_LED` | Y2 |
+
+  Blue and red go through an inverting FET, so they light when the GPIO is low.
+- **Open items:**
+  - footprints for SW1, D28 and the NTK3043N are not chosen yet;
+  - the key sits inside the case, so a case button or light pipe is still to
+    be decided.
+- **Tests:** the fan PWM path through the shifter, the tach path, the key and
+  auto power-on on `PWRBTN_L`, and the LED anode and GPIO balls.
+- **Placement:** board grown to 160 × 150 mm; these parts sit in the bottom
+  strip.
+
 ## PCB draft 0 (placement only)
 
 [`tools/gen_pcb.py`](tools/gen_pcb.py) runs with KiCad's own Python and builds
@@ -483,15 +518,16 @@ Built from O6N sheets 07, 08, 13, 32 and 46, and curated:
 "C:/Program Files/KiCad/10.0/bin/python.exe" Moexa_Board/tools/gen_pcb.py
 ```
 
-- **Board:** 160 × 140 mm outline (grown from 120 mm for the boot and
-  support sheets), parts on the top side only (chosen
+- **Board:** 160 × 150 mm outline (grown from 120 mm for the boot and
+  support sheets, then to 150 mm for the fan, key and LED), parts on the top side only (chosen
   2026-10-30 for cheaper assembly and easier bring-up), 10 copper layers
   (target).
 - **Floorplan:**
   - SoC in the middle-left, four LPDDR5 packages above and below it;
   - SoC decoupling packed around it;
   - core power stages (footprints TBD) between the SoC and the SSD sockets;
-  - USB-C on the left edge, with the PD controller and buck beside it;
+  - USB-C ports and the 12 V jack on the left edge, with their input circuits beside them;
+  - fan header, power key and status LED in a strip along the bottom edge;
   - standby power and sequencing along the bottom.
 - **Placement method:** parts are packed into these zones from their real
   courtyard sizes. A test checks that every courtyard is inside the outline.
@@ -530,7 +566,7 @@ Built from O6N sheets 07, 08, 13, 32 and 46, and curated:
 4. **USB device-mode support:** the CIX Linux patches were posted in Sept
    2026; does the target port support it in hardware?
 5. **Power budget:** SoC (Radxa states about 55 W at full load) plus 2 SSDs,
-   within USB-C PD (240 W EPR available).
+   within the 12 V jack rating (adapter and jack current to be chosen).
 
 ## Next steps
 
@@ -541,7 +577,7 @@ Built from O6N sheets 07, 08, 13, 32 and 46, and curated:
      these rails to U1;
    - memory decoupling (sheets 14–15 capacitor banks);
    - sideband level shifting for the M.2 slots;
-   - fan connector, power button and LED.
+   - ~~fan connector, power button and LED~~ (done 2026-10-30).
 3. **Part choices** for parts without footprints:
    - inductors;
    - large capacitors;
