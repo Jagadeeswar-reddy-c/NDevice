@@ -62,17 +62,50 @@ board; each is a hypothesis until measured.
 - **No swap, low dirty-page limits:** the weight files are read-only and logs
   are small.
 
-## Building (later, on Linux or through Docker)
+## Building
 
-`build/mkrootfs.sh` needs a Linux host with `mmdebstrap` and, on an x86
-host, `qemu-user-static` with binfmt. On this Windows PC, Docker Desktop can
-provide that (to be set up in week 1). It has not been run yet.
+`build/mkrootfs.sh` needs a Linux host with `mmdebstrap`. On an x86 host it
+also needs arm64 emulation, which Docker Desktop provides. On this Windows PC:
+
+```
+docker run --rm --privileged --platform linux/arm64 -v "L:/NRAM:/work" -w /work debian:trixie \
+  sh -c 'apt-get update && apt-get install -y mmdebstrap && sh Moexa_OS/build/mkrootfs.sh /work/.tools/moexa-os/rootfs.tar'
+sh Moexa_OS/build/boot-check.sh .tools/moexa-os/rootfs.tar 60
+```
+
+(From Git Bash, set `MSYS_NO_PATHCONV=1` so paths such as `/run` are not
+rewritten.)
+
+`build/install-overlay.sh` installs the overlay root-owned, with directories
+at 0755, files at 0644 and the tuning script at 0755. A plain copy from a
+Windows checkout would carry 0777 permissions; systemd warned about this in
+the first build.
+
+### First build and boot check (2026-10-30, host PC, arm64 under QEMU emulation)
+
+| Check | Result | Meaning |
+|---|---|---|
+| Build | Succeeded: 234 MB root filesystem tar, 5–14 min under emulation | The package list and hooks work |
+| Root filesystem size | 239 MB | Minimal: no desktop |
+| Kernel settings (`90-moexa.conf`) | Applied cleanly by hand (`systemd-sysctl`, rc 0) | No invalid keys |
+| `moexa-tune` | Ran at boot with status 0. It skipped the CPU and NVMe settings the container lacks and set huge pages to `madvise` | Script logic works; its effect must be measured on the board |
+| Units failing with 243/CREDENTIALS (journald, udevd, logind, resolved, tmpfiles, sysusers) | Expected under QEMU user emulation in a container | Not an image fault; recheck on the board |
+| Memory at idle in the container | 43–47 MB (cgroup), with only systemd and dbus running | An **upper bound for these processes**, inflated by emulator overhead. It is not the board's idle RAM: journald, udevd and logind did not run here, and the kernel is excluded |
+
+**Caveat found during the check:** an early version booted the image in a
+privileged container without guards. `moexa-tune` and `systemd-sysctl` then
+changed the Docker Desktop VM's own kernel settings (swappiness 0, huge pages
+`madvise`, unprivileged BPF disabled). Restarting Docker Desktop resets them.
+`boot-check.sh` now boots a throwaway copy with those steps disabled.
 
 ## Next steps
 
-1. Week 1:
-   - build the root filesystem in Docker;
-   - measure its idle RAM in an arm64 VM (QEMU) as a first estimate.
+1. **Week 1:**
+   - **Done 2026-10-30:** build the root filesystem in Docker and boot-check
+     it.
+   - **Next:** boot it in a full arm64 VM (QEMU system emulation with a
+     kernel) to see journald, udevd and logind run, and to get a closer
+     idle-RAM estimate.
 2. When the board arrives:
    - flash the image;
    - measure idle RAM, boot time, and answer speed with each tuning on/off.

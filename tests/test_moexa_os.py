@@ -59,9 +59,18 @@ class MoexaOsTests(unittest.TestCase):
         sh = shutil.which("sh")
         if sh is None:
             self.skipTest("no POSIX shell on this host")
-        for script in (OS_DIR / "build/mkrootfs.sh", OVERLAY / "usr/local/sbin/moexa-tune"):
+        for script in (OS_DIR / "build/mkrootfs.sh", OS_DIR / "build/boot-check.sh",
+                       OS_DIR / "build/install-overlay.sh",
+                       OVERLAY / "usr/local/sbin/moexa-tune"):
             self.assertTrue(script.read_text(encoding="utf-8").startswith("#!/bin/sh\n"))
             subprocess.run([sh, "-n", str(script)], check=True)
+
+    def test_image_files_use_unix_line_endings(self):
+        # A carriage return breaks shell scripts and config files on Linux
+        # ("set: Illegal option -" in the first Docker build).
+        for path in OS_DIR.rglob("*"):
+            if path.is_file():
+                self.assertNotIn(b"\r", path.read_bytes(), str(path))
 
     def test_malformed_sysctl_is_rejected(self):
         import tempfile
