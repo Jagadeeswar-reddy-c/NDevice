@@ -145,5 +145,31 @@ class KicadTests(unittest.TestCase):
             self.assertEqual(self.net_of(s["ref"], "1"), "GND")
 
 
+KICAD_PY = Path(KICAD_CLI).parent / "python.exe"
+
+
+@unittest.skipUnless(HAVE_KICAD and KICAD_PY.exists(), "KiCad 10 Python not installed")
+class PcbTests(unittest.TestCase):
+    def test_pcb_draft_builds_with_clean_drc(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pcb = Path(tmp) / "board.kicad_pcb"
+            script = ("import sys; sys.dont_write_bytecode = True; sys.path.insert(0, sys.argv[1]); "
+                      "import gen_pcb; from pathlib import Path; "
+                      "r = gen_pcb.build(out=Path(sys.argv[2])); print(len(r['placed']), r['skipped'])")
+            run = subprocess.run([str(KICAD_PY), "-c", script, str(ROOT / "Moexa_Board" / "tools"), str(pcb)],
+                                 capture_output=True, text=True, check=True)
+            placed, skipped = run.stdout.split(" ", 1)
+            self.assertEqual(int(placed), 36)  # 2 sockets, 22 caps, 12 resistors
+            self.assertIn("'U1'", skipped)  # the CIX P1 has no public package drawing yet
+            drc = subprocess.run([KICAD_CLI, "pcb", "drc", "--severity-all", "-o", str(Path(tmp) / "drc.rpt"), str(pcb)],
+                                 capture_output=True, text=True)
+            self.assertIn("Found 0 violations", drc.stdout, drc.stdout)
+            board = pcb.read_text(encoding="utf-8")
+            # Every slot lane pad carries a net (spot check: J1 lane 0 receive pair).
+            pad43 = re.findall(r'\(pad "43" smd roundrect\s*\(at[^)]*\)\s*\(size[^)]*\)\s*\(layers[^)]*\)'
+                               r'\s*\(roundrect_rratio[^)]*\)\s*\(net "([^"]*)"\)', board)
+            self.assertEqual(sorted(pad43), ["/NVMe x2/SSD0_PER0_P", "/NVMe x2/SSD1_PER0_P"])
+
+
 if __name__ == "__main__":
     unittest.main()
