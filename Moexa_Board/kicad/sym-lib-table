@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Moexa") (type "KiCad") (uri "${KIPRJMOD}/moexa.kicad_sym") (options "") (descr "P8S Moexa board symbols"))
+)

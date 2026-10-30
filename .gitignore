@@ -5,3 +5,8 @@
 __pycache__/
 *.pyc
 /tmp/
+# KiCad local and generated-on-run files
+Moexa_Board/kicad/*.kicad_prl
+Moexa_Board/kicad/erc.rpt
+Moexa_Board/kicad/fp-info-cache
+Moexa_Board/kicad/*-backups/

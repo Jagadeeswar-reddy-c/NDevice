@@ -1,0 +1,147 @@
+"""Tests for the Moexa Board v2 schematic generator (ADR 0016).
+
+The pure checks always run. The KiCad checks (ERC and netlist connectivity)
+run when kicad-cli and the KiCad library are installed, and are skipped otherwise.
+"""
+
+import csv
+from collections import Counter
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "Moexa_Board" / "tools"))
+sys.dont_write_bytecode = True
+import gen_kicad  # noqa: E402
+
+KICAD_CLI = shutil.which("kicad-cli") or str(gen_kicad.DEFAULT_SHARE.parent.parent / "bin" / "kicad-cli.exe")
+HAVE_KICAD = Path(KICAD_CLI).exists() and (gen_kicad.DEFAULT_SHARE / "symbols").exists()
+
+
+def parse_nets(netlist: str) -> dict[str, set[tuple[str, str]]]:
+    nets = {}
+    for chunk in re.split(r"\(net\s+\(code", netlist)[1:]:
+        name = re.search(r'\(name "([^"]*)"\)', chunk).group(1)
+        nets[name] = set(re.findall(r'\(node\s+\(ref "([^"]*)"\)\s+\(pin "([^"]*)"\)', chunk))
+    return nets
+
+
+class BallMapTests(unittest.TestCase):
+    def test_ball_map_is_complete_and_unique(self):
+        with gen_kicad.BALLS_CSV.open(newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 83)  # 64 lane pins + 3 REXT + QR + 10 REFCLK + 5 CLK_REQ
+        dup = [b for b, n in Counter(r["ball"] for r in rows).items() if n > 1]
+        self.assertEqual(dup, [])
+        self.assertTrue(all(r["source"].startswith("Radxa Orion O6N schematic v1.11") for r in rows))
+        balls = {r["signal"]: r["ball"] for r in rows}
+        # Spot checks against the schematic image (sheet 04) and raw text (sheet 08).
+        self.assertEqual(balls["PCIE0_RX0_P"], "BN11")
+        self.assertEqual(balls["PCIE1_TX0_P"], "BG19")
+        self.assertEqual(balls["PCIE_REFCLK_P_4"], "BL5")
+
+    def test_every_signal_is_on_the_symbol(self):
+        left, right = gen_kicad.p1_pin_order(gen_kicad.read_balls())
+        names = [n for n in left + right if n]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(set(names), set(gen_kicad.read_balls()))
+
+
+class LanePlanTests(unittest.TestCase):
+    def test_no_lane_or_clock_is_used_twice(self):
+        lanes = [(s["ctrl"], l) for s in gen_kicad.SLOTS for l in s["lanes"]]
+        self.assertEqual(len(lanes), len(set(lanes)))
+        clocks = [s["clk"] for s in gen_kicad.SLOTS]
+        self.assertEqual(len(clocks), len(set(clocks)))
+        self.assertFalse(set(clocks) & set(gen_kicad.UNUSED_CLK))
+
+    def test_lanes_exist_on_the_p1(self):
+        balls = gen_kicad.read_balls()
+        for s in gen_kicad.SLOTS:
+            for l in s["lanes"]:
+                for d in ("TX", "RX"):
+                    self.assertIn(f"{s['ctrl']}_{d}{l}_P", balls)
+            self.assertIn(len(s["lanes"]), (1, 2, 4))
+
+    def test_unconfirmed_lanes_are_labeled_as_assumptions(self):
+        j3 = next(s for s in gen_kicad.SLOTS if s["ref"] == "J3")
+        self.assertIn("ASSUMPTION", j3["basis"])
+
+
+@unittest.skipUnless(HAVE_KICAD, "KiCad 10 not installed")
+class KicadTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = Path(cls.tmp.name)
+        gen_kicad.generate(out=cls.out)
+        sch = str(cls.out / "moexa_board.kicad_sch")
+        cls.erc = subprocess.run([KICAD_CLI, "sch", "erc", "--severity-all", "-o", str(cls.out / "erc.rpt"), sch],
+                                 capture_output=True, text=True)
+        subprocess.run([KICAD_CLI, "sch", "export", "netlist", "--format", "kicadsexpr",
+                        "-o", str(cls.out / "board.net"), sch], check=True, capture_output=True)
+        cls.nets = parse_nets((cls.out / "board.net").read_text(encoding="utf-8"))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def net_of(self, ref, pin):
+        found = [n for n, nodes in self.nets.items() if (ref, pin) in nodes]
+        self.assertEqual(len(found), 1, f"{ref}.{pin} is on {found}")
+        return found[0]
+
+    def test_erc_is_clean(self):
+        report = (self.out / "erc.rpt").read_text(encoding="utf-8")
+        self.assertIn("ERC messages: 0", report, report)
+
+    def test_generation_is_deterministic(self):
+        with tempfile.TemporaryDirectory() as other:
+            gen_kicad.generate(out=Path(other))
+            for name in ("moexa_board.kicad_sch", "soc_pcie.kicad_sch", "nvme.kicad_sch", "moexa.kicad_sym"):
+                self.assertEqual((self.out / name).read_bytes(), (Path(other) / name).read_bytes(), name)
+
+    def test_every_global_label_has_two_ends(self):
+        text = "".join((self.out / f).read_text(encoding="utf-8") for f in ("soc_pcie.kicad_sch", "nvme.kicad_sch"))
+        counts = Counter(re.findall(r'\(global_label "([^"]*)"', text))
+        self.assertTrue(counts)
+        self.assertEqual({k: v for k, v in counts.items() if v < 2}, {})
+
+    def test_every_slot_lane_reaches_the_right_p1_balls(self):
+        balls = gen_kicad.read_balls()
+        for s in gen_kicad.SLOTS:
+            for i, lane in enumerate(s["lanes"]):
+                for j, pol in enumerate("PN"):
+                    # Slot transmit -> P1 receive, direct.
+                    self.assertEqual(self.net_of(s["ref"], gen_kicad.M2_PET[i][j]),
+                                     self.net_of("U1", balls[f"{s['ctrl']}_RX{lane}_{pol}"][0]))
+                    # P1 transmit -> 220 nF -> slot receive.
+                    tx_net = self.net_of("U1", balls[f"{s['ctrl']}_TX{lane}_{pol}"][0])
+                    rx_net = self.net_of(s["ref"], gen_kicad.M2_PER[i][j])
+                    caps = {r for r, _ in self.nets[tx_net] if r.startswith("C")}
+                    self.assertEqual(len(caps), 1)
+                    cap = caps.pop()
+                    self.assertEqual({(cap, "1"), (cap, "2")} & (self.nets[tx_net] | self.nets[rx_net]),
+                                     {(cap, "1"), (cap, "2")})
+            # Reference clock: P1 ball -> 33R -> slot, with 49.9R to ground on the slot side.
+            for j, (pol, m) in enumerate((("P", "P"), ("N", "M"))):
+                ball_net = self.net_of("U1", balls[f"PCIE_REFCLK_{m}_{s['clk']}"][0])
+                slot_net = self.net_of(s["ref"], gen_kicad.M2_REFCLK[j])
+                self.assertNotEqual(ball_net, slot_net)
+                series = {r for r, _ in self.nets[ball_net] if r.startswith("R")}
+                self.assertEqual(len(series), 1)
+                self.assertTrue(any(r in series for r, _ in self.nets[slot_net]))
+
+    def test_slots_are_powered(self):
+        for s in gen_kicad.SLOTS:
+            self.assertEqual(self.net_of(s["ref"], "2"), "+3V3")
+            self.assertEqual(self.net_of(s["ref"], "1"), "GND")
+
+
+if __name__ == "__main__":
+    unittest.main()
