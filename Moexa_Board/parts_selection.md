@@ -26,11 +26,11 @@ agrees with the pin numbers in our data files.
 | TPS51285BRUKR (U92) | RUK WQFN-20, 3 × 3 mm, 0.4 mm pitch, pad 21 = GND ([TI SLVSBX0](https://www.ti.com/lit/ds/symlink/tps51285b.pdf) p.8, p.30) | yes | `Texas_RUK0020B_WQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm` | **Done** |
 | TPS74601PBDRVR (U1621) | DRV WSON-6, 2 × 2 mm, 0.65 mm pitch, pad 7 = GND ([TI SBVS337A](https://www.ti.com/lit/ds/symlink/tps746.pdf) p.3, p.32) | yes | `WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm` | **Done** |
 | SY6282ACC / SY6282 (USB-C 2 VBUS, SSD1 power) | TSOT23-5; pin 3 = ISET, I_LIM = 6800 / R_SET ([Silergy SY6282 Rev 0.1, preliminary](https://file.elecfans.com/web2/M00/26/1C/pYYBAGG5gRWAL4zSAAufd6VbA5I658.pdf) p.1–3) | yes (pin 3 renamed ISET) | `TSOT-23-5` | **Done.** Limits: 3.4 kΩ → about 2.0 A (USB-C 2), 2.7 kΩ → about 2.5 A (SSD1). Calculated from the formula; the datasheet gives a tolerance only at 6.8 kΩ |
-| SY83088ARHC (U24, U25, U73, U75) | QFN 2.5 × 2.5-16 + EP (17), 0.45 mm pitch ([Silergy SY83088A Rev 1.0](https://uploadcdn.oneyac.com/upload/document/1761723670520_2608.pdf) p.2, p.6) | yes | none in KiCad | Custom footprint from the p.6 land pattern |
-| JW7107S (U4, U85) | DFN 3 × 2-14 + pad (15 = GND), 0.4 mm pitch ([Joulwatt Rev 0.22, LCSC C5121637](https://datasheet.lcsc.com/datasheet/pdf/fa250270f486c4c8a671798d1f2e589f.pdf?productCode=C5121637) p.8, p.12) | yes | none in KiCad | Custom footprint from p.12 |
-| ETA5060V0DBI (U26–U28) | DFN 1.2 × 1.6-8 + EP, 0.4 mm pitch, adjustable version ([ETA5060, LCSC C22362753](https://datasheet.lcsc.com/datasheet/pdf/08fa7826c2054d11851a3078abd98c72.pdf?productCode=C22362753) p.3, p.13) | yes | none in KiCad | Custom footprint from p.13 |
-| PI4ULS3V304A (U157, U158) | Only orderable variant: ZMA U-QFN1720-12, 1.7 × 2.0 mm, 0.4 mm pitch, no EP ([Diodes DS41826](https://www.diodes.com/assets/Datasheets/PI4ULS3V304A.pdf) p.2, p.11) | yes | none in KiCad | Custom footprint from p.11 |
-| FDPC5030SG (Q2, Q66) | Power Clip 56, PQFN-8 5 × 6 mm, 1.27 mm pitch, two pads: 9 = high-side drain, 10 = low-side source ([onsemi](https://www.onsemi.com/download/data-sheet/pdf/fdpc5030sg-d.pdf) p.1, p.12) | yes | none (the generic PQFN-8 has one pad) | Custom footprint from p.12 |
+| SY83088ARHC (U24, U25, U73, U75) | QFN 2.5 × 2.5-16 + EP (17), 0.45 mm pitch ([Silergy SY83088A Rev 1.0](https://uploadcdn.oneyac.com/upload/document/1761723670520_2608.pdf) p.2, p.6) | yes | `Moexa_FP:Silergy_QFN-16-1EP_2.5x2.5mm_P0.45mm_EP0.7x0.8mm` | **Done** (our footprint). Corner chamfer drawn at 0.125 mm, KiCad's maximum, against Silergy's 0.15 mm |
+| JW7107S (U4, U85) | DFN 3 × 2-14 + pad (15 = GND), 0.4 mm pitch ([Joulwatt Rev 0.22, LCSC C5121637](https://datasheet.lcsc.com/datasheet/pdf/fa250270f486c4c8a671798d1f2e589f.pdf?productCode=C5121637) p.8, p.13) | yes | `Moexa_FP:Joulwatt_DFN-14-1EP_2x3mm_P0.4mm_EP0.8x2.5mm` | **Done** (our footprint), from the p.13 minimum footprint. One printed "0.70" on that drawing does not fit the other figures; check it with Joulwatt |
+| ETA5060V0DBI (U26–U28) | DFN 1.2 × 1.6-8 + EP, 0.4 mm pitch, adjustable version ([ETA5060, LCSC C22362753](https://datasheet.lcsc.com/datasheet/pdf/08fa7826c2054d11851a3078abd98c72.pdf?productCode=C22362753) p.3, p.12) | yes | `Moexa_FP:ETA_DFN-8-1EP_1.2x1.6mm_P0.4mm_EP0.35x1.4mm` | **Done** (our footprint), from the p.12 land pattern (p.13 is the DFN 2x2-6) |
+| PI4ULS3V304A (U157, U158) | Only orderable variant: ZMA U-QFN1720-12, 1.7 × 2.0 mm, 0.4 mm pitch, no EP ([Diodes DS41826](https://www.diodes.com/assets/Datasheets/PI4ULS3V304A.pdf) p.2, p.11) | yes | `Moexa_FP:Diodes_UQFN-12_1.7x2mm_P0.4mm` | **Done** (our footprint) |
+| FDPC5030SG (Q2, Q66) | Power Clip 56, PQFN-8 5 × 6 mm, 1.27 mm pitch, two pads: 9 = high-side drain, 10 = low-side source ([onsemi](https://www.onsemi.com/download/data-sheet/pdf/fdpc5030sg-d.pdf) p.1, p.12) | yes | `Moexa_FP:onsemi_PQFN-8-2EP_5x6mm_P1.27mm_PowerClip56` | **Done** (our footprint, custom-shape pads 8 and 10). Paste openings on the big pads still to be split |
 | AONR21357 (Q7) | DFN 3 × 3 EP: 1–3 = S, 4 = G, 5–8 = D, plus the exposed pad ([AOS Rev 2.1](https://www.aosmd.com/res/datasheets/AONR21357.pdf) p.1) | **no:** our symbol has 5 pins (5 = D covers pads 5–8 and the pad) | Open | No mechanical drawing in the datasheet; the AOS package document is needed. Symbol to be expanded |
 | ESDL2012MX4T5G (16 on the USB-C ports) | X4DFN2 (0201), 0.6 × 0.3 mm, bidirectional ([onsemi](https://www.onsemi.com/download/data-sheet/pdf/esdl2012-d.pdf) p.1, p.6) | yes (no polarity) | `D_0201_0603Metric` is close but its pads differ from onsemi's | Assumption to check, or custom footprint |
 | MESD5V0UF06B (D9, D10 ×2) | DFN0603-2L ([Miller selection table](https://www.millersemi.com/products/1041.html)) | Open | Open | Datasheet on request from Miller |
@@ -87,8 +87,10 @@ current against the rating printed on the O6N.
   without public pinouts. Either ask Aurasemi for datasheets (needs the user's
   approval to contact them), or redesign VCORE around a controller with a
   public datasheet.
-- **Custom footprints:** five ICs (SY83088A, JW7107S, ETA5060, PI4ULS3V304A,
-  FDPC5030SG) need footprints drawn from their datasheet land patterns.
+- **Custom footprints:** done for SY83088A, JW7107S, ETA5060, PI4ULS3V304A
+  and FDPC5030SG, in `kicad/moexa.pretty`, generated by
+  `tools/gen_footprints.py`. Each footprint's description names its source
+  page. Checked by eye against each drawing; no paste-stencil tuning yet.
 - **Datasheets the user must download in a browser:** Nexperia BSS138BKS and
   TDK MCZ1210AH900L2.
 
