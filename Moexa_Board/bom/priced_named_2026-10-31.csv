@@ -1,0 +1,57 @@
+qty,part,unit_price_q1,unit_price_q10,currency,distributor,url,note
+1,Panasonic 6TPE220MI,3.14,2.175,USD,DigiKey (US),https://www.digikey.com/en/products/detail/panasonic-industry/6TPE220MI/4146626,"seen 2026-10-31; cut tape breaks 1/10; DigiKey stock 0, backorder (3000 due 30-Apr-2027)"
+45,Samsung CL21A476MQYNNNE,0.34,0.204,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=CL21A476MQYNNNE,seen 2026-10-31; BOM gives CL21A476MQYNNN; priced the E (reel) suffix; cut tape breaks 1/10; stock 3450; qty 45 would get a lower break in practice
+12,Panasonic 2R5TPE330M9,2.85,1.966,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=2R5TPE330M9,seen 2026-10-31; cut tape breaks 1/10; stock 19693
+1,"Wurth 61300411121 (1x04 2.54 mm header, fan)",0.18,0.155,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=61300411121,seen 2026-10-31; generic FAN_4P_2D54 priced as Wurth 61300411121 (assumed part for PinHeader_1x04_P2.54mm); bag; breaks 1/10
+1,onsemi BZX84B6V8LT1G,0.21,0.131,USD,DigiKey (US),https://www.digikey.com/en/products/detail/onsemi/BZX84B6V8LT1G/920498,seen 2026-10-31; BOM value BZX84_B6V8 has no maker; priced onsemi SOT-23 variant; breaks 1/10; stock 37149
+16,onsemi ESDL2012MX4T5G,0.27,0.165,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=ESDL2012MX4T5G,seen 2026-10-31; cut tape breaks 1/10; stock 203136
+4,MESD5V0UF06B,not found,not found,,,,seen 2026-10-31; no distributor listing found (DigiKey/LCSC web search); maker unknown
+5,onsemi RB751V40T1G,0.19,0.116,USD,DigiKey (US),https://www.digikey.com/en/products/detail/onsemi/RB751V40T1G/920294,seen 2026-10-31; BOM value RB751V40 has no maker; priced onsemi; DigiKey stock 0 (67 wk lead; marketplace stock exists)
+1,Everlight EASV3015RGBA0,0.47,0.321,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=EASV3015RGBA0,"seen 2026-10-31; breaks 1/10; DigiKey stock 0, no backorders"
+3,Wurth 74279228600,0.31,0.31,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=74279228600,seen 2026-10-31; q10 = 1-49 tier per page; stock 47388
+1,"TE 2199230-4 (M.2 socket, SSD0)",1.66,1.412,USD,DigiKey (US),https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2199230-4/4208915,seen 2026-10-31; assumed part for footprint TE_M.2_M_2x38 0.5 mm; page says 67 pos 0.5 mm keyed but does not state M-key or height: verify against footprint
+1,"TE 2199230-4 (M.2 socket, SSD1)",1.66,1.412,USD,DigiKey (US),https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2199230-4/4208915,seen 2026-10-31; same as SSD0
+1,Wurth 694108106102 (DC jack 5.5x2.5),1.8,1.71,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=694108106102,seen 2026-10-31; cut tape breaks 1/10; stock 374
+1,Amphenol 12401610E4#2A (USB-C 1),1.43,1.217,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=12401610E4%232A,seen 2026-10-31; cut tape breaks 1/10; stock 80144
+1,Amphenol 12401610E4#2A (USB-C 2),1.43,1.217,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=12401610E4%232A,seen 2026-10-31; same as USB-C 1
+1,"Wurth 61300511121 (1x05 2.54 mm header, debug UART)",0.25,0.211,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=61300511121,seen 2026-10-31; generic DEBUG_UART priced as Wurth 61300511121 (assumed part); bag; breaks 1/10
+2,Vishay IHLP2020CZER1R0M01,1.11,0.912,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=IHLP2020CZER1R0M01,seen 2026-10-31; BOM IHLP-2020CZ-01 1.0uH; full MPN suffix (ER..M01) assumed; breaks 1/10; stock 1702
+2,TDK MCZ1210AH900L2TA0G,0.37,not found,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=MCZ1210AH900L2,seen 2026-10-31; only q1 cut-tape break shown (no q10 break); next is T&R 4000; stock 4008
+1,Vishay IHLP3232DZER1R0M01,1.21,0.998,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=IHLP3232DZER1R0M01,seen 2026-10-31; breaks 1/10; stock 11268
+1,Vishay IHLP4040DZER2R2M01,1.32,1.084,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=IHLP4040DZER2R2M01,seen 2026-10-31; breaks 1/10; stock 2605
+1,Vishay IHLP2020CZER1R0M01,1.11,0.912,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=IHLP2020CZER1R0M01,seen 2026-10-31; same part as the qty-2 line above
+2,Vishay IHLP2020CZERR47M01,1.17,0.959,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=IHLP2020CZERR47M01,seen 2026-10-31; breaks 1/10; stock 2316
+1,Vishay IHLP3232DZERR47M01,1.29,1.06,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=IHLP3232DZERR47M01,seen 2026-10-31; breaks 1/10; stock 2000
+2,Vishay IHLP5050FDERR15M01,2.07,1.701,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=IHLP5050FDERR15M01,seen 2026-10-31; breaks 1/10; stock 100
+5,Vishay IHLP2020CZERR22M01,1.14,0.938,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=IHLP2020CZERR22M01,seen 2026-10-31; breaks 1/10; stock 2014
+1,Vishay IHLP2020CZERR68M01,1.17,0.959,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=IHLP2020CZERR68M01,seen 2026-10-31; breaks 1/10; stock 3533
+4,ROHM 2SK3018T106,0.0543,0.0543,USD,LCSC,https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C113315,seen 2026-10-31; LCSC C113315 (LCSC product API); lowest break 10 pcs so q1 shows the 10-pc price (min order 10); stock 26280; DigiKey has T&R 3000 only
+1,MSKSEMI 2N7002ET1G-MS,0.0127,0.0127,USD,LCSC,https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C5449077,seen 2026-10-31; LCSC C5449077; lowest break 50 pcs (min order 50); stock 950
+1,AOS AONR21357,1.23,0.774,USD,DigiKey (US),https://www.digikey.com/en/products/detail/alpha-omega-semiconductor-inc/AONR21357/9664230,seen 2026-10-31; breaks 1/10; stock 17760
+12,onsemi FDV301N,0.23,0.14,USD,DigiKey (US),https://www.digikey.com/en/products/detail/onsemi/FDV301N/458851,seen 2026-10-31; breaks 1/10; stock 928157
+7,onsemi NTK3043NT1G,0.33,0.205,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=NTK3043NT1G,seen 2026-10-31; breaks 1/10; DigiKey stock only 3
+2,onsemi FDPC5030SG,2.2,1.404,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=FDPC5030SG,seen 2026-10-31; breaks 1/10; stock 7590
+3,Diodes MMST3904-7-F,0.27,0.165,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=MMST3904-7-F,"seen 2026-10-31; breaks 1/10; DigiKey stock 0, 48 wk lead"
+1,Vishay SI2301CDS-T1-GE3,0.74,0.455,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=SI2301CDS-T1-GE3,seen 2026-10-31; breaks 1/10; DigiKey stock 0 (3000 due 07-May-2027)
+1,Vishay SI2333CDS-T1-E3,1.21,0.756,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=SI2333CDS-T1-E3,seen 2026-10-31; breaks 1/10; DigiKey stock 0 (3000 due 08-Mar-2027); -BE3 substitute shown at same q1 price
+1,Nexperia BSS138BKSH,0.34,not found,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=BSS138BKS,"seen 2026-10-31; BOM BSS138BKS; only q1 cut-tape break shown; BSS138BKS,115 same price but 0 stock"
+14,YAGEO RC0402JR-070RL (assumed for SHORT_PIN),0.1,0.01,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=RC0402JR-070RL,"seen 2026-10-31; SHORT_PIN is generic; ASSUMED 0402 0-ohm jumper (may be a copper short needing no part); breaks 1/10; stock 0, 10000 due 09-Nov-2026"
+1,CIX_P1,not found,not found,,,,seen 2026-10-31; no public distributor listing found; likely NDA/direct quote from CIX
+4,Micron MT62F4G32D8DV-026 WT:C,not found,not found,USD,DigiKey (US),https://www.digikey.com/en/products/detail/micron-technology-inc/MT62F4G32D8DV-026-WT-C/22041304,"seen 2026-10-31; EXACT PART LISTED but single break only: USD 601.40080 each at qty 1050 (tray, full standard pack); no q1/q10 price; status Last Time Buy (LTB date 30-Jun-2027); no backorders. Variant MT62F4G32D8DV-023 WT:C: USD 613.35120 at qty 1050 (DigiKey search keywords=MT62F4G32D8DV-023). -020 variant: no DigiKey price found; an element14 TW page for -020 WT:D exists but timed out (not used)"
+1,SC6301DFHR,not found,not found,,,,seen 2026-10-31; no distributor listing found in brief search
+1,Silergy SY6282ACC,0.2333,0.2333,USD,LCSC,https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C207621,"seen 2026-10-31; LCSC C207621; lowest break 5 pcs (min order 5), next 50; stock 3435; not on DigiKey"
+2,Diodes PI4ULS3V304AZMAEX,1.1,0.792,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=PI4ULS3V304AZMAEX,"seen 2026-10-31; BOM PI4ULS3V304A; orderable suffix ZMAEX (UQFN-12) assumed; DigiKey stock 0, 40 wk lead"
+1,Winbond W25Q64JWSSIQ,4.53,4.224,USD,DigiKey (US),https://www.digikey.com/en/products/detail/winbond-electronics/W25Q64JWSSIQ/11584729,seen 2026-10-31; tube; breaks 1/10; stock 100
+1,TI SN74LVC1T45DCKR,0.62,0.441,USD,DigiKey (US),https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1T45DCKR/639456,seen 2026-10-31; breaks 1/10; stock 103313
+1,Panasonic EVQ-P7A01P,0.28,0.248,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=EVQ-P7A01P,seen 2026-10-31; breaks 1/10
+1,TI TPS51285BRUKR,2.08,1.533,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=TPS51285BRUKR,seen 2026-10-31; breaks 1/10; stock 5327
+4,SY83088ARHC,not found,not found,,,,seen 2026-10-31; no listing found (DigiKey/LCSC search); Silergy site shows SY83088BRHC (B suffix)
+2,JW5229,not found,not found,,,,"seen 2026-10-31; no distributor listing found; Joulwatt part, likely direct quote"
+3,ETA5060V0DBI,not found,not found,,,,seen 2026-10-31; no listing found on LCSC/DigiKey via search
+1,TI TPS74601PBDRVR,1.17,0.846,USD,DigiKey (US),https://www.digikey.com/en/products/result?keywords=TPS74601PBDRVR,seen 2026-10-31; breaks 1/10
+2,JW7107S,not found,not found,,,,seen 2026-10-31; no listing found on LCSC/DigiKey via search
+1,AU4683BC202-QMR,not found,not found,,,,seen 2026-10-31; no public price found; likely NDA/direct
+1,AU4683BC201-QMR,not found,not found,,,,seen 2026-10-31; no public price found; likely NDA/direct
+6,AU4851,not found,not found,,,,seen 2026-10-31; no public price found; likely NDA/direct
+1,Silergy SY6282ACC (BOM value SY6282),0.2333,0.2333,USD,LCSC,https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=C207621,seen 2026-10-31; BOM gives SY6282 without suffix; priced SY6282ACC (same TSOT-23-5); LCSC min order 5
+2,Abracon ABM8-24.000MHZ-15-B1U-T,not found,not found,,,,"seen 2026-10-31; exact 15 pF part: DigiKey search returns no results; nearest ABM8-24.000MHZ-12-B1U-T (12 pF) shows USD 0.46 q1 - not substituted, load cap differs"

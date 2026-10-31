@@ -15,18 +15,27 @@ What is finished, what is blocked and on what. Nothing is fabrication-ready and 
 | Parts chosen by us | coils (Vishay IHLP), polymer and ceramic bulk caps, crystal, beads: datasheet ratings ≥ O6N ratings | `parts_selection.md`, tests |
 | Footprints | 1,200 placed; seven drawn by us from the vendors' land patterns (`kicad/moexa.pretty`) | every pin has a pad (test) |
 | PCB placement | 160 × 150 mm, top side only; skyline packer keeps clear of connectors, holes, sockets and keep-outs; crystals beside the SoC | DRC **0 violations** (499 unrouted connections) |
-| BOM | `bom/moexa_board_bom.csv`: 1,156 fitted parts, unfitted O6N parts marked DNP | `tools/export_bom.py` |
+| BOM | `bom/moexa_board_bom.csv`: 1,156 fitted parts, unfitted O6N parts marked DNP; priced where possible: about USD 140 of the parts we can buy (`bom/cost_estimate.md`) | `tools/export_bom.py` |
 
 ## Blocked (needs information we do not have)
 
 | Item | Parts | Waiting on | Who |
 |---|---|---|---|
 | SoC package and ball map drawing | CIX P1 (U1) | CIX package drawing; also confirm LPDDR5 byte-mode support | draft request in `vendor_requests/cix_p1.md`; user sends it |
-| Core power (VCORE) | AU4683 ×2, AU4851 ×6 | full datasheets and package drawings; draft request in `vendor_requests/` | user sends the draft |
+| Core power (VCORE) | AU4683 ×2, AU4851 ×6 | full datasheets and package drawings; draft requests in `vendor_requests/` (Aura, and Radxa as an alternative route) | user sends the drafts |
 | Memory PMIC | SC6301 | Southchip datasheet | vendor |
 | 0.75 V / 0.86 V bucks | JW5229 ×2 | Joulwatt datasheet (not public) | vendor |
 | USB ESD | MESD5V0UF06B ×4 | Miller datasheet (on request) | vendor |
 | Common-mode filter | MCZ1210AH900L2 ×2 | TDK land pattern: the site refuses automated download | user downloads in a browser |
+
+## Risks found by the 2026-10-31 pricing (`bom/cost_estimate.md`)
+
+| Item | Risk |
+|---|---|
+| Micron MT62F4G32D8DV-026 WT:C | Last Time Buy, 30 Jun 2027; sold only in 1,050-piece trays. Choose a current part before v2. |
+| Abracon ABM8-24.000MHZ-15-B1U-T | The 15 pF order code is not listed at DigiKey: check the code. |
+| SY83088ARHC | Not listed; Silergy shows SY83088BRHC: check what the B variant changes. |
+| Several small parts | No distributor stock seen: 6TPE220MI, EASV3015RGBA0, MMST3904-7-F, SI2301CDS, SI2333CDS, PI4ULS3V304A, RB751V40. |
 
 ## Then (in order)
 
