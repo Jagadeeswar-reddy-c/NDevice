@@ -528,10 +528,16 @@ Hand-transcribed from the rendered O6N sheets into
   | Red | 4.7 kΩ | `GPIO6_USER_LED` | Y2 |
 
   Blue and red go through an inverting FET, so they light when the GPIO is low.
-- **Open items:**
-  - footprints for SW1, D28 and the NTK3043N are not chosen yet;
-  - the key sits inside the case, so a case button or light pipe is still to
-    be decided.
+- **Without a case (decided 2026-10-31):** the left edge is the front.
+  - The key and status LED sit there with the 12 V jack and both USB-C ports:
+    a side-operated Panasonic EVQP7A01P and a side-view Everlight
+    EASV3015RGBA0.
+  - Both face out of the edge, so they work on the bare board, and a case
+    button or light pipe can reach them later.
+  - The green LED resistor changed from 4.7 kΩ to 510 Ω for this part's
+    3.3 V green; see `parts_selection.md`.
+  - The fan header sits on the top edge, by the SoC, where a heatsink fan's
+    lead can reach it.
 - **Tests:** the fan PWM path through the shifter, the tach path, the key and
   auto power-on on `PWRBTN_L`, and the LED anode and GPIO balls.
 - **Placement:** board grown to 160 × 150 mm; these parts sit in the bottom

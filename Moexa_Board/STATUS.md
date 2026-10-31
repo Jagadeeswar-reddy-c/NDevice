@@ -11,7 +11,7 @@ What is finished, what is blocked and on what. Nothing is fabrication-ready and 
 | Power tree | the O6N regulators behind +12V_RUN, recovered from the public PDF, with value and gate fixes | tests, ERC |
 | Memory | four Micron MT62F4G32D8DV-026 (16 GB x32, 315-ball): 64 GB, 128-bit. Ball map checked against Micron (all 315); 12 power/RFU balls missing from the O6N symbol now wired; BGA footprint from Micron Figure 17. To confirm with CIX/Radxa: byte-mode (x8) dies. VDD2L tied to VDD2H, as the O6N, is allowed by Micron ("VDD2L = VDD2H or 0.87–0.97 V") | tests |
 | SSDs | two M.2 2280 slots with power and level-shifted PERST#/CLKREQ#/PEWAKE# | tests |
-| Fan, key, LED | as the O6N, SoC pins assigned | tests |
+| Fan, key, LED | as the O6N, SoC pins assigned. No case yet: side-operated key (Panasonic EVQP7A01P) and side-view RGB LED (Everlight EASV3015RGBA0) on the front (left) edge with the jack and USB-C; fan header on the top edge by the SoC | tests |
 | Parts chosen by us | coils (Vishay IHLP), polymer and ceramic bulk caps, crystal, beads: datasheet ratings ≥ O6N ratings | `parts_selection.md`, tests |
 | Footprints | 1,200 placed; seven drawn by us from the vendors' land patterns (`kicad/moexa.pretty`) | every pin has a pad (test) |
 | PCB placement | 160 × 150 mm, top side only; skyline packer keeps clear of connectors, holes, sockets and keep-outs; crystals beside the SoC | DRC **0 violations** (499 unrouted connections) |
@@ -27,7 +27,6 @@ What is finished, what is blocked and on what. Nothing is fabrication-ready and 
 | 0.75 V / 0.86 V bucks | JW5229 ×2 | Joulwatt datasheet (not public) | vendor |
 | USB ESD | MESD5V0UF06B ×4 | Miller datasheet (on request) | vendor |
 | Common-mode filter | MCZ1210AH900L2 ×2 | TDK land pattern: the site refuses automated download | user downloads in a browser |
-| Key and LED | SW1, D28 | case design (light pipe, button) | user |
 
 ## Then (in order)
 

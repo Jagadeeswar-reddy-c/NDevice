@@ -4,16 +4,14 @@ Part counts from the schematic draft; do-not-populate (O6N "NC") parts excluded.
 
 - BOM lines: 158; parts: 1156
 - Parts with a part chosen by us (MPN field, datasheet in Source): 83
-- Parts still without a footprint: 20
+- Parts still without a footprint: 18
 
 | Qty | Value | Waiting on |
 |---|---|---|
 | 4 | MESD5V0UF06B | see parts_selection.md |
-| 1 | LED_3_COLOR | see parts_selection.md |
 | 2 | MCZ1210AH900L2 | see parts_selection.md |
 | 1 | CIX_P1 | see parts_selection.md |
 | 1 | SC6301DFHR | see parts_selection.md |
-| 1 | TS_018B | see parts_selection.md |
 | 2 | JW5229 | see parts_selection.md |
 | 1 | AU4683BC202-QMR | see parts_selection.md |
 | 1 | AU4683BC201-QMR | see parts_selection.md |

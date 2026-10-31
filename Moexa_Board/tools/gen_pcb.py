@@ -64,6 +64,10 @@ ZONES = {
     "boot": [(42, 119, 151, 136), (101, 92, 151, 117), (8, 138, 151, 146), (18, 119, 40, 136)],  # crystals and flash: to move next to the SoC once its footprint exists
 }
 EDGE_Y = {"usb": (88.0, 104.0), "dc": 122.0}  # left-edge connectors: USB-C 1 (laptop), USB-C 2, 12 V jack
+# No case yet (2026-10-31): the left edge is the front. Side-operated key and side-view LED face out of it, so they
+# work on the bare board and a case button or light pipe can reach them later. Fan header on the top edge by the SoC.
+FRONT = {"EVQP7A01P": 62.0, "EASV3015RGBA0": 68.0}  # value -> y on the left edge
+FAN_HEADER = ("FAN_4P_2D54", 84.0, 3.0)  # value, x, y (centre), row along the top edge
 
 
 def mm(x: float, y: float) -> "pcbnew.VECTOR2I":
@@ -298,6 +302,33 @@ def build(sch: Path = KICAD_DIR / "moexa_board.kicad_sch", out: Path = PCB) -> d
         fp.SetPosition(mm(0, 0))
         left = pcbnew.ToMM(fp.GetCourtyard(pcbnew.F_CrtYd).BBox().GetLeft())
         fp.SetPosition(mm(-left + 0.3, EDGE_Y["dc"]))  # courtyard just inside the edge
+
+    # Key and status LED on the front (left) edge: body, knob or lens towards the edge.
+    for ref in (r for r, c in comps.items() if c["value"] in FRONT and r in fps):
+        FIXED.add(ref)
+        fp = fps[ref]
+        best = None
+        for rot in (0, 90, 180, 270):
+            fp.SetOrientationDegrees(rot)
+            fp.SetPosition(mm(0, 0))
+            bb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+            pads = list(fp.Pads())
+            px = sum(pcbnew.ToMM(q.GetPosition().x) for q in pads) / len(pads)
+            reach = px - pcbnew.ToMM(bb.GetCenter().x)  # > 0: the body sticks out past the pads on the -x side
+            if best is None or reach > best[0]:
+                best = (reach, rot)
+        fp.SetOrientationDegrees(best[1])
+        fp.SetPosition(mm(0, 0))
+        left = pcbnew.ToMM(fp.GetCourtyard(pcbnew.F_CrtYd).BBox().GetLeft())
+        fp.SetPosition(mm(-left + 0.3, FRONT[comps[ref]["value"]]))
+        fp.Reference().SetVisible(False)  # its label would sit past the board edge
+    for ref in (r for r, c in comps.items() if c["value"] == FAN_HEADER[0] and r in fps):
+        FIXED.add(ref)
+        fps[ref].SetOrientationDegrees(90)  # pin row along the top edge
+        fps[ref].SetPosition(mm(0, 0))
+        bb = fps[ref].GetCourtyard(pcbnew.F_CrtYd).BBox()
+        cx, cy = pcbnew.ToMM(bb.GetCenter().x), pcbnew.ToMM(bb.GetCenter().y)
+        fps[ref].SetPosition(mm(FAN_HEADER[1] - cx, FAN_HEADER[2] - cy))
 
     # LPDDR5 packages (Micron 315-ball LFBGA, 12.4 x 15 mm) at the centres of their boxes beside the SoC.
     for ref, (x0, y0, x1, y1) in DRAM_BOXES.items():

@@ -424,11 +424,15 @@ class KicadTests(unittest.TestCase):
         # Power key and auto power-on both pull PWRBTN_L low (O6N sheet 45).
         key, q14 = self.by_source(title, "SW1"), self.by_source(title, "Q14")
         r927 = self.by_source(title, "R927")
-        self.assertEqual({self.net_of(r927, "1"), self.net_of(r927, "2")}, {self.net_of(key, "2"), "PWRBTN_L"})
+        self.assertEqual({self.net_of(r927, "1"), self.net_of(r927, "2")}, {self.net_of(key, "1"), "PWRBTN_L"})
+        self.assertEqual(self.net_of(key, "2"), "GND")  # Panasonic EVQP7A01P: switch between terminals 1 and 2
         self.assertEqual((self.net_of(q14, "3"), self.net_of(q14, "2")), ("PWRBTN_L", "GND"))
         # Status LED: common anode on +3.3V_ALW; each cathode switched by a SoC GPIO (sheet 07 balls).
         led = self.by_source(title, "D28")
-        self.assertEqual(self.net_of(led, "3"), "+3.3V_ALW")
+        self.assertEqual(self.net_of(led, "1"), "+3.3V_ALW")  # Everlight EASV3015RGBA0: 1 = common anode
+        g = self.by_source(title, "R220")  # green: 510R for the 3.3 V InGaN die (4.7K would leave it almost dark)
+        self.assertEqual(self.values[g], "510R 1%")
+        self.assertIn(self.net_of(led, "3"), (self.net_of(g, "1"), self.net_of(g, "2")))
         for ball, net in (("AA3", "PWR_LED_EN"), ("AA9", "GPIO008_STATE_LED"), ("Y2", "GPIO6_USER_LED")):
             self.assertEqual(self.net_of("U1", ball), net)
 

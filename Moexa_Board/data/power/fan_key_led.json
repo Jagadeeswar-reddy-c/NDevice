@@ -279,45 +279,21 @@
   },
   {
    "ref": "SW1",
-   "value": "TS_018B",
-   "footprint": "",
+   "value": "EVQP7A01P",
+   "footprint": "Button_Switch_SMD:SW_SPST_EVQP7A",
    "pins": [
     {
      "number": "1",
      "name": "1",
-     "net": "GND"
+     "net": "PWR_SW"
     },
     {
      "number": "2",
      "name": "2",
-     "net": "PWR_SW"
-    },
-    {
-     "number": "3",
-     "name": "3",
-     "net": "GND"
-    },
-    {
-     "number": "4",
-     "name": "4",
-     "net": "GND"
-    },
-    {
-     "number": "5",
-     "name": "5",
-     "net": "GND"
-    },
-    {
-     "number": "6",
-     "name": "6",
-     "net": "GND"
-    },
-    {
-     "number": "7",
-     "name": "7",
      "net": "GND"
     }
-   ]
+   ],
+   "note": "Chosen 2026-10-31 for a board without a case: Panasonic EVQP7A01P, side-operated 3.5 x 2.9 mm, 2.2 N, 50 mA 12 V (Panasonic EVQP7 data sheet 2016.09 p.1-2: terminals 1-1 and 2-2, switch between 1 and 2). Pressed from the board edge now, by a case button later. Replaces the O6N TS_018B."
   },
   {
    "ref": "R927",
@@ -477,30 +453,31 @@
   },
   {
    "ref": "D28",
-   "value": "LED_3_COLOR",
-   "footprint": "",
+   "value": "EASV3015RGBA0",
+   "footprint": "LED_SMD:LED_RGB_Everlight_EASV3015RGBA0_Horizontal",
    "pins": [
     {
      "number": "1",
+     "name": "A",
+     "net": "+3.3V_ALW"
+    },
+    {
+     "number": "2",
      "name": "B",
      "net": "LED_B_K"
     },
     {
-     "number": "2",
+     "number": "3",
      "name": "G",
      "net": "LED_G_K"
-    },
-    {
-     "number": "3",
-     "name": "A",
-     "net": "+3.3V_ALW"
     },
     {
      "number": "4",
      "name": "R",
      "net": "LED_R_K"
     }
-   ]
+   ],
+   "note": "Chosen 2026-10-31: Everlight EASV3015RGBA0, side-view RGB, common anode (data sheet Rev.5 p.8: 1 = +, 2 = B, 3 = G, 4 = R), so its light leaves the board edge or enters a case light pipe. Pins renumbered from the O6N symbol (1 B, 2 G, 3 A, 4 R); nets unchanged."
   },
   {
    "ref": "R221",
@@ -520,7 +497,7 @@
   },
   {
    "ref": "R220",
-   "value": "4.7K 1%",
+   "value": "510R 1%",
    "pins": [
     {
      "number": null,
@@ -532,7 +509,8 @@
      "name": null,
      "net": "LED_G_SW"
     }
-   ]
+   ],
+   "note": "Green current resistor: 4.7K (O6N) gives only about 0.15 mA with this InGaN green (VF 3.3 V typ at 20 mA); 510R as the O6N blue gives about 1 mA (our estimate from the Everlight VF curve, p.6-7)"
   },
   {
    "ref": "R222",
